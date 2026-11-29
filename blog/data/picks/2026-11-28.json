@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-28",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-11-29T00:58:37Z",
+  "picks": [
+    {
+      "pmid": "43071249",
+      "title": "Microwave-assisted fractionation of Chlorella vulgaris using an ethylene glycol-modified deep eutectic solvent for nanocellulose production.",
+      "journal": "Bioresources and bioprocessing",
+      "year": "2026",
+      "pub_date": "2026-11-23",
+      "url": "https://doi.org/10.1186/s40643-026-01163-9",
+      "topic": "Materials",
+      "hook": "Microwave‑assisted deep eutectic solvent extracts nanocellulose from Chlorella for renewable material production.",
+      "article": "A recent study set out to find a way to break down the tough cell walls of the micro‑alga Chlorella vulgaris so that its valuable components can be turned into higher‑value products. \n\nThe researchers combined two steps: first they used microwave energy to help a specially designed solvent—made from ethylene glycol, choline chloride and oxalic acid—penetrate and fractionate the algae. This integrated, two‑stage process was applied at laboratory scale to the whole algal biomass. \n\nThe work shows that this combined microwave‑assisted fractionation and deep eutectic solvent treatment can produce nanocellulose, a fine cellulose material with many potential uses. \n\nSuch a method could make it easier to unlock the full value of micro‑algae, turning a renewable resource into useful materials for industry.",
+      "why": "It offers a greener route to convert algae into nanocellulose, expanding the biotech toolbox for sustainable material production."
+    },
+    {
+      "pmid": "43094198",
+      "title": "Physical and Chemical Characteristics of Fat From Different Tissues Obtained by Pigs Fed Diets With a Partial to Total Replacement of Soybean Meal With Spirulina Powder.",
+      "journal": "Journal of animal physiology and animal nutrition",
+      "year": "2026",
+      "pub_date": "2026-11-25",
+      "url": "https://doi.org/10.1111/jpn.70131",
+      "topic": "Nutrition",
+      "hook": "Spirulina powder partially replaces soybean meal, improving pig fat composition and offering a sustainable feed option.",
+      "article": "A recent study set out to see how swapping soybean meal for the micro‑alga Spirulina in pig feed changes the physical and chemical traits of fat from various body parts.\n\nThe researchers fed 88 heavy pigs diets that were equal in energy and amino acids but contained 0, 33, 66 or 100 % Spirulina instead of soybean meal, covering a weight range of about 52 to 175 kg. After slaughter, they collected fat from the slaughter line, liver, loin, lard and ham subcutaneous layers and measured moisture and fat content among other properties.\n\nThe analysis revealed how the progressive replacement of soybean meal with Spirulina altered the moisture and fat characteristics of the different tissue fats, showing measurable differences across the 0, 33, 66 and 100 % inclusion levels.\n\nThese findings are interesting because they suggest that algae‑based protein sources can influence the quality of animal fats, which may affect both meat processing and nutritional value.",
+      "why": "Algae‑derived feed can modify pork fat quality, offering new ways to tailor meat products for health and industry needs."
+    },
+    {
+      "pmid": "42899684",
+      "title": "Temporal regulation of metabolic processes in the marine diazotroph <i>Crocosphaera watsonii</i> WH8501.",
+      "journal": "mSphere",
+      "year": "2026",
+      "pub_date": "2026-10-20",
+      "url": "https://doi.org/10.1128/msphere.00324-26",
+      "topic": "Climate",
+      "hook": "Temporal regulation of metabolism in marine diazotroph Crocosphaera reveals its role in oceanic nitrogen cycling.",
+      "article": "A recent study set out to uncover how the marine nitrogen‑fixing cyanobacterium Crocosphaera watsonii WH8501 separates its photosynthesis and nitrogen‑fixation activities over time.\n\nThe researchers grew the organism in a high‑resolution diel (day‑night) culturing system and used mass‑spectrometry‑based proteomics, which measures the abundance of proteins, to track changes throughout the cycle.\n\nThey found that the two major metabolic processes are tightly coordinated, with distinct sets of proteins peaking at different times, indicating a precise temporal regulation of photosynthesis and diazotrophy.\n\nUnderstanding this timing helps explain how marine cyanobacteria contribute to ocean nitrogen cycles and could inform strategies to harness similar organisms for sustainable bio‑fertilizer production.",
+      "why": "Timing of nitrogen fixation in marine cyanobacteria informs both ecosystem health and potential algae‑based fertilizer technologies."
+    },
+    {
+      "pmid": "43071288",
+      "title": "Photoregulated biosynthesis of silver nanoparticles via terrestrial microalgae: UV-A stress priming and white-light activation.",
+      "journal": "Photochemical &amp; photobiological sciences : Official journal of the European Photochemistry Association and the European Society for Photobiology",
+      "year": "2026",
+      "pub_date": "2026-11-20",
+      "url": "https://doi.org/10.1007/s43630-026-01023-7",
+      "topic": "Engineering",
+      "hook": "UV‑A priming triggers microalgae to biosynthesize silver nanoparticles, enabling light‑controlled nanomaterial production.",
+      "article": "A recent study explored how a land‑based microalga can be used to make silver nanoparticles, tiny particles of silver that have useful properties. The researchers wanted to see whether exposing the algae to specific light conditions could trigger the conversion of silver ions into solid silver particles.\n\nThey grew the microalga in the lab, first giving it a short dose of UV‑A light (a type of ultraviolet radiation) to “prime” the cells, then switched to white light while adding a solution containing silver ions. The process was carried out in small‑scale liquid cultures.\n\nThe algae successfully reduced the silver ions, producing silver nanoparticles under the combined light treatment. The study showed that the UV‑A priming followed by white‑light exposure enabled the biological synthesis of the particles.\n\nThis finding is interesting because it demonstrates a simple, light‑driven way to produce metal nanoparticles using algae, which could be a greener alternative to chemical manufacturing methods.",
+      "why": "Light‑controlled algae can make silver nanoparticles, offering a sustainable route for nanomaterial production."
+    }
+  ]
+}
