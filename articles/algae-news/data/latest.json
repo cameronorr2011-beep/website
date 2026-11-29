@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-27",
-  "generated_at": "2026-11-28T01:46:58Z",
+  "date": "2026-11-28",
+  "generated_at": "2026-11-29T00:14:14Z",
   "editor": "openai/gpt-oss-120b",
   "scouts": [
     "openai/gpt-oss-20b",
@@ -12,94 +12,94 @@
   "count": 10,
   "items": [
     {
-      "pmid": "43086539",
-      "title": "Hydrogen production by alginate-immobilized Chlorella vulgaris under nutrient-replete conditions.",
-      "journal": "Biotechnology letters",
-      "pub_date": "2026-11-26",
-      "url": "https://doi.org/10.1007/s10529-026-03809-2",
-      "topic": "cultivation",
-      "hook": "Demonstrated hydrogen production by alginate-immobilized Chlorella vulgaris under nutrient-replete conditions, avoiding nutrient-starvation steps."
+      "pmid": "43071288",
+      "title": "Photoregulated biosynthesis of silver nanoparticles via terrestrial microalgae: UV-A stress priming and white-light activation.",
+      "journal": "Photochemical &amp; photobiological sciences : Official journal of the European Photochemistry Association and the European Society for Photobiology",
+      "pub_date": "2026-11-20",
+      "url": "https://doi.org/10.1007/s43630-026-01023-7",
+      "topic": "Cultivation",
+      "hook": "Terrestrial microalgae are used to biosynthesize silver nanoparticles under UV‑A stress priming and white‑light activation, offering a sustainable production route."
     },
     {
-      "pmid": "43085286",
-      "title": "Light quality regulates extracellular polymeric substances and cell wall compositions to trigger distinct auto-flocculation strategies for Tetradesmus obliquus.",
-      "journal": "Water research",
-      "pub_date": "2026-11-24",
-      "url": "https://doi.org/10.1016/j.watres.2026.127414",
-      "topic": "cultivation",
-      "hook": "Showed that light quality regulates extracellular polymeric substances and cell wall composition, enabling distinct auto-flocculation strategies for Tetradesmus obliquus."
+      "pmid": "43057539",
+      "title": "Resolving carbon partitioning between organic biomass and calcite in Gephyrocapsa huxleyi using online gas monitoring and phase-resolved mass balances.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-11-19",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136253",
+      "topic": "Cultivation",
+      "hook": "Online gas monitoring and phase‑resolved mass balances resolve carbon partitioning between organic biomass and calcite in the coccolithophore Gephyrocapsa huxleyi."
     },
     {
-      "pmid": "43072491",
-      "title": "Sodium acetate-driven mixotrophy of Chlorella sorokiniana enables integrated bioremediation, biorefinery and bioflocculation in digested sludge liquor.",
+      "pmid": "43103878",
+      "title": "Taming variance for predictable recombinant protein production in microalgae.",
+      "journal": "Trends in biotechnology",
+      "pub_date": "2026-11-27",
+      "url": "https://doi.org/10.1016/j.tibtech.2026.11.004",
+      "topic": "Feed",
+      "hook": "The study demonstrates methods to reduce variance in recombinant protein output from microalgae, improving consistency for industrial enzymes and feed additives."
+    },
+    {
+      "pmid": "43103719",
+      "title": "Co-assembly sequence modulates the starch-mediated interfacial organization and functionality of Spirulina-fortified emulsion gels.",
+      "journal": "International journal of biological macromolecules",
+      "pub_date": "2026-11-27",
+      "url": "https://doi.org/10.1016/j.ijbiomac.2026.155448",
+      "topic": "Feed",
+      "hook": "It shows that the sequence of co-assembly modulates starch-mediated interfacial organization in Spirulina-fortified emulsion gels, affecting texture and stability."
+    },
+    {
+      "pmid": "43072498",
+      "title": "Mn3O4 nanozymes scavenge photocatalytic ROS to enhance photosynthetic CO2 fixation by microalgae-based biohybrid.",
       "journal": "Bioresource technology",
       "pub_date": "2026-11-23",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136315",
-      "topic": "cultivation",
-      "hook": "Sodium acetate-driven mixotrophy of Chlorella sorokiniana enabled integrated bioremediation, biorefinery and bioflocculation in digested sludge liquor."
+      "url": "https://doi.org/10.1016/j.biortech.2026.136318",
+      "topic": "Water",
+      "hook": "The study shows that Mn3O4 nanozymes scavenging photocatalytic ROS improve photosynthetic CO2 fixation in microalgae-based biohybrids."
     },
     {
-      "pmid": "43096020",
-      "title": "Transcriptomic insights into fermented Spirulina-mediated remodelling of lipid homeostasis to alleviate glucose-induced hyperlipidemia.",
-      "journal": "Food &amp; function",
-      "pub_date": "2026-11-26",
-      "url": "https://doi.org/10.1039/d6fo03271k",
-      "topic": "feed",
-      "hook": "Transcriptomic analysis shows Spirulina fermentation remodels lipid metabolism to reduce glucose-induced hyperlipidemia."
-    },
-    {
-      "pmid": "43094198",
-      "title": "Physical and Chemical Characteristics of Fat From Different Tissues Obtained by Pigs Fed Diets With a Partial to Total Replacement of Soybean Meal With Spirulina Powder.",
-      "journal": "Journal of animal physiology and animal nutrition",
-      "pub_date": "2026-11-25",
-      "url": "https://doi.org/10.1111/jpn.70131",
-      "topic": "feed",
-      "hook": "Replacing soybean meal with Spirulina powder alters physicochemical properties of pig fat from different tissues."
-    },
-    {
-      "pmid": "43082092",
-      "title": "NaCl-Mediated Multilevel Regulation of Astaxanthin Biosynthesis in Haematococcus lacustris under High-Light Stress: Multiomics Mechanism Elucidation and Industrial-Scale Validation of Astaxanthin Production.",
-      "journal": "Journal of agricultural and food chemistry",
-      "pub_date": "2026-11-25",
-      "url": "https://doi.org/10.1021/acs.jafc.6c06175",
-      "topic": "feed",
-      "hook": "High‑salinity stress enhances astaxanthin production in Haematococcus lacustris, validated at industrial scale."
-    },
-    {
-      "pmid": "43097749",
-      "title": "Lipidomic insights into algal responses to environmental stress: Analytical advances and ecotoxicological perspectives.",
-      "journal": "Journal of environmental management",
-      "pub_date": "2026-11-26",
-      "url": "https://doi.org/10.1016/j.jenvman.2026.131449",
-      "topic": "water",
-      "hook": "The study used lipidomic profiling to reveal how micro and macroalgae alter lipid composition in response to environmental stress."
-    },
-    {
-      "pmid": "43085162",
-      "title": "Co-metabolic removal of perfluorooctanoic acid and perfluorooctanesulfonic acid by marine diatom Chaetoceros calcitrans MZB-1 using positively-charged organic compounds and common carbon sources.",
-      "journal": "Marine pollution bulletin",
-      "pub_date": "2026-11-25",
-      "url": "https://doi.org/10.1016/j.marpolbul.2026.120659",
-      "topic": "water",
-      "hook": "Co-metabolism with positively-charged organic compounds and common carbon sources enabled the marine diatom Chaetoceros calcitrans to remove perfluorooctanoic and perfluorooctanesulfonic acids."
-    },
-    {
-      "pmid": "43071249",
-      "title": "Microwave-assisted fractionation of Chlorella vulgaris using an ethylene glycol-modified deep eutectic solvent for nanocellulose production.",
-      "journal": "Bioresources and bioprocessing",
-      "pub_date": "2026-11-23",
-      "url": "https://doi.org/10.1186/s40643-026-01163-9",
-      "topic": "materials",
-      "hook": "Microwave-assisted fractionation of Chlorella vulgaris with an ethylene glycol-modified deep eutectic solvent produces nanocellulose from algal biomass."
-    },
-    {
-      "pmid": "43072488",
-      "title": "Microalgae-bacteria co-culture further enhances microalgal biodiesel production under salt stress.",
+      "pmid": "43068777",
+      "title": "Integrating algal-bacterial consortia and Daphnia magna cultivation for aquaculture wastewater treatment: Water polishing, pathogen control, and live feed production.",
       "journal": "Bioresource technology",
+      "pub_date": "2026-11-22",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136310",
+      "topic": "Water",
+      "hook": "An integrated algal-bacterial consortium with Daphnia magna was developed for aquaculture wastewater treatment, providing water polishing, pathogen control, and live feed."
+    },
+    {
+      "pmid": "43070106",
+      "title": "Genome-wide mutations and responses of transposable elements to heavy-ion beam irradiation in the haptophyte Tisochrysis lutea.",
+      "journal": "DNA research : an international journal for rapid publication of reports on genes and genomes",
       "pub_date": "2026-11-23",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136323",
-      "topic": "materials",
-      "hook": "Microalgae-bacteria co-culture under salt stress enhances microalgal biodiesel production by balancing lipid accumulation and growth."
+      "url": "https://doi.org/10.1093/dnares/dsag021",
+      "topic": "Water",
+      "hook": "Genome-wide mutation profiling reveals how heavy-ion beam irradiation induces transposable element responses in the haptophyte Tisochrysis lutea."
+    },
+    {
+      "pmid": "43098217",
+      "title": "Predicting outdoor energy yield of cyanobacterial biophotovoltaic cells from environmental drivers: A cross-season field study.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-11-26",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136340",
+      "topic": "Methods",
+      "hook": "Predicting outdoor energy yield of cyanobacterial biophotovoltaic cells from environmental drivers."
+    },
+    {
+      "pmid": "43096051",
+      "title": "Predicting Light-Dependent Gene Fitness from Enzyme-Constrained Flux Landscapes and Genome-Wide CRISPRi in the Cyanobacterium Synechocystis PCC 6803.",
+      "journal": "Plant physiology",
+      "pub_date": "2026-11-26",
+      "url": "https://doi.org/10.1093/plphys/kiag824",
+      "topic": "Methods",
+      "hook": "Predicting light-dependent gene fitness from enzyme-constrained flux landscapes and genome-wide CRISPRi in Synechocystis PCC 6803."
+    },
+    {
+      "pmid": "43079166",
+      "title": "Assessment of water supply systems, land use and land cover, and cyanobacteria in subtropical reservoirs in a megacity area.",
+      "journal": "Environmental monitoring and assessment",
+      "pub_date": "2026-11-25",
+      "url": "https://doi.org/10.1007/s10661-026-16191-3",
+      "topic": "Methods",
+      "hook": "Assessment of cyanobacteria in subtropical reservoirs in relation to land use, land cover, and limnological variables."
     }
   ]
 }

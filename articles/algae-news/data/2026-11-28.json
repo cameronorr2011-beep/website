@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-28",
+  "generated_at": "2026-11-29T00:14:14Z",
+  "editor": "openai/gpt-oss-120b",
+  "scouts": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b"
+  ],
+  "count": 10,
+  "items": [
+    {
+      "pmid": "43071288",
+      "title": "Photoregulated biosynthesis of silver nanoparticles via terrestrial microalgae: UV-A stress priming and white-light activation.",
+      "journal": "Photochemical &amp; photobiological sciences : Official journal of the European Photochemistry Association and the European Society for Photobiology",
+      "pub_date": "2026-11-20",
+      "url": "https://doi.org/10.1007/s43630-026-01023-7",
+      "topic": "Cultivation",
+      "hook": "Terrestrial microalgae are used to biosynthesize silver nanoparticles under UV‑A stress priming and white‑light activation, offering a sustainable production route."
+    },
+    {
+      "pmid": "43057539",
+      "title": "Resolving carbon partitioning between organic biomass and calcite in Gephyrocapsa huxleyi using online gas monitoring and phase-resolved mass balances.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-11-19",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136253",
+      "topic": "Cultivation",
+      "hook": "Online gas monitoring and phase‑resolved mass balances resolve carbon partitioning between organic biomass and calcite in the coccolithophore Gephyrocapsa huxleyi."
+    },
+    {
+      "pmid": "43103878",
+      "title": "Taming variance for predictable recombinant protein production in microalgae.",
+      "journal": "Trends in biotechnology",
+      "pub_date": "2026-11-27",
+      "url": "https://doi.org/10.1016/j.tibtech.2026.11.004",
+      "topic": "Feed",
+      "hook": "The study demonstrates methods to reduce variance in recombinant protein output from microalgae, improving consistency for industrial enzymes and feed additives."
+    },
+    {
+      "pmid": "43103719",
+      "title": "Co-assembly sequence modulates the starch-mediated interfacial organization and functionality of Spirulina-fortified emulsion gels.",
+      "journal": "International journal of biological macromolecules",
+      "pub_date": "2026-11-27",
+      "url": "https://doi.org/10.1016/j.ijbiomac.2026.155448",
+      "topic": "Feed",
+      "hook": "It shows that the sequence of co-assembly modulates starch-mediated interfacial organization in Spirulina-fortified emulsion gels, affecting texture and stability."
+    },
+    {
+      "pmid": "43072498",
+      "title": "Mn3O4 nanozymes scavenge photocatalytic ROS to enhance photosynthetic CO2 fixation by microalgae-based biohybrid.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-11-23",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136318",
+      "topic": "Water",
+      "hook": "The study shows that Mn3O4 nanozymes scavenging photocatalytic ROS improve photosynthetic CO2 fixation in microalgae-based biohybrids."
+    },
+    {
+      "pmid": "43068777",
+      "title": "Integrating algal-bacterial consortia and Daphnia magna cultivation for aquaculture wastewater treatment: Water polishing, pathogen control, and live feed production.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-11-22",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136310",
+      "topic": "Water",
+      "hook": "An integrated algal-bacterial consortium with Daphnia magna was developed for aquaculture wastewater treatment, providing water polishing, pathogen control, and live feed."
+    },
+    {
+      "pmid": "43070106",
+      "title": "Genome-wide mutations and responses of transposable elements to heavy-ion beam irradiation in the haptophyte Tisochrysis lutea.",
+      "journal": "DNA research : an international journal for rapid publication of reports on genes and genomes",
+      "pub_date": "2026-11-23",
+      "url": "https://doi.org/10.1093/dnares/dsag021",
+      "topic": "Water",
+      "hook": "Genome-wide mutation profiling reveals how heavy-ion beam irradiation induces transposable element responses in the haptophyte Tisochrysis lutea."
+    },
+    {
+      "pmid": "43098217",
+      "title": "Predicting outdoor energy yield of cyanobacterial biophotovoltaic cells from environmental drivers: A cross-season field study.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-11-26",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136340",
+      "topic": "Methods",
+      "hook": "Predicting outdoor energy yield of cyanobacterial biophotovoltaic cells from environmental drivers."
+    },
+    {
+      "pmid": "43096051",
+      "title": "Predicting Light-Dependent Gene Fitness from Enzyme-Constrained Flux Landscapes and Genome-Wide CRISPRi in the Cyanobacterium Synechocystis PCC 6803.",
+      "journal": "Plant physiology",
+      "pub_date": "2026-11-26",
+      "url": "https://doi.org/10.1093/plphys/kiag824",
+      "topic": "Methods",
+      "hook": "Predicting light-dependent gene fitness from enzyme-constrained flux landscapes and genome-wide CRISPRi in Synechocystis PCC 6803."
+    },
+    {
+      "pmid": "43079166",
+      "title": "Assessment of water supply systems, land use and land cover, and cyanobacteria in subtropical reservoirs in a megacity area.",
+      "journal": "Environmental monitoring and assessment",
+      "pub_date": "2026-11-25",
+      "url": "https://doi.org/10.1007/s10661-026-16191-3",
+      "topic": "Methods",
+      "hook": "Assessment of cyanobacteria in subtropical reservoirs in relation to land use, land cover, and limnological variables."
+    }
+  ]
+}
