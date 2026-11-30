@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-29",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-11-30T01:43:39Z",
+  "picks": [
+    {
+      "pmid": "43103878",
+      "title": "Taming variance for predictable recombinant protein production in microalgae.",
+      "journal": "Trends in biotechnology",
+      "year": "2026",
+      "pub_date": "2026-11-27",
+      "url": "https://doi.org/10.1016/j.tibtech.2026.11.004",
+      "topic": "Biotech",
+      "hook": "New strategies tame gene expression variance, making microalgae reliable factories for high‑value recombinant proteins.",
+      "article": "A recent study set out to make the production of recombinant proteins in microalgae more predictable, aiming to reduce the variability that hampers large‑scale use. The researchers focused on nuclear transgene expression, which often gives inconsistent output across different algal strains.\n\nThey treated the problem as an engineering challenge and identified four coupled bottlenecks that limit protein yields. By analysing these bottlenecks, they derived five stable design principles, including matching the host strain to the genetic sequence (host‑matched sequence) and other criteria described in the paper.\n\nThe study proposes that applying these design principles can help scientists select or engineer microalgal strains that consistently produce target proteins, moving the technology closer to reliable industrial application.\n\nUnderstanding how to tame variability in microalgal protein production is important because it could enable more dependable manufacturing of enzymes, vaccines, or other biologics using algae.",
+      "why": "Consistent algal protein yields could make algae a reliable platform for affordable biotech products."
+    },
+    {
+      "pmid": "43072488",
+      "title": "Microalgae-bacteria co-culture further enhances microalgal biodiesel production under salt stress.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-11-23",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136323",
+      "topic": "Biofuels",
+      "hook": "A salt‑stressed microalgae‑bacteria co‑culture boosts lipid yields, offering a scalable route to greener biodiesel.",
+      "article": "A recent study set out to see whether pairing a microalga with a helpful bacterium could boost biodiesel yields when the algae are grown under salty conditions. The researchers grew the green alga Chlorella pyrenoidosa together with the bacterium Flavobacterium sp. in a simulated wastewater that contained 20 g L⁻¹ NaCl.\n\nThey compared this co‑culture to algae grown alone under the same salty stress. The abstract reports that the combined system was established to investigate the effect on lipid (fat) accumulation and overall biomass production.\n\nThe study found that the co‑culture system further enhanced microalgal biodiesel production under salt stress, addressing the usual trade‑off where salinity stimulates lipid synthesis but hampers growth.\n\nUnderstanding how bacteria can support algae under stressful conditions could help make algal biodiesel more viable and cost‑effective.",
+      "why": "Bacterial partners may let algae keep growing while making more oil, improving algae‑based biofuel production."
+    },
+    {
+      "pmid": "43080070",
+      "title": "The Peripheral Endoplasmic Reticulum is a High-Capacity Calcium Conduit for Coccolithophore Calcification.",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "year": "2026",
+      "pub_date": "2026-11-24",
+      "url": "https://doi.org/10.1002/advs.78667",
+      "topic": "Climate",
+      "hook": "Discovery of a peripheral ER calcium channel reveals how coccolithophores calcify, key to ocean carbon cycling.",
+      "article": "A recent study set out to uncover how coccolithophores, single‑cell marine algae that build calcium carbonate plates, move calcium ions inside the cell for calcification. The researchers examined the peripheral endoplasmic reticulum, a network of membranes surrounding the cell, using microscopy and calcium‑sensing techniques on cultured coccolithophore cells.\n\nThey found that the peripheral endoplasmic reticulum acts as a high‑capacity conduit, rapidly transporting calcium ions from the cytoplasm to the site where coccoliths are formed. This pathway provides the large flux of calcium needed for the intracellular calcification process.\n\nUnderstanding this calcium transport route sheds light on the fundamental biology of coccolithophores and could inform strategies to harness or mimic their calcification in biotechnological applications.",
+      "why": "It reveals a key calcium‑moving system that could be leveraged for algae‑based carbon capture or biomaterial production."
+    },
+    {
+      "pmid": "43089127",
+      "title": "Beyond the Nutritional Use of Klamath Microalgae (<i>Aphanizomenon flos-aquae</i>): Safety, Regulatory Challenges and Emerging Health Benefits.",
+      "journal": "Antioxidants (Basel, Switzerland)",
+      "year": "2026",
+      "pub_date": "2026-11-19",
+      "url": "https://doi.org/10.3390/antiox15111508",
+      "topic": "Health",
+      "hook": "Beyond nutrition, Klamath microalgae show safety and emerging therapeutic benefits, opening new functional‑food markets.",
+      "article": "A recent study looked beyond the usual nutritional use of the freshwater cyanobacterium Aphanizomenon flos-aquae, commonly called Klamath algae, to examine its safety, regulatory issues, and possible new health benefits.\n\nThe researchers reviewed the composition of the algae, which is harvested from Upper Klamath Lake in Oregon and sold as a nutraceutical. They described its rich nutritional profile, noting the presence of proteins, vitamins, minerals, phycocyanins (pigments with antioxidant properties), phenylethylamine (a compound that can affect mood), mycosporine‑like amino acids (natural UV‑protectants), and other bioactive substances with antioxidant and anti‑inflammatory activity.\n\nThe review highlighted that while the algae is widely marketed, there are gaps in safety data and regulatory oversight. It pointed out the need for standardized testing to ensure product consistency and to address potential contaminants.\n\nOverall, the study suggests that Klamath algae may offer health benefits beyond basic nutrition, but clearer safety guidelines and regulations are needed before these benefits can be fully trusted.\n\nUnderstanding both the promise and the precautionary gaps helps consumers and producers navigate the growing market for algae‑based supplements.",
+      "why": "Clarifying safety and regulation can unlock reliable health uses of Klamath algae in everyday supplements."
+    }
+  ]
+}
