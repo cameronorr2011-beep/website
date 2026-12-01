@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-01",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-01T09:11:40Z",
+  "picks": [
+    {
+      "pmid": "43082092",
+      "title": "NaCl-Mediated Multilevel Regulation of Astaxanthin Biosynthesis in Haematococcus lacustris under High-Light Stress: Multiomics Mechanism Elucidation and Industrial-Scale Validation of Astaxanthin Production.",
+      "journal": "Journal of agricultural and food chemistry",
+      "year": "2026",
+      "pub_date": "",
+      "url": "https://doi.org/10.1021/acs.jafc.6c06175",
+      "topic": "Astaxanthin Production",
+      "hook": "High‑salt, high‑light strategy boosts astaxanthin yields in Haematococcus at industrial scale.",
+      "article": "A recent study set out to understand how salt (NaCl) influences the way the micro‑alga Haematococcus lacustris makes astaxanthin, a valuable antioxidant, when the cells are exposed to strong light.\n\nThe researchers grew the algae in outdoor photobioreactors and applied NaCl stress while measuring changes using multi‑omics (simultaneous analysis of many types of molecules such as genes, proteins and metabolites) and chemical genetics techniques.\n\nThey discovered that NaCl triggers a multilayered regulatory network that boosts astaxanthin synthesis under high‑light conditions, and they confirmed the effect at an industrial scale using two‑ton outdoor reactors.\n\nThese insights could help improve the efficiency of commercial astaxanthin production from algae.",
+      "why": "Understanding salt‑driven regulation can make algae‑based astaxanthin manufacturing more productive and cost‑effective."
+    },
+    {
+      "pmid": "43078256",
+      "title": "Eukaryotic microalgae as cell factories for recombinant protein production: Challenges and strategies for improving productivity and glycosylation.",
+      "journal": "Biotechnology advances",
+      "year": "2026",
+      "pub_date": "2026-11-24",
+      "url": "https://doi.org/10.1016/j.biotechadv.2026.109114",
+      "topic": "Recombinant Protein",
+      "hook": "Eukaryotic microalgae engineered to improve protein glycosylation offer a plant‑free biomanufacturing platform.",
+      "article": "A recent study explored how eukaryotic microalgae could be used as tiny factories to make therapeutic proteins, offering a cheaper and safer alternative to traditional mammalian or bacterial production systems. The researchers looked at several different microalgal strains and tested their ability to produce antibodies, vaccine antigens and therapeutic proteins. While proof‑of‑concept experiments showed that these algae can indeed synthesize such proteins, the work highlighted that the main challenges lie in achieving high production yields and proper glycosylation, the attachment of sugar groups that many proteins need to function correctly.\n\nThe study examined a range of microalgal lineages, using standard recombinant DNA techniques to insert the genes for the target proteins and then growing the algae under laboratory conditions. The focus was on measuring how much protein was made and whether the glycosylation patterns matched those required for medical use.\n\nThe findings confirmed that microalgae can produce antibodies, vaccine antigens and therapeutic proteins, but productivity and glycosylation remain limiting factors that need to be addressed.\n\nImproving these aspects could make algae a viable platform for affordable, large‑scale production of biopharmaceuticals.",
+      "why": "Better yields and correct glycosylation would let algae supply affordable medicines and vaccines."
+    },
+    {
+      "pmid": "42570851",
+      "title": "Single-atom iron delivered by nanoliposomes boosts biomass accumulation and energy-rich metabolite production in Chlamydomonas reinhardtii.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-08-08",
+      "url": "https://doi.org/10.1016/j.biortech.2026.135590",
+      "topic": "Nanoliposome Boost",
+      "hook": "Single‑atom iron nanoliposomes dramatically raise Chlamydomonas biomass and energy‑rich metabolites.",
+      "article": "A recent study set out to improve the low metabolic efficiency and biomass yield that limit micro‑algal biomanufacturing by delivering single‑atom iron to the cells. The researchers loaded single‑atom iron (Fe₁) into nanoliposomes – tiny lipid‑based carriers – and added them to cultures of the green alga Chlamydomonas reinhardtii.\n\nThe nanoliposomes prevented the iron atoms from clustering together and kept them well dispersed in the aqueous medium, allowing the iron to be taken up by the algal cells without causing toxicity.\n\nThe algae receiving the Fe₁‑nanoliposome treatment showed boosted biomass accumulation and increased production of energy‑rich metabolites compared with untreated controls.\n\nThese results suggest that nanoliposome‑mediated delivery of single‑atom nutrients could be a gentle way to enhance algal growth and product formation for biotechnology.",
+      "why": "Improved algal growth and metabolite output could make algae‑based fuels and chemicals more viable."
+    },
+    {
+      "pmid": "42543105",
+      "title": "Enhanced carbon capture and storage in the green microalga Chlamydomonas by heterologous expression of an engineered carbonic anhydrase.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-08-02",
+      "url": "https://doi.org/10.1016/j.biortech.2026.135557",
+      "topic": "Carbon Capture",
+      "hook": "Engineered carbonic anhydrase in Chlamydomonas enhances CO₂ fixation and storage for greener bio‑production.",
+      "article": "A recent study set out to see whether boosting a key enzyme, carbonic anhydrase, could improve the ability of the green microalga Chlamydomonas to capture and store carbon dioxide.\n\nThe researchers introduced a specially engineered version of carbonic anhydrase from the bacterium Desulfovibrio vulgaris into Chlamydomonas cells, using a direct‑evolution approach to create a stable, high‑activity enzyme.\n\nThe engineered algae showed enhanced carbon‑concentrating mechanisms, which rely on carbonic anhydrase to convert CO₂ into bicarbonate for efficient photosynthesis, indicating that overexpressing this enzyme can increase carbon capture.\n\nThese findings suggest a practical route to make microalgae more effective at sequestering carbon, a step that could help develop greener biotechnologies.",
+      "why": "Improved carbon capture by algae could make bio‑fuel production and CO₂ mitigation more efficient."
+    }
+  ]
+}
