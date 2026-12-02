@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-02",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-02T15:55:11Z",
+  "picks": [
+    {
+      "pmid": "43119305",
+      "title": "An intergenic rbcS1-rbcS2 insertion mutant of Chlamydomonas reinhardtii with enhanced lipid content.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-12-01",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136377",
+      "topic": "Engineering",
+      "hook": "A Chlamydomonas rbcS intergenic mutant boosts lipid yields, offering a new route for algal biofuel feedstocks.",
+      "article": "A recent study set out to create a mutant of the green alga Chlamydomonas reinhardtii that would contain more lipids, the oily compounds useful for bio‑diesel. The researchers generated a high‑lipid‑yield mutant called D5‑3 by inserting DNA between two ribulose‑bisphosphate carboxylase small‑subunit genes (rbcS1 and rbcS2). They measured the mutant’s composition and found that it reached a maximal lipid content of 66.06 % dry weight and a maximal total fatty acid (TAG) content of 40.98 % dry weight.\n\nThese numbers show that the mutant stores far more oil than typical wild‑type strains, which usually contain around 20–30 % lipids. By targeting an intergenic region rather than a coding gene, the team was able to boost oil accumulation without disrupting essential cellular functions.\n\nThe work demonstrates a genetic strategy that could help develop algae strains with higher biofuel yields, moving the technology closer to practical use.",
+      "why": "Higher lipid‑rich algae could make bio‑diesel production more efficient and economically viable."
+    },
+    {
+      "pmid": "43117461",
+      "title": "Anti-melanogenic Activity of a Peptide-rich Hydrolysate Fraction from Arthrospira platensis: A Bioactivity-guided Fractionation Approach.",
+      "journal": "Applied biochemistry and biotechnology",
+      "year": "2026",
+      "pub_date": "2026-12-01",
+      "url": "https://doi.org/10.1007/s12010-026-05960-y",
+      "topic": "Health",
+      "hook": "Peptide‑rich hydrolysate from Arthrospira blocks melanin production, a potential natural skin‑lightening agent.",
+      "article": "A recent study set out to see whether protein fragments from the blue‑green alga Arthrospira platensis could slow down the production of melanin, the pigment that gives skin its colour. The researchers broke down the algal proteins into peptide‑rich fractions using three enzymes – alcalase, pepsin and trypsin – and then tested each fraction for its ability to inhibit melanin formation.\n\nThe work was carried out in the laboratory with extracts from A. platensis that were enzymatically hydrolysed, meaning the proteins were cut into smaller pieces by the enzymes. The resulting peptide fractions were screened for anti‑melanogenic activity using standard bioassays that measure melanin production.\n\nThe study found that certain peptide‑rich fractions derived from A. platensis showed inhibitory effects on melanin synthesis, indicating they have potential as natural bioactive compounds for modulating melanin production.\n\nThese findings are interesting because they point to a renewable, algae‑based source of compounds that could be explored for skin‑lightening or protective cosmetic applications.",
+      "why": "Algal peptides that curb melanin could become natural ingredients for cosmetics or skin health products."
+    },
+    {
+      "pmid": "43096020",
+      "title": "Transcriptomic insights into fermented <i>Spirulina</i>-mediated remodelling of lipid homeostasis to alleviate glucose-induced hyperlipidemia.",
+      "journal": "Food &amp; function",
+      "year": "2026",
+      "pub_date": "2026-11-26",
+      "url": "https://doi.org/10.1039/d6fo03271k",
+      "topic": "Nutrition",
+      "hook": "Fermented Spirulina reshapes liver lipid genes, markedly lowering hyperlipidemia in glucose‑rich diets.",
+      "article": "A recent study set out to understand how fermented Spirulina might help control the lipid disturbances that often accompany high blood sugar. The researchers grew Spirulina, fermented it with probiotic bacteria, and then exposed cells to high‑glucose conditions, measuring changes in gene activity related to fat metabolism.\n\nUsing transcriptomic analysis – a technique that reads which genes are turned on or off – they examined how the fermented algae altered the expression of genes governing lipid homeostasis under glucose stress.\n\nThe results showed that the probiotic‑fermented Spirulina triggered a remodeling of lipid‑related gene networks, suggesting a protective effect against glucose‑induced hyperlipidemia.\n\nThese findings are interesting because they point to a potential dietary strategy, using fermented Spirulina, to help manage blood‑fat levels in people with high blood sugar.",
+      "why": "Fermented Spirulina could become a functional food to support lipid balance in glucose‑related metabolic disorders."
+    },
+    {
+      "pmid": "43070106",
+      "title": "Genome-wide mutations and responses of transposable elements to heavy-ion beam irradiation in the haptophyte Tisochrysis lutea.",
+      "journal": "DNA research : an international journal for rapid publication of reports on genes and genomes",
+      "year": "2026",
+      "pub_date": "2026-11-23",
+      "url": "https://doi.org/10.1093/dnares/dsag021",
+      "topic": "Genetics",
+      "hook": "Heavy‑ion beam mutagenesis triggers transposon activity in Tisochrysis, creating strains for industrial use.",
+      "article": "A recent study set out to see how heavy‑ion beam irradiation changes the DNA of the microalga Tisochrysis lutea and how its mobile genetic elements, called transposable elements, respond. \n\nThe researchers grew twelve separate strains of T. lutea, exposed them to carbon‑ion beam radiation, and then used DNA sequencing to compare the genomes of the irradiated strains with the original. \n\nThey found that, despite the strong mutagenic potential of heavy‑ion beams, the overall mutation patterns across the genome remained poorly characterized, and short insertions of several base pairs were observed in the transposable elements. \n\nThese insights are useful because understanding how such radiation creates genetic changes can help develop more predictable methods for engineering algae for industrial purposes.",
+      "why": "Knowing how heavy‑ion beams affect algae DNA aids the design of safer, targeted strain improvement for biofuel and bioproducts."
+    }
+  ]
+}
