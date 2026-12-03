@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-03",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-03T20:23:29Z",
+  "picks": [
+    {
+      "pmid": "43103878",
+      "title": "Taming variance for predictable recombinant protein production in microalgae.",
+      "journal": "Trends in biotechnology",
+      "year": "2026",
+      "pub_date": "2026-11-27",
+      "url": "https://doi.org/10.1016/j.tibtech.2026.11.004",
+      "topic": "Biotech",
+      "hook": "Engineered microalgae deliver consistent recombinant proteins for industrial enzymes.",
+      "article": "A recent study set out to make the production of recombinant proteins in microalgae more predictable, because each engineered strain can behave differently. The researchers treated the variability problem as an engineering challenge and identified four key bottlenecks that need to be addressed. They then derived five design principles, including matching the host strain to the protein sequence, to guide strain development.\n\nThe work involved screening multiple microalgal strains that carried nuclear transgenes for protein expression, and analyzing how often rare gene copies appeared. By focusing on the identified bottlenecks, they proposed concrete steps to stabilize production across different strains.\n\nThe study found that host‑matched sequencing and attention to the four bottlenecks can lead to stable, reproducible protein yields, providing a framework for more reliable microalgal biomanufacturing.\n\nThese insights could help turn microalgae into a more dependable platform for producing medicines, enzymes, and other valuable proteins.",
+      "why": "Stable microalgal protein production could lower costs and expand access to biologics and industrial enzymes."
+    },
+    {
+      "pmid": "42747505",
+      "title": "Beyond conventional imaging: curvelet-AI convergence for non-invasive microalgal lipid quantification and biofuel optimization.",
+      "journal": "Bioprocess and biosystems engineering",
+      "year": "2026",
+      "pub_date": "2026-09-16",
+      "url": "https://doi.org/10.1007/s00449-026-03423-6",
+      "topic": "Single-cell",
+      "hook": "Curvelet‑AI imaging quantifies microalgal lipids non‑invasively, boosting biofuel screening.",
+      "article": "A recent study aimed to create a robust, scalable and non‑invasive way to monitor microalgal biomass and lipid accumulation, which are key for sustainable biofuel production. \n\nThe researchers combined a curvelet transform – a mathematical tool for enhancing image features – with artificial intelligence algorithms to analyse microalgal cultures without destroying the cells. The work was carried out on laboratory‑scale algal batches, using imaging data as the input for the AI model. \n\nThe paper reports that this curvelet‑AI convergence offers a real‑time, quantitative alternative to existing imaging methods, which are often too complex or invasive for large‑scale applications. \n\nDeveloping such a technique could help streamline the monitoring and optimization of algae‑based biofuel processes.",
+      "why": "It could enable faster, non‑destructive tracking of algae oil content, speeding up biofuel production."
+    },
+    {
+      "pmid": "42815271",
+      "title": "Material-dependent physiological and biochemical responses of marine microalga Tisochrysis sp. to three model nanoplastics.",
+      "journal": "Aquatic toxicology (Amsterdam, Netherlands)",
+      "year": "2026",
+      "pub_date": "2026-09-23",
+      "url": "https://doi.org/10.1016/j.aquatox.2026.108028",
+      "topic": "Ecology",
+      "hook": "Nanoplastic type dictates physiological stress responses in marine microalga Tisochrysis.",
+      "article": "A recent study set out to compare how a marine microalga, Tisochrysis sp., reacts to three different types of nanoplastic particles. The researchers grew the algae in the lab and exposed it to laboratory‑generated nanoplastics smaller than 200 nm made from polyethylene terephthalate (PET), polyvinyl chloride (PVC), and a residual photopolymerizable 3D resin (PU/PA).\n\nThey measured physiological and biochemical responses, looking at growth, pigment content, and oxidative stress markers to see how each material affected the cells.\n\nThe abstract does not provide specific quantitative results, so the exact differences observed among the three nanoplastics are not detailed here.\n\nUnderstanding material‑specific effects of nanoplastics on microalgae is valuable because these tiny organisms are key players in marine ecosystems and could be impacted by the growing presence of diverse plastic debris in the oceans.",
+      "why": "Knowing which plastics harm microalgae helps predict ecosystem impacts and guides safer material design."
+    },
+    {
+      "pmid": "43126446",
+      "title": "Urea and desalination concentrate as alternative resources for the cultivation of Scenedesmus fuscus LEB 111.",
+      "journal": "Journal of biotechnology",
+      "year": "2026",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1016/j.jbiotec.2026.12.001",
+      "topic": "Cultivation",
+      "hook": "Urea and desalination concentrate enable low‑cost growth of Scenedesmus fuscus for sustainability.",
+      "article": "A recent study set out to see whether urea and the salty water left over from desalination could serve as alternative nitrogen sources for growing the microalga Scenedesmus fuscus LEB 111.\n\nThe researchers grew the algae in laboratory cultures, testing several urea levels ranging from 0.13 to 0.52 g L⁻¹ and mixing desalination concentrate at proportions of 25 % to 100 % of the growth medium.\n\nThey measured how these alternative feeds affected the algae’s growth rate and its biochemical makeup, such as the amount of biomass produced.\n\nUnderstanding whether waste streams can replace conventional nutrients helps make algal cultivation more sustainable and potentially cheaper.",
+      "why": "Using waste nitrogen and salty water could lower costs and environmental impact of algae‑based products."
+    }
+  ]
+}
