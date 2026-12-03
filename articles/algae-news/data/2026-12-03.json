@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T20:05:56Z",
+  "editor": "openai/gpt-oss-120b",
+  "scouts": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b"
+  ],
+  "count": 10,
+  "items": [
+    {
+      "pmid": "43126446",
+      "title": "Urea and desalination concentrate as alternative resources for the cultivation of Scenedesmus fuscus LEB 111.",
+      "journal": "Journal of biotechnology",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1016/j.jbiotec.2026.12.001",
+      "topic": "cultivation",
+      "hook": "Evaluated urea and desalination concentrate as alternative nitrogen sources, showing improved growth and biochemical composition of Scenedesmus fuscus LEB 111."
+    },
+    {
+      "pmid": "42747505",
+      "title": "Beyond conventional imaging: curvelet-AI convergence for non-invasive microalgal lipid quantification and biofuel optimization.",
+      "journal": "Bioprocess and biosystems engineering",
+      "pub_date": "2026-09-16",
+      "url": "https://doi.org/10.1007/s00449-026-03423-6",
+      "topic": "cultivation",
+      "hook": "Applied curvelet-AI imaging to non‑invasively quantify microalgal lipids, enabling scalable biofuel optimization."
+    },
+    {
+      "pmid": "43126367",
+      "title": "Cyanobacterial production of phycobiliproteins: Process assessment and antimicrobial activity.",
+      "journal": "Journal of microbiological methods",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1016/j.mimet.2026.107797",
+      "topic": "feed",
+      "hook": "Cyanobacterial phycobiliproteins were produced and assessed for antimicrobial activity, offering a natural preservative alternative."
+    },
+    {
+      "pmid": "42976634",
+      "title": "Differential histopathological responses of key visceral organs in Gallus gallus domesticus following dose-dependent supplementation with Arthrospira platensis and Chlorella vulgaris extracts via drinking water.",
+      "journal": "Research in veterinary science",
+      "pub_date": "2026-11-02",
+      "url": "https://doi.org/10.1016/j.rvsc.2026.106461",
+      "topic": "feed",
+      "hook": "Supplementation with Arthrospira platensis and Chlorella vulgaris extracts via drinking water shows dose-dependent histopathological effects on chicken visceral organs."
+    },
+    {
+      "pmid": "43126230",
+      "title": "A bidirectional electron buffering model for metabolic shifts in microaerobic algal-bacterial granules coupled with &#x3b3;-Fe2O3/CQDs.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136409",
+      "topic": "water",
+      "hook": "A bidirectional electron buffering model using γ‑Fe₂O₃/CQDs stabilizes metabolic shifts in microaerobic algal‑bacterial granules."
+    },
+    {
+      "pmid": "43119305",
+      "title": "An intergenic rbcS1-rbcS2 insertion mutant of Chlamydomonas reinhardtii with enhanced lipid content.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-01",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136377",
+      "topic": "water",
+      "hook": "An intergenic rbcS1‑rbcS2 insertion mutant of Chlamydomonas reinhardtii shows enhanced lipid content."
+    },
+    {
+      "pmid": "43108945",
+      "title": "Evaluation of the combined effects of growth factors on the accumulation of astaxanthin and &#x3b2;-carotene in Haematococcus pluvialis at the laboratory level.",
+      "journal": "3 Biotech",
+      "pub_date": "2026-11-28",
+      "url": "https://doi.org/10.1007/s13205-026-05151-w",
+      "topic": "materials",
+      "hook": "The study evaluated how photoperiod, temperature, and salinity affect astaxanthin and β‑carotene accumulation in Haematococcus pluvialis during the red stress phase."
+    },
+    {
+      "pmid": "43123613",
+      "title": "Primary transcriptome reveals ncRNA-mediated transcriptional acclimation to iron limitation in the marine diazotroph Trichodesmium.",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1073/pnas.2623056123",
+      "topic": "methods",
+      "hook": "The study shows ncRNA-mediated transcriptional acclimation to iron limitation in the marine cyanobacterium Trichodesmium."
+    },
+    {
+      "pmid": "43075849",
+      "title": "Millennial-Scale Persistence and Long-Term Dormancy of Bloom-Forming Cyanobacteria in the Baltic Sea Revealed by Viable Resting Stages and Sedimentary Ancient DNA.",
+      "journal": "Environmental microbiology reports",
+      "pub_date": "2026-11-24",
+      "url": "https://doi.org/10.1111/1758-2229.70441",
+      "topic": "methods",
+      "hook": "Millennial-scale persistence of bloom-forming cyanobacteria in the Baltic Sea is revealed by viable resting stages and sedimentary ancient DNA."
+    },
+    {
+      "pmid": "43020565",
+      "title": "Interactive effects of nutrient limitation, light and growth phase drive distinct nitrogen allocation responses in diazotrophic and non&#x2011;diazotrophic cyanobacteria.",
+      "journal": "Harmful algae",
+      "pub_date": "2026-10-21",
+      "url": "https://doi.org/10.1016/j.hal.2026.103248",
+      "topic": "methods",
+      "hook": "Interactive effects of nutrient limitation, light and growth phase drive distinct nitrogen allocation responses in diazotrophic and non-diazotrophic cyanobacteria."
+    }
+  ]
+}

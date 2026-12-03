@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-29",
-  "generated_at": "2026-11-30T01:07:31Z",
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T20:05:56Z",
   "editor": "openai/gpt-oss-120b",
   "scouts": [
     "openai/gpt-oss-20b",
@@ -12,94 +12,94 @@
   "count": 10,
   "items": [
     {
-      "pmid": "43078256",
-      "title": "Eukaryotic microalgae as cell factories for recombinant protein production: Challenges and strategies for improving productivity and glycosylation.",
-      "journal": "Biotechnology advances",
-      "pub_date": "2026-11-24",
-      "url": "https://doi.org/10.1016/j.biotechadv.2026.109114",
-      "topic": "Cultivation",
-      "hook": "Eukaryotic microalgae can be engineered to produce recombinant proteins, but challenges in productivity and glycosylation remain."
+      "pmid": "43126446",
+      "title": "Urea and desalination concentrate as alternative resources for the cultivation of Scenedesmus fuscus LEB 111.",
+      "journal": "Journal of biotechnology",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1016/j.jbiotec.2026.12.001",
+      "topic": "cultivation",
+      "hook": "Evaluated urea and desalination concentrate as alternative nitrogen sources, showing improved growth and biochemical composition of Scenedesmus fuscus LEB 111."
     },
     {
-      "pmid": "43106654",
-      "title": "Spatiotemporal analysis of chlorophyll-a concentration in the Barra Bonita Reservoir (Brazil) using Sentinel-2 satellite imagery.",
-      "journal": "Environmental science and pollution research international",
-      "pub_date": "2026-11-28",
-      "url": "https://doi.org/10.1007/s11356-026-38451-y",
-      "topic": "Water Quality",
-      "hook": "Used Sentinel‑2 imagery to map chlorophyll‑a in a Brazilian reservoir, revealing spatiotemporal eutrophication patterns."
+      "pmid": "42747505",
+      "title": "Beyond conventional imaging: curvelet-AI convergence for non-invasive microalgal lipid quantification and biofuel optimization.",
+      "journal": "Bioprocess and biosystems engineering",
+      "pub_date": "2026-09-16",
+      "url": "https://doi.org/10.1007/s00449-026-03423-6",
+      "topic": "cultivation",
+      "hook": "Applied curvelet-AI imaging to non‑invasively quantify microalgal lipids, enabling scalable biofuel optimization."
     },
     {
-      "pmid": "43106390",
-      "title": "Effects of titanium dioxide nanoparticles concentrations on the removal efficiency of nutrients and antibiotics by different microalgae-based technologies for swine wastewater.",
-      "journal": "World journal of microbiology &amp; biotechnology",
-      "pub_date": "2026-11-28",
-      "url": "https://doi.org/10.1007/s11274-026-05444-5",
-      "topic": "Water Treatment",
-      "hook": "Assessed how titanium dioxide nanoparticles affect nutrient and antibiotic removal in microalgae‑based swine wastewater systems."
+      "pmid": "43126367",
+      "title": "Cyanobacterial production of phycobiliproteins: Process assessment and antimicrobial activity.",
+      "journal": "Journal of microbiological methods",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1016/j.mimet.2026.107797",
+      "topic": "feed",
+      "hook": "Cyanobacterial phycobiliproteins were produced and assessed for antimicrobial activity, offering a natural preservative alternative."
     },
     {
-      "pmid": "43081053",
-      "title": "The complete mitogenome of the green microalga Dunaliella salina (Teodoresco 1905) strain GN.",
-      "journal": "Mitochondrial DNA. Part B, Resources",
-      "pub_date": "2026-11-23",
-      "url": "https://doi.org/10.1080/23802359.2026.2765634",
-      "topic": "Genomics",
-      "hook": "The complete mitochondrial genome of the halotolerant microalga Dunaliella salina strain GN was sequenced, revealing its genetic composition."
+      "pmid": "42976634",
+      "title": "Differential histopathological responses of key visceral organs in Gallus gallus domesticus following dose-dependent supplementation with Arthrospira platensis and Chlorella vulgaris extracts via drinking water.",
+      "journal": "Research in veterinary science",
+      "pub_date": "2026-11-02",
+      "url": "https://doi.org/10.1016/j.rvsc.2026.106461",
+      "topic": "feed",
+      "hook": "Supplementation with Arthrospira platensis and Chlorella vulgaris extracts via drinking water shows dose-dependent histopathological effects on chicken visceral organs."
     },
     {
-      "pmid": "43095484",
-      "title": "Dose-Response Effects of Dietary EPA&#x2009;+&#x2009;DHA on Growth Performance, Stress Resilience, and Product Quality in Whiteleg Shrimp (Penaeus vannamei).",
-      "journal": "Aquaculture nutrition",
-      "pub_date": "2026-11-25",
-      "url": "https://doi.org/10.1155/anu/1209303",
-      "topic": "Materials",
-      "hook": "Evaluated dose-response effects of dietary EPA+ DHA from algal oil on growth, stress resilience, and product quality in whiteleg shrimp."
-    },
-    {
-      "pmid": "43076591",
-      "title": "Microalgae-Macrophage Hybrid Exosome-like Nanovesicles for Mitophagy Restoration and Wound Regeneration in Aging.",
-      "journal": "ACS nano",
-      "pub_date": "2026-11-24",
-      "url": "https://doi.org/10.1021/acsnano.5c21869",
-      "topic": "Materials",
-      "hook": "Demonstrated that microalgae-derived exosome-like nanovesicles can restore mitophagy and promote wound regeneration in aged mice."
-    },
-    {
-      "pmid": "42899684",
-      "title": "Temporal regulation of metabolic processes in the marine diazotroph Crocosphaera watsonii WH8501.",
-      "journal": "mSphere",
-      "pub_date": "2026-10-20",
-      "url": "https://doi.org/10.1128/msphere.00324-26",
-      "topic": "Methods",
-      "hook": "Crocosphaera watsonii WH8501 temporally separates nitrogen fixation and photosynthesis, revealing metabolic regulation in marine diazotrophs."
-    },
-    {
-      "pmid": "43078166",
-      "title": "Cyanobacterial bloom control under emerging pollutant stress: mechanisms and challenges for physical, chemical, and biological approaches.",
+      "pmid": "43126230",
+      "title": "A bidirectional electron buffering model for metabolic shifts in microaerobic algal-bacterial granules coupled with &#x3b3;-Fe2O3/CQDs.",
       "journal": "Bioresource technology",
-      "pub_date": "2026-11-24",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136339",
-      "topic": "Methods",
-      "hook": "Physical, chemical, and biological methods for cyanobacterial bloom control are reviewed, highlighting challenges under emerging pollutant stress."
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136409",
+      "topic": "water",
+      "hook": "A bidirectional electron buffering model using γ‑Fe₂O₃/CQDs stabilizes metabolic shifts in microaerobic algal‑bacterial granules."
     },
     {
-      "pmid": "43078161",
-      "title": "Advances in microbial fuel cells: Nanocatalyst-engineered electrodes and artificial intelligence.",
+      "pmid": "43119305",
+      "title": "An intergenic rbcS1-rbcS2 insertion mutant of Chlamydomonas reinhardtii with enhanced lipid content.",
       "journal": "Bioresource technology",
-      "pub_date": "2026-11-24",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136336",
-      "topic": "Methods",
-      "hook": "Explored nanocatalyst‑engineered electrodes and AI to improve oxygen reduction in microbial fuel cells for wastewater treatment."
+      "pub_date": "2026-12-01",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136377",
+      "topic": "water",
+      "hook": "An intergenic rbcS1‑rbcS2 insertion mutant of Chlamydomonas reinhardtii shows enhanced lipid content."
     },
     {
-      "pmid": "43102213",
-      "title": "Configuration and Conformation of the 8,9-Diol-Amphidinolide B Scaffold.",
-      "journal": "Journal of natural products",
-      "pub_date": "2026-11-27",
-      "url": "https://doi.org/10.1021/acs.jnatprod.6c01101",
-      "topic": "Research",
-      "hook": "Marine dinoflagellates of the genus Amphidinium are a unique bioresource for the production of cytotoxic macrolides, such as amphidinolides."
+      "pmid": "43108945",
+      "title": "Evaluation of the combined effects of growth factors on the accumulation of astaxanthin and &#x3b2;-carotene in Haematococcus pluvialis at the laboratory level.",
+      "journal": "3 Biotech",
+      "pub_date": "2026-11-28",
+      "url": "https://doi.org/10.1007/s13205-026-05151-w",
+      "topic": "materials",
+      "hook": "The study evaluated how photoperiod, temperature, and salinity affect astaxanthin and β‑carotene accumulation in Haematococcus pluvialis during the red stress phase."
+    },
+    {
+      "pmid": "43123613",
+      "title": "Primary transcriptome reveals ncRNA-mediated transcriptional acclimation to iron limitation in the marine diazotroph Trichodesmium.",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1073/pnas.2623056123",
+      "topic": "methods",
+      "hook": "The study shows ncRNA-mediated transcriptional acclimation to iron limitation in the marine cyanobacterium Trichodesmium."
+    },
+    {
+      "pmid": "43075849",
+      "title": "Millennial-Scale Persistence and Long-Term Dormancy of Bloom-Forming Cyanobacteria in the Baltic Sea Revealed by Viable Resting Stages and Sedimentary Ancient DNA.",
+      "journal": "Environmental microbiology reports",
+      "pub_date": "2026-11-24",
+      "url": "https://doi.org/10.1111/1758-2229.70441",
+      "topic": "methods",
+      "hook": "Millennial-scale persistence of bloom-forming cyanobacteria in the Baltic Sea is revealed by viable resting stages and sedimentary ancient DNA."
+    },
+    {
+      "pmid": "43020565",
+      "title": "Interactive effects of nutrient limitation, light and growth phase drive distinct nitrogen allocation responses in diazotrophic and non&#x2011;diazotrophic cyanobacteria.",
+      "journal": "Harmful algae",
+      "pub_date": "2026-10-21",
+      "url": "https://doi.org/10.1016/j.hal.2026.103248",
+      "topic": "methods",
+      "hook": "Interactive effects of nutrient limitation, light and growth phase drive distinct nitrogen allocation responses in diazotrophic and non-diazotrophic cyanobacteria."
     }
   ]
 }
