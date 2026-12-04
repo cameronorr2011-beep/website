@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-04",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-04T10:46:50Z",
+  "picks": [
+    {
+      "pmid": "43132139",
+      "title": "From random mutation to rational design: Embedding life-cycle constraints into AI-driven microalgal breeding.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-12-03",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136414",
+      "topic": "Engineering",
+      "hook": "AI designs microalgae strains while respecting life‑cycle limits, speeding high‑value product breeding.",
+      "article": "A recent study set out to move microalgal breeding from a trial‑and‑error approach toward a more purposeful, design‑based method that respects the full life‑cycle of the algae.\n\nThe researchers described the traditional workflow—creating genetic diversity, screening many phenotypes, and then inferring mechanisms after the fact—and noted that modern breeding goals now aim for complex, integrated traits. They argued that the bottleneck is not a lack of mutations or computational tools, but the weak causal linkage among genotype (the genetic makeup), environment, and phenotype (observable traits) in non‑model photosynthetic organisms.\n\nBy highlighting this gap, the study points out that improving the connection between genetic changes, growth conditions, and resulting traits is essential for advancing algae breeding.\n\nUnderstanding and strengthening these links could help develop algae strains that more reliably produce high‑value products, making algal biotechnology more efficient.",
+      "why": "Linking genes, environment, and traits will speed the creation of algae that consistently yield valuable compounds."
+    },
+    {
+      "pmid": "42575480",
+      "title": "Dopamine triggers TOR signaling cascade to drive biomass and astaxanthin hyperaccumulation in Haematococcus lacustris under coordinated salinity and gradient light stress.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-08-10",
+      "url": "https://doi.org/10.1016/j.biortech.2026.135574",
+      "topic": "Biofuels",
+      "hook": "Dopamine activates TOR signaling, boosting astaxanthin and biomass in Haematococcus under stress.",
+      "article": "A recent study set out to find out how the neurotransmitter dopamine can boost the growth and pigment production of the microalga Haematococcus lacustris when the cells are stressed by salt and changing light.\n\nThe researchers added dopamine to cultures of H. lacustris that were simultaneously exposed to elevated salinity and a gradient of light intensity, measuring the resulting biomass and astaxanthin levels.\n\nThey reported that applying dopamine led to a significant increase in biomass, reaching 1.86 g L⁻¹, and also enhanced the accumulation of the valuable pigment astaxanthin, although the exact amount was not specified in the abstract.\n\nThese findings suggest that dopamine could be a useful tool for intensifying algal production of high‑value compounds under stress conditions.",
+      "why": "Boosting algal biomass and astaxanthin with dopamine could improve commercial algae farming efficiency."
+    },
+    {
+      "pmid": "42858996",
+      "title": "Simultaneous improvement of aroma and bioactivity of Spirulina platensis: A novel approach by Basidiomycota fermentation.",
+      "journal": "Food research international (Ottawa, Ont.)",
+      "year": "2026",
+      "pub_date": "2026-08-24",
+      "url": "https://doi.org/10.1016/j.foodres.2026.120516",
+      "topic": "Health",
+      "hook": "Basidiomycota fermentation upgrades Spirulina’s aroma and bioactivity, creating a tastier superfood.",
+      "article": "A recent study explored whether fermenting the blue‑green alga Spirulina platensis with mushroom fungi could boost its smell and health‑related properties. The researchers set up a fermentation system that paired Spirulina with edible mushroom strains, testing twelve different fungi. Among these, the mushroom Stropharia rugosoannulata produced the clearest enhancement of the algae’s aroma.\n\nThe work shows that a simple fungal fermentation step can modify the sensory profile of Spirulina, which may help make this nutritious micro‑alga more appealing in foods.",
+      "why": "Improving Spirulina’s aroma could broaden its use in everyday foods, making its nutritional benefits more accessible."
+    },
+    {
+      "pmid": "42604586",
+      "title": "Quantitative Partitioning of Photoautotrophic and Photoheterotrophic Contributions During Mixotrophic Growth of Scenedesmus obliquus.",
+      "journal": "Biotechnology and bioengineering",
+      "year": "2026",
+      "pub_date": "2026-08-16",
+      "url": "https://doi.org/10.1002/bit.70345",
+      "topic": "Cultivation",
+      "hook": "Quantifies photoautotrophic vs. photoheterotrophic contributions in mixotrophic Scenedesmus growth.",
+      "article": "A recent study set out to untangle how the green microalga Scenedesmus obliquus splits its energy between using light alone (photoautotrophy) and using both light and organic carbon (photoheterotrophy) when grown mixotrophically.\n\nThe researchers built a stoichiometric and data reconciliation framework – essentially a mathematical model that balances inputs and outputs – to separate the mixotrophic metabolism into distinct photoautotrophic and photoheterotrophic fluxes.\n\nApplying this framework to experimental data, they were able to quantify the relative contributions of the two pathways, revealing how much carbon and energy each route supplied during growth.\n\nUnderstanding the balance of these metabolic routes helps scientists design more efficient algal cultivation strategies for biotechnological applications.",
+      "why": "Knowing the exact split between light‑only and mixed metabolism can guide greener, higher‑yield algae production for fuels and chemicals."
+    }
+  ]
+}
