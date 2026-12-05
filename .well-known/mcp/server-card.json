@@ -3,7 +3,7 @@
   "name": "com.orrbiologicals/catalog",
   "version": "1.0.0",
   "title": "Orr Biologicals catalogue",
-  "description": "Read-only live microalgae catalogue: strains, prices, shipping and contact.",
+  "description": "Discovery metadata for the Orr Biologicals live microalgae catalogue.",
   "websiteUrl": "https://orrbiologicals.com/",
   "icons": [
     {
