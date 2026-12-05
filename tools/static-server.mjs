@@ -12,7 +12,9 @@ const TYPES = new Map([
   [".js", "text/javascript; charset=utf-8"], [".mjs", "text/javascript; charset=utf-8"],
   [".json", "application/json; charset=utf-8"], [".svg", "image/svg+xml"],
   [".jpg", "image/jpeg"], [".jpeg", "image/jpeg"], [".png", "image/png"],
-  [".webp", "image/webp"], [".txt", "text/plain; charset=utf-8"],
+  [".webp", "image/webp"],   [".txt", "text/plain; charset=utf-8"],
+  [".markdown", "text/markdown; charset=utf-8"],
+  [".md", "text/markdown; charset=utf-8"],
 ]);
 
 function safePath(requestUrl) {

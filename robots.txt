@@ -1,4 +1,8 @@
+# Orr Biologicals — https://orrbiologicals.com
+# Content Signals (https://contentsignals.org/): indexing and live AI input are
+# welcome; use of the content to train or fine-tune a model is not.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /internal/
 

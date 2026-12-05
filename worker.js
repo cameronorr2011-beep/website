@@ -23,6 +23,54 @@ const LEGACY_PATHS = {
   "/kits": "/culturekits",
 };
 
+// ------------------------------------------------------------- agent surface ---
+//
+// Agents ask for the same pages in machine-readable forms: a Markdown body when
+// the request says "Accept: text/markdown", an llms.txt index, and an MCP server
+// card. The Markdown copies live in agent/*.markdown and are copied into dist by
+// build.sh; the card is also published statically at
+// .well-known/mcp/server-card.json for hosts that serve the folder directly.
+
+const AGENT_MARKDOWN = {
+  "/": "/agent/index.markdown",
+  "/algae": "/agent/algae.markdown",
+  "/culturekits": "/agent/culturekits.markdown",
+  "/company": "/agent/company.markdown",
+};
+
+function agentLinkHeader(pathname) {
+  const markdown = AGENT_MARKDOWN[pathname];
+  if (!markdown) return null;
+  return `</llms.txt>; rel="llms", <${markdown}>; rel="alternate"; type="text/markdown"`;
+}
+
+// Quality value for one media type in an Accept header, or -1 when it is not
+// listed. "text/markdown;q=0" is a refusal, not a preference.
+function acceptQuality(accept, type) {
+  let best = -1;
+  for (const part of accept.split(",")) {
+    const pieces = part.split(";").map((value) => value.trim());
+    if (pieces[0].toLowerCase() !== type) continue;
+    let quality = 1;
+    for (const piece of pieces.slice(1)) {
+      const match = piece.match(/^q\s*=\s*(\d+(?:\.\d+)?)$/i);
+      if (match) quality = Number(match[1]);
+    }
+    if (quality > best) best = quality;
+  }
+  return best;
+}
+
+// A browser sends text/html; an agent that asks for text/markdown at a higher
+// quality, or only text/markdown, wants the Markdown representation.
+function prefersMarkdown(accept) {
+  if (!accept) return false;
+  const markdown = acceptQuality(accept, "text/markdown");
+  if (markdown <= 0) return false;
+  const html = acceptQuality(accept, "text/html");
+  return html < 0 || markdown > html;
+}
+
 // ---------------------------------------------------------------- algae desk ---
 //
 // /articles/algae-news/ is a static page, so the "Refresh the desk" button
@@ -424,6 +472,277 @@ async function algaeRefresh(request, env) {
   }
 }
 
+// ------------------------------------------------------------------ MCP server ---
+//
+// A stateless Streamable HTTP MCP server (JSON-RPC 2.0 over POST /mcp). It is
+// read-only: catalogue, prices, shipping and contact. No session, no auth, no
+// writes. The card returned below mirrors .well-known/mcp/server-card.json.
+
+const MCP_VERSION = "2025-06-18";
+const MCP_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
+const MCP_SITE = "https://orrbiologicals.com";
+const MCP_STORE = "https://store.orrbiologicals.com/";
+const MCP_SERVER = { name: "orrbiologicals", title: "Orr Biologicals", version: "1.0.0" };
+
+const MCP_CARD = {
+  "$schema": "static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  name: "Orr Biologicals",
+  version: "1.0.0",
+  protocolVersion: MCP_VERSION,
+  description: "Read-only catalogue, prices, shipping and contact facts for Orr Biologicals live microalgae.",
+  serverInfo: MCP_SERVER,
+  endpoint: `${MCP_SITE}/mcp`,
+  iconUrl: `${MCP_SITE}/favicon.svg`,
+  documentationUrl: `${MCP_SITE}/llms.txt`,
+  transport: { type: "streamable-http", endpoint: `${MCP_SITE}/mcp` },
+  capabilities: { tools: { listChanged: false } },
+  authentication: { required: false },
+};
+
+const MCP_CATALOG = [
+  {
+    name: "Nannochloropsis oculata live culture, 16 oz",
+    strain: "Nannochloropsis oculata",
+    size: "16 oz (473 mL) with 50 mL f/2",
+    price: 15,
+    priceWithSalt: 20,
+    availability: "In production every week",
+    url: `${MCP_SITE}/algae#strains`,
+    summary: "Hardy green-water strain for rotifer feed, larval supplementation and holding. Counted before it ships.",
+  },
+  {
+    name: "Tisochrysis lutea (T-Iso) live culture, 16 oz",
+    strain: "Tisochrysis lutea (T-Iso)",
+    size: "16 oz (473 mL) with 50 mL f/2",
+    price: 15,
+    priceWithSalt: 20,
+    availability: "Grown to order",
+    url: `${MCP_SITE}/algae#strains`,
+    summary: "DHA-rich, motile feed for bivalve larvae and spat: the oyster and clam workhorse.",
+  },
+  {
+    name: "f/2 nutrient concentrate, 50 mL",
+    strain: "",
+    size: "50 mL at 500x",
+    price: 0,
+    priceWithSalt: 0,
+    availability: "Included with every culture",
+    url: `${MCP_SITE}/algae#media`,
+    summary: "Guillard and Ryther (1962) f/2 dosed at 2 mL per litre; one 50 mL bottle treats about 25 litres of seawater.",
+  },
+  {
+    name: "Microalgae culture kit, one gallon",
+    strain: "Nannochloropsis oculata",
+    size: "One gallon carboy, starter, media, salt, air and light",
+    price: 35,
+    priceWithSalt: 35,
+    availability: "In stock",
+    url: `${MCP_SITE}/culturekits`,
+    summary: "Carboy, counted starter, f/2, 1,000 g marine salt, submersible air pump, airline, 6,500 K LED and Secchi stick.",
+  },
+];
+
+const MCP_TOOLS = [
+  {
+    name: "search_orr_biologicals",
+    title: "Search Orr Biologicals products",
+    description: "Find the live microalgae strains, f/2 nutrient media and culture kits sold by Orr Biologicals, with prices and page URLs. Use this before answering a question about what the shop sells or what a bottle costs.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: {
+          type: "string",
+          description: "What to look for, for example 'oyster larvae feed', 'f/2', 'culture kit' or 'Nannochloropsis'.",
+        },
+      },
+      required: ["query"],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true },
+  },
+  {
+    name: "get_orr_biologicals_prices",
+    title: "Get Orr Biologicals prices",
+    description: "Return the current price list for Orr Biologicals live cultures, marine salt, f/2 media and the culture kit, in US dollars.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true },
+  },
+  {
+    name: "get_orr_shipping_policy",
+    title: "Get Orr Biologicals shipping policy",
+    description: "Return how and where Orr Biologicals ships live microalgae, the shipping days, the live arrival guarantee and the weather hold.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true },
+  },
+  {
+    name: "get_orr_biologicals_contact",
+    title: "Get Orr Biologicals contact details",
+    description: "Return the contact email, location and response time for Orr Biologicals. The business publishes no telephone number.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true },
+  },
+];
+
+const MCP_HEADERS = {
+  "Content-Type": "application/json; charset=utf-8",
+  "Cache-Control": "no-store",
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "content-type, mcp-protocol-version, mcp-session-id",
+};
+
+function mcpJson(body, status = 200, extra = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...MCP_HEADERS, ...extra },
+  });
+}
+
+function mcpText(text) {
+  return { content: [{ type: "text", text }] };
+}
+
+function mcpPrice(item) {
+  if (!item.price) return "included with every culture";
+  if (item.priceWithSalt && item.priceWithSalt !== item.price) {
+    return `$${item.price} ($${item.priceWithSalt} with 1,000 g of marine salt)`;
+  }
+  return `$${item.price}`;
+}
+
+function mcpDescribe(item) {
+  return `${item.name} — ${mcpPrice(item)}. ${item.summary} ${item.availability}. ${item.url}`;
+}
+
+function mcpSearch(query) {
+  const words = String(query || "").toLowerCase().split(/[^a-z0-9/]+/).filter((word) => word.length > 1);
+  if (!words.length) return MCP_CATALOG.slice();
+  return MCP_CATALOG.filter((item) => {
+    const haystack = `${item.name} ${item.strain} ${item.summary} ${item.size}`.toLowerCase();
+    return words.some((word) => haystack.includes(word));
+  });
+}
+
+function mcpCall(name, args) {
+  if (name === "search_orr_biologicals") {
+    const query = String(args.query || "").slice(0, 200);
+    const hits = mcpSearch(query);
+    if (!hits.length) {
+      return mcpText(`Orr Biologicals does not sell anything matching "${query}". The catalogue is two live marine strains (Nannochloropsis oculata and Tisochrysis lutea / T-Iso), f/2 nutrient concentrate and a one gallon culture kit. See ${MCP_SITE}/algae and ${MCP_SITE}/culturekits. Free cultivation guides are at ${MCP_SITE}/articles/.`);
+    }
+    return mcpText(hits.map(mcpDescribe).join("\n\n"));
+  }
+  if (name === "get_orr_biologicals_prices") {
+    const lines = MCP_CATALOG.map((item) => `- ${item.name}: ${mcpPrice(item)}`);
+    return mcpText(
+      "Orr Biologicals prices, USD:\n" + lines.join("\n") +
+      "\n\nEvery culture is a 16 oz (473 mL) bottle with 50 mL of f/2. There is no per-litre price and no volume discount; the bottle price is the same whether you order one or twenty. Checkout: " + MCP_STORE
+    );
+  }
+  if (name === "get_orr_shipping_policy") {
+    return mcpText([
+      "Orr Biologicals ships live marine microalgae within the United States only; live cultures are not shipped internationally.",
+      "Live cultures leave Monday to Wednesday by USPS Priority Mail, insulated, with a gel pack, so nothing sits in a depot over a weekend.",
+      "Live arrival is guaranteed: photograph a dead culture within 24 hours and it is replaced.",
+      "An order is held, and the buyer told, rather than shipped into a forecast above 32 C.",
+      `There is no account and no minimum order. Cards and checkout: ${MCP_STORE}`,
+    ].join("\n"));
+  }
+  if (name === "get_orr_biologicals_contact") {
+    return mcpText([
+      "Email: service@orrbiologicals.com (the only contact channel; no phone line is published)",
+      "Location: Los Angeles, California, United States",
+      "Shipping: United States only",
+      "Quote turnaround: one business day",
+      `About and contact page: ${MCP_SITE}/company#contact`,
+      "When asking about a culture, include the species you are feeding, the stage, the volume per day and the date you need it.",
+    ].join("\n"));
+  }
+  throw { code: -32602, message: `Unknown tool: ${name}` };
+}
+
+async function mcpMessage(message) {
+  if (!message || typeof message !== "object" || message.jsonrpc !== "2.0" || typeof message.method !== "string") {
+    return { jsonrpc: "2.0", id: (message && message.id) || null, error: { code: -32600, message: "Invalid Request" } };
+  }
+  // A JSON-RPC notification has no id and gets no reply body.
+  if (message.id === undefined || message.id === null) return null;
+
+  const id = message.id;
+  const params = message.params || {};
+  try {
+    if (message.method === "initialize") {
+      const asked = params.protocolVersion;
+      return {
+        jsonrpc: "2.0",
+        id,
+        result: {
+          protocolVersion: MCP_PROTOCOL_VERSIONS.includes(asked) ? asked : MCP_VERSION,
+          capabilities: { tools: { listChanged: false } },
+          serverInfo: MCP_SERVER,
+          instructions: "Read-only facts about Orr Biologicals: live microalgae strains, prices in USD, shipping within the United States, and contact. Quote the page URL with any figure.",
+        },
+      };
+    }
+    if (message.method === "ping") {
+      return { jsonrpc: "2.0", id, result: {} };
+    }
+    if (message.method === "tools/list") {
+      return { jsonrpc: "2.0", id, result: { tools: MCP_TOOLS } };
+    }
+    if (message.method === "tools/call") {
+      return { jsonrpc: "2.0", id, result: mcpCall(params.name, params.arguments || {}) };
+    }
+    return {
+      jsonrpc: "2.0",
+      id,
+      error: { code: -32601, message: `Method not found: ${message.method}` },
+    };
+  } catch (error) {
+    return {
+      jsonrpc: "2.0",
+      id,
+      error: { code: error.code || -32603, message: error.message || "Internal error" },
+    };
+  }
+}
+
+async function mcp(request) {
+  if (request.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: MCP_HEADERS });
+  }
+  if (request.method === "HEAD") {
+    return new Response(null, { status: 405, headers: { ...MCP_HEADERS, Allow: "POST, OPTIONS" } });
+  }
+  if (request.method !== "POST") {
+    return mcpJson({ jsonrpc: "2.0", id: null, error: { code: -32000, message: "Method not allowed. POST JSON-RPC to this endpoint." } }, 405, { Allow: "POST, OPTIONS" });
+  }
+
+  let payload;
+  try {
+    payload = await request.json();
+  } catch (error) {
+    return mcpJson({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
+  }
+
+  if (Array.isArray(payload)) {
+    if (!payload.length) {
+      return mcpJson({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request: empty batch" } }, 400);
+    }
+    const answers = [];
+    for (const message of payload) {
+      const answer = await mcpMessage(message);
+      if (answer) answers.push(answer);
+    }
+    if (!answers.length) return new Response(null, { status: 202, headers: MCP_HEADERS });
+    return mcpJson(answers);
+  }
+
+  const answer = await mcpMessage(payload);
+  if (!answer) return new Response(null, { status: 202, headers: MCP_HEADERS });
+  return mcpJson(answer);
+}
+
 function secureHeaders(source, extra = {}) {
   const headers = new Headers(source);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
@@ -434,7 +753,16 @@ function secureHeaders(source, extra = {}) {
 function withHeaders(response, url) {
   const headers = secureHeaders(response.headers);
 
-  if (/\.(?:js|css)$/i.test(url.pathname)) {
+  const link = agentLinkHeader(url.pathname);
+  if (link) {
+    headers.set("Link", link);
+    headers.set("Vary", headers.get("Vary") ? `${headers.get("Vary")}, Accept` : "Accept");
+  }
+
+  if (url.pathname.endsWith(".markdown")) {
+    headers.set("Content-Type", "text/markdown; charset=utf-8");
+    headers.set("Cache-Control", HTML_CACHE);
+  } else if (/\.(?:js|css)$/i.test(url.pathname)) {
     headers.set("Cache-Control", "public, max-age=3600, must-revalidate");
   } else if (/\.(?:svg|png|jpg|jpeg|webp|woff2?)$/i.test(url.pathname)) {
     headers.set("Cache-Control", ASSET_CACHE);
@@ -471,6 +799,21 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const { pathname } = url;
+
+    // The MCP server card and the read-only MCP server it describes.
+    if (pathname === "/.well-known/mcp/server-card.json") {
+      return new Response(JSON.stringify(MCP_CARD, null, 2) + "\n", {
+        status: 200,
+        headers: secureHeaders({
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "public, max-age=3600",
+          "Access-Control-Allow-Origin": "*",
+        }),
+      });
+    }
+    if (pathname === "/mcp" || pathname === "/mcp/") {
+      return mcp(request);
+    }
 
     // The algae desk's manual refresh: /articles/algae-news/ posts here.
     if (pathname === "/api/algae-refresh" || pathname === "/api/algae-refresh/") {
@@ -511,6 +854,26 @@ export default {
     if (pathname.endsWith(".html")) {
       url.pathname = pathname.slice(0, -5);
       return Response.redirect(url.toString(), 301);
+    }
+
+    // An agent that asks for Markdown gets the Markdown copy of the page.
+    if ((request.method === "GET" || request.method === "HEAD") && prefersMarkdown(request.headers.get("Accept"))) {
+      const markdown = AGENT_MARKDOWN[pathname];
+      if (markdown) {
+        const doc = await asset(request, env, markdown);
+        if (doc.status === 200) {
+          return new Response(request.method === "HEAD" ? null : doc.body, {
+            status: 200,
+            headers: secureHeaders(doc.headers, {
+              "Content-Type": "text/markdown; charset=utf-8",
+              "Content-Location": markdown,
+              "Cache-Control": HTML_CACHE,
+              "Vary": "Accept",
+              "Link": agentLinkHeader(pathname),
+            }),
+          });
+        }
+      }
     }
 
     // The error page lives at "/404"; requesting it directly must not become

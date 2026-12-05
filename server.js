@@ -28,6 +28,43 @@ const LEGACY = {
   '/kits': '/culturekits'
 };
 
+// Markdown alternates for agents, mirroring worker.js and .htaccess.
+const AGENT_MARKDOWN = {
+  '/': 'agent/index.markdown',
+  '/algae': 'agent/algae.markdown',
+  '/culturekits': 'agent/culturekits.markdown',
+  '/company': 'agent/company.markdown'
+};
+
+function agentLinkHeader(pathname) {
+  const markdown = AGENT_MARKDOWN[pathname];
+  if (!markdown) return null;
+  return '</llms.txt>; rel="llms", </' + markdown + '>; rel="alternate"; type="text/markdown"';
+}
+
+function acceptQuality(accept, type) {
+  let best = -1;
+  for (const part of accept.split(',')) {
+    const pieces = part.split(';').map((value) => value.trim());
+    if (pieces[0].toLowerCase() !== type) continue;
+    let quality = 1;
+    for (const piece of pieces.slice(1)) {
+      const match = piece.match(/^q\s*=\s*(\d+(?:\.\d+)?)$/i);
+      if (match) quality = Number(match[1]);
+    }
+    if (quality > best) best = quality;
+  }
+  return best;
+}
+
+function prefersMarkdown(accept) {
+  if (!accept) return false;
+  const markdown = acceptQuality(accept, 'text/markdown');
+  if (markdown <= 0) return false;
+  const html = acceptQuality(accept, 'text/html');
+  return html < 0 || markdown > html;
+}
+
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -35,6 +72,7 @@ const MIME = {
   '.json': 'application/json; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
+  '.markdown': 'text/markdown; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -77,7 +115,7 @@ function cacheFor(ext) {
   return 'public, max-age=3600';
 }
 
-async function serveFile(req, res, file) {
+async function serveFile(req, res, file, extraHeaders) {
   let stat;
   try {
     stat = await fsp.stat(file);
@@ -92,12 +130,12 @@ async function serveFile(req, res, file) {
   const acceptsGzip = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
   const useGzip = compressible && acceptsGzip && stat.size > 1024;
 
-  const responseHeaders = headers({
+  const responseHeaders = headers(Object.assign({
     'Content-Type': type,
     'Cache-Control': cacheFor(ext),
     'Last-Modified': stat.mtime.toUTCString(),
     'Vary': 'Accept-Encoding'
-  });
+  }, extraHeaders || {}));
 
   if (req.method === 'HEAD') {
     if (useGzip) responseHeaders['Content-Encoding'] = 'gzip';
@@ -185,6 +223,18 @@ const server = http.createServer(async (req, res) => {
       return redirect(res, pathname.slice(0, -5) + url.search);
     }
 
+    const pagePath = pathname;
+    const link = agentLinkHeader(pagePath);
+    const pageHeaders = link ? { 'Link': link, 'Vary': 'Accept, Accept-Encoding' } : null;
+
+    if (AGENT_MARKDOWN[pagePath] && prefersMarkdown(req.headers.accept)) {
+      const markdownFile = path.resolve(root, AGENT_MARKDOWN[pagePath]);
+      if (markdownFile.startsWith(root + path.sep) && await serveFile(req, res, markdownFile, {
+        'Vary': 'Accept',
+        'Link': link
+      })) return;
+    }
+
     let relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
     if (relative.endsWith('/')) relative += 'index.html';
 
@@ -193,11 +243,11 @@ const server = http.createServer(async (req, res) => {
       return notFound(req, res);
     }
 
-    if (await serveFile(req, res, file)) return;
+    if (await serveFile(req, res, file, pageHeaders)) return;
 
-    if (!path.extname(relative) && await serveFile(req, res, file + '.html')) return;
+    if (!path.extname(relative) && await serveFile(req, res, file + '.html', pageHeaders)) return;
 
-    if (await serveFile(req, res, path.join(file, 'index.html'))) return;
+    if (await serveFile(req, res, path.join(file, 'index.html'), pageHeaders)) return;
 
     return notFound(req, res);
   } catch (error) {

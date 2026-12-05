@@ -1,0 +1,44 @@
+# Orr Biologicals
+
+> Live marine microalgae, f/2 nutrient concentrate and microalgae culture kits, cultured on a bench in Los Angeles, California and shipped live within the United States.
+
+Orr Biologicals is a bench-scale microalgae producer. Every batch is counted with a haemocytometer before it ships, live cultures leave Monday to Wednesday, and a culture that arrives dead is replaced. The site also publishes free cultivation guides and a referenced research journal.
+
+Contact: service@orrbiologicals.com (email only — no public phone line)
+Location: Los Angeles, California, United States
+Shipping: United States only
+
+## Products
+
+- [Live algae, both strains](https://orrbiologicals.com/algae): 16 oz (473 mL) live culture with 50 mL of f/2, $15; or $20 with 1,000 g of marine salt.
+  - *Nannochloropsis oculata* (2–3 µm): in production every week. Rotifer feed, green-water rearing and a hardy holding strain.
+  - *Tisochrysis lutea* (T-Iso, 4–6 µm): grown to order. DHA-rich, motile feed for bivalve larvae and spat.
+- [f/2 nutrient concentrate](https://orrbiologicals.com/algae#media): Guillard and Ryther (1962) f/2 at 500×, liquid, dosed at 2 mL per litre; the 50 mL bottle that ships with every culture treats about 25 litres.
+- [Microalgae culture kit](https://orrbiologicals.com/culturekits): $35. One gallon carboy with a drilled cap, a 16 oz counted starter, 50 mL of f/2, 1,000 g of marine salt, a submersible air pump and airline, a 6,500 K LED light, a Secchi stick and a protocol card.
+- [Blends and the store](https://store.orrbiologicals.com/): checkout, and blends for larvae and filter feeders.
+
+## Shipping and ordering
+
+- United States only. Live cultures are not shipped internationally.
+- Live cultures ship Monday to Wednesday by USPS Priority Mail, insulated, with a gel pack, so nothing sits in a depot over a weekend.
+- Live arrival guaranteed: photograph a dead culture within 24 hours and it is replaced.
+- An order is held, and the buyer told, rather than shipped into a forecast above 32 °C.
+- No account and no minimum order. Hatchery volumes, strain isolation and protocol help are quoted by email, answered within one business day.
+
+## Company and legal
+
+- [About Orr Biologicals](https://orrbiologicals.com/company): who grows the cultures, the counting and contamination method, and what the business is not.
+- [Contact](https://orrbiologicals.com/company#contact): service@orrbiologicals.com.
+- [Terms of use](https://orrbiologicals.com/terms), [Privacy](https://orrbiologicals.com/privacy), [Scientific disclaimer](https://orrbiologicals.com/disclaimer).
+- [Articles](https://orrbiologicals.com/articles/): referenced cultivation guides and research notes.
+- [YouTube](https://www.youtube.com/@OrrBiologicals) and the [site source code](https://github.com/cameronorr2011-beep/website).
+
+## Machine-readable
+
+- [MCP server card](https://orrbiologicals.com/.well-known/mcp/server-card.json): a read-only catalogue, price, shipping and contact server at https://orrbiologicals.com/mcp.
+- Markdown representation of the homepage: https://orrbiologicals.com/agent/index.markdown
+- [Sitemap](https://orrbiologicals.com/sitemap.xml)
+
+## Optional
+
+- [Robots policy](https://orrbiologicals.com/robots.txt): search and live AI input allowed, AI training not allowed.

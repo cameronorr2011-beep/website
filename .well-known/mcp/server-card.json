@@ -1,0 +1,27 @@
+{
+  "$schema": "static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "name": "Orr Biologicals",
+  "version": "1.0.0",
+  "protocolVersion": "2025-06-18",
+  "description": "Read-only catalogue, prices, shipping and contact facts for Orr Biologicals live microalgae.",
+  "serverInfo": {
+    "name": "orrbiologicals",
+    "title": "Orr Biologicals",
+    "version": "1.0.0"
+  },
+  "endpoint": "https://orrbiologicals.com/mcp",
+  "iconUrl": "https://orrbiologicals.com/favicon.svg",
+  "documentationUrl": "https://orrbiologicals.com/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://orrbiologicals.com/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false
+  }
+}

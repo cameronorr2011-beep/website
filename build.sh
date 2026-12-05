@@ -4,8 +4,10 @@
 set -e
 cd "$(dirname "$0")"
 rm -rf dist
-mkdir -p dist/assets dist/articles
-cp index.html algae.html culturekits.html company.html 404.html styles.css site.js favicon.svg robots.txt sitemap.xml dist/
+mkdir -p dist/assets dist/articles dist/agent dist/.well-known/mcp
+cp index.html algae.html culturekits.html company.html terms.html privacy.html disclaimer.html 404.html styles.css site.js favicon.svg robots.txt llms.txt sitemap.xml dist/
 cp articles/*.html dist/articles/
+cp agent/*.markdown dist/agent/
+cp .well-known/mcp/server-card.json dist/.well-known/mcp/
 cp -R assets/. dist/assets/
 echo "dist built: $(find dist -type f | wc -l) files"

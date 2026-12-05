@@ -10,6 +10,19 @@ Options -Indexes
 AddType application/javascript .mjs
 </IfModule>
 
+# Markdown alternates for agents live in /agent/*.markdown. The .md extension
+# stays blocked below, so a guessed name cannot reach docs source files.
+<IfModule mod_mime.c>
+AddType text/markdown .markdown
+</IfModule>
+
+# The homepage advertises its agent resources (see mod_headers below). SetEnvIf
+# runs in the post-read phase, so the flag is not renamed by an internal
+# redirect the way a per-directory rewrite flag can be.
+<IfModule mod_setenvif.c>
+SetEnvIf Request_URI "^/(\?.*)?$" ORR_HOMEPAGE
+</IfModule>
+
 # Block dotfiles (.env, .git) and source/tooling files from HTTP access.
 # Serves only site content; blocks anything sensitive that ends up in the
 # web root (scripts, backups, logs). 2.4 and 2.2 syntax both covered.
@@ -25,6 +38,9 @@ AddType application/javascript .mjs
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+
+# Fallback for the Link header flag; SetEnvIf above is the primary source.
+RewriteRule ^$ - [E=ORR_HOMEPAGE:1]
 
 # Source partials, audit artifacts and tooling are not public landing pages.
 # NOTE: this mod_rewrite rule runs in the per-directory phase, AFTER mod_alias
@@ -48,6 +64,25 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# --- agent content negotiation ---------------------------------------------
+# Runs after the canonical-host and trailing-slash redirects, so http:// and
+# www. requests keep their 301. A request that names text/html first is a
+# browser; an explicit text/markdown;q=0 is a refusal, not a preference. Only
+# canonical paths match, so /algae.html still gets the site's 301 to /algae.
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{HTTP_ACCEPT} !^\s*text/html [NC]
+RewriteCond %{HTTP_ACCEPT} !text/markdown[^,;]*;\s*q=0(?:\.0*)?(?:,|\s*$) [NC]
+RewriteRule ^ - [E=ORR_WANTS_MARKDOWN:1]
+
+RewriteCond %{ENV:ORR_WANTS_MARKDOWN} ^1$
+RewriteRule ^$ /agent/index.markdown [L]
+RewriteCond %{ENV:ORR_WANTS_MARKDOWN} ^1$
+RewriteRule ^algae/?$ /agent/algae.markdown [L]
+RewriteCond %{ENV:ORR_WANTS_MARKDOWN} ^1$
+RewriteRule ^culturekits/?$ /agent/culturekits.markdown [L]
+RewriteCond %{ENV:ORR_WANTS_MARKDOWN} ^1$
+RewriteRule ^company/?$ /agent/company.markdown [L]
 
 # --- the store moved to WooCommerce on its own subdomain --------------------
 RedirectMatch 301 ^/store(?:\.html)?/?$ https://store.orrbiologicals.com/
@@ -165,4 +200,32 @@ ExpiresByType application/javascript "access plus 1 hour"
 <FilesMatch "\.(css|js)$">
 Header set Cache-Control "max-age=3600, must-revalidate"
 </FilesMatch>
+
+# The homepage advertises its agent resources with RFC 8288 Link headers.
+# ORR_HOMEPAGE is set only for "/" (see the mod_rewrite block above).
+Header set Link "</llms.txt>; rel=\"llms\", </agent/index.markdown>; rel=\"alternate\"; type=\"text/markdown\"" env=ORR_HOMEPAGE
+
+# Responses differ by Accept because of the Markdown negotiation above.
+<FilesMatch "\.html$">
+Header append Vary Accept
+</FilesMatch>
+
+<Files "llms.txt">
+Header set Content-Type "text/plain; charset=utf-8"
+Header set Cache-Control "public, max-age=3600"
+</Files>
+
+<FilesMatch "\.markdown$">
+Header set Content-Type "text/markdown; charset=utf-8"
+Header set Cache-Control "public, max-age=300, must-revalidate"
+Header append Vary Accept
+</FilesMatch>
+
+# The MCP Server Card is a public discovery document: JSON, CORS-open, cached.
+<Files "server-card.json">
+Header set Content-Type "application/json; charset=utf-8"
+Header set Access-Control-Allow-Origin "*"
+Header set Cache-Control "public, max-age=3600"
+</Files>
+
 </IfModule>
