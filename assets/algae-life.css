@@ -386,10 +386,10 @@
   font-family:var(--font-mono);font-size:.54rem;line-height:1.7;
   color:rgba(243,238,224,.5);margin:.8rem 0 0;
 }
-.kit-live .eyebrow{color:rgba(243,238,224,.6)}
+.kit-live .eyebrow{color:rgba(243,238,224,.6);opacity:1}
 .kit-live h2{color:#F7F2E4;max-width:16ch}
 .kit-live p{color:rgba(243,238,224,.66);max-width:40ch;margin-top:1.1rem}
-.kit-live .small{color:rgba(243,238,224,.46);font-size:.88rem;margin-top:1.1rem}
+.kit-live .small{color:rgba(243,238,224,.62);font-size:.88rem;margin-top:1.1rem}
 
 /* ---------- responsive ---------- */
 
