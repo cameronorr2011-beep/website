@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-04",
+  "generated_at": "2026-12-05T01:34:34Z",
+  "editor": "openai/gpt-oss-120b",
+  "scouts": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b"
+  ],
+  "count": 10,
+  "items": [
+    {
+      "pmid": "43126305",
+      "title": "Hydrolysis-driven characterization of kitchen waste hydrolysates for regulating carbon allocation in heterotrophic Chlorella pyrenoidosa.",
+      "journal": "Environmental research",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1016/j.envres.2026.126345",
+      "topic": "Water",
+      "hook": "Hydrolysis of kitchen waste hydrolysates regulates carbon allocation in heterotrophic Chlorella pyrenoidosa, enabling resource recovery."
+    },
+    {
+      "pmid": "43131984",
+      "title": "Extracellular polymeric substance responses, nutrient removal, and microbial functional dynamics in microalgal-bacterial aerobic granular sludge under perfluorooctanoic acid exposure.",
+      "journal": "Journal of environmental management",
+      "pub_date": "2026-12-03",
+      "url": "https://doi.org/10.1016/j.jenvman.2026.131525",
+      "topic": "Water",
+      "hook": "The study shows how extracellular polymeric substances in microalgal-bacterial aerobic granular sludge respond to perfluorooctanoic acid, affecting nutrient removal and microbial dynamics."
+    },
+    {
+      "pmid": "43130899",
+      "title": "Microalgae-based wastewater treatment for simultaneous nutrient and micropollutant removal under the New EU Directive framework.",
+      "journal": "World journal of microbiology &amp; biotechnology",
+      "pub_date": "2026-12-03",
+      "url": "https://doi.org/10.1007/s11274-026-05429-4",
+      "topic": "Water",
+      "hook": "Microalgae-based treatment simultaneously removes nutrients and micropollutants from wastewater under the new EU Directive framework."
+    },
+    {
+      "pmid": "42847309",
+      "title": "Photoprotection comes at a cost: growth-productivity trade-offs associated with enhanced non-photochemical quenching in Haematococcus lacustris.",
+      "journal": "Journal of experimental botany",
+      "pub_date": "2026-10-08",
+      "url": "https://doi.org/10.1093/jxb/erag502",
+      "topic": "Methods",
+      "hook": "Enhanced non‑photochemical quenching in Haematococcus lacustris reduces growth but increases astaxanthin production, revealing a growth‑productivity trade‑off."
+    },
+    {
+      "pmid": "43020561",
+      "title": "Inter- and intra-annual variations in the prokaryotic microbiome during harmful algal bloom events in a temperate estuarine ecosystem.",
+      "journal": "Harmful algae",
+      "pub_date": "2026-10-16",
+      "url": "https://doi.org/10.1016/j.hal.2026.103244",
+      "topic": "Methods",
+      "hook": "The paper documents inter‑ and intra‑annual shifts in the prokaryotic microbiome associated with harmful dinoflagellate blooms in a temperate estuary."
+    },
+    {
+      "pmid": "43117461",
+      "title": "Anti-melanogenic Activity of a Peptide-rich Hydrolysate Fraction from Arthrospira platensis: A Bioactivity-guided Fractionation Approach.",
+      "journal": "Applied biochemistry and biotechnology",
+      "pub_date": "2026-12-01",
+      "url": "https://doi.org/10.1007/s12010-026-05960-y",
+      "topic": "Feed",
+      "hook": "A peptide‑rich hydrolysate from Arthrospira platensis shows anti‑melanogenic activity in a bioactivity‑guided fractionation study."
+    },
+    {
+      "pmid": "43132139",
+      "title": "From random mutation to rational design: Embedding life-cycle constraints into AI-driven microalgal breeding.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-03",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136414",
+      "topic": "Feed",
+      "hook": "AI-driven microalgal breeding embeds life‑cycle constraints to rationally design high‑value strains."
+    },
+    {
+      "pmid": "43039571",
+      "title": "Future microalgal starch: Rational design from biosynthetic regulation to industrial production.",
+      "journal": "Carbohydrate polymers",
+      "pub_date": "2026-10-26",
+      "url": "https://doi.org/10.1016/j.carbpol.2026.125989",
+      "topic": "Cultivation",
+      "hook": "The article outlines rational design strategies for microalgal starch production, covering biosynthetic regulation to industrial scale."
+    },
+    {
+      "pmid": "43020564",
+      "title": "Impacts on water chemistry and the non-target microbial community following application of a novel chemical control strategy for Karenia brevis.",
+      "journal": "Harmful algae",
+      "pub_date": "2026-10-23",
+      "url": "https://doi.org/10.1016/j.hal.2026.103247",
+      "topic": "Materials",
+      "hook": "A novel ammonium‑putrescine chemical strategy reduces Karenia brevis abundance while assessing impacts on water chemistry and non‑target microbes."
+    },
+    {
+      "pmid": "43131891",
+      "title": "Ohmic heating for food-relevant bioactives from microalgae and Cyanobacteria: Extraction chemistry and evidence gaps for food applications.",
+      "journal": "Food chemistry",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.152517",
+      "topic": "Cultivation",
+      "hook": "The review evaluates ohmic heating extraction of pigments, proteins, and bioactives from microalgae and cyanobacteria, highlighting evidence gaps for food use."
+    }
+  ]
+}

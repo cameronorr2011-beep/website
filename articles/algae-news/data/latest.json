@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-03",
-  "generated_at": "2026-12-03T20:05:56Z",
+  "date": "2026-12-04",
+  "generated_at": "2026-12-05T01:34:34Z",
   "editor": "openai/gpt-oss-120b",
   "scouts": [
     "openai/gpt-oss-20b",
@@ -12,94 +12,94 @@
   "count": 10,
   "items": [
     {
-      "pmid": "43126446",
-      "title": "Urea and desalination concentrate as alternative resources for the cultivation of Scenedesmus fuscus LEB 111.",
-      "journal": "Journal of biotechnology",
+      "pmid": "43126305",
+      "title": "Hydrolysis-driven characterization of kitchen waste hydrolysates for regulating carbon allocation in heterotrophic Chlorella pyrenoidosa.",
+      "journal": "Environmental research",
       "pub_date": "2026-12-02",
-      "url": "https://doi.org/10.1016/j.jbiotec.2026.12.001",
-      "topic": "cultivation",
-      "hook": "Evaluated urea and desalination concentrate as alternative nitrogen sources, showing improved growth and biochemical composition of Scenedesmus fuscus LEB 111."
+      "url": "https://doi.org/10.1016/j.envres.2026.126345",
+      "topic": "Water",
+      "hook": "Hydrolysis of kitchen waste hydrolysates regulates carbon allocation in heterotrophic Chlorella pyrenoidosa, enabling resource recovery."
     },
     {
-      "pmid": "42747505",
-      "title": "Beyond conventional imaging: curvelet-AI convergence for non-invasive microalgal lipid quantification and biofuel optimization.",
-      "journal": "Bioprocess and biosystems engineering",
-      "pub_date": "2026-09-16",
-      "url": "https://doi.org/10.1007/s00449-026-03423-6",
-      "topic": "cultivation",
-      "hook": "Applied curvelet-AI imaging to non‑invasively quantify microalgal lipids, enabling scalable biofuel optimization."
+      "pmid": "43131984",
+      "title": "Extracellular polymeric substance responses, nutrient removal, and microbial functional dynamics in microalgal-bacterial aerobic granular sludge under perfluorooctanoic acid exposure.",
+      "journal": "Journal of environmental management",
+      "pub_date": "2026-12-03",
+      "url": "https://doi.org/10.1016/j.jenvman.2026.131525",
+      "topic": "Water",
+      "hook": "The study shows how extracellular polymeric substances in microalgal-bacterial aerobic granular sludge respond to perfluorooctanoic acid, affecting nutrient removal and microbial dynamics."
     },
     {
-      "pmid": "43126367",
-      "title": "Cyanobacterial production of phycobiliproteins: Process assessment and antimicrobial activity.",
-      "journal": "Journal of microbiological methods",
-      "pub_date": "2026-12-02",
-      "url": "https://doi.org/10.1016/j.mimet.2026.107797",
-      "topic": "feed",
-      "hook": "Cyanobacterial phycobiliproteins were produced and assessed for antimicrobial activity, offering a natural preservative alternative."
+      "pmid": "43130899",
+      "title": "Microalgae-based wastewater treatment for simultaneous nutrient and micropollutant removal under the New EU Directive framework.",
+      "journal": "World journal of microbiology &amp; biotechnology",
+      "pub_date": "2026-12-03",
+      "url": "https://doi.org/10.1007/s11274-026-05429-4",
+      "topic": "Water",
+      "hook": "Microalgae-based treatment simultaneously removes nutrients and micropollutants from wastewater under the new EU Directive framework."
     },
     {
-      "pmid": "42976634",
-      "title": "Differential histopathological responses of key visceral organs in Gallus gallus domesticus following dose-dependent supplementation with Arthrospira platensis and Chlorella vulgaris extracts via drinking water.",
-      "journal": "Research in veterinary science",
-      "pub_date": "2026-11-02",
-      "url": "https://doi.org/10.1016/j.rvsc.2026.106461",
-      "topic": "feed",
-      "hook": "Supplementation with Arthrospira platensis and Chlorella vulgaris extracts via drinking water shows dose-dependent histopathological effects on chicken visceral organs."
+      "pmid": "42847309",
+      "title": "Photoprotection comes at a cost: growth-productivity trade-offs associated with enhanced non-photochemical quenching in Haematococcus lacustris.",
+      "journal": "Journal of experimental botany",
+      "pub_date": "2026-10-08",
+      "url": "https://doi.org/10.1093/jxb/erag502",
+      "topic": "Methods",
+      "hook": "Enhanced non‑photochemical quenching in Haematococcus lacustris reduces growth but increases astaxanthin production, revealing a growth‑productivity trade‑off."
     },
     {
-      "pmid": "43126230",
-      "title": "A bidirectional electron buffering model for metabolic shifts in microaerobic algal-bacterial granules coupled with &#x3b3;-Fe2O3/CQDs.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-02",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136409",
-      "topic": "water",
-      "hook": "A bidirectional electron buffering model using γ‑Fe₂O₃/CQDs stabilizes metabolic shifts in microaerobic algal‑bacterial granules."
-    },
-    {
-      "pmid": "43119305",
-      "title": "An intergenic rbcS1-rbcS2 insertion mutant of Chlamydomonas reinhardtii with enhanced lipid content.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-01",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136377",
-      "topic": "water",
-      "hook": "An intergenic rbcS1‑rbcS2 insertion mutant of Chlamydomonas reinhardtii shows enhanced lipid content."
-    },
-    {
-      "pmid": "43108945",
-      "title": "Evaluation of the combined effects of growth factors on the accumulation of astaxanthin and &#x3b2;-carotene in Haematococcus pluvialis at the laboratory level.",
-      "journal": "3 Biotech",
-      "pub_date": "2026-11-28",
-      "url": "https://doi.org/10.1007/s13205-026-05151-w",
-      "topic": "materials",
-      "hook": "The study evaluated how photoperiod, temperature, and salinity affect astaxanthin and β‑carotene accumulation in Haematococcus pluvialis during the red stress phase."
-    },
-    {
-      "pmid": "43123613",
-      "title": "Primary transcriptome reveals ncRNA-mediated transcriptional acclimation to iron limitation in the marine diazotroph Trichodesmium.",
-      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
-      "pub_date": "2026-12-02",
-      "url": "https://doi.org/10.1073/pnas.2623056123",
-      "topic": "methods",
-      "hook": "The study shows ncRNA-mediated transcriptional acclimation to iron limitation in the marine cyanobacterium Trichodesmium."
-    },
-    {
-      "pmid": "43075849",
-      "title": "Millennial-Scale Persistence and Long-Term Dormancy of Bloom-Forming Cyanobacteria in the Baltic Sea Revealed by Viable Resting Stages and Sedimentary Ancient DNA.",
-      "journal": "Environmental microbiology reports",
-      "pub_date": "2026-11-24",
-      "url": "https://doi.org/10.1111/1758-2229.70441",
-      "topic": "methods",
-      "hook": "Millennial-scale persistence of bloom-forming cyanobacteria in the Baltic Sea is revealed by viable resting stages and sedimentary ancient DNA."
-    },
-    {
-      "pmid": "43020565",
-      "title": "Interactive effects of nutrient limitation, light and growth phase drive distinct nitrogen allocation responses in diazotrophic and non&#x2011;diazotrophic cyanobacteria.",
+      "pmid": "43020561",
+      "title": "Inter- and intra-annual variations in the prokaryotic microbiome during harmful algal bloom events in a temperate estuarine ecosystem.",
       "journal": "Harmful algae",
-      "pub_date": "2026-10-21",
-      "url": "https://doi.org/10.1016/j.hal.2026.103248",
-      "topic": "methods",
-      "hook": "Interactive effects of nutrient limitation, light and growth phase drive distinct nitrogen allocation responses in diazotrophic and non-diazotrophic cyanobacteria."
+      "pub_date": "2026-10-16",
+      "url": "https://doi.org/10.1016/j.hal.2026.103244",
+      "topic": "Methods",
+      "hook": "The paper documents inter‑ and intra‑annual shifts in the prokaryotic microbiome associated with harmful dinoflagellate blooms in a temperate estuary."
+    },
+    {
+      "pmid": "43117461",
+      "title": "Anti-melanogenic Activity of a Peptide-rich Hydrolysate Fraction from Arthrospira platensis: A Bioactivity-guided Fractionation Approach.",
+      "journal": "Applied biochemistry and biotechnology",
+      "pub_date": "2026-12-01",
+      "url": "https://doi.org/10.1007/s12010-026-05960-y",
+      "topic": "Feed",
+      "hook": "A peptide‑rich hydrolysate from Arthrospira platensis shows anti‑melanogenic activity in a bioactivity‑guided fractionation study."
+    },
+    {
+      "pmid": "43132139",
+      "title": "From random mutation to rational design: Embedding life-cycle constraints into AI-driven microalgal breeding.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-03",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136414",
+      "topic": "Feed",
+      "hook": "AI-driven microalgal breeding embeds life‑cycle constraints to rationally design high‑value strains."
+    },
+    {
+      "pmid": "43039571",
+      "title": "Future microalgal starch: Rational design from biosynthetic regulation to industrial production.",
+      "journal": "Carbohydrate polymers",
+      "pub_date": "2026-10-26",
+      "url": "https://doi.org/10.1016/j.carbpol.2026.125989",
+      "topic": "Cultivation",
+      "hook": "The article outlines rational design strategies for microalgal starch production, covering biosynthetic regulation to industrial scale."
+    },
+    {
+      "pmid": "43020564",
+      "title": "Impacts on water chemistry and the non-target microbial community following application of a novel chemical control strategy for Karenia brevis.",
+      "journal": "Harmful algae",
+      "pub_date": "2026-10-23",
+      "url": "https://doi.org/10.1016/j.hal.2026.103247",
+      "topic": "Materials",
+      "hook": "A novel ammonium‑putrescine chemical strategy reduces Karenia brevis abundance while assessing impacts on water chemistry and non‑target microbes."
+    },
+    {
+      "pmid": "43131891",
+      "title": "Ohmic heating for food-relevant bioactives from microalgae and Cyanobacteria: Extraction chemistry and evidence gaps for food applications.",
+      "journal": "Food chemistry",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.152517",
+      "topic": "Cultivation",
+      "hook": "The review evaluates ohmic heating extraction of pigments, proteins, and bioactives from microalgae and cyanobacteria, highlighting evidence gaps for food use."
     }
   ]
 }
