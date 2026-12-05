@@ -484,19 +484,23 @@ const MCP_SITE = "https://orrbiologicals.com";
 const MCP_STORE = "https://store.orrbiologicals.com/";
 const MCP_SERVER = { name: "orrbiologicals", title: "Orr Biologicals", version: "1.0.0" };
 
+// SEP-2127 v1. The static copy served by the plain host has no remotes because
+// /mcp only exists when this Worker is deployed; here it does, so it lists one.
 const MCP_CARD = {
-  "$schema": "static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
-  name: "Orr Biologicals",
+  "$schema": "static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  name: "com.orrbiologicals/catalog",
   version: "1.0.0",
-  protocolVersion: MCP_VERSION,
-  description: "Read-only catalogue, prices, shipping and contact facts for Orr Biologicals live microalgae.",
-  serverInfo: MCP_SERVER,
-  endpoint: `${MCP_SITE}/mcp`,
-  iconUrl: `${MCP_SITE}/favicon.svg`,
-  documentationUrl: `${MCP_SITE}/llms.txt`,
-  transport: { type: "streamable-http", endpoint: `${MCP_SITE}/mcp` },
-  capabilities: { tools: { listChanged: false } },
-  authentication: { required: false },
+  title: "Orr Biologicals catalogue",
+  description: "Read-only live microalgae catalogue: strains, prices, shipping and contact.",
+  websiteUrl: `${MCP_SITE}/`,
+  icons: [{ src: `${MCP_SITE}/favicon.svg`, type: "image/svg+xml" }],
+  remotes: [
+    {
+      type: "streamable-http",
+      url: `${MCP_SITE}/mcp`,
+      supportedProtocolVersions: MCP_PROTOCOL_VERSIONS,
+    },
+  ],
 };
 
 const MCP_CATALOG = [

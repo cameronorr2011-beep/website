@@ -35,7 +35,7 @@ Shipping: United States only
 
 ## Machine-readable
 
-- [MCP server card](https://orrbiologicals.com/.well-known/mcp/server-card.json): a read-only catalogue, price, shipping and contact server at https://orrbiologicals.com/mcp.
+- [MCP server card](https://orrbiologicals.com/.well-known/mcp/server-card.json): the catalogue, prices, shipping and contact facts this site exposes to agents. The page also registers four WebMCP tools (product search, prices, shipping, contact) for browsers that support it.
 - Markdown representation of the homepage: https://orrbiologicals.com/agent/index.markdown
 - [Sitemap](https://orrbiologicals.com/sitemap.xml)
 
