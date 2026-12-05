@@ -488,13 +488,13 @@ const MCP_SERVER = { name: "orrbiologicals", title: "Orr Biologicals", version: 
 // SEP-2127 v1. The static copy served by the plain host has no remotes because
 // /mcp only exists when this Worker is deployed; here it does, so it lists one.
 const MCP_CARD = {
-  "$schema": "static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   name: "com.orrbiologicals/catalog",
   version: "1.0.0",
   title: "Orr Biologicals catalogue",
   description: "Read-only live microalgae catalogue: strains, prices, shipping and contact.",
   websiteUrl: `${MCP_SITE}/`,
-  icons: [{ src: `${MCP_SITE}/favicon.svg`, type: "image/svg+xml" }],
+  icons: [{ src: `${MCP_SITE}/favicon.svg`, mimeType: "image/svg+xml" }],
   remotes: [
     {
       type: "streamable-http",

@@ -1,5 +1,5 @@
 {
-  "$schema": "static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "name": "com.orrbiologicals/catalog",
   "version": "1.0.0",
   "title": "Orr Biologicals catalogue",
@@ -8,7 +8,7 @@
   "icons": [
     {
       "src": "https://orrbiologicals.com/favicon.svg",
-      "type": "image/svg+xml"
+      "mimeType": "image/svg+xml"
     }
   ]
 }

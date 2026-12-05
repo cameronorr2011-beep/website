@@ -35,7 +35,7 @@ Shipping: United States only
 
 ## Machine-readable
 
-- [MCP server card](https://orrbiologicals.com/.well-known/mcp/server-card.json): the catalogue, prices, shipping and contact facts this site exposes to agents. The page also registers four WebMCP tools (product search, prices, shipping, contact) for browsers that support it.
+- [MCP server card](https://orrbiologicals.com/.well-known/mcp/server-card.json): agent-discovery metadata (SEP-2127). No MCP endpoint is hosted on this domain; the page registers four WebMCP tools (product search, prices, shipping, contact) where the browser supports it.
 - Markdown representation of the homepage: https://orrbiologicals.com/agent/index.markdown
 - [Sitemap](https://orrbiologicals.com/sitemap.xml)
 
