@@ -203,7 +203,7 @@ Header set Cache-Control "max-age=3600, must-revalidate"
 
 # The homepage advertises its agent resources with RFC 8288 Link headers.
 # ORR_HOMEPAGE is set only for "/" (see the mod_rewrite block above).
-Header set Link "</llms.txt>; rel=\"llms\", </agent/index.markdown>; rel=\"alternate\"; type=\"text/markdown\"" env=ORR_HOMEPAGE
+Header set Link '</llms.txt>; rel="llms", </agent/index.markdown>; rel="alternate"; type="text/markdown"' env=ORR_HOMEPAGE
 
 # Responses differ by Accept because of the Markdown negotiation above.
 <FilesMatch "\.html$">
