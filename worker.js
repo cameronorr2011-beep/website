@@ -476,7 +476,8 @@ async function algaeRefresh(request, env) {
 //
 // A stateless Streamable HTTP MCP server (JSON-RPC 2.0 over POST /mcp). It is
 // read-only: catalogue, prices, shipping and contact. No session, no auth, no
-// writes. The card returned below mirrors .well-known/mcp/server-card.json.
+// writes. The card returned below is the deployed variant of the static card:
+// same identity, plus the remote this Worker actually serves.
 
 const MCP_VERSION = "2025-06-18";
 const MCP_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
@@ -809,7 +810,7 @@ export default {
       return new Response(JSON.stringify(MCP_CARD, null, 2) + "\n", {
         status: 200,
         headers: secureHeaders({
-          "Content-Type": "application/json; charset=utf-8",
+          "Content-Type": "application/mcp-server-card+json; charset=utf-8",
           "Cache-Control": "public, max-age=3600",
           "Access-Control-Allow-Origin": "*",
         }),
