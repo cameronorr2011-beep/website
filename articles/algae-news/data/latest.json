@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-04",
-  "generated_at": "2026-12-05T01:34:34Z",
+  "date": "2026-12-05",
+  "generated_at": "2026-12-06T00:47:22Z",
   "editor": "openai/gpt-oss-120b",
   "scouts": [
     "openai/gpt-oss-20b",
@@ -12,94 +12,94 @@
   "count": 10,
   "items": [
     {
-      "pmid": "43126305",
-      "title": "Hydrolysis-driven characterization of kitchen waste hydrolysates for regulating carbon allocation in heterotrophic Chlorella pyrenoidosa.",
-      "journal": "Environmental research",
-      "pub_date": "2026-12-02",
-      "url": "https://doi.org/10.1016/j.envres.2026.126345",
-      "topic": "Water",
-      "hook": "Hydrolysis of kitchen waste hydrolysates regulates carbon allocation in heterotrophic Chlorella pyrenoidosa, enabling resource recovery."
+      "pmid": "43139699",
+      "title": "Knockout of a &#x394;9 palmitic acid desaturase converts the fatty acid profile of the seawater microalga Nannochloropsis towards a palm oil-like &#x3c9;-3-enriched oil.",
+      "journal": "Trends in biotechnology",
+      "pub_date": "2026-12-04",
+      "url": "https://doi.org/10.1016/j.tibtech.2026.11.007",
+      "topic": "cultivation",
+      "hook": "Knocking out a Δ9 palmitic acid desaturase in Nannochloropsis shifts its fatty acid profile toward a palm oil‑like ω‑3 enriched oil."
     },
     {
-      "pmid": "43131984",
-      "title": "Extracellular polymeric substance responses, nutrient removal, and microbial functional dynamics in microalgal-bacterial aerobic granular sludge under perfluorooctanoic acid exposure.",
-      "journal": "Journal of environmental management",
-      "pub_date": "2026-12-03",
-      "url": "https://doi.org/10.1016/j.jenvman.2026.131525",
-      "topic": "Water",
-      "hook": "The study shows how extracellular polymeric substances in microalgal-bacterial aerobic granular sludge respond to perfluorooctanoic acid, affecting nutrient removal and microbial dynamics."
-    },
-    {
-      "pmid": "43130899",
-      "title": "Microalgae-based wastewater treatment for simultaneous nutrient and micropollutant removal under the New EU Directive framework.",
-      "journal": "World journal of microbiology &amp; biotechnology",
-      "pub_date": "2026-12-03",
-      "url": "https://doi.org/10.1007/s11274-026-05429-4",
-      "topic": "Water",
-      "hook": "Microalgae-based treatment simultaneously removes nutrients and micropollutants from wastewater under the new EU Directive framework."
-    },
-    {
-      "pmid": "42847309",
-      "title": "Photoprotection comes at a cost: growth-productivity trade-offs associated with enhanced non-photochemical quenching in Haematococcus lacustris.",
-      "journal": "Journal of experimental botany",
-      "pub_date": "2026-10-08",
-      "url": "https://doi.org/10.1093/jxb/erag502",
-      "topic": "Methods",
-      "hook": "Enhanced non‑photochemical quenching in Haematococcus lacustris reduces growth but increases astaxanthin production, revealing a growth‑productivity trade‑off."
-    },
-    {
-      "pmid": "43020561",
-      "title": "Inter- and intra-annual variations in the prokaryotic microbiome during harmful algal bloom events in a temperate estuarine ecosystem.",
-      "journal": "Harmful algae",
-      "pub_date": "2026-10-16",
-      "url": "https://doi.org/10.1016/j.hal.2026.103244",
-      "topic": "Methods",
-      "hook": "The paper documents inter‑ and intra‑annual shifts in the prokaryotic microbiome associated with harmful dinoflagellate blooms in a temperate estuary."
-    },
-    {
-      "pmid": "43117461",
-      "title": "Anti-melanogenic Activity of a Peptide-rich Hydrolysate Fraction from Arthrospira platensis: A Bioactivity-guided Fractionation Approach.",
-      "journal": "Applied biochemistry and biotechnology",
-      "pub_date": "2026-12-01",
-      "url": "https://doi.org/10.1007/s12010-026-05960-y",
-      "topic": "Feed",
-      "hook": "A peptide‑rich hydrolysate from Arthrospira platensis shows anti‑melanogenic activity in a bioactivity‑guided fractionation study."
-    },
-    {
-      "pmid": "43132139",
-      "title": "From random mutation to rational design: Embedding life-cycle constraints into AI-driven microalgal breeding.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-03",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136414",
-      "topic": "Feed",
-      "hook": "AI-driven microalgal breeding embeds life‑cycle constraints to rationally design high‑value strains."
-    },
-    {
-      "pmid": "43039571",
-      "title": "Future microalgal starch: Rational design from biosynthetic regulation to industrial production.",
-      "journal": "Carbohydrate polymers",
-      "pub_date": "2026-10-26",
-      "url": "https://doi.org/10.1016/j.carbpol.2026.125989",
-      "topic": "Cultivation",
-      "hook": "The article outlines rational design strategies for microalgal starch production, covering biosynthetic regulation to industrial scale."
-    },
-    {
-      "pmid": "43020564",
-      "title": "Impacts on water chemistry and the non-target microbial community following application of a novel chemical control strategy for Karenia brevis.",
-      "journal": "Harmful algae",
+      "pmid": "42909618",
+      "title": "Proofing the concept of a segmented biophotovoltaic process to produce electricity from marine cyanobacteria: an indoor and outdoor approach.",
+      "journal": "Bioprocess and biosystems engineering",
       "pub_date": "2026-10-23",
-      "url": "https://doi.org/10.1016/j.hal.2026.103247",
-      "topic": "Materials",
-      "hook": "A novel ammonium‑putrescine chemical strategy reduces Karenia brevis abundance while assessing impacts on water chemistry and non‑target microbes."
+      "url": "https://doi.org/10.1007/s00449-026-03448-x",
+      "topic": "cultivation",
+      "hook": "A segmented biophotovoltaic system using marine cyanobacteria demonstrates electricity production in both indoor and outdoor settings."
     },
     {
-      "pmid": "43131891",
-      "title": "Ohmic heating for food-relevant bioactives from microalgae and Cyanobacteria: Extraction chemistry and evidence gaps for food applications.",
-      "journal": "Food chemistry",
+      "pmid": "43118637",
+      "title": "Bioaccumulation characteristics of chlorpyrifos along a microalgae-clam trophic transfer model.",
+      "journal": "Marine environmental research",
+      "pub_date": "2026-12-01",
+      "url": "https://doi.org/10.1016/j.marenvres.2026.108597",
+      "topic": "feed",
+      "hook": "Examines bioaccumulation of chlorpyrifos in microalgae and its transfer to clams in a trophic model."
+    },
+    {
+      "pmid": "43117437",
+      "title": "Polystyrene microplastics exacerbate microcystin-LR-induced toxicity in the gill and intestine of adult zebrafish: insights from histopathological injuries and oxidative stress.",
+      "journal": "Ecotoxicology (London, England)",
+      "pub_date": "2026-12-01",
+      "url": "https://doi.org/10.1007/s10646-026-03215-4",
+      "topic": "methods",
+      "hook": "Polystyrene microplastics amplify microcystin‑LR toxicity in zebrafish gills and intestines, causing histopathological damage and oxidative stress."
+    },
+    {
+      "pmid": "43112962",
+      "title": "Dielectric heating technologies for microalgal biomass: advances in pretreatment and extraction toward sustainable biorefineries.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-01",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136370",
+      "topic": "Methods",
+      "hook": "Dielectric heating technologies, including microwave and radio‑frequency, are shown to intensify microalgal pretreatment and product extraction for sustainable biorefineries."
+    },
+    {
+      "pmid": "43036704",
+      "title": "Lentil, chickpea, microalgae, and duckweed proteins in plant-based foods: a food chemistry perspective on composition, processing, functionality, and digestibility.",
+      "journal": "Food chemistry: X",
+      "pub_date": "2026-11-05",
+      "url": "https://doi.org/10.1016/j.fochx.2026.104744",
+      "topic": "Protein Composition",
+      "hook": "Compares protein composition, processing, and digestibility of microalgae with lentil and chickpea in plant-based foods."
+    },
+    {
+      "pmid": "43139102",
+      "title": "Microalgae-based biofertilizers for sustainable crop production: A meta-analysis and critical review.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-04",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136413",
+      "topic": "Biofertilizers",
+      "hook": "A meta‑analysis reviews the effectiveness of microalgae‑based biofertilizers for sustainable crop production."
+    },
+    {
+      "pmid": "43136765",
+      "title": "Abstract Supplement: Basic Science and Pathogenesis.",
+      "journal": "Alzheimer's &amp; dementia : the journal of the Alzheimer's Association",
+      "pub_date": "2026-12-04",
+      "url": "https://doi.org/10.1002/alz71965_002525",
+      "topic": "Research",
+      "hook": "In Alzheimer's disease (AD), amyloid beta (A&#x3b2;)-induced complex cell death primarily occurs in the brain."
+    },
+    {
+      "pmid": "43132374",
+      "title": "Formation of Haloaldehydes and Haloketones in Drinking Water: Disproportionate Cytotoxicity, Precursor Chemistry, and Treatment Control.",
+      "journal": "Environmental research",
+      "pub_date": "2026-12-03",
+      "url": "https://doi.org/10.1016/j.envres.2026.126329",
+      "topic": "Research",
+      "hook": "Haloaldehydes (HALs) and haloketones (HKs) can contribute disproportionately to the calculated cytotoxicity of drinking-water disinfection byproducts (DBPs), yet their precursor or"
+    },
+    {
+      "pmid": "43126340",
+      "title": "Engineered co-culture Systems for Bacterial Cellulose Production: The role of companion microorganisms in linking substrate, metabolism, and material properties.",
+      "journal": "International journal of biological macromolecules",
       "pub_date": "2026-12-02",
-      "url": "https://doi.org/10.1016/j.foodchem.2026.152517",
-      "topic": "Cultivation",
-      "hook": "The review evaluates ohmic heating extraction of pigments, proteins, and bioactives from microalgae and cyanobacteria, highlighting evidence gaps for food use."
+      "url": "https://doi.org/10.1016/j.ijbiomac.2026.155524",
+      "topic": "Research",
+      "hook": "Bacterial cellulose (BC) produced by Komagataeibacter spp."
     }
   ]
 }
