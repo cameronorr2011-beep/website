@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-05",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-06T01:23:09Z",
+  "picks": [
+    {
+      "pmid": "43082092",
+      "title": "NaCl-Mediated Multilevel Regulation of Astaxanthin Biosynthesis in Haematococcus lacustris under High-Light Stress: Multiomics Mechanism Elucidation and Industrial-Scale Validation of Astaxanthin Production.",
+      "journal": "Journal of agricultural and food chemistry",
+      "year": "2026",
+      "pub_date": "",
+      "url": "https://doi.org/10.1021/acs.jafc.6c06175",
+      "topic": "Pigments",
+      "hook": "NaCl tweaks boost astaxanthin in Haematococcus, scaling from lab to industry.",
+      "article": "A recent study set out to understand how adding salt (NaCl) influences the way the micro‑alga Haematococcus lacustris makes astaxanthin, a valuable pigment, when the cells are exposed to strong light.\n\nThe researchers grew the algae in outdoor photobioreactors and applied multiomics (combined analysis of genomes, proteins and metabolites) together with chemical genetics to probe the regulatory effects of NaCl at multiple levels.\n\nThey identified NaCl‑induced regulatory mechanisms that enhance astaxanthin biosynthesis and confirmed the results in two‑ton outdoor photobioreactors.\n\nThese insights could help improve the efficiency of industrial astaxanthin production from algae.",
+      "why": "Understanding salt‑driven regulation can boost algae‑based astaxanthin yields for food and nutraceutical markets."
+    },
+    {
+      "pmid": "42570851",
+      "title": "Single-atom iron delivered by nanoliposomes boosts biomass accumulation and energy-rich metabolite production in Chlamydomonas reinhardtii.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-08-08",
+      "url": "https://doi.org/10.1016/j.biortech.2026.135590",
+      "topic": "Biofuels",
+      "hook": "Iron‑atom nanoliposomes lift Chlamydomonas growth and energy‑rich metabolites.",
+      "article": "A recent study set out to improve the low metabolic efficiency and modest biomass yields that limit micro‑algal biomanufacturing. The researchers tested whether delivering single‑atom iron inside nanoliposomes could boost growth and product formation in the model alga Chlamydomonas reinhardtii.\n\nThey prepared nanoliposomes—tiny lipid‑based carriers—loaded with isolated iron atoms (Fe₁/N C‑NLCs) and added them to algal cultures. The approach was compared with traditional metal additives that often cause particle aggregation and toxicity.\n\nThe nanoliposome formulation prevented the iron atoms from clustering and achieved superior aqueous dispersion, leading to more effective cellular uptake. As a result, the algae showed increased biomass accumulation and higher production of energy‑rich metabolites.\n\nThis work is interesting because it demonstrates a way to enhance algal productivity without the drawbacks of conventional metal supplements, offering a potential route to more efficient algae‑based bio‑production.",
+      "why": "Better iron delivery could raise algal yields, making bio‑fuels and bioproducts more viable."
+    },
+    {
+      "pmid": "42543105",
+      "title": "Enhanced carbon capture and storage in the green microalga Chlamydomonas by heterologous expression of an engineered carbonic anhydrase.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-08-02",
+      "url": "https://doi.org/10.1016/j.biortech.2026.135557",
+      "topic": "Climate",
+      "hook": "Engineered carbonic anhydrase lets Chlamydomonas capture and store more CO₂.",
+      "article": "A recent study set out to boost the ability of the green microalga Chlamydomonas to capture and store carbon by giving it a specially engineered version of the enzyme carbonic anhydrase.\n\nThe researchers introduced a gene encoding a directed‑evolution‑generated variant of Desulfovibrio vulgaris carbonic anhydrase (DvCA) into Chlamydomonas cells, creating a strain that over‑produces this ultra‑stable enzyme.\n\nThe engineered algae showed enhanced carbon‑concentrating mechanisms, which rely heavily on carbonic anhydrase activity, suggesting they can capture excess CO₂ more efficiently than the wild‑type strain.\n\nImproving microalgal carbon capture could make algal bioprocesses more sustainable and increase the potential for algae‑based bio‑products.",
+      "why": "Stronger carbon capture in algae may lower greenhouse gas levels while supporting greener biofuel and bioproduct production."
+    },
+    {
+      "pmid": "42776480",
+      "title": "Oral Microalgae-Laden Hydrogels Modulating the Intestinal Microbiota Metabolism for Acute Alcohol-Induced Liver Injury Therapy.",
+      "journal": "Small (Weinheim an der Bergstrasse, Germany)",
+      "year": "2026",
+      "pub_date": "2026-09-23",
+      "url": "https://doi.org/10.1002/smll.202513746",
+      "topic": "Health Therapy",
+      "hook": "Microalgae‑laden hydrogels protect gut microbes and aid liver recovery after alcohol binge.",
+      "article": "A recent study explored whether an oral hydrogel containing live microalgae could help treat acute alcohol‑induced liver injury by influencing the gut microbiome. The researchers formulated a food‑grade hydrogel loaded with microalgae and administered it orally to an animal model of liver injury, then examined changes in intestinal microbial metabolism.\n\nThe work showed that the microalgae‑laden hydrogel was able to modulate the metabolism of the intestinal microbiota in the context of acute alcohol‑induced liver damage. This modulation was linked to therapeutic effects on the liver injury.\n\nThese results suggest that delivering beneficial microalgae through an edible hydrogel could become a novel way to support liver health by targeting the gut‑liver axis.",
+      "why": "Targeting gut microbes with microalgae could offer a new, diet‑based approach to protect the liver from alcohol damage."
+    }
+  ]
+}
