@@ -142,6 +142,18 @@ def build():
             count += 1
             continue
         new = apply(old)
+        if relative == 'algaephyte/index.html':
+            # The commerce header now points at /algaephyte/, so this page marks
+            # its own entry current in the legacy nav it still uses. The shared
+            # template keeps the fund-raiser link on every other research page.
+            fundraiser = ('https://experiment.com/projects/'
+                          'can-ai-make-microalgae-cultivation-more-efficient-and-affordable')
+            new = new.replace(
+                '<a href="%s" target="_blank" rel="noopener noreferrer">Algaephyte</a>' % fundraiser,
+                '<a href="/algaephyte/" aria-current="page">Algaephyte</a>')
+            new = new.replace(
+                '<a href="%s" target="_blank" rel="noopener noreferrer">Algaephyte / research fundraiser</a>' % fundraiser,
+                '<a href="/algaephyte/" aria-current="page">Algaephyte / research concept</a>')
         if old != new:
             path.write_text(new, encoding='utf-8')
         count += 1
