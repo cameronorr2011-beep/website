@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-06",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-07T01:39:14Z",
+  "picks": [
+    {
+      "pmid": "43144453",
+      "title": "Alternative proteins from photosynthetic sources: history, technological advances, and artificial intelligence-driven design.",
+      "journal": "Critical reviews in food science and nutrition",
+      "year": "2026",
+      "pub_date": "2026-12-06",
+      "url": "https://doi.org/10.1080/10408398.2026.2768688",
+      "topic": "Alternative Proteins",
+      "hook": "AI-driven design unlocks new photosynthetic protein sources for sustainable food.",
+      "article": "A recent study set out to explore how photosynthetic organisms could be used to produce alternative proteins that might replace animal‑derived protein in the future.\n\nThe authors reviewed historical developments, current technological advances, and the emerging role of artificial‑intelligence‑driven design in creating protein sources from photosynthetic microbes and plants.\n\nThey found that the growing global population, projected to reach about 9.8 billion by mid‑century, will increase demand for animal protein, while conventional livestock production contributes high greenhouse‑gas emissions—specifically about 99.5 kg CO₂‑equivalent per kilogram of meat. These pressures have intensified the search for sustainable alternative protein sources.\n\nUnderstanding the potential of photosynthetic protein production could help guide research and investment toward lower‑impact food systems.",
+      "why": "Photosynthetic proteins could lower greenhouse‑gas emissions while meeting rising protein demand."
+    },
+    {
+      "pmid": "42744163",
+      "title": "Acyl-homoserine lactone-guided microalgal biotechnology: from metabolic reprogramming to process engineering.",
+      "journal": "Biotechnology advances",
+      "year": "2026",
+      "pub_date": "2026-09-15",
+      "url": "https://doi.org/10.1016/j.biotechadv.2026.109045",
+      "topic": "Engineering Signals",
+      "hook": "Acyl‑homoserine lactones rewire microalgal metabolism for smarter bioprocesses.",
+      "article": "A recent study explored whether the bacterial communication molecules known as acyl‑homoserine lactones (AHLs) could be used to steer microalgal biology for biotechnological purposes. The researchers investigated how AHLs affect algal growth, carbon distribution, redox balance, cell shape, and interactions with bacteria.\n\nThey reviewed the known cross‑kingdom regulatory roles of AHLs and highlighted the current gaps in mechanistic understanding that limit their predictable use in algae.\n\nThe study found that while AHLs are recognized as powerful signals influencing many aspects of microalgal physiology, the lack of detailed mechanistic insight makes their application as reliable biotechnological tools uncertain.\n\nUnderstanding these signaling pathways could eventually enable more precise metabolic reprogramming and process engineering of algae for sustainable production.",
+      "why": "Clarifying AHL signaling may let us fine‑tune algae to produce biofuels or nutrients more efficiently."
+    },
+    {
+      "pmid": "42532283",
+      "title": "Embedding response surfaces in kinetic models predicts microalgae growth across light and nutrient gradients.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-07-30",
+      "url": "https://doi.org/10.1016/j.biortech.2026.135364",
+      "topic": "Cultivation Modeling",
+      "hook": "Embedded response surfaces accurately predict algal growth across light and nutrient gradients.",
+      "article": "A recent study set out to improve predictions of micro‑algae growth when light intensity and nutrient levels change, a key step for scaling up algae‑based fuels and chemicals. The researchers combined traditional kinetic models, which normally assume fixed growth rates, with response surface methods that map how growth responds to varying conditions. They applied this hybrid modelling approach to laboratory data on a common microalgal species grown under a range of light and nutrient regimes.\n\nThe new model was able to capture the observed growth patterns across the tested gradients, showing that embedding response surfaces improves the accuracy of biomass productivity forecasts compared with standard kinetic models.\n\nThese results suggest a more reliable way to anticipate algae performance in real‑world photobioreactors, helping engineers design more efficient production systems.",
+      "why": "Better growth forecasts can streamline algae bioreactor design, lowering costs for biofuel and bioproduct manufacturing."
+    },
+    {
+      "pmid": "42847309",
+      "title": "Photoprotection comes at a cost: growth-productivity trade-offs associated with enhanced non-photochemical quenching in Haematococcus lacustris.",
+      "journal": "Journal of experimental botany",
+      "year": "2026",
+      "pub_date": "",
+      "url": "https://doi.org/10.1093/jxb/erag502",
+      "topic": "Photoprotection Trade‑offs",
+      "hook": "Boosting non‑photochemical quenching shields algae but cuts biomass yield.",
+      "article": "A recent study set out to find out how the protective mechanism called non‑photochemical quenching (NPQ) influences growth and astaxanthin production in the microalga Haematococcus lacustris.\n\nThe researchers measured NPQ levels while tracking photosynthetic performance, stress‑induced cell differentiation, and overall productivity in cultures of this astaxanthin‑producing species.\n\nThey discovered that enhancing NPQ, which safely dissipates excess light energy, is linked to trade‑offs: while it shields the cells from photodamage, it also affects the balance between growth, stress tolerance, and the accumulation of astaxanthin.\n\nUnderstanding this balance is valuable because it helps guide strategies to optimise algae cultivation for high‑value compounds like astaxanthin.",
+      "why": "It shows how protecting algae from excess light can limit growth, informing better production methods for valuable pigments."
+    }
+  ]
+}
