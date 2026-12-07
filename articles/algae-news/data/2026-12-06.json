@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-06",
+  "generated_at": "2026-12-07T00:59:21Z",
+  "editor": "openai/gpt-oss-120b",
+  "scouts": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b"
+  ],
+  "count": 10,
+  "items": [
+    {
+      "pmid": "43143206",
+      "title": "Nordic polyculture-mediated wastewater treatment and bacterial biopolymer production: A waste-to-plastic initiative.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-05",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136422",
+      "topic": "cultivation",
+      "hook": "Combines microalgae-mediated biopolymer production with wastewater treatment in a Nordic polyculture system."
+    },
+    {
+      "pmid": "43126446",
+      "title": "Urea and desalination concentrate as alternative resources for the cultivation of Scenedesmus fuscus LEB 111.",
+      "journal": "Journal of biotechnology",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1016/j.jbiotec.2026.12.001",
+      "topic": "cultivation",
+      "hook": "Shows that urea and desalination concentrate can sustain growth and biochemical composition of Scenedesmus fuscus LEB 111."
+    },
+    {
+      "pmid": "43126305",
+      "title": "Hydrolysis-driven characterization of kitchen waste hydrolysates for regulating carbon allocation in heterotrophic Chlorella pyrenoidosa.",
+      "journal": "Environmental research",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1016/j.envres.2026.126345",
+      "topic": "cultivation",
+      "hook": "Uses kitchen waste hydrolysates to regulate carbon allocation in heterotrophic Chlorella pyrenoidosa."
+    },
+    {
+      "pmid": "43132139",
+      "title": "From random mutation to rational design: Embedding life-cycle constraints into AI-driven microalgal breeding.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-03",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136414",
+      "topic": "feed",
+      "hook": "Describes an AI-driven microalgal breeding framework that embeds life‑cycle constraints to accelerate high‑value product development."
+    },
+    {
+      "pmid": "43143204",
+      "title": "Modulating initial phase algal-bacterial biofilm formation in wastewater systems via exogenous AHLs addition.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-05",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136425",
+      "topic": "water",
+      "hook": "Shows how exogenous AHLs modulate early algal-bacterial biofilm formation in wastewater reactors."
+    },
+    {
+      "pmid": "43139699",
+      "title": "Knockout of a &#x394;9 palmitic acid desaturase converts the fatty acid profile of the seawater microalga Nannochloropsis towards a palm oil-like &#x3c9;-3-enriched oil.",
+      "journal": "Trends in biotechnology",
+      "pub_date": "2026-12-04",
+      "url": "https://doi.org/10.1016/j.tibtech.2026.11.007",
+      "topic": "water",
+      "hook": "Knocking out Δ9 desaturase in Nannochloropsis shifts its fatty acid profile toward a palm‑oil‑like ω3‑enriched oil."
+    },
+    {
+      "pmid": "43119305",
+      "title": "An intergenic rbcS1-rbcS2 insertion mutant of Chlamydomonas reinhardtii with enhanced lipid content.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-01",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136377",
+      "topic": "materials",
+      "hook": "An intergenic rbcS1‑rbcS2 insertion mutant of Chlamydomonas reinhardtii shows enhanced lipid content."
+    },
+    {
+      "pmid": "43108945",
+      "title": "Evaluation of the combined effects of growth factors on the accumulation of astaxanthin and &#x3b2;-carotene in Haematococcus pluvialis at the laboratory level.",
+      "journal": "3 Biotech",
+      "pub_date": "2026-11-28",
+      "url": "https://doi.org/10.1007/s13205-026-05151-w",
+      "topic": "materials",
+      "hook": "Combined photoperiod, temperature and salinity effects on astaxanthin and β‑carotene accumulation in Haematococcus pluvialis were evaluated."
+    },
+    {
+      "pmid": "43142350",
+      "title": "Engineering a Photosynthetic Marine Microalga into a Living Biocatalyst for Continuous Polyethylene Terephthalate (PET) Degradation.",
+      "journal": "Environmental science &amp; technology",
+      "pub_date": "2026-12-05",
+      "url": "https://doi.org/10.1021/acs.est.6c11387",
+      "topic": "methods",
+      "hook": "Engineered a marine microalga to continuously degrade polyethylene terephthalate, demonstrating stable physiological performance."
+    },
+    {
+      "pmid": "43142781",
+      "title": "Volumetric flow imaging microscopy to enhance particle characterization.",
+      "journal": "Water research",
+      "pub_date": "2026-12-05",
+      "url": "https://doi.org/10.1016/j.watres.2026.127433",
+      "topic": "methods",
+      "hook": "Introduced volumetric flow imaging microscopy to improve high‑throughput characterization of microscopic particles and microorganisms."
+    }
+  ]
+}

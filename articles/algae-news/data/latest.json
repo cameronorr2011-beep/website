@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-05",
-  "generated_at": "2026-12-06T00:47:22Z",
+  "date": "2026-12-06",
+  "generated_at": "2026-12-07T00:59:21Z",
   "editor": "openai/gpt-oss-120b",
   "scouts": [
     "openai/gpt-oss-20b",
@@ -12,94 +12,94 @@
   "count": 10,
   "items": [
     {
+      "pmid": "43143206",
+      "title": "Nordic polyculture-mediated wastewater treatment and bacterial biopolymer production: A waste-to-plastic initiative.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-05",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136422",
+      "topic": "cultivation",
+      "hook": "Combines microalgae-mediated biopolymer production with wastewater treatment in a Nordic polyculture system."
+    },
+    {
+      "pmid": "43126446",
+      "title": "Urea and desalination concentrate as alternative resources for the cultivation of Scenedesmus fuscus LEB 111.",
+      "journal": "Journal of biotechnology",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1016/j.jbiotec.2026.12.001",
+      "topic": "cultivation",
+      "hook": "Shows that urea and desalination concentrate can sustain growth and biochemical composition of Scenedesmus fuscus LEB 111."
+    },
+    {
+      "pmid": "43126305",
+      "title": "Hydrolysis-driven characterization of kitchen waste hydrolysates for regulating carbon allocation in heterotrophic Chlorella pyrenoidosa.",
+      "journal": "Environmental research",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1016/j.envres.2026.126345",
+      "topic": "cultivation",
+      "hook": "Uses kitchen waste hydrolysates to regulate carbon allocation in heterotrophic Chlorella pyrenoidosa."
+    },
+    {
+      "pmid": "43132139",
+      "title": "From random mutation to rational design: Embedding life-cycle constraints into AI-driven microalgal breeding.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-03",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136414",
+      "topic": "feed",
+      "hook": "Describes an AI-driven microalgal breeding framework that embeds life‑cycle constraints to accelerate high‑value product development."
+    },
+    {
+      "pmid": "43143204",
+      "title": "Modulating initial phase algal-bacterial biofilm formation in wastewater systems via exogenous AHLs addition.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-05",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136425",
+      "topic": "water",
+      "hook": "Shows how exogenous AHLs modulate early algal-bacterial biofilm formation in wastewater reactors."
+    },
+    {
       "pmid": "43139699",
       "title": "Knockout of a &#x394;9 palmitic acid desaturase converts the fatty acid profile of the seawater microalga Nannochloropsis towards a palm oil-like &#x3c9;-3-enriched oil.",
       "journal": "Trends in biotechnology",
       "pub_date": "2026-12-04",
       "url": "https://doi.org/10.1016/j.tibtech.2026.11.007",
-      "topic": "cultivation",
-      "hook": "Knocking out a Δ9 palmitic acid desaturase in Nannochloropsis shifts its fatty acid profile toward a palm oil‑like ω‑3 enriched oil."
+      "topic": "water",
+      "hook": "Knocking out Δ9 desaturase in Nannochloropsis shifts its fatty acid profile toward a palm‑oil‑like ω3‑enriched oil."
     },
     {
-      "pmid": "42909618",
-      "title": "Proofing the concept of a segmented biophotovoltaic process to produce electricity from marine cyanobacteria: an indoor and outdoor approach.",
-      "journal": "Bioprocess and biosystems engineering",
-      "pub_date": "2026-10-23",
-      "url": "https://doi.org/10.1007/s00449-026-03448-x",
-      "topic": "cultivation",
-      "hook": "A segmented biophotovoltaic system using marine cyanobacteria demonstrates electricity production in both indoor and outdoor settings."
-    },
-    {
-      "pmid": "43118637",
-      "title": "Bioaccumulation characteristics of chlorpyrifos along a microalgae-clam trophic transfer model.",
-      "journal": "Marine environmental research",
+      "pmid": "43119305",
+      "title": "An intergenic rbcS1-rbcS2 insertion mutant of Chlamydomonas reinhardtii with enhanced lipid content.",
+      "journal": "Bioresource technology",
       "pub_date": "2026-12-01",
-      "url": "https://doi.org/10.1016/j.marenvres.2026.108597",
-      "topic": "feed",
-      "hook": "Examines bioaccumulation of chlorpyrifos in microalgae and its transfer to clams in a trophic model."
+      "url": "https://doi.org/10.1016/j.biortech.2026.136377",
+      "topic": "materials",
+      "hook": "An intergenic rbcS1‑rbcS2 insertion mutant of Chlamydomonas reinhardtii shows enhanced lipid content."
     },
     {
-      "pmid": "43117437",
-      "title": "Polystyrene microplastics exacerbate microcystin-LR-induced toxicity in the gill and intestine of adult zebrafish: insights from histopathological injuries and oxidative stress.",
-      "journal": "Ecotoxicology (London, England)",
-      "pub_date": "2026-12-01",
-      "url": "https://doi.org/10.1007/s10646-026-03215-4",
+      "pmid": "43108945",
+      "title": "Evaluation of the combined effects of growth factors on the accumulation of astaxanthin and &#x3b2;-carotene in Haematococcus pluvialis at the laboratory level.",
+      "journal": "3 Biotech",
+      "pub_date": "2026-11-28",
+      "url": "https://doi.org/10.1007/s13205-026-05151-w",
+      "topic": "materials",
+      "hook": "Combined photoperiod, temperature and salinity effects on astaxanthin and β‑carotene accumulation in Haematococcus pluvialis were evaluated."
+    },
+    {
+      "pmid": "43142350",
+      "title": "Engineering a Photosynthetic Marine Microalga into a Living Biocatalyst for Continuous Polyethylene Terephthalate (PET) Degradation.",
+      "journal": "Environmental science &amp; technology",
+      "pub_date": "2026-12-05",
+      "url": "https://doi.org/10.1021/acs.est.6c11387",
       "topic": "methods",
-      "hook": "Polystyrene microplastics amplify microcystin‑LR toxicity in zebrafish gills and intestines, causing histopathological damage and oxidative stress."
+      "hook": "Engineered a marine microalga to continuously degrade polyethylene terephthalate, demonstrating stable physiological performance."
     },
     {
-      "pmid": "43112962",
-      "title": "Dielectric heating technologies for microalgal biomass: advances in pretreatment and extraction toward sustainable biorefineries.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-01",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136370",
-      "topic": "Methods",
-      "hook": "Dielectric heating technologies, including microwave and radio‑frequency, are shown to intensify microalgal pretreatment and product extraction for sustainable biorefineries."
-    },
-    {
-      "pmid": "43036704",
-      "title": "Lentil, chickpea, microalgae, and duckweed proteins in plant-based foods: a food chemistry perspective on composition, processing, functionality, and digestibility.",
-      "journal": "Food chemistry: X",
-      "pub_date": "2026-11-05",
-      "url": "https://doi.org/10.1016/j.fochx.2026.104744",
-      "topic": "Protein Composition",
-      "hook": "Compares protein composition, processing, and digestibility of microalgae with lentil and chickpea in plant-based foods."
-    },
-    {
-      "pmid": "43139102",
-      "title": "Microalgae-based biofertilizers for sustainable crop production: A meta-analysis and critical review.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-04",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136413",
-      "topic": "Biofertilizers",
-      "hook": "A meta‑analysis reviews the effectiveness of microalgae‑based biofertilizers for sustainable crop production."
-    },
-    {
-      "pmid": "43136765",
-      "title": "Abstract Supplement: Basic Science and Pathogenesis.",
-      "journal": "Alzheimer's &amp; dementia : the journal of the Alzheimer's Association",
-      "pub_date": "2026-12-04",
-      "url": "https://doi.org/10.1002/alz71965_002525",
-      "topic": "Research",
-      "hook": "In Alzheimer's disease (AD), amyloid beta (A&#x3b2;)-induced complex cell death primarily occurs in the brain."
-    },
-    {
-      "pmid": "43132374",
-      "title": "Formation of Haloaldehydes and Haloketones in Drinking Water: Disproportionate Cytotoxicity, Precursor Chemistry, and Treatment Control.",
-      "journal": "Environmental research",
-      "pub_date": "2026-12-03",
-      "url": "https://doi.org/10.1016/j.envres.2026.126329",
-      "topic": "Research",
-      "hook": "Haloaldehydes (HALs) and haloketones (HKs) can contribute disproportionately to the calculated cytotoxicity of drinking-water disinfection byproducts (DBPs), yet their precursor or"
-    },
-    {
-      "pmid": "43126340",
-      "title": "Engineered co-culture Systems for Bacterial Cellulose Production: The role of companion microorganisms in linking substrate, metabolism, and material properties.",
-      "journal": "International journal of biological macromolecules",
-      "pub_date": "2026-12-02",
-      "url": "https://doi.org/10.1016/j.ijbiomac.2026.155524",
-      "topic": "Research",
-      "hook": "Bacterial cellulose (BC) produced by Komagataeibacter spp."
+      "pmid": "43142781",
+      "title": "Volumetric flow imaging microscopy to enhance particle characterization.",
+      "journal": "Water research",
+      "pub_date": "2026-12-05",
+      "url": "https://doi.org/10.1016/j.watres.2026.127433",
+      "topic": "methods",
+      "hook": "Introduced volumetric flow imaging microscopy to improve high‑throughput characterization of microscopic particles and microorganisms."
     }
   ]
 }
