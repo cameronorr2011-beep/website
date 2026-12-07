@@ -43,8 +43,9 @@
 .cart-panel__note{margin:.6rem 0 .9rem;font-size:.8rem;line-height:1.6;color:var(--ink-2)}
 .cart-panel .btn{width:100%;font-size:.82rem;padding:.7rem .9rem}
 
-/* the header nav wraps below 980px, so the cart has to survive as a tap target */
+/* the header nav wraps below 980px and centres the cart, so the panel is
+   centred on the button instead of hanging off its right edge */
 @media (max-width:980px){
   .cart-btn{min-height:44px;padding:.55rem .95rem}
-  .cart-panel{right:auto;left:0}
+  .cart-panel{right:auto;left:50%;transform:translateX(-50%)}
 }
