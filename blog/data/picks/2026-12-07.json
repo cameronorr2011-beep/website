@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-07",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-08T06:37:36Z",
+  "picks": [
+    {
+      "pmid": "42069475",
+      "title": "Marine microalgal biofuels: toward a systems-based circular biofactory.",
+      "journal": "Trends in biotechnology",
+      "year": "2026",
+      "pub_date": "2026-05-01",
+      "url": "https://doi.org/10.1016/j.tibtech.2026.04.006",
+      "topic": "Biofuels",
+      "hook": "Shows how marine microalgae can be engineered into circular biofactories for sustainable fuel.",
+      "article": "A recent study set out to examine how marine microalgae could be organized into a circular biofactory for sustainable fuel production. The authors reviewed the whole chain from strain engineering through harvesting, conversion, and sustainability assessment, emphasizing that the main obstacles are systemic rather than purely biological.\n\nThey surveyed existing technologies and identified gaps in integrating these steps, proposing a systems‑based framework that treats the algae production process as a closed loop.\n\nThe review highlights that while marine microalgae have high halotolerance, strong photosynthetic efficiency, and low land requirements, commercial deployment remains elusive because of fragmented development across the production chain.\n\nBy framing microalgae cultivation as a circular biofactory, the work points to the need for coordinated engineering and process design to move toward viable biofuel solutions.",
+      "why": "Linking algae growth, processing, and recycling could make marine microalgal fuels a realistic, low‑impact energy source."
+    },
+    {
+      "pmid": "43125631",
+      "title": "Effects of Spirulina Supplementation on Iron-Related Biomarkers in Humans: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+      "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+      "year": "2026",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1139/apnm-2026-0335",
+      "topic": "Health",
+      "hook": "Meta‑analysis finds Spirulina boosts iron biomarkers, offering a natural aid for anemia.",
+      "article": "A recent study set out to find out whether taking Spirulina, a blue‑green algae often used as a dietary supplement, can improve blood markers that reflect iron status in people. \n\nThe researchers gathered all randomized controlled trials that compared Spirulina supplementation with a control, searching major databases up to October 2025. They then combined the results using meta‑analysis, a statistical method that pools data from multiple studies. \n\nThe analysis showed that Spirulina supplementation led to changes in iron‑related biomarkers, including hemoglobin, ferritin, and serum iron, as reported in the pooled data. \n\nThese findings suggest that Spirulina could be a useful dietary tool for supporting iron nutrition, which may help address iron deficiency anemia in the wider population.",
+      "why": "Spirulina’s impact on iron markers points to a natural way to boost iron status, relevant for nutrition and algae‑based health products."
+    },
+    {
+      "pmid": "43142350",
+      "title": "Engineering a Photosynthetic Marine Microalga into a Living Biocatalyst for Continuous Polyethylene Terephthalate (PET) Degradation.",
+      "journal": "Environmental science &amp; technology",
+      "year": "2026",
+      "pub_date": "2026-12-05",
+      "url": "https://doi.org/10.1021/acs.est.6c11387",
+      "topic": "Engineering",
+      "hook": "Scientists turn a photosynthetic microalga into a living biocatalyst that continuously degrades PET plastic.",
+      "article": "A recent study set out to see whether a genetically engineered marine microalga could be turned into a living catalyst that continuously breaks down the common plastic PET (polyethylene terephthalate). The researchers introduced a gene for PETase, an enzyme that hydrolyzes PET, into the marine microalga Nannochloropsis salina, creating a photosynthetic organism that can produce the enzyme while growing.\n\nThe work involved standard molecular engineering techniques to insert the PETase gene and then culturing the modified algae under laboratory conditions, monitoring both growth and enzyme activity.\n\nThe engineered Nannochloropsis salina successfully secreted PETase, establishing a photosynthetic living biocatalyst for polyethylene terephthalate. The study demonstrated that the algae could maintain physiological performance while producing measurable biological outcomes.\n\nThis approach is interesting because it links photosynthetic growth with plastic degradation, suggesting a route to sustainable, continuous bioprocesses for plastic waste.",
+      "why": "Living algae that break down PET could enable greener, continuous recycling of plastic waste."
+    },
+    {
+      "pmid": "43126446",
+      "title": "Urea and desalination concentrate as alternative resources for the cultivation of Scenedesmus fuscus LEB 111.",
+      "journal": "Journal of biotechnology",
+      "year": "2026",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1016/j.jbiotec.2026.12.001",
+      "topic": "Cultivation",
+      "hook": "Demonstrates using urea and desalination brine to grow Scenedesmus, cutting waste and fertilizer costs.",
+      "article": "A recent study set out to see whether urea and the salty water left over from desalination could replace traditional nitrogen sources for growing the microalga Scenedesmus fuscus LEB 111.\n\nThe researchers grew the algae in laboratory flasks, testing a range of urea concentrations from 0.13 to 0.52 g L⁻¹ and mixing desalination concentrate at proportions between 25 % and 100 % of the culture medium.\n\nThey monitored how the different nutrient mixes affected the algae’s growth rate and biochemical makeup, recording the resulting biomass concentrations in the urea trials.\n\nThe work shows that both urea and desalination brine can support algal growth, suggesting they are viable alternative resources for microalgal cultivation.\n\nThese findings are useful because they point to ways of recycling waste streams into valuable biomass for biotechnology.",
+      "why": "Using waste urea and desalination water could lower costs and environmental impact of algae‑based products."
+    }
+  ]
+}
