@@ -7,10 +7,6 @@ from seo_audit import ROOT
 def block_for(path):
     if path.parent == ROOT / 'applications' and path.name == 'index.html':
         return '<p>Each dossier states mechanism, evidence, limits and sources. Open the live dossier (aquaculture live feeds) or follow the evidence map to <a href="/microalgae-cultivation/">cultivation fundamentals</a>, <a href="/photobioreactors/">reactor engineering</a> and <a href="/research/">our methodology</a>.</p>'
-    if path.parent == ROOT / 'diy' and path.name == 'index.html':
-        return '<p>Every project here is written to be repeated and improved. Fermentation and algae projects link onward to <a href="/microalgae-cultivation/">the cultivation science</a>, <a href="/research/">our methodology</a> and <a href="/diy/guides/">the searchable guide shelf</a>.</p>'
-    if ROOT / 'diy' in path.parents:
-        return '<p>This bench protocol connects to <a href="/diy/guides/">the guide shelf</a>, <a href="/microalgae-cultivation/">cultivation conditions and monitoring</a> and <a href="/research/">how we separate observations from guesses</a>. Protocols are educational starting points — not validated production protocols.</p>'
     if ROOT / 'applications' in path.parents:
         topic = path.parent.name
         current = html.escape(path.parent.parent.name + '/' + path.parent.name + '/', quote=False)
@@ -30,7 +26,6 @@ def section(inner):
 
 def build():
     paths = (sorted((ROOT / 'applications').rglob('*.html'))
-             + sorted((ROOT / 'diy').rglob('*.html'))
              + sorted((ROOT / 'blog').glob('*.html'))
              + [ROOT / 'microalgae-cultivation' / 'index.html'])
     for path in paths:
@@ -46,7 +41,7 @@ def build():
                 raise ValueError('Missing topic insertion point: ' + str(path))
             text = text.replace(marker, block + marker, 1)
         path.write_text(text, encoding='utf-8')
-    print('Built contextual topic links across applications, diy, blog and pillars')
+    print('Built contextual topic links across applications, blog and pillars')
 
 
 if __name__ == '__main__':

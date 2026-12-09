@@ -9,7 +9,7 @@ def migrate_legacy_application_links(text):
     """Applications returned as a public section (2026-11); retire only the
     pre-rebuild species slugs that never had a working page."""
     replacements = (
-        ('/applications/species/arthrospira', '/diy/spirulina/'),
+        ('/applications/species/arthrospira', '/blog/how-to-start-home-spirulina-culture'),
         ('/applications/species/chlorella', '/glossary#microalgae'),
         ('/applications/species/isochrysis-tisochrysis', '/applications/phytoplankton-for-bivalves/species-selection/'),
         ('/applications/#species', '/applications/'),

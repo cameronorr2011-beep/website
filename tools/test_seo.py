@@ -144,13 +144,9 @@ class SEOTests(unittest.TestCase):
         app_hub = (ROOT / 'applications/index.html').read_text(encoding='utf-8')
         self.assertIn('The mechanism, the evidence,', app_hub)
         self.assertIn('href="/applications/phytoplankton-for-bivalves/"', app_hub)
-        self.assertIn('href="/diy/"', app_hub)
-        diy_hub = (ROOT / 'diy/index.html').read_text(encoding='utf-8')
-        for route in ('sourdough', 'kombucha', 'spirulina', 'guides'):
-            self.assertIn('href="/diy/%s/"' % route, diy_hub)
 
     def test_header_navigation_is_consistent(self):
-        expected = ('/diy/', '/articles/', '/applications/', '/inventions/')
+        expected = ('/articles/', '/applications/', '/inventions/')
         for path in pages():
             if path.relative_to(ROOT).as_posix().startswith('game/'):
                 continue
