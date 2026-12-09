@@ -119,7 +119,7 @@ def build():
     for rel, title, description, body, article in [
         ('research/index.html', 'Algae Cultivation & Single-Cell Research Methods | Orr Biologicals', 'Explore Algaephyte cultivation models, Cyanoflow single-cell methods, species guides and transparent research-status labels. Concepts are not validated results.', HUB, False),
         ('glossary.html', 'Algae Biotechnology Glossary: Models, Sensors & Cells | Orr Biologicals', 'Understand microalgae, cyanobacteria, optical density, photobioreactors, digital twins, microfluidics and phenotyping, with limitations and deeper reading.', glossary(), False),
-        ('blog/single-cell-microalgae-microfluidics.html', 'Single-Cell Microalgae Analysis with Microfluidics | Orr Biologicals', 'Compare droplets and microwells for microalgae analysis. Learn how imaging, tracking, phenotype validation and recovery differ, with primary research references.', GUIDE, True),
+        ('blog/single-cell-microalgae-microfluidics.html', 'Algae Cell Analysis: Single-Cell Methods Compared', 'How algae cell analysis works at single-cell scale: droplets versus microwells, imaging, tracking, phenotype validation, and the limits of each method.', GUIDE, True),
     ] + TOPICS:
         algaephyte = rel == 'algaephyte/index.html'
         if algaephyte:
@@ -138,7 +138,7 @@ def build():
         graph = [{'@type': 'Article' if article else 'CollectionPage' if rel.startswith('research') or rel.startswith('microalgae-cultivation') else 'WebPage',
             '@id': url + '#page', 'url': url, 'name': title, 'description': description,
             'isPartOf': {'@id': SITE + '/#site'}}]
-        if article: graph[0].update({'headline': h1, 'datePublished': '2026-10-04', 'dateModified': '2026-10-04',
+        if article: graph[0].update({'headline': h1, 'datePublished': '2026-10-04', 'dateModified': '2026-12-09',
             'author': {'@type': 'Organization', 'name': 'Orr Biologicals', 'url': SITE + '/research/'},
             'publisher': {'@type': 'Organization', 'name': 'Orr Biologicals', 'url': SITE + '/'}, 'mainEntityOfPage': url})
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
@@ -158,7 +158,7 @@ def build():
         for key, value in [('og:title', title), ('og:description', description), ('og:url', url), ('og:image', og_image), ('og:site_name', 'Orr Biologicals')]:
             page += '<meta property="' + key + '" content="' + e(value) + '">\n'
         page += '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + e(title) + '">\n<meta name="twitter:description" content="' + e(description) + '">\n<meta name="twitter:image" content="' + og_image + '">\n'
-        if article: page += '<meta property="article:published_time" content="2026-10-04">\n<meta property="article:modified_time" content="2026-10-04">\n'
+        if article: page += '<meta property="article:published_time" content="2026-10-04">\n<meta property="article:modified_time" content="2026-12-09">\n'
         page += '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False) + '</script>\n'
         if algaephyte:
             page += '<link rel="stylesheet" href="/css/extras.css?v=20261020">\n<link rel="stylesheet" href="/css/global.css?v=20261020">\n<link rel="stylesheet" href="/css/header.css?v=20261020">\n<link rel="stylesheet" href="/css/orr-home.css?v=20261020">\n<link rel="stylesheet" href="/css/animations.css?v=20261020">\n<link rel="stylesheet" href="/css/algaephyte.css?v=20261020">\n</head>\n<body class="art-body algaephyte-page product-rebrand">\n<a class="skip" href="#main">Skip to content</a>\n' + header
