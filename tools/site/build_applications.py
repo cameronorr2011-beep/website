@@ -321,6 +321,8 @@ def build_spirulina():
 <tr><td>Mixing</td><td>Gentle, daily swirling or aeration</td><td>Settling at the bottom = feed the surface light and re-mix</td></tr>
 <tr><td>Medium</td><td>Zarrouk-type bicarbonate medium</td><td>See <a href="/blog/zarrouk-medium-and-nutrients">our medium notes</a></td></tr>
 </tbody></table></div>
+<h2>Where spirulina grows in the wild</h2>
+<p>Spirulina is a warm, alkaline-lake organism, so the map matters: <a href="/phycolens">PhycoLens</a> scores any point on the world out of 10 for likely microalgae and shows the water conditions and satellite imagery behind the score. It gives a likelihood and its evidence, not a guarantee — and it is no licence to harvest from a wild bloom.</p>
 <h2>The short version</h2>
 <ol><li><a href="/diy/spirulina/first-culture/">Your first culture, weeks 1–4 — a documented inoculum and a feeding rhythm</a></li><li><a href="/diy/spirulina/reading-the-culture/">Reading the culture — colour, foam and sediment as field signs</a></li></ol>
 <h2>What spirulina is not</h2>
@@ -466,6 +468,7 @@ def build_bivalves():
 <p>Sizes are order-of-magnitude and strain-dependent; ask your supplier for the specific strain’s dimensions. Silicate dependence and culture maintenance differ — diatoms are nutritionally excellent but add a mineral discipline.</p>
 <h2>Mix, don’t bet</h2>
 <p>A two-species mix routinely outperforms either alone because essential fatty acid and sterol profiles complement; DHA-rich T-ISO plus a robust diatom or Pavlova covers early through late larval stages. Keep at least one culture on standby — single-culture crashes at the wrong week are a classic hobbyist heartbreak.</p>
+<p>Looking for a strain that is not on a supplier list? <a href="/phycolens">PhycoLens</a> scores any point on the world map out of 10 for likely microalgae and shows the water conditions and satellite imagery behind the score. It gives a likelihood and its evidence, not a guarantee that a species is there.</p>
 <h2>What “best” cannot mean</h2>
 <p>“Best” changes with water temperature, shellfish species, larval stage and whether you measure survival, growth or spat yield. No single species wins universally; published hatchery manuals converge on <em>tested mixes of two to three strains</em>, not a magic strain.</p>
 <h2>Sources</h2>
