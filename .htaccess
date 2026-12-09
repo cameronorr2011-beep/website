@@ -112,8 +112,8 @@ Redirect 301 /winter-home-growing-warmth               /blog/winter-home-growing
 # Product / concept equivalents on the rebuilt homepage
 # /research/ is now a real topic and methodology hub.
 RedirectMatch 301 ^/research$ /research/
-Redirect 301 /technology                               /#stack
-Redirect 301 /projects                                 /#stack
+RedirectMatch 301 ^/technology/?$                      /#stack
+RedirectMatch 301 ^/projects/?$                        /#stack
 # The restored Digital Lab remains the canonical simulation workspace. Keep
 # the short legacy bookmark useful without redirecting the canonical route.
 Redirect 301 /lab                                      /Simulation/
@@ -147,19 +147,19 @@ Redirect 301 /vision-contamination-detection           /blog/vision-contaminatio
 Redirect 301 /computer-vision-contamination-detection  /blog/vision-contamination-detection
 Redirect 301 /edge-ai-biological-systems               /blog/edge-ai-biological-systems
 Redirect 301 /federated-learning-network               /blog/federated-learning-network
-Redirect 301 /federated-learning-biotech               /#mesh
+RedirectMatch 301 ^/federated-learning-biotech/?$      /#mesh
 RedirectMatch 301 ^/troubleshooting/?$                /#faults
 RedirectMatch 301 ^/faq/?$                             /#faq
 # Exact match only: a prefix `Redirect /docs` would 301 every /docs/* path to
 # the homepage before the docs 403 rule above can run, leaking audit artifacts
 # as soft-200s instead of blocking them.
 RedirectMatch 301 ^/docs/?$ /#journal
-Redirect 301 /main-dashboard                           /#simulation
-Redirect 301 /pbr_simulation                           /#simulation
-Redirect 301 /contact                                  /#deploy
-Redirect 301 /shop                                     /#deploy
-Redirect 301 /about                                    /
-Redirect 301 /mycophyte                                /
+RedirectMatch 301 ^/main-dashboard/?$                  /#simulation
+RedirectMatch 301 ^/pbr_simulation/?$                  /#simulation
+RedirectMatch 301 ^/contact/?$                         /#deploy
+RedirectMatch 301 ^/shop/?$                            /#deploy
+RedirectMatch 301 ^/about/?$                           /
+RedirectMatch 301 ^/mycophyte/?$                       /
 
 # Cyanoflow research platform (standalone page)
 RedirectMatch 301 ^/CyanoFlow/?$ /cyanoflow
