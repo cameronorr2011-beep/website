@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-08",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-09T04:28:35Z",
+  "picks": [
+    {
+      "pmid": "43146885",
+      "title": "A Streamlined Yet Dynamic Epigenetic Landscape in the Marine Microalga Nannochloropsis.",
+      "journal": "Plant, cell &amp; environment",
+      "year": "2026",
+      "pub_date": "2026-12-07",
+      "url": "https://doi.org/10.1111/pce.71101",
+      "topic": "Epigenetics",
+      "hook": "Shows how dynamic epigenetic changes help Nannochloropsis adapt to marine environments.",
+      "article": "A recent study set out to map the epigenetic landscape of the marine microalga Nannochloropsis, a species gaining attention for industrial uses. The researchers examined how chemical tags on DNA and associated proteins, which help control gene activity, are arranged across the genome of this alga.\n\nThey used high‑throughput sequencing techniques to profile DNA methylation and histone modifications in Nannochloropsis cultures, generating a genome‑wide view of epigenetic marks.\n\nThe analysis revealed that, despite the organism’s compact genome, the epigenetic landscape is both streamlined and dynamic, showing patterns that likely support rapid environmental adaptation.\n\nUnderstanding these regulatory features is valuable because it can inform strategies to engineer Nannochloropsis for more efficient production of bio‑based compounds.",
+      "why": "Decoding Nannochloropsis epigenetics helps tailor algae strains for sustainable bioproducts."
+    },
+    {
+      "pmid": "42575480",
+      "title": "Dopamine triggers TOR signaling cascade to drive biomass and astaxanthin hyperaccumulation in Haematococcus lacustris under coordinated salinity and gradient light stress.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-08-10",
+      "url": "https://doi.org/10.1016/j.biortech.2026.135574",
+      "topic": "Biofuels",
+      "hook": "Dopamine boosts TOR signaling, driving massive astaxanthin and biomass gains in Haematococcus.",
+      "article": "A recent study set out to find out how dopamine, a common neurotransmitter, can boost both growth and astaxanthin production in the microalga Haematococcus lacustris when the cells are stressed by salt and changing light.\n\nThe researchers added dopamine to cultures of H. lacustris that were simultaneously exposed to increased salinity and a gradient of light intensity, measuring the resulting biomass and pigment levels.\n\nThey reported that applying dopamine led to a significant increase in biomass, reaching 1.86 g L⁻¹, and also enhanced the accumulation of astaxanthin, although the exact amount was not specified in the abstract.\n\nThese findings suggest that dopamine could be a useful tool for intensifying algal production of valuable compounds like astaxanthin under stress conditions.",
+      "why": "Dopamine may help growers produce more algal biomass and astaxanthin, a high‑value antioxidant, more efficiently."
+    },
+    {
+      "pmid": "42858996",
+      "title": "Simultaneous improvement of aroma and bioactivity of Spirulina platensis: A novel approach by Basidiomycota fermentation.",
+      "journal": "Food research international (Ottawa, Ont.)",
+      "year": "2026",
+      "pub_date": "2026-08-24",
+      "url": "https://doi.org/10.1016/j.foodres.2026.120516",
+      "topic": "Cultivation",
+      "hook": "Basidiomycota fermentation simultaneously lifts Spirulina aroma and bioactivity.",
+      "article": "A recent study set out to see whether fermenting the edible cyanobacterium Spirulina platensis with mushroom partners could boost its smell and health‑related properties.\n\nThe researchers paired Spirulina with twelve different edible mushroom strains, growing the mixtures on a solid substrate that the fungi could digest, and then evaluated changes in sensory characteristics.\n\nAmong the tested fungi, the strain Stropharia rugosoannulata produced the most pronounced aroma improvement in the fermented Spirulina.\n\nImproving the flavor profile of Spirulina could make this nutritious algae more appealing to consumers, supporting its broader use in foods and supplements.",
+      "why": "A better‑smelling Spirulina may encourage more people to include this protein‑rich algae in their diets."
+    },
+    {
+      "pmid": "42815271",
+      "title": "Material-dependent physiological and biochemical responses of marine microalga Tisochrysis sp. to three model nanoplastics.",
+      "journal": "Aquatic toxicology (Amsterdam, Netherlands)",
+      "year": "2026",
+      "pub_date": "2026-09-23",
+      "url": "https://doi.org/10.1016/j.aquatox.2026.108028",
+      "topic": "Ecology",
+      "hook": "Reveals how Tisochrysis microalgae physiologically react to different nanoplastic particles.",
+      "article": "A recent study set out to compare how a marine microalga, Tisochrysis sp., reacts to three different kinds of tiny plastic particles. The researchers wanted to see whether the type of plastic changes the algae’s biology.\n\nThey grew the algae in the lab and exposed it to nanoplastics smaller than 200 nm made from polyethylene terephthalate (PET), polyvinyl chloride (PVC), and a residual photopolymer resin (PU/PA). The experiment measured physiological and biochemical parameters to capture the algae’s response.\n\nThe results showed material‑dependent physiological and biochemical responses of the microalga to the three model nanoplastics.\n\nUnderstanding how different plastics affect microalgae is useful because these tiny organisms form the base of marine food webs and can influence the fate of plastic pollutants in the ocean.",
+      "why": "Knowing which plastics harm microalgae helps predict ecological impacts and guides safer material design."
+    }
+  ]
+}
