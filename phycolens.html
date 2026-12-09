@@ -27,6 +27,16 @@
 @keyframes phycoSpin{to{transform:rotate(360deg)}}
 .phyco-fallback{margin:1rem 0 0;font-family:var(--font-mono);font-size:.74rem;line-height:1.7;letter-spacing:.03em;color:var(--ink-3)}
 .phyco-fallback a{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
+.phyco-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.1rem}
+.phyco-tools .phyco-fallback{margin:0}
+.phyco-fs{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.5rem .85rem;border:1px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;line-height:1;cursor:pointer}
+.phyco-fs:hover,.phyco-fs:focus-visible{background:var(--ink);color:var(--paper)}
+.phyco-fs__icon{font-size:.95rem;line-height:1;letter-spacing:0}
+.phyco-exit{position:absolute;top:calc(env(safe-area-inset-top,0px) + 4.9rem);right:max(1rem,env(safe-area-inset-right));z-index:5;display:none;align-items:center;min-height:44px;padding:.55rem .9rem;border:1px solid rgba(255,255,255,.55);border-radius:4px;background:rgba(0,0,0,.62);color:#fff;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.phyco-exit:hover,.phyco-exit:focus-visible{background:rgba(0,0,0,.84)}
+.phyco-stage:fullscreen,.phyco-stage:-webkit-full-screen{width:100%;height:100dvh;min-height:0;max-height:none;padding:0;border:0;border-radius:0}
+.phyco-stage:fullscreen .phyco-frame,.phyco-stage:-webkit-full-screen .phyco-frame{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0}
+.phyco-stage:fullscreen .phyco-exit,.phyco-stage:-webkit-full-screen .phyco-exit{display:inline-flex}
 .phyco-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,2.6rem);margin-top:2rem}
 .phyco-steps>div{border-top:1px solid var(--ink);padding-top:1rem}
 .phyco-steps h3{margin:0 0 .4rem;font-size:1.05rem}
@@ -34,7 +44,7 @@
 .phyco-note{max-width:52ch;margin-top:1.4rem;padding:1.1rem 1.2rem;background:var(--paper-2);border-left:3px solid var(--gold);font-size:.93rem;line-height:1.62;color:var(--ink-2)}
 .phyco-note b{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:.4rem;color:var(--ink)}
 @media (max-width:760px){.phyco-steps{grid-template-columns:1fr;gap:1.1rem}}
-@media (max-width:640px){.phyco-stage{height:min(88dvh,760px);min-height:540px}}
+@media (max-width:640px){.phyco-stage{height:min(88dvh,760px);min-height:540px}.phyco-exit{top:calc(env(safe-area-inset-top,0px) + 6.2rem)}}
 @media (prefers-reduced-motion:reduce){.phyco-loader__dot{animation:none}}
 </style>
 <meta name="theme-color" content="#000000">
@@ -137,11 +147,15 @@
       <p>Loading the globe…</p>
       <p class="phyco-loader__hint">PhycoLens is a large 3D map. It can take a few seconds on a phone.</p>
     </div>
-    <iframe id="phycoFrame" class="phyco-frame" title="PhycoLens — click a point on the world map to see how likely microalgae are there" loading="eager" allow="fullscreen; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe id="phycoFrame" class="phyco-frame" title="PhycoLens — click a point on the world map to see how likely microalgae are there" loading="eager" allowfullscreen allow="fullscreen; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <button type="button" class="phyco-exit" id="phycoExit">⤡ Exit full screen</button>
   </section>
 
   <div class="wrap">
-    <p class="phyco-fallback">If the globe does not load, <a id="phycoOpen" href="https://phycolens-oqzu1s.freebuff.site" target="_blank" rel="noopener">open PhycoLens in a new tab ↗</a>. It is the same tool, full screen.</p>
+    <div class="phyco-tools">
+      <button type="button" class="phyco-fs" id="phycoFullToggle" aria-pressed="false"><span class="phyco-fs__icon" aria-hidden="true">⤢</span><span id="phycoFullLabel">Full screen</span></button>
+      <p class="phyco-fallback">If the globe does not load, <a id="phycoOpen" href="https://phycolens-oqzu1s.freebuff.site" target="_blank" rel="noopener">open PhycoLens in a new tab ↗</a>. It is the same tool, full screen.</p>
+    </div>
   </div>
 
   <section class="section" id="how" aria-labelledby="how-h">
@@ -252,6 +266,57 @@
   }
   frame.addEventListener('load', show);
   frame.src = source;
+
+  /* Full screen for the map. The button sits next to the open link. */
+  var fsBtn = document.getElementById('phycoFullToggle');
+  var fsLabel = document.getElementById('phycoFullLabel');
+  var fsExit = document.getElementById('phycoExit');
+  function fsOn() {
+    return document.fullscreenElement === stage || document.webkitFullscreenElement === stage;
+  }
+  function syncFs() {
+    var on = fsOn();
+    if (fsLabel) fsLabel.textContent = on ? 'Exit full screen' : 'Full screen';
+    if (fsBtn) fsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  function enterFs() {
+    if (fsOn()) return;
+    if (stage.requestFullscreen) {
+      var done = stage.requestFullscreen();
+      if (done && done.catch) done.catch(function () {});
+    } else if (stage.webkitRequestFullscreen) {
+      stage.webkitRequestFullscreen();
+    }
+  }
+  function exitFs() {
+    if (!fsOn()) return;
+    if (document.exitFullscreen) {
+      var done = document.exitFullscreen();
+      if (done && done.catch) done.catch(function () {});
+    } else if (document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    }
+  }
+  function refit() {
+    /* PhycoLens is on another origin, so it gives this page no resize call.
+       If it ever adds one, use it. Otherwise the iframe resizes by itself. */
+    try {
+      var api = frame.contentWindow && frame.contentWindow.PhycoLens;
+      if (api && typeof api.resize === 'function') api.resize();
+    } catch (e) { /* cross-origin: no call to make */ }
+  }
+  function fsChanged() {
+    syncFs();
+    window.setTimeout(refit, 250);
+  }
+  if (fsBtn) fsBtn.addEventListener('click', function () { fsOn() ? exitFs() : enterFs(); });
+  if (fsExit) fsExit.addEventListener('click', exitFs);
+  document.addEventListener('fullscreenchange', fsChanged);
+  document.addEventListener('webkitfullscreenchange', fsChanged);
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.key === 'Esc') && fsOn()) exitFs();
+  });
+
   window.setTimeout(function () {
     if (ready) return;
     var line = loader.querySelector('p');
