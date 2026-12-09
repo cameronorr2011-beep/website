@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhycoLens: Microalgae Habitat Map | Orr Biologicals</title>
+<meta name="description" content="PhycoLens is a 3D globe of the world for finding microalgae. Click any coastal point and it scores the place out of 10 for likely microalgae, then shows the water conditions, satellite imagery and evidence behind the score. A research aid for growers.">
+<link rel="canonical" href="https://orrbiologicals.com/phycolens">
+<meta name="robots" content="max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Questrial&amp;display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261120b">
+<link rel="stylesheet" href="/assets/cart.css?v=20261207a">
+<style>
+.phyco-head{padding-block:clamp(1.8rem,3.4vw,2.9rem) clamp(1.3rem,2.2vw,1.9rem)}
+.phyco-head h1{max-width:26ch}
+.phyco-head .lead{max-width:64ch}
+.phyco-stage{position:relative;width:100%;height:min(84dvh,860px);min-height:540px;background:var(--deep);border-block:1px solid rgba(255,255,255,.16);overflow:hidden}
+.phyco-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--deep)}
+.phyco-loader{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:.9rem;padding:1.6rem;text-align:center;background:var(--deep);color:rgba(255,255,255,.72);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;transition:opacity .3s ease}
+.phyco-loader p{margin:0}
+.phyco-loader__hint{font-family:var(--font-sans);font-size:.86rem;letter-spacing:.02em;text-transform:none;color:rgba(255,255,255,.5);max-width:32ch}
+.phyco-loader__dot{width:1.5rem;height:1.5rem;border:1px solid rgba(255,255,255,.28);border-top-color:var(--live);border-radius:50%;animation:phycoSpin 1.1s linear infinite}
+.phyco-stage.is-ready .phyco-loader{opacity:0;pointer-events:none}
+@keyframes phycoSpin{to{transform:rotate(360deg)}}
+.phyco-fallback{margin:1rem 0 0;font-family:var(--font-mono);font-size:.74rem;line-height:1.7;letter-spacing:.03em;color:var(--ink-3)}
+.phyco-fallback a{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
+.phyco-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,2.6rem);margin-top:2rem}
+.phyco-steps>div{border-top:1px solid var(--ink);padding-top:1rem}
+.phyco-steps h3{margin:0 0 .4rem;font-size:1.05rem}
+.phyco-steps p{margin:0;font-size:.94rem;line-height:1.6;color:var(--ink-2)}
+.phyco-note{max-width:52ch;margin-top:1.4rem;padding:1.1rem 1.2rem;background:var(--paper-2);border-left:3px solid var(--gold);font-size:.93rem;line-height:1.62;color:var(--ink-2)}
+.phyco-note b{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:.4rem;color:var(--ink)}
+@media (max-width:760px){.phyco-steps{grid-template-columns:1fr;gap:1.1rem}}
+@media (max-width:640px){.phyco-stage{height:min(88dvh,760px);min-height:540px}}
+@media (prefers-reduced-motion:reduce){.phyco-loader__dot{animation:none}}
+</style>
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orr Biologicals">
+<meta property="og:title" content="PhycoLens: a microalgae habitat map of the world">
+<meta property="og:description" content="Click any point on a 3D globe and see how likely microalgae are there, the score out of 10, and the evidence behind it. A research aid for finding strains for your own cultures.">
+<meta property="og:url" content="https://orrbiologicals.com/phycolens">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://orrbiologicals.com/assets/og-core.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Orr Biologicals — live microalgae for hatcheries and reef keepers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PhycoLens: a microalgae habitat map of the world">
+<meta name="twitter:description" content="Click any point on a 3D globe and see how likely microalgae are there, the score out of 10, and the evidence behind it. A research aid for finding strains for your own cultures.">
+<meta name="twitter:image" content="https://orrbiologicals.com/assets/og-core.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://orrbiologicals.com/phycolens#page",
+      "url": "https://orrbiologicals.com/phycolens",
+      "name": "PhycoLens: Microalgae Habitat Map",
+      "description": "A 3D globe that scores any point on the coast out of 10 for likely microalgae and shows the evidence behind the score. A research aid for growers looking for strains.",
+      "isPartOf": { "@id": "https://orrbiologicals.com/#site" },
+      "about": { "@type": "Thing", "name": "Microalgae habitat" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://orrbiologicals.com/phycolens#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://orrbiologicals.com/" },
+        { "@type": "ListItem", "position": 2, "name": "PhycoLens", "item": "https://orrbiologicals.com/phycolens" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="announce" role="region" aria-label="Shipping information"><span>Live cultures ship Monday–Wednesday</span><span class="announce__sep">·</span><span>US only</span><span class="announce__sep">·</span><span>Live arrival guaranteed</span></div>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="14.4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <circle cx="12" cy="13" r="3.1" fill="currentColor"/>
+        <circle cx="20.4" cy="14.6" r="2.2" fill="currentColor" opacity=".72"/>
+        <circle cx="15.4" cy="20.6" r="2.6" fill="currentColor" opacity=".86"/>
+      </svg>
+      <span>Orr Biologicals<small>Live microalgae · 16 oz</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/algae">Algae</a>
+      <a href="/algae#media">Nutrient media</a>
+      <a href="/culturekits">Culture kits</a>
+      <a href="/algaephyte/">Algaephyte</a>
+      <a href="/phycolens" aria-current="page">PhycoLens</a>
+      <a href="/articles/">Articles</a>
+      <a href="/company">About</a>
+      <div class="cart" data-cart>
+        <button class="cart-btn" type="button" aria-expanded="false" aria-controls="cartPanel" data-cart-toggle>
+          <svg class="cart-btn__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.6 3h2.1l1.9 8.3a1.7 1.7 0 0 0 1.66 1.32h6.5a1.7 1.7 0 0 0 1.66-1.3l1.1-5.02H5.2"/><circle cx="8.3" cy="16.1" r="1.2"/><circle cx="14.5" cy="16.1" r="1.2"/></svg>
+          <span class="cart-btn__label">Cart</span>
+          <span class="cart-btn__count" data-cart-count hidden>0</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap page-head phyco-head">
+    <p class="crumb"><a href="/">Home</a> / PhycoLens</p>
+    <p class="eyebrow" style="color:var(--gold)">Microalgae habitat map</p>
+    <h1>Click the world, see where microalgae may grow.</h1>
+    <p class="lead">PhycoLens is a globe you can spin and click. Pick any point on the coast and it scores that place out of 10 for likely microalgae. Then it shows the evidence behind the score: the water conditions there, local satellite imagery, and what the number is based on. Use it to find strains for your own cultures — a place to start looking, not a lab result.</p>
+  </div>
+
+  <div class="wrap">
+    <p class="small" style="margin:0 0 1.2rem"><a href="#globe">Jump to the globe</a> · <a href="#how">How to read a score</a> · <a href="/algae#strains">Live strains from the bench</a></p>
+  </div>
+
+  <!-- ==========================================================================
+       PHYCOLENS EMBED ADDRESS
+       Change the address in ONE place only: the href on the link marked
+       "phycoOpen" just below the globe. The globe loads that same address.
+       ========================================================================== -->
+  <section class="phyco-stage" id="globe" aria-label="PhycoLens interactive globe">
+    <div class="phyco-loader" id="phycoLoader" role="status">
+      <span class="phyco-loader__dot" aria-hidden="true"></span>
+      <p>Loading the globe…</p>
+      <p class="phyco-loader__hint">PhycoLens is a large 3D map. It can take a few seconds on a phone.</p>
+    </div>
+    <iframe id="phycoFrame" class="phyco-frame" title="PhycoLens — click a point on the world map to see how likely microalgae are there" loading="eager" allow="fullscreen; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+
+  <div class="wrap">
+    <p class="phyco-fallback">If the globe does not load, <a id="phycoOpen" href="https://phycolens-oqzu1s-preview.freebuff.site" target="_blank" rel="noopener">open PhycoLens in a new tab ↗</a>. It is the same tool, full screen.</p>
+  </div>
+
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-h">A likelihood and its evidence, not a guarantee</h2>
+      <p class="lead" style="max-width:62ch">The score is a likelihood. It weighs the water conditions at that point against what is known about where microalgae grow. A high score means the place is worth a closer look. It does not mean a species is there, and it is not an identification.</p>
+      <div class="phyco-steps">
+        <div>
+          <h3>1. Click a place</h3>
+          <p>Spin the globe and click a point. Coastal water works best, because that is where most of the data is.</p>
+        </div>
+        <div>
+          <h3>2. Read the score</h3>
+          <p>A number out of 10 for likely microalgae, with the water conditions that produced it.</p>
+        </div>
+        <div>
+          <h3>3. Check the evidence</h3>
+          <p>Satellite imagery and the conditions behind the score, so you can judge the number yourself.</p>
+        </div>
+      </div>
+      <p class="phyco-note"><b>Plainly</b>PhycoLens is a research aid. It shows a likelihood and the evidence for it. It does not promise a strain, a growth result or a species identification, and it does not replace a microscope or a culture attempt.</p>
+    </div>
+  </section>
+
+  <section class="section section--paper2" id="next" aria-labelledby="next-h">
+    <div class="wrap cols">
+      <div>
+        <h2 id="next-h">From a place on the map to a bottle</h2>
+        <p class="mt-1">A score tells you where a sample might be worth taking. A bench culture is still how you test it. The two strains sold here — <i>Nannochloropsis oculata</i> and T-Iso — are the same workhorses most hatcheries start with, and the guides explain the water they want.</p>
+        <p><a class="link-arrow" href="/algae#strains">Live strains, media and kits</a></p>
+      </div>
+      <div>
+        <h3>Guides that go with the map</h3>
+        <p><a href="/diy/spirulina/">Spirulina at home: start and keep it</a> — the alkaline water and warmth that a spirulina culture wants.<br>
+        <a href="/applications/phytoplankton-for-bivalves/species-selection/">Species selection for bivalve larvae</a> — which cell suits which stage.<br>
+        <a href="/microalgae-cultivation/">Microalgae cultivation fundamentals</a> — light, nutrients and mixing.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="16" r="14.4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="12" cy="13" r="3.1" fill="currentColor"/>
+            <circle cx="20.4" cy="14.6" r="2.2" fill="currentColor" opacity=".72"/>
+            <circle cx="15.4" cy="20.6" r="2.6" fill="currentColor" opacity=".86"/>
+          </svg>
+          <span>Orr Biologicals<small>Live microalgae · 16 oz</small></span>
+        </a>
+        <p>Live marine microalgae, f/2 concentrate and marine salt, shipped within the United States.</p>
+      </div>
+      <div>
+        <h2>Products</h2>
+        <ul>
+          <li><a href="https://store.orrbiologicals.com/">Store — build an order</a></li>
+          <li><a href="/algae#strains">Live strains</a></li>
+          <li><a href="/algae#media">f/2 nutrient media</a></li>
+          <li><a href="/culturekits">Culture kits</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/phycolens">PhycoLens habitat map</a></li>
+          <li><a href="/algaephyte/">Algaephyte</a></li>
+          <li><a href="/articles/">Articles</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:service@orrbiologicals.com">service@orrbiologicals.com</a></li>
+          <li>United States</li>
+          <li>Ships Mon–Wed</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <p>© 2026 Orr Biologicals. Live cultures are sold for aquaculture, research and educational use. Not for human consumption.</p>
+      <p>PhycoLens shows a likelihood and its evidence. It is a research aid, not a guarantee.</p>
+      <p>Prices in USD. US shipping only.</p>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  var stage = document.getElementById('globe');
+  var frame = document.getElementById('phycoFrame');
+  var open = document.getElementById('phycoOpen');
+  var loader = document.getElementById('phycoLoader');
+  if (!stage || !frame || !open) return;
+  var source = open.getAttribute('href');
+  if (!source) return;
+  var ready = false;
+  function show() {
+    if (ready) return;
+    ready = true;
+    stage.classList.add('is-ready');
+    loader.removeAttribute('role');
+  }
+  frame.addEventListener('load', show);
+  frame.src = source;
+  window.setTimeout(function () {
+    if (ready) return;
+    var line = loader.querySelector('p');
+    if (line) line.textContent = 'The globe is taking a while to load.';
+    var hint = loader.querySelector('.phyco-loader__hint');
+    if (hint) hint.textContent = 'Use the link under the globe to open PhycoLens in a new tab.';
+  }, 18000);
+})();
+</script>
+<script defer src="/site.js?v=20261128a"></script>
+<script defer src="/assets/cart.js?v=20261207a"></script>
+</body>
+</html>
