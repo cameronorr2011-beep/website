@@ -298,7 +298,7 @@ def build_kombucha():
 def build_spirulina():
     crumbs = [('Applications', APP), ('Spirulina', '/diy/spirulina/')]
     page(rel='diy/spirulina/index.html',
-         title='Spirulina at Home: Start &amp; Keep It | Orr Biologicals',
+         title='Spirulina at Home: Start & Keep It | Orr Biologicals',
          desc='An honest home guide to Arthrospira/Spirulina: what it is, alkaline water chemistry, light and feeding, realistic expectations, and food-safety limits.',
          og_image='/assets/kitchen/spirulina.jpg', schema_type='Article',
          cat='Applications · Cultivation',

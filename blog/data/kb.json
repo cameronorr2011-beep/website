@@ -64,8 +64,8 @@
   {
    "slug": "troubleshooting-contamination-crashes",
    "url": "/blog/troubleshooting-contamination-crashes",
-   "title": "Troubleshooting Spirulina Contamination and Crashes",
-   "dek": "Field-guide style troubleshooting for home Spirulina: spotting grazers and competitors early, using high pH defensively, and recovering a crashed culture.",
+   "title": "Spirulina Contamination: Spot It Early and Recover",
+   "dek": "Grazers, competitors and sudden crashes: how to read the early signs of Spirulina contamination, use high pH defensively, and restart from a clean starter.",
    "date": "2026-07-30",
    "product": "Algaephyte field note"
   },
@@ -112,8 +112,8 @@
   {
    "slug": "zarrouk-medium-and-nutrients",
    "url": "/blog/zarrouk-medium-and-nutrients",
-   "title": "Zarrouk Medium and Nutrients: Feeding a Spirulina Culture",
-   "dek": "The chemistry behind Zarrouk medium for Arthrospira: bicarbonate, nitrate, phosphate, trace metals — and why a pale culture is usually a hungry one.",
+   "title": "Zarrouk Medium for Spirulina: What Each Salt Does",
+   "dek": "Zarrouk medium explained: about 16.8 g/L sodium bicarbonate, 2.5 g/L nitrate, phosphate, iron and trace metals, and why a pale culture is usually hungry.",
    "date": "2026-07-16",
    "product": "Algaephyte field note"
   },
@@ -128,8 +128,8 @@
   {
    "slug": "harvesting-and-using-fresh-spirulina",
    "url": "/blog/harvesting-and-using-fresh-spirulina",
-   "title": "Harvesting and Using Fresh Spirulina",
-   "dek": "When and how to harvest fresh Spirulina at home, simple screening and pressing methods, storage, and honest notes on freshness versus bottled supplements.",
+   "title": "Spirulina Harvesting Cloth: How to Harvest at Home",
+   "dek": "Catch Spirulina on a 20–50 µm cloth or mesh, rinse the paste and keep the culture going. A plain guide to harvesting, draining and storing fresh Spirulina.",
    "date": "2026-07-09",
    "product": "Algaephyte field note"
   },
@@ -144,8 +144,8 @@
   {
    "slug": "how-to-start-home-spirulina-culture",
    "url": "/blog/how-to-start-home-spirulina-culture",
-   "title": "How to Start a Home Spirulina Culture (Without Guesswork)",
-   "dek": "A plain-language guide to starting Spirulina at home: what you need, live culture vs powder, light, warmth, alkalinity and the first signs your culture is thriving.",
+   "title": "Spirulina Starter Culture: How to Start at Home",
+   "dek": "Start with a live starter, not powder. What a good starter looks like, how much to inoculate, the warm alkaline medium, and the first signs of growth.",
    "date": "2026-07-02",
    "product": "Algaephyte field note"
   },
@@ -170,8 +170,8 @@
   {
    "slug": "single-cell-microalgae-microfluidics",
    "url": "/blog/single-cell-microalgae-microfluidics",
-   "title": "Single-Cell Microalgae Analysis with Microfluidics",
-   "dek": "Compare droplets and microwells for microalgae analysis. Learn how imaging, tracking, phenotype validation and recovery differ, with primary research references.",
+   "title": "Algae Cell Analysis: Single-Cell Methods Compared",
+   "dek": "How algae cell analysis works at single-cell scale: droplets versus microwells, imaging, tracking, phenotype validation, and the limits of each method.",
    "date": "2026-10-04",
    "product": "Cyanoflow"
   },

@@ -87,6 +87,11 @@ RewriteRule ^company/?$ /agent/company.markdown [L]
 # --- the store moved to WooCommerce on its own subdomain --------------------
 RedirectMatch 301 ^/store(?:\.html)?/?$ https://store.orrbiologicals.com/
 
+# Old URL stubs for the two shop pages. A real 301 is better for crawlers than
+# the small HTML meta-refresh files, which answer 200.
+RedirectMatch 301 ^/hatcheries/?$ /algae
+RedirectMatch 301 ^/kits/?$ /culturekits
+
 # --- legacy URL migration (pre-rebuild site) -------------------------------
 # Content restored as articles
 Redirect 301 /how-to-start-home-spirulina-culture      /blog/how-to-start-home-spirulina-culture
@@ -143,8 +148,8 @@ Redirect 301 /computer-vision-contamination-detection  /blog/vision-contaminatio
 Redirect 301 /edge-ai-biological-systems               /blog/edge-ai-biological-systems
 Redirect 301 /federated-learning-network               /blog/federated-learning-network
 Redirect 301 /federated-learning-biotech               /#mesh
-Redirect 301 /troubleshooting                          /#faults
-Redirect 301 /faq                                      /#faq
+RedirectMatch 301 ^/troubleshooting/?$                /#faults
+RedirectMatch 301 ^/faq/?$                             /#faq
 # Exact match only: a prefix `Redirect /docs` would 301 every /docs/* path to
 # the homepage before the docs 403 rule above can run, leaking audit artifacts
 # as soft-200s instead of blocking them.
@@ -159,7 +164,7 @@ Redirect 301 /mycophyte                                /
 # Cyanoflow research platform (standalone page)
 RedirectMatch 301 ^/CyanoFlow/?$ /cyanoflow
 # Legacy species page still appears in search results.
-RedirectMatch 301 ^/pavlova-lutheri(?:\.html)?/?$ /blog/
+RedirectMatch 301 ^/pavlova-lutheri(?:\.html)?/?$ /algae#strains
 
 # --- canonical shop pages -------------------------------------------------
 # A legacy empty directory at /algae/ makes mod_dir slash-redirect the clean
