@@ -56,8 +56,11 @@ Two repositories were changed: this one and `cameronorr2011-beep/website-store`
 - `npm run build`: exit 0; `apply_consent.py` reports 69 pages and no ungated
   third-party script.
 - Browser checks at 390 and 1440 px on the home page, Algaephyte and the store:
-  the bar is at the bottom, does not overlap the header, cart, Algaephyte hero
-  actions/status/headline or 3D stage, and creates no sideways scroll.
+  the bar is at the bottom and does not overlap the header, the cart, the
+  Algaephyte headline, either hero action or the 3D stage. At 390 px the
+  lower Algaephyte hero ledger and status note sit beneath the fixed bar on
+  the first screen; at 1440 px the status note does. Both scroll clear. No
+  sideways scroll.
 - Fresh visit: `document.cookie` is empty, no consent record, no optional
   storage; a test key and a test `type="text/plain"` script do nothing.
 - Reject: record `choice: "reject"`, bar gone after reload, optional records
@@ -80,9 +83,17 @@ Two repositories were changed: this one and `cameronorr2011-beep/website-store`
 
 ### Deployed
 
-- Main: `main` on GitHub, Hostinger build.
-- Store: `main` on GitHub, Hostinger build.
-- The exact commit ids are in the final report for this job.
+- Main: `e8e2157` on GitHub, Hostinger build; a log-only follow-up records
+  the live checks.
+- Store: `d91369f` on GitHub, Hostinger build.
+- Live main checked at 390/1440 on the home page and Algaephyte:
+  `js/consent.js?v=20261211d`; no cookie, storage or analytics before Accept;
+  Reject writes only the choice record; the footer link reopens. The only
+  third-party requests are Google Fonts, which set no cookies.
+- Live store: the HTML and `assets/consent.js` (SHA-256 `67e8822c…`) are served
+  with the gate. The live browser check was stopped by Hostinger's "Just a
+  moment" challenge, so the store's live layout was not re-checked; the same
+  files were checked locally at 390/1440.
 
 ### Still open
 
@@ -92,6 +103,10 @@ Two repositories were changed: this one and `cameronorr2011-beep/website-store`
   synthetic gated script, not a live tracker.
 - Cloudflare can add features at the edge outside this repo. The production
   page was checked and had no analytics beacon.
+- The fixed bar overlays the bottom strip of whatever is in the viewport on
+  the first screen: the Algaephyte ledger/note at 390 px, the status note at
+  1440 px, and the home product cards at 390 px. Scrolling clears them.
+  Lifting the Algaephyte hero content would need a layout change.
 
 ## 2026-12-11 — shop reachable from every page; Algaephyte page repaired
 
