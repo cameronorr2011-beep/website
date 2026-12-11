@@ -26,7 +26,10 @@ Work on the shop pages, the product copy, the guides or the `/phycolens` page be
 
 ## Now
 
-- Nothing in flight here. Last work: the `/phycolens` page with its full screen button, the SEO pass, and the `$35` kit price.
+- 2026-12-11: every shop link now points at the store (`#shelf`, `#media`,
+  `#kit`), the Algaephyte page uses the home header and footer, and the store
+  shelf carries the 1 L f/2 concentrate at `$24`. Both repos are on `main`.
+  The f/2 picture is a drawing, not a photograph of the bottle.
 - PhycoLens itself is being merged on `main` in the `phycolens` repo. Anything about the map, the density band, BLOOM NOW or the street photos belongs there, not here.
 
 Write your entry under this line, dated, newest last.

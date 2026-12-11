@@ -79,9 +79,28 @@ Nutrient media, Culture kits and a link back to orrbiologicals.com.
 - Store: adding the f/2 bottle to the cart gives a $24.00 subtotal and one
   item; the shop bar links resolve.
 
+### Deployed
+
+- `main` on GitHub: `6f4edf9` (the shop links, the rebuilt Algaephyte page, the
+  stylesheet, the builder and this log), pushed from this workspace. Hostinger
+  builds `main` in about four seconds.
+- The store repo was pushed too; see `.store/AGENT-LOG.md`. Its push from the
+  workspace failed on credentials, so the same files went to `main` through the
+  GitHub app. The store is live.
+- Live checks after the deploy:
+  - https://orrbiologicals.com/algaephyte/ has the home header: Algae,
+    Nutrient media, Culture kits, Algaephyte, PhycoLens, Articles, About and
+    the cart button;
+  - the three shop links point at the store's `#shelf`, `#media` and `#kit`,
+    and each one lands on its section there;
+  - the f/2 bottle shows at $24 and adds one line at $24.00 to the store cart;
+  - the Algaephyte page is 1425 px wide at a 1440 px viewport and 375 px wide
+    at a 390 px viewport, so there is no sideways scroll.
+
 ### Still open
 
-- The store must be deployed for `#media` to exist in production.
+- The f/2 picture is a drawing, not a photograph of the shipped bottle. A real
+  photo can replace `assets/images/f2-concentrate.svg` later.
 - The Algaephyte header is the home header on a dark page, so its bar is
   near-black rather than the home page's pure black. The links, order and cart
   are the same.
