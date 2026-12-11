@@ -7,7 +7,7 @@ export default async function run(page) {
   page.on('requestfailed', (request) => failures.push(`${request.method()} ${request.url()}`));
   await page.addInitScript(() => {
     localStorage.clear();
-    localStorage.setItem('ob-cookie-consent', JSON.stringify({ v: '1', choice: 'essential' }));
+    localStorage.setItem('ob-cookie-consent', JSON.stringify({ v: '2', choice: 'accept', t: Date.now() }));
   });
   await page.goto(new URL('/game/?qa=1', page.url()).toString(), { waitUntil: 'networkidle' });
   await page.locator('#gameView .view-heading').waitFor();

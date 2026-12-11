@@ -4,14 +4,17 @@ const KEY = "algae-living-v3";
 const OLD_KEY = "algae-living-v2";
 
 /* Storage consent (see site /js/consent.js): the game save is a preference,
-   not strictly necessary storage. Without a consent record the game runs
-   normally but nothing is written to localStorage. */
+   not strictly necessary storage. Without Accept the game runs normally but
+   nothing is read from or written to localStorage. */
 function storageAllowed() {
+  if (window.OBConsent && typeof window.OBConsent.granted === "function") {
+    return window.OBConsent.granted();
+  }
   try {
     const c = localStorage.getItem("ob-cookie-consent");
     if (!c) return false;
     const v = JSON.parse(c);
-    return v && v.choice === "all";
+    return v && (v.choice === "accept" || v.choice === "all");
   } catch { return false; }
 }
 export function freshState() {

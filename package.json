@@ -2,7 +2,7 @@
   "name": "orr-biologicals-site",
   "private": true,
   "scripts": {
-    "build": "npm run build:cinema && python3 tools/site/build_seo.py && npm run build:simulation && npm run build:game",
+    "build": "npm run build:cinema && python3 tools/site/build_seo.py && npm run build:simulation && npm run build:game && python3 tools/site/apply_consent.py",
     "build:site": "npm --prefix site run build",
     "start": "node server.js",
     "dev": "npm run build:site && node --watch server.js",

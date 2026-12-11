@@ -1,5 +1,98 @@
 # Agent log
 
+## 2026-12-11 — cookie choice, opt-out by default
+
+Two repositories were changed: this one and `cameronorr2011-beep/website-store`
+(the store at https://store.orrbiologicals.com, cloned beside this one as
+`.store/`). Both carry the same gate; the store copy is byte-identical.
+
+### The gate
+
+- `js/consent.js` is rewritten as a small, dependency-free gate. It loads
+  synchronously from `<head>` before any other script, reads the first-party
+  `ob-cookie-consent` record, and writes nothing until the visitor chooses.
+  A missing record, a record older than 365 days, or a record from an unknown
+  version means no choice: the bar shows and optional work stays off.
+- Two one-click buttons, **Reject** and **Accept**, have identical size and
+  styling on the first layer. Both are 44 px high. The bar is fixed to the
+  bottom: 119 px high at 390 px, 70 px at 1440 px. It does not move the page.
+  It is the first focus stop, names itself as a region ("Cookie choice") and
+  is readable by a screen reader. Reject is not hidden behind a second screen.
+- Ignoring the bar is Reject. No record is written and optional features
+  cannot read or write storage. A test key and a test gated script do nothing.
+- The choice record is `localStorage` under `ob-cookie-consent` with a
+  timestamp and an `exp` timestamp one year later. Reject clears optional
+  `localStorage` and `sessionStorage` records. The shop keys are never cleared.
+- While no Accept exists, a guard on `Storage.prototype` allows only
+  `ob-cookie-consent`, `orr-cart` and `orr-biologicals-store-v1`. That covers
+  the game save, the Algal Digital Lab workspace, the literature cache and any
+  future script, including minified bundles. Accept unlocks the rest.
+- Accept also runs anything marked `type="text/plain" data-consent="…"` and
+  any `[data-consent-src]`, then fires `ob-consent` on `window`. The PhycoLens
+  page uses that event to load its map only after Accept.
+- The footer has a "Cookie settings" link (`data-cookie-settings`) on the home
+  footer, the shared footer and the store. It opens the same bar, shows the
+  current choice, and offers Close. The script adds the link to the site footer
+  on pages that do not have one; it never adds it to the cart drawer.
+- `game/js/save.js` now asks `OBConsent.granted()` and still accepts the old
+  `all` record.
+- The asset URL is `?v=20261211d` on every page, so a returning browser does
+  not keep an older gate.
+
+### Coverage
+
+- `tools/site/apply_consent.py` inserts the script after `<meta charset>` as
+  the first executable script on all 69 public pages, including the 404, game,
+  Digital Lab, applications, blog, articles and Algaephyte. It removes older
+  copies and fails the build if a page has an ungated third-party script.
+  `npm run build` runs it last.
+- The store has its own `assets/consent.js` copy and a first-in-head script tag
+  with an absolute privacy link.
+
+### Checks
+
+- `npm test`: 34 Python tests, simulation engine/persistence and game
+  engine/atmosphere pass.
+- `npm run build`: exit 0; `apply_consent.py` reports 69 pages and no ungated
+  third-party script.
+- Browser checks at 390 and 1440 px on the home page, Algaephyte and the store:
+  the bar is at the bottom, does not overlap the header, cart, Algaephyte hero
+  actions/status/headline or 3D stage, and creates no sideways scroll.
+- Fresh visit: `document.cookie` is empty, no consent record, no optional
+  storage; a test key and a test `type="text/plain"` script do nothing.
+- Reject: record `choice: "reject"`, bar gone after reload, optional records
+  cleared, cart still works, no cookie.
+- Accept: record `choice: "accept"`, bar gone, a test gated script runs,
+  optional storage works, no cookie.
+- The footer link reopens the bar with "Current choice"; Close keeps the
+  choice. Keyboard Tab reaches the buttons and Enter makes a choice.
+- A record older than 365 days is ignored and the bar returns.
+- Store cart: adding the f/2 bottle before a choice writes only
+  `orr-biologicals-store-v1`, the badge shows 1, Reject keeps the cart and no
+  optional key. Hiding the drawer and reopening it adds no cookie link.
+- PhycoLens: before Accept the iframe has no `src` and makes no request to the
+  map origin; after Accept it loads; after Reject it stays unloaded.
+- Third-party requests before Accept are Google Fonts CSS/font files only.
+  They set no cookies and are not analytics. No analytics, advertising, social
+  or session-replay request appears in the site. The preview host injects its
+  own Cloudflare Insights beacon; it is not in the site HTML and was not on
+  orrbiologicals.com when checked.
+
+### Deployed
+
+- Main: `main` on GitHub, Hostinger build.
+- Store: `main` on GitHub, Hostinger build.
+- The exact commit ids are in the final report for this job.
+
+### Still open
+
+- Google Fonts is still a third-party font request. It sets no cookies.
+  Self-hosting the fonts would remove it.
+- There is no real analytics service to unblock; the gate is tested with a
+  synthetic gated script, not a live tracker.
+- Cloudflare can add features at the edge outside this repo. The production
+  page was checked and had no analytics beacon.
+
 ## 2026-12-11 — shop reachable from every page; Algaephyte page repaired
 
 Two repositories were changed: `cameronorr2011-beep/website` (this repo) and

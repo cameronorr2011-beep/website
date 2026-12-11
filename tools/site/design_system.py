@@ -106,7 +106,10 @@ def apply(text):
     # mounted by this script, so stripping it would leave a dead element.
     if 'class="home-rebrand' not in text:
         text = text.replace('</body>', f'<script defer src="/js/biological-cinema.js?v={VERSION}"></script>\n</body>')
-    text = re.sub(r'(<(?:link|script)\b[^>]*(?:href|src)="/?(?:css|js)/[^"?]+)(?:\?[^" ]*)?("[^>]*>)', r'\1?v=' + VERSION + r'\2', text)
+    # The consent gate has its own version because it must change whenever its
+    # behaviour does; normalising it with the shared shell would silently pin
+    # an old gate and break build idempotency.
+    text = re.sub(r'(<(?:link|script)\b[^>]*(?:href|src)="/?(?!(?:js)/consent\.js)(?:css|js)/[^"?]+)(?:\?[^" ]*)?("[^>]*>)', r'\1?v=' + VERSION + r'\2', text)
     theme = '#111A15'
     text = re.sub(r'(<meta name="theme-color" content=")[^"]+', r'\g<1>' + theme, text)
     # Preserve existing main targets; older article pages used a div shell.

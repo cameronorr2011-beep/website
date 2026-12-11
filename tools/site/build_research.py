@@ -163,7 +163,7 @@ def build():
                 {'@type': 'ListItem', 'position': 2, 'name': 'Microalgae cultivation', 'item': SITE + '/microalgae-cultivation/'},
                 {'@type': 'ListItem', 'position': 3, 'name': h1, 'item': url}]
         e = lambda s: html.escape(s, quote=True)
-        page = '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        page = '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<script src="/js/consent.js?v=20261211d"></script>\n'
         page += '<title>' + e(title) + '</title>\n<meta name="description" content="' + e(description) + '">\n<link rel="canonical" href="' + url + '">\n'
         page += '<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">\n<meta property="og:type" content="' + ('article' if article else 'website') + '">\n'
         og_image = SITE + ('/assets/kitchen/spirulina.jpg' if rel == 'microalgae-cultivation/index.html' else '/assets/og.jpg')
@@ -187,7 +187,7 @@ def build():
                      '</head>\n<body class="algaephyte-page">\n'
                      '<a class="skip" href="#main">Skip to content</a>\n' + shop_header)
             page += algaephyte_surface(dek, body) + '\n' + shop_footer
-            page += '<script src="/js/consent.js?v=20261211" defer></script>\n<script src="/assets/cart.js?v=20261207a" defer></script>\n<script src="/js/algaephyte-app.js?v=20261211" defer></script>\n<script src="/js/biological-cinema.js?v=20261211" defer></script>\n</body>\n</html>\n'
+            page += '<script src="/assets/cart.js?v=20261207a" defer></script>\n<script src="/js/algaephyte-app.js?v=20261211" defer></script>\n<script src="/js/biological-cinema.js?v=20261211" defer></script>\n</body>\n</html>\n'
         else:
             page += '<link rel="stylesheet" href="/css/extras.css">\n<link rel="stylesheet" href="/css/header.css?v=20260926a">\n</head>\n<body class="art-body">\n' + header
             page += '<main class="art-shell"><nav class="art-top" aria-label="Breadcrumb"><a href="/">Orr Biologicals</a> / <a href="/research/">Research methods</a></nav>\n'
@@ -196,7 +196,7 @@ def build():
             if rel == 'microalgae-cultivation/index.html':
                 banner = '<div class="kit-page-art"><img src="/assets/kitchen/spirulina.jpg" width="768" height="1376" loading="lazy" alt="Generated image of a tall bottle of deep green spirulina culture beside a notebook on a wooden table."></div>\n<p class="kit-page-meta"><span>A home spirulina culture, at the bench</span><span>Generated image</span></p>\n'
             page += '<p class="art-meta">By <a href="/research/">Orr Biologicals</a> · Published <time datetime="2026-10-04">October 4, 2026</time></p>\n' + banner + '<div class="prose">' + body + '</div>\n'
-            page += '<nav class="art-foot" aria-label="Next reading"><a href="/research/">Research methods</a><a href="/glossary">Glossary</a><a href="/articles/">All research notes</a><a href="/cyanoflow">Cyanoflow</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></main>\n<script src="/js/consent.js" defer></script>\n<script src="/js/navigation.js?v=20260930a" defer></script>\n</body>\n</html>\n'
+            page += '<nav class="art-foot" aria-label="Next reading"><a href="/research/">Research methods</a><a href="/glossary">Glossary</a><a href="/articles/">All research notes</a><a href="/cyanoflow">Cyanoflow</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></main>\n<script src="/js/navigation.js?v=20260930a" defer></script>\n</body>\n</html>\n'
         path = ROOT / rel; path.parent.mkdir(parents=True, exist_ok=True); path.write_text(page, encoding='utf-8')
     print('Built research hub, glossary, single-cell guide and four distinct topic pillars')
 

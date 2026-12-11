@@ -5,7 +5,7 @@ export default async function run(page) {
   const base = new URL(page.url()).origin;
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.addInitScript(() => localStorage.setItem('ob-cookie-consent', JSON.stringify({v:'1', choice:'essential'})));
+  await page.addInitScript(() => localStorage.setItem('ob-cookie-consent', JSON.stringify({v:'2', choice:'reject', t:Date.now()})));
   await mkdir('docs/modern', {recursive:true});
   const routes = ['/', '/algaephyte/', '/cyanoflow', '/research/', '/blog/', '/glossary', '/downloads/', '/privacy', '/terms', '/disclaimer', '/demo/', '/Simulation/', '/Simulation/#laboratory', '/game/'];
   const layouts = [];

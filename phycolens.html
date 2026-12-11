@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/js/consent.js?v=20261211d"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhycoLens: Microalgae Habitat Map | Orr Biologicals</title>
 <meta name="description" content="PhycoLens is a 3D globe of the world for finding microalgae. Click any coastal point and it scores the place out of 10 for likely microalgae, then shows the water conditions, satellite imagery and evidence behind the score. A research aid for growers.">
@@ -259,13 +260,34 @@
   if (!source) return;
   var ready = false;
   function show() {
-    if (ready) return;
+    if (ready || !frame.getAttribute('src')) return;
     ready = true;
     stage.classList.add('is-ready');
     loader.removeAttribute('role');
   }
   frame.addEventListener('load', show);
-  frame.src = source;
+  function loadMap() {
+    if (frame.getAttribute('src')) return;
+    frame.src = source;
+    window.setTimeout(function () {
+      if (ready) return;
+      var line = loader.querySelector('p');
+      if (line) line.textContent = 'The globe is taking a while to load.';
+      var hint = loader.querySelector('.phyco-loader__hint');
+      if (hint) hint.textContent = 'Use the link under the globe to open PhycoLens in a new tab.';
+    }, 18000);
+  }
+  if (window.OBConsent && OBConsent.granted()) {
+    loadMap();
+  } else {
+    var pausedLine = loader.querySelector('p');
+    if (pausedLine) pausedLine.textContent = 'The globe is paused.';
+    var pausedHint = loader.querySelector('.phyco-loader__hint');
+    if (pausedHint) pausedHint.textContent = 'Choose Accept in the cookie bar to load PhycoLens, or open it in a new tab.';
+    window.addEventListener('ob-consent', function (event) {
+      if (event.detail && event.detail.choice === 'accept') loadMap();
+    });
+  }
 
   /* Full screen for the map. The button sits next to the open link. */
   var fsBtn = document.getElementById('phycoFullToggle');
@@ -317,13 +339,6 @@
     if ((e.key === 'Escape' || e.key === 'Esc') && fsOn()) exitFs();
   });
 
-  window.setTimeout(function () {
-    if (ready) return;
-    var line = loader.querySelector('p');
-    if (line) line.textContent = 'The globe is taking a while to load.';
-    var hint = loader.querySelector('.phyco-loader__hint');
-    if (hint) hint.textContent = 'Use the link under the globe to open PhycoLens in a new tab.';
-  }, 18000);
 })();
 </script>
 <script defer src="/site.js?v=20261128a"></script>

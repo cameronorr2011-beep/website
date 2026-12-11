@@ -14,7 +14,7 @@ export default async function run(page) {
   const layouts = [];
 
   await page.addInitScript(() => {
-    localStorage.setItem('ob-cookie-consent', JSON.stringify({ v: '1', choice: 'essential' }));
+    localStorage.setItem('ob-cookie-consent', JSON.stringify({ v: '2', choice: 'reject', t: Date.now() }));
   });
 
   for (const width of [390, 1280]) {
