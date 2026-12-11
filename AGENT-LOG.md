@@ -25,8 +25,10 @@ https://store.orrbiologicals.com). The store repo was cloned beside this one as
 ### 2. Every shop link lands on a real place
 
 - The shop nav on every page that carries it (home, 404, articles, company,
-  phycolens, algae, culturekits) now points at the store. The two product
-  pages keep their own self-links in their body copy:
+  phycolens, algae, culturekits) now points at the store. One exception: on
+  `/algae`, the Algae item is a self-link with `aria-current="page"`, because
+  that is the page you are on; on every other page it goes to the store shelf.
+  The two product pages keep their own self-links in their body copy:
   - Algae → https://store.orrbiologicals.com/#shelf
   - Nutrient media → https://store.orrbiologicals.com/#media
   - Culture kits → https://store.orrbiologicals.com/#kit
