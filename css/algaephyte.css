@@ -1,62 +1,324 @@
-/* Algaephyte botanical cultivation field station. */
-body.algaephyte-page{--ap-bg:#18211c;--ap-paper:#212c25;--ap-ink:#ece7d8;--ap-soft:#c4cabc;--ap-mute:#97a390;--ap-rule:rgba(216,224,208,.2);--ap-deep:#141c17;--ap-moss:#6f8f77;--ap-leaf:#a9c3ab;--ap-gold:#c9b195;background:var(--ap-bg);color:var(--ap-ink)}
-body.algaephyte-page .nav{background:rgba(232,236,224,.95);border-color:var(--ap-rule);color:var(--ap-ink)}body.algaephyte-page .nav.solid{background:rgba(248,248,239,.98)}body.algaephyte-page .mark{color:var(--ap-ink)}body.algaephyte-page .mark svg{color:var(--ap-moss);background:#dce7d7;border-color:var(--ap-rule)}body.algaephyte-page .nav-links a{color:var(--ap-soft)}body.algaephyte-page .nav-links a:hover,body.algaephyte-page .nav-links a[aria-current=page]{color:var(--ap-ink)}body.algaephyte-page .nav-links a[aria-current=page]::after{background:var(--ap-moss)}body.algaephyte-page .nav-links .btn-white{background:var(--ap-ink);border-color:var(--ap-ink);color:var(--ap-paper)}body.algaephyte-page .mobile-menu{background:var(--ap-paper);border-color:var(--ap-rule)}body.algaephyte-page .mobile-menu a{color:var(--ap-ink)}
-.algaephyte-shell{position:relative;overflow:hidden;padding-bottom:110px;background:var(--ap-bg)}.algaephyte-shell::before{content:"";position:absolute;top:0;right:0;width:55vw;height:680px;pointer-events:none;background:radial-gradient(circle at 58% 18%,rgba(198,219,148,.55),transparent 68%)}.algaephyte-container{position:relative;z-index:1;width:min(calc(100% - 48px),1240px);margin:auto}.algaephyte-breadcrumb{display:flex;gap:10px;padding:23px 0 18px;border-bottom:1px solid var(--ap-rule);color:var(--ap-mute);font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase}.algaephyte-breadcrumb a{color:var(--ap-soft)}.algaephyte-hero{display:grid;grid-template-columns:minmax(0,.86fr) minmax(430px,1.14fr);gap:clamp(34px,6vw,84px);align-items:center;padding:clamp(52px,7vw,104px) 0 78px}.algaephyte-hero-copy{max-width:590px}.algaephyte-kicker,.algaephyte-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:var(--ap-moss);font:600 10px var(--mono);letter-spacing:.16em;text-transform:uppercase}.algaephyte-kicker::before,.algaephyte-eyebrow::before{content:"";width:28px;height:1px;background:currentColor}.algaephyte-kicker-status{padding:5px 8px;border:1px solid var(--ap-rule);border-radius:99px;color:var(--ap-mute);font-size:9px;letter-spacing:.08em}.algaephyte-page h1{max-width:11ch;margin:0 0 25px;color:var(--ap-ink);font:450 clamp(3.1rem,6vw,5.8rem)/.94 var(--serif);letter-spacing:-.065em}.algaephyte-hero-dek{max-width:54ch;color:var(--ap-soft);font:400 clamp(1.15rem,1.75vw,1.38rem)/1.58 var(--serif)}.algaephyte-hero-actions{display:flex;flex-wrap:wrap;gap:19px;margin-top:33px}.algaephyte-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:45px;padding:10px 17px;border:1px solid transparent;border-radius:99px;font:600 11px var(--sans)}.algaephyte-button-primary{background:var(--ap-deep);border-color:var(--ap-deep);color:#f2f7e7}.algaephyte-button-quiet{background:transparent;border-color:var(--ap-rule);color:var(--ap-soft)}.algaephyte-text-link{display:inline-flex;align-items:center;gap:8px;color:var(--ap-moss);font:650 11px var(--mono);border-bottom:1px solid rgba(53,107,76,.35);padding:5px 0}.algaephyte-hero-ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:37px 0 0;padding:19px 0;border-top:1px solid var(--ap-rule);border-bottom:1px solid var(--ap-rule)}.algaephyte-hero-ledger div{display:grid;gap:4px}.algaephyte-hero-ledger dt,.algaephyte-evidence-ledger dt{color:var(--ap-mute);font:600 9px var(--mono);text-transform:uppercase}.algaephyte-hero-ledger dd{margin:0;font-size:13px}.algaephyte-hero-status{display:flex;gap:9px;margin-top:18px;color:var(--ap-mute);font:10px/1.6 var(--mono)}.algaephyte-status-dot{width:8px;height:8px;flex:none;margin-top:4px;border-radius:50%;background:var(--ap-gold);box-shadow:0 0 0 4px rgba(210,185,109,.2)}
-.algaephyte-hero-figure{position:relative;margin:0;overflow:hidden;border:1px solid rgba(194,221,184,.25);border-radius:27px 27px 13px 13px;background:var(--ap-deep);box-shadow:0 30px 70px -34px rgba(10,37,27,.56);color:#dfefda}.algaephyte-figure-topline{display:flex;justify-content:space-between;gap:12px;padding:19px 21px 0;color:#b8d1b8;font:600 10px var(--mono);letter-spacing:.11em;text-transform:uppercase}.algaephyte-figure-state{padding:5px 8px;border:1px solid rgba(200,219,148,.36);border-radius:99px;color:var(--ap-leaf);font-size:9px}.algaephyte-chamber-svg{display:block;width:100%;height:auto;min-height:430px}.algaephyte-chamber-svg .chamber-grid path{fill:none;stroke:rgba(188,215,185,.1);stroke-width:1}.algaephyte-chamber-svg .chamber-lights{opacity:var(--ap-light-opacity,.55);filter:blur(8px)}.algaephyte-chamber-svg .chamber-tube{fill:none;stroke:#b4c6ad;stroke-width:7;stroke-linecap:round;opacity:.45}.algaephyte-chamber-svg .chamber-flow-line{fill:none;stroke:#afd985;stroke-width:2;stroke-linecap:round;stroke-dasharray:3 13;animation:ap-flow var(--ap-flow-speed,1.9s) linear infinite}.algaephyte-chamber-svg .culture-fill{transition:y .42s ease,height .42s ease;opacity:.9}.algaephyte-chamber-svg .culture-current{fill:none;stroke:#d0e59d;stroke-width:3;stroke-linecap:round;opacity:.25;stroke-dasharray:4 15;animation:ap-current 5s linear infinite}.algaephyte-chamber-svg .chamber-bubbles circle{fill:#e4f1c5;animation:ap-bubble 4.5s ease-in-out infinite}.algaephyte-chamber-svg .chamber-vessel-outline{fill:none;stroke:#d3e2c1;stroke-width:3;opacity:.7}.algaephyte-chamber-svg .chamber-lid{fill:#193a2d;stroke:#a7c59e;stroke-width:2}.algaephyte-chamber-svg .chamber-probe{fill:none;stroke:#a6c3a3;stroke-width:4}.algaephyte-chamber-svg .chamber-probe-cap{fill:#d4dfbd;stroke:#789a77;stroke-width:3}.algaephyte-chamber-svg .chamber-nodes circle{fill:#1b4936;stroke:#b4d181;stroke-width:2}.algaephyte-chamber-svg .chamber-nodes text{fill:#e2edcf;font:600 10px var(--mono)}.algaephyte-chamber-svg .console-body{fill:#193c2e;stroke:#8eae8a;stroke-width:2}.algaephyte-chamber-svg .console-screen{fill:#082016;stroke:#76a478}.algaephyte-chamber-svg .console-light{fill:#d2ba6c}.algaephyte-hero-figure figcaption{padding:14px 20px 17px;border-top:1px solid rgba(188,215,185,.18);background:#071b13;color:#9ebaa0;font:10px var(--mono)}
-.algaephyte-chamber-section{display:grid;grid-template-columns:minmax(250px,.67fr) minmax(0,1.33fr);gap:clamp(28px,6vw,88px);align-items:start;padding:82px 0 100px;border-top:1px solid var(--ap-rule)}.algaephyte-section-intro{max-width:430px}.algaephyte-section-intro h2,.algaephyte-reading-rail h2{margin:0 0 17px;color:var(--ap-ink);font:450 clamp(2rem,3.5vw,3.3rem)/.98 var(--serif);letter-spacing:-.05em}.algaephyte-section-intro>p:not(.algaephyte-eyebrow),.algaephyte-reading-rail>p{color:var(--ap-soft);font:17px/1.7 var(--serif)}.algaephyte-small-note{color:var(--ap-mute)!important;font:10px/1.65 var(--mono)!important}.algaephyte-console-panel{display:grid;grid-template-columns:minmax(220px,.78fr) minmax(300px,1.22fr);gap:18px;padding:21px;border:1px solid var(--ap-rule);border-radius:17px;background:rgba(248,248,239,.68)}.algaephyte-console-form fieldset{margin:0;padding:4px;border:0}.algaephyte-console-form legend{display:flex;gap:8px;margin-bottom:20px;color:var(--ap-ink);font:650 12px var(--mono);text-transform:uppercase}.algaephyte-console-form legend span{color:var(--ap-mute);font-size:9px}.algaephyte-range{display:block;padding-bottom:18px;margin-bottom:17px;border-bottom:1px solid var(--ap-rule)}.algaephyte-range>span{display:flex;justify-content:space-between;color:var(--ap-ink);font-size:14px}.algaephyte-range output{color:var(--ap-moss);font:600 12px var(--mono)}.algaephyte-range small{display:block;margin-top:3px;color:var(--ap-mute);font:10px var(--mono)}.algaephyte-range input{display:block;width:100%;margin-top:12px;accent-color:var(--ap-moss)}.algaephyte-console-actions{display:flex;flex-wrap:wrap;gap:8px}.algaephyte-readout{padding:19px;border-radius:12px;background:var(--ap-deep);color:#e7f0d8}.algaephyte-readout-topline{display:flex;justify-content:space-between;padding-bottom:13px;border-bottom:1px solid rgba(195,224,187,.2);color:#a9c3a7;font:600 9px var(--mono);text-transform:uppercase}.algaephyte-readout-topline strong{color:var(--ap-leaf)}.algaephyte-readout-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin:17px 0;background:rgba(195,224,187,.16)}.algaephyte-readout-item{display:grid;gap:5px;min-height:94px;padding:14px;background:rgba(11,38,29,.7)}.algaephyte-readout-item span{color:#a7c3a5;font:9px var(--mono);text-transform:uppercase}.algaephyte-readout-item strong{color:#f0f4df;font:500 22px/1.1 var(--serif)}.algaephyte-readout-item small{color:#759377;font:9px var(--mono)}.algaephyte-live-note{min-height:18px;margin:0;color:#b8d29f;font:10px var(--mono)}
-.algaephyte-loop{margin:0 calc((100% - min(calc(100% - 48px),1240px))/2);padding:76px max(24px,calc((100vw - min(100vw - 48px,1240px))/2)) 82px;border-radius:23px;background:var(--ap-deep);color:#e4efdb}.algaephyte-loop-heading{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,7vw,100px);align-items:end;padding-bottom:36px;border-bottom:1px solid rgba(196,216,151,.2)}.algaephyte-loop-heading h2{margin:0;color:#edf3df;font:450 clamp(2.2rem,4vw,4rem)/.96 var(--serif);letter-spacing:-.05em}.algaephyte-loop-heading>p:last-child{margin:0;color:#b4cbb4;font:17px/1.7 var(--serif)}.algaephyte-loop-steps{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;list-style:none}.algaephyte-loop-steps li{min-height:240px;padding:27px 23px 0 0}.algaephyte-loop-steps li+li{padding-left:23px;border-left:1px solid rgba(196,216,151,.2)}.algaephyte-loop-steps span{color:var(--ap-leaf);font:600 10px var(--mono)}.algaephyte-loop-steps h3{margin:31px 0 11px;color:#f1f5e5;font:500 25px var(--serif)}.algaephyte-loop-steps p{margin:0;color:#acc4ad;font:15px/1.65 var(--serif)}
-.algaephyte-reading{display:grid;grid-template-columns:.52fr 1.48fr;gap:clamp(34px,8vw,120px);padding:104px 0 28px}.algaephyte-reading-rail{align-self:start;position:sticky;top:108px}.algaephyte-prose{max-width:70ch}.algaephyte-prose h2{margin:0;padding:34px 0 10px;border-top:1px solid var(--ap-rule);color:var(--ap-ink);font:600 clamp(1.35rem,2vw,1.8rem)/1.15 var(--sans)}.algaephyte-prose h2:first-child{padding-top:0;border-top:0}.algaephyte-prose p{margin:0 0 1.25em;color:var(--ap-soft);font:18px/1.82 var(--serif)}.algaephyte-prose a{color:var(--ap-moss)}body.algaephyte-page .science-footer{background:var(--ap-deep);color:#b7cdb8;border-top-color:rgba(196,216,151,.2)}body.algaephyte-page .science-footer .footer-brand{color:#eef4e2}body.algaephyte-page .science-footer .footer-layout h2{color:var(--ap-leaf)}
-@keyframes ap-flow{to{stroke-dashoffset:-32}}@keyframes ap-current{to{stroke-dashoffset:-38}}@keyframes ap-bubble{0%,100%{transform:translateY(5px);opacity:.25}50%{transform:translateY(-8px);opacity:.72}}@media(max-width:1020px){.algaephyte-hero,.algaephyte-chamber-section,.algaephyte-reading{grid-template-columns:1fr}.algaephyte-console-panel{max-width:760px}.algaephyte-loop{margin-inline:24px;padding-inline:30px}.algaephyte-loop-heading{grid-template-columns:1fr}.algaephyte-reading-rail{position:static}}@media(max-width:760px){.algaephyte-container{width:calc(100% - 36px)}.algaephyte-console-panel{grid-template-columns:1fr;padding:16px}.algaephyte-loop{margin-inline:18px;padding:58px 22px}.algaephyte-loop-steps{grid-template-columns:repeat(2,1fr)}}@media(max-width:500px){.algaephyte-container{width:calc(100% - 32px)}.algaephyte-hero-actions{flex-direction:column}.algaephyte-hero-ledger{grid-template-columns:1fr}.algaephyte-loop-steps{grid-template-columns:1fr}.algaephyte-loop-steps li,.algaephyte-loop-steps li+li{padding:21px 0;border-left:0;border-top:1px solid rgba(196,216,151,.2)}}@media(prefers-reduced-motion:reduce){.algaephyte-chamber-svg .chamber-flow-line,.algaephyte-chamber-svg .culture-current,.algaephyte-chamber-svg .chamber-bubbles circle{animation:none}}
-/* Added by the 2026-10-25 site-wide redesign. */
-.algaephyte-toc{position:sticky;top:82px;z-index:10;display:flex;gap:8px;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid var(--ap-rule);background:color-mix(in srgb,var(--ap-bg) 92%,transparent);backdrop-filter:blur(12px)}
-.algaephyte-toc a{padding:7px 11px;border:1px solid transparent;border-radius:999px;color:var(--ap-mute);font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.algaephyte-toc a:hover,.algaephyte-toc a[aria-current="page"]{border-color:var(--ap-moss);color:var(--ap-ink);background:rgba(53,107,76,.08)}
-.algaephyte-overview-anchor{height:1px;scroll-margin-top:118px}
-.algaephyte-loop-sequence{margin:0 0 24px;color:var(--ap-leaf);font:600 10px var(--mono);letter-spacing:.14em;text-align:center}
-.algaephyte-loop-sequence span{color:#a6c596;padding:0 5px}
-.algaephyte-loop-steps{grid-template-columns:repeat(5,1fr)}
-@media(max-width:1020px){.algaephyte-toc{top:70px}.algaephyte-loop-steps{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.algaephyte-toc{position:static;overflow:auto;flex-wrap:nowrap;margin-inline:-18px;padding-inline:18px}.algaephyte-toc a{white-space:nowrap}.algaephyte-loop-steps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:500px){.algaephyte-loop-steps{grid-template-columns:1fr}}
-/* Biological-cinema instrument insert. The SVG remains a low-power fallback. */
-/* Living hero field: procedural 3D cell drift behind the copy. */
-.algaephyte-hero{position:relative}
-.algaephyte-hero-field{position:absolute;top:-28px;left:-9%;width:115%;height:calc(100% + 58px);z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.75) 22%,rgba(0,0,0,.9) 70%);mask-image:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.75) 22%,rgba(0,0,0,.9) 70%)}
-.algaephyte-hero-copy,.algaephyte-hero-figure{position:relative;z-index:1}
-@media(prefers-reduced-motion:reduce){.algaephyte-hero-field{opacity:.6}}
-body.algaephyte-page{--ap-bg:var(--void);--ap-paper:var(--paper);--ap-ink:var(--ink);--ap-soft:var(--ink-soft);--ap-mute:var(--mute);--ap-rule:var(--rule);--ap-deep:var(--void-2);--ap-moss:var(--leaf);--ap-leaf:var(--leaf);--ap-gold:var(--copper);background:var(--ap-bg);color:var(--ap-ink)}
-body.algaephyte-page .nav{background:rgba(6,16,12,.9);border-color:var(--ap-rule);color:var(--ap-ink)}body.algaephyte-page .mark{color:var(--ap-ink)}body.algaephyte-page .mark svg{color:var(--ap-leaf);background:rgba(200,235,156,.07);border-color:var(--ap-rule)}body.algaephyte-page .nav-links a{color:var(--ap-soft)}body.algaephyte-page .nav-links .btn-white{background:var(--ap-leaf);border-color:var(--ap-leaf);color:#06100c}body.algaephyte-page .mobile-menu{background:var(--ap-deep);border-color:var(--ap-rule)}body.algaephyte-page .mobile-menu a{color:var(--ap-ink)}
-.algaephyte-shell{background:var(--ap-bg)}.algaephyte-shell::before{background:radial-gradient(circle at 68% 16%,rgba(80,160,108,.24),transparent 64%)}.algaephyte-hero-figure{border-color:rgba(182,230,165,.2);box-shadow:0 30px 70px -34px rgba(0,0,0,.7)}.algaephyte-3d-stage{position:relative;min-height:430px;margin-top:16px;background:radial-gradient(circle at 50% 38%,rgba(64,145,101,.38),transparent 54%),#06110c;border-top:1px solid rgba(182,230,165,.14);border-bottom:1px solid rgba(182,230,165,.14)}#algaephyteInstrumentCanvas{display:block;width:100%;height:430px;touch-action:none;cursor:grab}#algaephyteInstrumentCanvas:active{cursor:grabbing}.algaephyte-3d-stage>span{position:absolute;left:18px;bottom:14px;color:#a7c5aa;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}.algaephyte-schematic-label{padding-top:17px}.algaephyte-chamber-svg{filter:saturate(.72) brightness(.82)}.algaephyte-chamber-section,.algaephyte-reading{border-color:var(--ap-rule)}.algaephyte-section-intro h2,.algaephyte-reading-rail h2,.algaephyte-prose h2{color:var(--ap-ink)}.algaephyte-section-intro>p:not(.algaephyte-eyebrow),.algaephyte-reading-rail>p,.algaephyte-prose p{color:var(--ap-soft)}.algaephyte-console-panel{background:rgba(13,33,24,.88);border-color:var(--ap-rule)}.algaephyte-console-form legend,.algaephyte-range>span{color:var(--ap-ink)}.algaephyte-range{border-color:var(--ap-rule)}.algaephyte-range small,.algaephyte-small-note{color:var(--ap-mute)!important}.algaephyte-button-quiet{border-color:var(--ap-rule);color:var(--ap-soft)}.algaephyte-prose a{color:var(--ap-leaf)}body.algaephyte-page .science-footer{background:#040b07}
-/* A single product exhibit, not stacked 3D and fallback dashboards. */
-.algaephyte-shell{background:transparent;isolation:isolate}
-.algaephyte-shell::before{display:none}
-.algaephyte-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding:72px 0 100px;gap:5vw}
-body.algaephyte-page h1{max-width:11ch;font:400 clamp(3.3rem,5.6vw,6rem)/1.02 var(--serif);letter-spacing:-.045em;color:var(--ivory)}
-.algaephyte-hero-dek{font:400 17px/1.8 var(--sans);max-width:46ch}
-.algaephyte-hero h1 em{color:var(--leaf)}
-.algaephyte-hero-ledger{gap:10px}.algaephyte-hero-ledger dd{font-size:12px}
-.algaephyte-hero-status{display:block;max-width:52ch;color:var(--mute);font:11px/1.7 var(--sans)}
-.algaephyte-hero-status strong{font-weight:500;margin-right:5px}.algaephyte-status-dot{display:none}
-.algaephyte-hero-figure{border:0;border-radius:8px;background:var(--void-2);box-shadow:none}
-.algaephyte-figure-topline{font-weight:400;letter-spacing:.08em;color:var(--mute)}
-.algaephyte-3d-stage{margin-top:12px;min-height:520px;background:radial-gradient(ellipse at 50% 40%,#627b4c3d,transparent 70%),var(--void-2);border:0}
-#algaephyteInstrumentCanvas{height:520px}
-.algaephyte-3d-stage>span{max-width:90%;font:10px/1.7 var(--sans);color:var(--mute);letter-spacing:0;text-transform:none}
+/* Algaephyte — one page, one stylesheet.
+   This file is the whole presentation layer for /algaephyte/: the field-station
+   palette, the hero, the illustrative console, the five-step loop and the
+   reading surface. It loads after /styles.css, which supplies the shop header,
+   the cart and the footer. Nothing else should be stacked on this page.
+   Type scale: body 17px, never under 16px on a phone; notes 14px; labels 11px. */
+
+/* ---------- tokens (page-local, so no other sheet can pull them) ---------- */
+
+body.algaephyte-page{
+  --ap-bg:#111A15;--ap-deep:#0F1712;--ap-panel:#17231B;--ap-panel-2:#1C2A21;
+  --ap-ink:#E7ECE4;--ap-soft:#C3CDC1;--ap-mute:#94A396;--ap-rule:rgba(213,220,211,.16);
+  --ap-rule-soft:rgba(213,220,211,.09);--ap-moss:#A9C3AB;--ap-leaf:#C4CFC3;
+  --ap-gold:#C9B195;--ap-ivory:#F4EFE4;
+  --ap-serif:"Iowan Old Style","Baskerville",Georgia,"Times New Roman",serif;
+  --ap-sans:"Avenir Next","Segoe UI",Arial,sans-serif;
+  --ap-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ap-max:1180px;--ap-gutter:clamp(20px,4vw,40px);
+  /* --ap-gap is the space BETWEEN two sections; each one takes half of it,
+     so the rhythm stays even instead of doubling at every seam. */
+  --ap-gap:clamp(48px,6vw,88px);--ap-radius:14px;
+  background:var(--ap-bg);color:var(--ap-soft);
+  font-family:var(--ap-sans);font-size:1.0625rem;line-height:1.65;
+}
+body.algaephyte-page a{color:var(--ap-moss)}
+body.algaephyte-page ::selection{background:var(--ap-moss);color:var(--ap-deep)}
+body.algaephyte-page :focus-visible{outline:2px solid var(--ap-moss);outline-offset:3px}
+
+/* ---------- shop header: the home bar, on a dark page ---------- */
+
+body.algaephyte-page .site-head{background:#080D0A;border-bottom-color:var(--ap-rule)}
+body.algaephyte-page .brand,body.algaephyte-page .nav a:not(.btn){color:var(--ap-ink)}
+body.algaephyte-page .nav a:not(.btn){color:var(--ap-soft)}
+body.algaephyte-page .nav a:not(.btn):hover,body.algaephyte-page .nav a[aria-current="page"]{color:var(--ap-ivory)}
+body.algaephyte-page .nav a:not(.btn)::after{background:var(--ap-moss)}
+body.algaephyte-page .brand span small{color:var(--ap-mute)}
+
+/* ---------- page shell ---------- */
+
+.algaephyte-shell{position:relative;overflow-x:clip;background:var(--ap-bg)}
+
+/* The shared ambient field that js/biological-cinema.js appends to <body>.
+   These are the site rules from biological-cinema.css; without them the canvas
+   sits in normal flow at its drawing-buffer size and pushes the page down. */
+.ob-page-field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.85;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,1),rgba(0,0,0,.62) 44%,rgba(0,0,0,.4) 68%,rgba(0,0,0,.26) 86%,rgba(0,0,0,.18) 100%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,1),rgba(0,0,0,.62) 44%,rgba(0,0,0,.4) 68%,rgba(0,0,0,.26) 86%,rgba(0,0,0,.18) 100%)}
+body.algaephyte-page{isolation:isolate}
+.algaephyte-shell::before{
+  content:"";position:absolute;inset:0 0 auto auto;width:min(760px,58vw);height:640px;
+  pointer-events:none;background:radial-gradient(circle at 62% 18%,rgba(84,150,104,.22),transparent 66%);
+}
+.algaephyte-container{position:relative;z-index:1;width:min(calc(100% - (2 * var(--ap-gutter))),var(--ap-max));margin-inline:auto}
+.algaephyte-shell section{min-width:0}
+
+.algaephyte-breadcrumb{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  padding:20px 0 18px;border-bottom:1px solid var(--ap-rule);
+  color:var(--ap-mute);font:600 11px/1.5 var(--ap-mono);letter-spacing:.1em;text-transform:uppercase;
+}
+.algaephyte-breadcrumb a{color:var(--ap-soft);text-decoration:none}
+.algaephyte-breadcrumb a:hover{color:var(--ap-ink);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- shared heading + label rhythm ---------- */
+
+.algaephyte-page h1,.algaephyte-page h2,.algaephyte-page h3{color:var(--ap-ink);font-family:var(--ap-serif);font-weight:450;letter-spacing:-.03em}
+.algaephyte-page h1{max-width:13ch;margin:0 0 22px;font-size:clamp(2.6rem,6vw,5.2rem);line-height:.98;letter-spacing:-.05em}
+.algaephyte-page h2{margin:0 0 18px;font-size:clamp(1.6rem,3.1vw,2.4rem);line-height:1.14}
+.algaephyte-page h3{margin:0 0 8px;font-size:1.1rem;letter-spacing:-.01em}
+.algaephyte-page p{margin:0 0 1.1em;line-height:1.66}
+.algaephyte-page p:not([class]){font-size:1.0625rem}
+.algaephyte-page p:last-child{margin-bottom:0}
+
+.algaephyte-kicker,.algaephyte-eyebrow{
+  display:flex;align-items:center;gap:10px;margin:0 0 16px;
+  color:var(--ap-moss);font:600 11px/1.5 var(--ap-mono);letter-spacing:.14em;text-transform:uppercase;
+}
+.algaephyte-kicker::before,.algaephyte-eyebrow::before{content:"";width:26px;height:1px;background:currentColor;flex:none}
+.algaephyte-kicker-status{
+  padding:4px 9px;border:1px solid var(--ap-rule);border-radius:999px;
+  color:var(--ap-mute);font-size:10.5px;letter-spacing:.06em;white-space:nowrap;
+}
+.algaephyte-page .algaephyte-small-note{margin:14px 0 0;color:var(--ap-mute);font:14px/1.6 var(--ap-sans)}
+.algaephyte-page .algaephyte-live-note{margin:14px 0 0;color:var(--ap-mute);font:14px/1.6 var(--ap-mono);letter-spacing:.01em}
+
+/* ---------- hero ---------- */
+
+.algaephyte-hero{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);
+  gap:clamp(32px,5vw,64px);align-items:center;padding:calc(var(--ap-gap) * .9) 0;
+}
+.algaephyte-hero-field{
+  position:absolute;top:-20px;left:-6%;width:112%;height:calc(100% + 40px);z-index:0;
+  pointer-events:none;opacity:.9;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.8) 26%,rgba(0,0,0,.92) 72%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.8) 26%,rgba(0,0,0,.92) 72%);
+}
+.algaephyte-hero-copy,.algaephyte-hero-figure{position:relative;z-index:1;min-width:0}
+.algaephyte-hero-copy{max-width:36rem}
+.algaephyte-page .algaephyte-hero-dek{margin:0;max-width:52ch;color:var(--ap-soft);font-size:1.125rem;line-height:1.62}
+.algaephyte-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:28px}
+
+.algaephyte-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;
+  padding:11px 18px;border:1px solid transparent;border-radius:999px;
+  font:600 13px/1.3 var(--ap-sans);text-decoration:none;cursor:pointer;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+.algaephyte-page .algaephyte-button-primary{background:var(--ap-moss);border-color:var(--ap-moss);color:#0B1310}
+.algaephyte-page .algaephyte-button-primary:hover{background:var(--ap-leaf);border-color:var(--ap-leaf);color:#0B1310;transform:translateY(-1px)}
+.algaephyte-page .algaephyte-button-quiet{background:transparent;border-color:var(--ap-rule);color:var(--ap-soft)}
+.algaephyte-page .algaephyte-button-quiet:hover{border-color:var(--ap-moss);color:var(--ap-ink)}
+.algaephyte-text-link{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 0;color:var(--ap-moss);
+  font:600 13px/1.4 var(--ap-sans);text-decoration:underline;text-underline-offset:4px;
+}
+.algaephyte-text-link:hover{color:var(--ap-ink)}
+
+.algaephyte-hero-ledger{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
+  margin:32px 0 0;padding:18px 0;border-top:1px solid var(--ap-rule);border-bottom:1px solid var(--ap-rule);
+}
+.algaephyte-hero-ledger div{display:grid;gap:3px;min-width:0}
+.algaephyte-hero-ledger dt{color:var(--ap-mute);font:600 11px/1.5 var(--ap-mono);letter-spacing:.08em;text-transform:uppercase}
+.algaephyte-hero-ledger dd{margin:0;color:var(--ap-ink);font-size:.95rem;line-height:1.5}
+.algaephyte-page .algaephyte-hero-status{
+  position:relative;display:block;margin:18px 0 0;padding-left:17px;color:var(--ap-mute);
+  font:14.5px/1.65 var(--ap-sans);
+}
+.algaephyte-hero-status strong{color:var(--ap-soft);font-weight:600}
+.algaephyte-status-dot{position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--ap-gold);box-shadow:0 0 0 4px rgba(201,177,149,.16)}
+
+/* ---------- the 3D study ---------- */
+
+.algaephyte-hero-figure{
+  margin:0;overflow:hidden;border:1px solid rgba(194,221,184,.22);border-radius:var(--ap-radius);
+  background:var(--ap-deep);box-shadow:0 30px 70px -34px rgba(0,0,0,.7);
+}
+.algaephyte-figure-topline{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:16px 18px;color:var(--ap-mute);
+  font:600 11px/1.5 var(--ap-mono);letter-spacing:.09em;text-transform:uppercase;
+}
+.algaephyte-figure-state{
+  padding:4px 8px;border:1px solid rgba(200,219,148,.32);border-radius:999px;
+  color:var(--ap-leaf);font-size:10.5px;white-space:nowrap;
+}
+.algaephyte-3d-stage{
+  position:relative;display:flex;flex-direction:column;
+  aspect-ratio:1 / 1;max-height:600px;margin:0 12px 12px;
+  border:1px solid rgba(182,230,165,.14);border-radius:10px;overflow:hidden;
+  background:radial-gradient(circle at 50% 36%,rgba(64,145,101,.32),transparent 58%),#07110C;
+}
+.algaephyte-3d-stage canvas{display:block;width:100%;height:100%;flex:1;min-height:0;touch-action:pan-y}
+.algaephyte-3d-stage>span{
+  flex:none;padding:8px 12px;background:rgba(7,17,12,.74);color:var(--ap-mute);
+  font:13px/1.5 var(--ap-sans);
+}
+.algaephyte-hero-figure figcaption{padding:0 18px 16px;color:var(--ap-mute);font:13px/1.6 var(--ap-sans)}
+
+/* The schematic is a fallback for a browser without WebGL. It stays out of
+   the way until algaephyte-app.js marks the figure .is-fallback. */
 .algaephyte-schematic-label,.algaephyte-chamber-svg{display:none}
-.algaephyte-hero-figure figcaption{background:transparent;color:var(--mute);font:11px/1.6 var(--sans)}
-.algaephyte-button-primary{background:var(--leaf);border-color:var(--leaf);color:var(--void)}
-.algaephyte-button{font-size:12px;padding:14px 20px}.algaephyte-button:hover{border-color:var(--ink)}
-.algaephyte-text-link{color:var(--leaf);font:500 12px var(--sans)}
-.algaephyte-console-panel{background:var(--paper);box-shadow:none;border-radius:8px}
-.algaephyte-loop{margin-inline:0;padding:52px 36px;border-radius:8px;background:var(--void-2)}
-.algaephyte-loop-heading h2{line-height:1.06;letter-spacing:-.035em}
-.algaephyte-loop-steps li{min-width:0;min-height:220px;padding-right:18px}.algaephyte-loop-steps li+li{padding-left:18px}
-.algaephyte-loop-steps p{font:14px/1.8 var(--sans)}
-.algaephyte-reading{padding-top:100px}
-.algaephyte-prose{background:var(--ivory);border-radius:4px;padding:clamp(24px,4vw,48px);max-width:none}
-.algaephyte-prose h2{color:var(--ivory-ink);border-color:#233e3128;font:400 clamp(1.5rem,2.5vw,2rem)/1.18 var(--serif)}
-.algaephyte-prose p{color:var(--ivory-soft)}.algaephyte-prose a{color:#365f43;text-decoration:underline;text-underline-offset:3px}
-.algaephyte-prose .app-table-wrap{background:#e7e5d5;border-color:#233e3128}
-.algaephyte-prose .app-table th,.algaephyte-prose .app-table td{color:var(--ivory-ink);border-color:#233e3128}
-@media(max-width:1020px){.algaephyte-hero{grid-template-columns:1fr;padding-top:48px;gap:36px}.algaephyte-hero-copy{max-width:640px}.algaephyte-reading{grid-template-columns:1fr;gap:24px}.algaephyte-reading-rail{position:static}}
-@media(max-width:760px){.algaephyte-3d-stage{min-height:380px}#algaephyteInstrumentCanvas{height:380px}.algaephyte-loop{margin:0;padding:36px 22px}.algaephyte-loop-sequence{font-size:8px;letter-spacing:.04em}.algaephyte-hero-ledger{grid-template-columns:repeat(3,minmax(0,1fr))}.algaephyte-hero-actions{flex-direction:row}.algaephyte-loop-steps li{min-height:auto;padding-bottom:24px}.algaephyte-loop-steps li+li{padding-left:0}}
+.algaephyte-hero-figure.is-fallback .algaephyte-schematic-label{display:flex}
+.algaephyte-hero-figure.is-fallback .algaephyte-figure-state{display:none}
+.algaephyte-hero-figure.is-fallback .algaephyte-chamber-svg{display:block;width:100%;height:auto;min-height:0;margin:0 12px 12px;max-width:calc(100% - 24px);border-radius:10px}
+.algaephyte-hero-figure.is-fallback .algaephyte-3d-stage{display:none}
+.chamber-grid path{fill:none;stroke:rgba(188,215,185,.1);stroke-width:1}
+.chamber-lights{opacity:.5;filter:blur(8px)}
+.chamber-tube{fill:none;stroke:#b4c6ad;stroke-width:7;stroke-linecap:round;opacity:.45}
+.chamber-flow-line{fill:none;stroke:#afd985;stroke-width:2;stroke-linecap:round;stroke-dasharray:3 13;animation:ap-flow 1.9s linear infinite}
+.culture-fill{transition:y .42s ease,height .42s ease;opacity:.9}
+.culture-current{fill:none;stroke:#d0e59d;stroke-width:3;stroke-linecap:round;opacity:.25;stroke-dasharray:4 15;animation:ap-current 5s linear infinite}
+.chamber-bubbles circle{fill:#e4f1c5;animation:ap-bubble 4.5s ease-in-out infinite}
+.chamber-vessel-outline{fill:none;stroke:#d3e2c1;stroke-width:3;opacity:.7}
+.chamber-lid{fill:#193a2d;stroke:#a7c59e;stroke-width:2}
+.chamber-probe{fill:none;stroke:#a6c3a3;stroke-width:4}
+.chamber-probe-cap{fill:#d4dfbd;stroke:#789a77;stroke-width:3}
+.chamber-nodes circle{fill:#1b4936;stroke:#b4d181;stroke-width:2}
+.chamber-nodes text{fill:#e2edcf;font:600 10px var(--ap-mono)}
+.console-body{fill:#193c2e;stroke:#8eae8a;stroke-width:2}
+.console-screen{fill:#082016;stroke:#76a478}
+.console-light{fill:#d2ba6c}
+@keyframes ap-flow{to{stroke-dashoffset:-32}}
+@keyframes ap-current{to{stroke-dashoffset:-38}}
+@keyframes ap-bubble{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(-11px);opacity:.95}}
+
+/* ---------- illustrative console ---------- */
+
+.algaephyte-chamber-section{
+  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  gap:clamp(28px,5vw,60px);align-items:start;
+  padding-block:calc(var(--ap-gap) * .5);border-top:1px solid var(--ap-rule);
+}
+.algaephyte-section-intro{min-width:0;max-width:34rem}
+.algaephyte-console-panel{
+  min-width:0;padding:clamp(20px,3vw,30px);
+  border:1px solid var(--ap-rule);border-radius:var(--ap-radius);background:var(--ap-panel);
+}
+.algaephyte-console-form{margin:0}
+.algaephyte-console-form fieldset{display:grid;gap:18px;margin:0;padding:0;border:0}
+.algaephyte-console-form legend{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:18px;padding:0;
+  color:var(--ap-ink);font:600 11px/1.5 var(--ap-mono);letter-spacing:.1em;text-transform:uppercase;
+}
+.algaephyte-console-form legend span{color:var(--ap-mute);font-weight:500;letter-spacing:.04em;text-transform:none}
+.algaephyte-range{display:grid;gap:6px}
+.algaephyte-range>span{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.algaephyte-range b{color:var(--ap-ink);font:600 15px/1.4 var(--ap-sans)}
+.algaephyte-range output{color:var(--ap-moss);font:600 14px/1.4 var(--ap-mono)}
+.algaephyte-range small{color:var(--ap-mute);font:13px/1.5 var(--ap-sans)}
+.algaephyte-range input[type="range"]{width:100%;margin:4px 0 0;accent-color:var(--ap-moss);cursor:pointer}
+.algaephyte-console-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.algaephyte-console-actions .algaephyte-button{font-size:12.5px;min-height:42px;padding:9px 15px}
+
+.algaephyte-readout{margin-top:22px;border:1px solid var(--ap-rule);border-radius:10px;background:var(--ap-deep);overflow:hidden}
+.algaephyte-readout-topline{
+  display:flex;justify-content:space-between;gap:12px;padding:12px 14px;
+  border-bottom:1px solid var(--ap-rule);color:var(--ap-mute);
+  font:600 11px/1.5 var(--ap-mono);letter-spacing:.08em;text-transform:uppercase;
+}
+.algaephyte-readout-topline strong{color:var(--ap-moss);font-weight:600}
+.algaephyte-readout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--ap-rule-soft)}
+.algaephyte-readout-item{display:grid;gap:2px;padding:14px;background:var(--ap-panel-2);min-width:0}
+.algaephyte-readout-item>span{color:var(--ap-mute);font:600 10.5px/1.5 var(--ap-mono);letter-spacing:.08em;text-transform:uppercase}
+.algaephyte-readout-item>strong{color:var(--ap-ink);font:450 1.45rem/1.2 var(--ap-serif);letter-spacing:-.02em}
+.algaephyte-readout-item>small{color:var(--ap-mute);font:13px/1.4 var(--ap-sans)}
+
+/* ---------- five-step loop ---------- */
+
+.algaephyte-loop{padding-block:calc(var(--ap-gap) * .5);border-top:1px solid var(--ap-rule)}
+.algaephyte-loop-sequence{
+  margin:0 0 26px;color:var(--ap-moss);text-align:center;
+  font:600 11px/1.6 var(--ap-mono);letter-spacing:.14em;text-transform:uppercase;
+}
+.algaephyte-loop-sequence span{color:var(--ap-mute);padding:0 5px}
+.algaephyte-loop-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:32px}
+.algaephyte-loop-heading h2{margin-bottom:0}
+.algaephyte-loop-heading p{color:var(--ap-soft);max-width:46ch}
+.algaephyte-loop-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin:0;padding:0;list-style:none;background:var(--ap-rule-soft);border-block:1px solid var(--ap-rule-soft)}
+.algaephyte-loop-steps li{min-width:0;padding:22px 18px 24px;background:var(--ap-bg)}
+.algaephyte-loop-steps li>span{display:block;margin-bottom:12px;color:var(--ap-moss);font:600 11px/1.5 var(--ap-mono);letter-spacing:.1em}
+.algaephyte-loop-steps p{color:var(--ap-soft);font-size:.95rem;line-height:1.62}
+
+/* ---------- reading surface ---------- */
+
+.algaephyte-reading{
+  display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);
+  gap:clamp(28px,5vw,64px);align-items:start;
+  padding-block:calc(var(--ap-gap) * .5);border-top:1px solid var(--ap-rule);
+}
+.algaephyte-reading>*{min-width:0}
+.algaephyte-reading-rail{position:sticky;top:132px;align-self:start;padding-top:6px}
+.algaephyte-reading-rail h2{margin:0 0 14px;font-size:clamp(1.7rem,2.6vw,2.2rem)}
+.algaephyte-reading-rail>p{color:var(--ap-soft);font-size:1rem;line-height:1.6}
+.algaephyte-prose{
+  padding:clamp(22px,3.4vw,44px);border:1px solid var(--ap-rule);border-radius:var(--ap-radius);
+  background:var(--ap-panel);
+}
+.algaephyte-prose h2{margin:2.2em 0 .7em;padding-bottom:.45em;border-bottom:1px solid var(--ap-rule-soft);color:var(--ap-ivory);font-size:clamp(1.45rem,2.4vw,1.95rem);line-height:1.2}
+.algaephyte-prose h2:first-child{margin-top:0}
+.algaephyte-prose p{color:var(--ap-soft);font-size:1.0625rem;line-height:1.72}
+.algaephyte-prose a{color:var(--ap-leaf);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.algaephyte-prose a:hover{color:var(--ap-ivory)}
+.algaephyte-prose strong{color:var(--ap-ink);font-weight:600}
+.algaephyte-prose .app-table-wrap{
+  overflow-x:auto;max-width:100%;margin:1.6rem 0;
+  border:1px solid var(--ap-rule);border-radius:10px;background:var(--ap-deep);
+  -webkit-overflow-scrolling:touch;
+}
+.algaephyte-prose .app-table{width:100%;min-width:620px;border-collapse:collapse;font-size:.95rem}
+.algaephyte-prose .app-table th,.algaephyte-prose .app-table td{
+  padding:12px 14px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--ap-rule-soft);color:var(--ap-soft);
+}
+.algaephyte-prose .app-table thead th{
+  color:var(--ap-mute);background:var(--ap-panel-2);
+  font:600 11px/1.5 var(--ap-mono);letter-spacing:.08em;text-transform:uppercase;
+}
+.algaephyte-prose .app-table tbody tr:last-child th,.algaephyte-prose .app-table tbody tr:last-child td{border-bottom:0}
+
+/* ---------- responsive ---------- */
+
+@media(max-width:1024px){
+  .algaephyte-hero{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:clamp(36px,6vw,56px)}
+  .algaephyte-hero-figure{order:2}
+  .algaephyte-hero-field{display:none}
+  .algaephyte-chamber-section{grid-template-columns:minmax(0,1fr);gap:28px}
+  .algaephyte-loop-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .algaephyte-reading{grid-template-columns:minmax(0,1fr);gap:28px}
+  .algaephyte-reading-rail{position:static;padding-top:0}
+}
+@media(max-width:760px){
+  .algaephyte-page h1{font-size:clamp(2.35rem,10vw,3.4rem)}
+  .algaephyte-hero-ledger{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .algaephyte-3d-stage{aspect-ratio:4 / 5;max-height:none}
+  .algaephyte-loop-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .algaephyte-loop-heading{grid-template-columns:minmax(0,1fr);align-items:start}
+  .algaephyte-readout-item>strong{font-size:1.3rem}
+}
+@media(max-width:560px){
+  body.algaephyte-page{font-size:1rem}
+  .algaephyte-kicker{flex-wrap:wrap;row-gap:8px}
+  .algaephyte-page .algaephyte-hero-actions{gap:12px}
+  /* Body copy only. Labels (kicker, eyebrow, loop sequence) keep their own
+     smaller size; a bare `p` rule would win on specificity and blow them up. */
+  .algaephyte-page p:not([class]),.algaephyte-page .algaephyte-prose p,
+  .algaephyte-page .algaephyte-hero-dek,.algaephyte-page .algaephyte-loop-steps p,
+  .algaephyte-page .algaephyte-section-intro>p:not([class]){font-size:1rem;line-height:1.7}
+  .algaephyte-container{width:calc(100% - 32px)}
+  .algaephyte-hero-ledger{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px 0}
+  .algaephyte-hero-ledger div{display:flex;justify-content:space-between;gap:12px}
+  .algaephyte-loop-steps{grid-template-columns:minmax(0,1fr)}
+  .algaephyte-console-actions .algaephyte-button{width:100%}
+  .algaephyte-3d-stage{aspect-ratio:1 / 1;margin:0 8px 8px}
+  .algaephyte-prose{padding:18px 16px}
+  .algaephyte-prose .app-table{min-width:540px;font-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .algaephyte-hero-field{opacity:.55}
+  .ob-page-field{opacity:.4}
+  .chamber-flow-line,.culture-current,.chamber-bubbles circle{animation:none}
+  .algaephyte-button{transition:none}
+}

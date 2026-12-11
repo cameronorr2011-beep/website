@@ -40,4 +40,18 @@
   root.querySelector("#pulseModel")?.addEventListener("click", () => { hours = (hours + 24) % 240; update(true); });
   root.querySelector("#resetModel")?.addEventListener("click", () => { hours = 0; controls.forEach(({ name, input }) => { if (input) input.value = base[name]; }); update(true); });
   update();
+
+  // A browser without WebGL should see the static schematic in the same
+  // frame, not an empty dark panel. three.js takes the canvas at boot, so
+  // ask for the same context it would have used; null means no 3D here.
+  window.setTimeout(() => {
+    const figure = root.querySelector(".algaephyte-hero-figure");
+    const canvas = root.querySelector("#algaephyteInstrumentCanvas");
+    let live = false;
+    if (canvas) {
+      try { live = Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl")); }
+      catch { live = false; }
+    }
+    if (figure && !live) figure.classList.add("is-fallback");
+  }, 2500);
 })();

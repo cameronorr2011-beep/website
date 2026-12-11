@@ -3,6 +3,13 @@ build-run.log
 *.tmp
 .DS_Store
 
+# Separate store repository (cameronorr2011-beep/website-store), cloned here
+.store/
+
+# Local screenshot and analysis scratch
+shots/
+.tmp/
+
 # Secrets (Groq key etc) — never commit
 .env
 .env.local
