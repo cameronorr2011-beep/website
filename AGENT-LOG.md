@@ -31,14 +31,22 @@ before any shop appeared.
 - The page is a file (`store.html`, clean URL `/store`), not a directory, so
   `/store` needs no trailing-slash redirect and matches `/algae` and
   `/culturekits`. It carries its own title, description, breadcrumb and an
-  ItemList of the four products. The build adds it to the sitemap (63 URLs).
+  ItemList of the five items. The build adds it to the sitemap (63 URLs).
+- The page has no cart button of its own: the header cart on the other pages
+  reads the main site's `orr-cart`, which is not the store's cart, so on this
+  page it would only ever show zero. The shop bar's `Cart in the store ↗` is
+  the one path to the cart. The four product buttons say `Choose in the store ↗`
+  and open the store at that item, where the quantity and the salt bundle are
+  chosen; the 50 mL bottle is ordered by email.
 
 ### Navigation
 
 - A `Store` link now comes first in the primary header on every public page.
-  The two shells are both covered: the 20 commerce pages with `site-head` (home,
+  The two main shells are covered: the 20 commerce pages with `site-head` (home,
   store, algae, culturekits, phycolens, company, 404, the article pages) and the
-  50 generated pages that use `sections/header.html`/`sections/footer.html`.
+  48 generated pages that use `sections/header.html`/`sections/footer.html`.
+  The two immersive surfaces keep their own navs and got a Store link too: the
+  game's nav and mobile menu, and a `↗ Store` link in the algae-growth footer.
 - On the `site-head` pages the three section links now read
   `/store#algae`, `/store#media` and `/store#kits`, so they still jump into the
   shop, and the shop is the same page. On the shared shell, `Store` sits first
@@ -91,6 +99,8 @@ the three groups.
     as written above.
 - Local store clone: the shop bar's `Shop` and `All three on one page →` point
   at `/store`, the footer link is there, the bar wraps to a second line at 390.
+- The game page and the algae-growth page were checked for the new Store link
+  in their own navs; the build does not rewrite either shell.
 - The consent gate still injects exactly one `js/consent.js` tag into
   `store.html`; the new page is covered by the same opt-out bar.
 

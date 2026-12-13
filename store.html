@@ -13,7 +13,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Questrial&amp;display=swap">
 <link rel="stylesheet" href="/styles.css?v=20261120b">
-<link rel="stylesheet" href="/assets/cart.css?v=20261207a">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Orr Biologicals">
@@ -45,7 +44,7 @@
     {
       "@type": "ItemList",
       "name": "Orr Biologicals store",
-      "numberOfItems": 4,
+      "numberOfItems": 5,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -90,6 +89,18 @@
           "position": 4,
           "item": {
             "@type": "Product",
+            "name": "f/2 concentrate — 50 mL",
+            "url": "https://orrbiologicals.com/store#media",
+            "description": "A spare 50 mL bottle of 500× f/2 concentrate, about 25 litres. Ordered by email.",
+            "brand": { "@type": "Brand", "name": "Orr Biologicals" },
+            "offers": { "@type": "Offer", "price": "10.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://orrbiologicals.com/store#media" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Product",
             "name": "One-gallon culture kit",
             "url": "https://orrbiologicals.com/store#kits",
             "description": "A one gallon carboy, 16 oz of live microalgae, 50 mL of f/2, 1,000 g of marine salt, a submersible air pump, airline, LED light and Secchi stick.",
@@ -108,7 +119,7 @@
 .shop-bar{background:var(--deep);color:var(--white);border-bottom:1px solid rgba(255,255,255,.16)}
 .shop-bar__in{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem 1.15rem;padding-block:.55rem;
   font-family:var(--font-mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase}
-.shop-bar__label{color:rgba(255,255,255,.42);letter-spacing:.16em}
+.shop-bar__label{color:rgba(255,255,255,.62);letter-spacing:.16em}
 .shop-bar a{color:rgba(255,255,255,.8);text-decoration:none;padding-block:.22rem;border-bottom:1px solid transparent}
 .shop-bar a:hover,.shop-bar a:focus-visible{color:var(--white);border-bottom-color:var(--live)}
 .shop-bar__out{margin-left:auto;color:rgba(255,255,255,.62)}
@@ -197,13 +208,6 @@
       <a href="/phycolens">PhycoLens</a>
       <a href="/articles/">Articles</a>
       <a href="/company">About</a>
-      <div class="cart" data-cart>
-        <button class="cart-btn" type="button" aria-expanded="false" aria-controls="cartPanel" data-cart-toggle>
-          <svg class="cart-btn__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.6 3h2.1l1.9 8.3a1.7 1.7 0 0 0 1.66 1.32h6.5a1.7 1.7 0 0 0 1.66-1.3l1.1-5.02H5.2"/><circle cx="8.3" cy="16.1" r="1.2"/><circle cx="14.5" cy="16.1" r="1.2"/></svg>
-          <span class="cart-btn__label">Cart</span>
-          <span class="cart-btn__count" data-cart-count hidden>0</span>
-        </button>
-      </div>
     </nav>
   </div>
 </header>
@@ -214,7 +218,7 @@
     <a href="#algae">Live algae</a>
     <a href="#media">Nutrient media</a>
     <a href="#kits">Culture kits</a>
-    <a class="shop-bar__out" href="https://store.orrbiologicals.com/">Cart and checkout ↗</a>
+    <a class="shop-bar__out" href="https://store.orrbiologicals.com/">Cart in the store ↗</a>
   </div>
 </nav>
 
@@ -224,7 +228,7 @@
     <div class="wrap shop-hero__grid">
       <div>
         <p class="eyebrow">The store</p>
-        <h1 id="store-title">One store.<br>Three groups.</h1>
+        <h1 id="store-title">One store. <br>Three groups.</h1>
         <p class="lead">Live algae cultures, f/2 nutrient media and culture kits, on one page. A 16 oz bottle of live culture is $15, or $20 with 1,000 g of marine salt. One litre of 500× f/2 concentrate is $24. The one-gallon kit, with the culture, the food, the salt, air and light, is $35.</p>
         <div class="btn-row">
           <a class="btn" href="#algae">Shop live algae</a>
@@ -243,6 +247,7 @@
           <div><dt>16 oz culture</dt><dd><b>$15</b><span>with f/2</span></dd></div>
           <div><dt>With salt</dt><dd><b>$20</b><span>1,000 g</span></dd></div>
           <div><dt>f/2 media</dt><dd><b>$24</b><span>1 L, 500×</span></dd></div>
+          <div><dt>Spare f/2</dt><dd><b>$10</b><span>50 mL</span></dd></div>
           <div><dt>Culture kit</dt><dd><b>$35</b><span>one gallon</span></dd></div>
         </dl>
       </aside>
@@ -268,7 +273,7 @@
             <p class="shop-card__desc">Small green cells that grow dense in a gallon on f/2 and stay in the water column. The strain to feed rotifers and brine shrimp, and the easiest one to keep alive.</p>
             <p class="shop-card__price"><b>$15</b><span>16 oz + 50 mL f/2<br>$20 with 1,000 g salt</span></p>
             <div class="shop-card__actions">
-              <a class="btn" href="https://store.orrbiologicals.com/#nanno">Add to the cart ↗</a>
+              <a class="btn" href="https://store.orrbiologicals.com/#nanno">Choose in the store ↗</a>
               <a class="shop-card__more" href="/algae#strains">Full detail</a>
             </div>
           </div>
@@ -282,7 +287,7 @@
             <p class="shop-card__desc">The base feed in most oyster hatcheries. DHA-rich, flagellated and fast to divide, so it stays in the water column with gentle air instead of settling out.</p>
             <p class="shop-card__price"><b>$15</b><span>16 oz + 50 mL f/2<br>$20 with 1,000 g salt</span></p>
             <div class="shop-card__actions">
-              <a class="btn" href="https://store.orrbiologicals.com/#tiso">Add to the cart ↗</a>
+              <a class="btn" href="https://store.orrbiologicals.com/#tiso">Choose in the store ↗</a>
               <a class="shop-card__more" href="/algae#strains">Full detail</a>
             </div>
           </div>
@@ -313,7 +318,7 @@
             <p class="shop-card__desc">Guillard and Ryther f/2 in one litre of liquid concentrate. 7.6 mL treats a gallon, and one bottle feeds about 500 litres of culture. The same food that comes with every bottle, in the size for a working bench.</p>
             <p class="shop-card__price"><b>$24</b><span>per 1 L bottle</span></p>
             <div class="shop-card__actions">
-              <a class="btn" href="https://store.orrbiologicals.com/#media">Add to the cart ↗</a>
+              <a class="btn" href="https://store.orrbiologicals.com/#media">Choose in the store ↗</a>
               <a class="shop-card__more" href="/algae#media">How f/2 works</a>
             </div>
           </div>
@@ -367,7 +372,7 @@
           </ul>
           <p class="shop-card__price"><b>$35</b><span>one box · US shipping quoted in the reply</span></p>
           <div class="shop-card__actions">
-            <a class="btn" href="https://store.orrbiologicals.com/#kit">Add to the cart ↗</a>
+            <a class="btn" href="https://store.orrbiologicals.com/#kit">Choose in the store ↗</a>
             <a class="shop-card__more" href="/culturekits">What is in the kit</a>
           </div>
         </div>
@@ -382,7 +387,7 @@
         <h2 id="cart-title">One page to browse. One cart to order.</h2>
       </div>
       <div>
-        <p>This page holds all three groups. The cart and checkout sit in the standalone store at <a href="https://store.orrbiologicals.com/">store.orrbiologicals.com</a>: it lists the same items, adds the two made-to-order blends for larvae and filter feeders, and builds an itemised order email. Every button on this page opens it at the right product.</p>
+        <p>This page holds all three groups. The cart and checkout sit in the standalone store at <a href="https://store.orrbiologicals.com/">store.orrbiologicals.com</a>: it lists the same items, adds the two made-to-order blends for larvae and filter feeders, and builds an itemised order email. Each product button opens the store at that item; the 50 mL bottle is ordered by email.</p>
         <p>There is no account and no card form. The cart keeps your order in your browser, you add your name, email and address, and it opens an email to service@orrbiologicals.com. We reply with the total, the shipping quote and a payment link.</p>
         <p class="mt-2"><a class="link-arrow" href="https://store.orrbiologicals.com/">Open the standalone store</a></p>
         <p class="mt-2"><a class="link-arrow" href="https://store.orrbiologicals.com/#blends">Blends for larvae and filter feeders</a></p>
@@ -473,6 +478,5 @@
   </div>
 </footer>
 <script defer src="/site.js?v=20261128a"></script>
-<script defer src="/assets/cart.js?v=20261207a"></script>
 </body>
 </html>
