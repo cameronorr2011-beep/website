@@ -19,7 +19,7 @@
   are in the store — Open the store →”. No redirect was added, so the detail
   pages and their anchors keep working.
 - `/store` keeps all three groups and the section jumps inside the page: the
-  hero buttons go to `#algae` and `#kits`, and each card links to its detail
+  hero buttons go to `#algae`, `#media` and `#kits`, and each card links to its detail
   page. Prices and names are unchanged.
 
 ## 2026-12-13 — one store page, Store in every header
