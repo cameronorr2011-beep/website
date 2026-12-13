@@ -84,8 +84,9 @@ RewriteRule ^culturekits/?$ /agent/culturekits.markdown [L]
 RewriteCond %{ENV:ORR_WANTS_MARKDOWN} ^1$
 RewriteRule ^company/?$ /agent/company.markdown [L]
 
-# --- the store moved to WooCommerce on its own subdomain --------------------
-RedirectMatch 301 ^/store(?:\.html)?/?$ https://store.orrbiologicals.com/
+# --- the one store page on this domain --------------------------------------
+# /store holds all three groups again (2026-12-13). It used to 301 to the
+# subdomain; the cart and checkout still live there, and /store links to it.
 
 # Old URL stubs for the two shop pages. A real 301 is better for crawlers than
 # the small HTML meta-refresh files, which answer 200.

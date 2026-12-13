@@ -1,5 +1,111 @@
 # Agent log
 
+## 2026-12-13 — one store page, Store in every header
+
+Two repositories were changed: this one and `cameronorr2011-beep/website-store`
+(the store at https://store.orrbiologicals.com, cloned beside this one as
+`.store/`).
+
+### The problem
+
+The shop was split. The homepage header jumped straight into three store
+sections (Algae, Nutrient media, Culture kits) on the store subdomain, and no
+page called the shop a shop: there was no store page on the main domain and no
+Store link in the header. A visitor had to click one of the three sections
+before any shop appeared.
+
+### One page
+
+- `store.html` is the new store at https://orrbiologicals.com/store. It holds
+  all three groups in one place, in the site's existing black, white and cream:
+  - live algae: `Nannochloropsis oculata` and `Tisochrysis lutea` (T-Iso),
+    16 oz with 50 mL of f/2 at $15, or $20 with 1,000 g of marine salt;
+  - nutrient media: `f/2 Nutrient Media`, 1 L of 500× concentrate at $24, and
+    the spare 50 mL bottle at $10;
+  - culture kits: the one-gallon `One-gallon culture kit` at $35, with the
+    carboy, starter, f/2, salt, pump, airline, LED and Secchi stick listed.
+- Every name and price is copied from the pages that already sold it; no
+  product was added and nothing was repriced. The 50 mL bottle is ordered by
+  email because the store cart has no 50 mL line; the 1 L bottle, both strains
+  and the kit open the store cart at their own product.
+- The page is a file (`store.html`, clean URL `/store`), not a directory, so
+  `/store` needs no trailing-slash redirect and matches `/algae` and
+  `/culturekits`. It carries its own title, description, breadcrumb and an
+  ItemList of the four products. The build adds it to the sitemap (63 URLs).
+
+### Navigation
+
+- A `Store` link now comes first in the primary header on every public page.
+  The two shells are both covered: the 20 commerce pages with `site-head` (home,
+  store, algae, culturekits, phycolens, company, 404, the article pages) and the
+  50 generated pages that use `sections/header.html`/`sections/footer.html`.
+- On the `site-head` pages the three section links now read
+  `/store#algae`, `/store#media` and `/store#kits`, so they still jump into the
+  shop, and the shop is the same page. On the shared shell, `Store` sits first
+  in `.nav-links` and first in the mobile menu, and the shared footer lists it
+  under Divisions.
+- The homepage hero button now reads `Shop the strains` and goes to
+  `/store#algae`; the footer has `Store — algae, media and kits` next to the
+  standalone store and the blends. `algae.html` links its 1 L line to
+  `/store#media` instead of the subdomain.
+- On a phone the `site-head` nav takes two rows and `Store` is in the first
+  one; the shared shell hides its links under a `Menu` button and `Store` is the
+  first item there.
+
+### The two shops
+
+**Choice: the separate store stays as the cart and checkout behind the one
+page.** One page is the shopfront: it lists all three groups, the prices and
+what is in each box, and every buy button opens the working cart at the right
+product. Rebuilding that cart on the main site would mean a second copy of
+`store.js` (its catalogue, line validation, quantities and order-email builder)
+in a second repository, with two browser carts and two places to break a live
+checkout, to gain nothing a visitor can see; the standalone store already does
+that job, and it also holds the two made-to-order blends that are not part of
+the three groups.
+
+### The standalone store
+
+- `store/index.html` there: the shop bar's `Shop` label and its right-hand link
+  now go to https://orrbiologicals.com/store (`All three on one page →`); the
+  section links stay as jumps inside the store.
+- Its footer gets `One page — algae, media and kits`, also to `/store`.
+
+### Checks
+
+- `npm ci`, then `npm run build`: exit 0. `Consent gate: 70 public pages`
+  (69 + the new store page), `SEO build: 63 canonical indexable sitemap URLs`.
+- `npm test`: 34 Python tests, the simulation engine and persistence suites and
+  the Cyanoflow engine and atmosphere suites all pass.
+- Browser, 1440 × 900 and 390 × 844 on the local build:
+  - `/store`: one `h1`, the three group anchors present, no horizontal overflow
+    (document 1425 px at 1440, 375 px at 390), `Store` marked current, all eight
+    header links plus the cart in one row at 1440 and two rows at 390;
+  - home: `Store` first in the header at both widths; clicking `Algae` loads
+    `/store#algae` and the section lands at y = 112 px, clear of the sticky
+    header;
+  - an article page (`/articles/f2-medium`) and a shared-shell page
+    (`/applications/phytoplankton-for-bivalves/`) both show `Store`; at 390 the
+    `Menu` opens with `Store / live algae, media and kits` first;
+  - cards and kit checked at 1440; product names, prices and kit contents read
+    as written above.
+- Local store clone: the shop bar's `Shop` and `All three on one page →` point
+  at `/store`, the footer link is there, the bar wraps to a second line at 390.
+- The consent gate still injects exactly one `js/consent.js` tag into
+  `store.html`; the new page is covered by the same opt-out bar.
+
+### Known limits
+
+- The cart is on the other domain. A visitor who adds a bottle is handed to
+  `store.orrbiologicals.com`, which is where the cart lives; the two carts are
+  not merged and cannot share `localStorage` across domains.
+- The fixed consent bar still covers the bottom of the first screen, so on a
+  phone the store's hero buttons sit under it until the page is scrolled or the
+  bar is answered. This is the same bar reported on 2026-12-11.
+- The live store could not be viewed in the browser during the consent work
+  because Hostinger served its `Just a moment…` challenge; the HTML was checked
+  with curl instead.
+
 ## 2026-12-11 — cookie choice, opt-out by default
 
 Two repositories were changed: this one and `cameronorr2011-beep/website-store`
