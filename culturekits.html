@@ -101,6 +101,9 @@
   .kit-list,.kit-excl{grid-template-columns:1fr}
   .kit-week>div{grid-template-columns:1fr;gap:.3rem}
 }
+.store-note{background:var(--paper-2);border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.store-note .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem;padding-block:.55rem}
+.store-note a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink)}
 </style>
 </head>
 <body>
@@ -119,9 +122,6 @@
     </a>
     <nav class="nav" aria-label="Primary">
       <a href="/store">Store</a>
-      <a href="/store#algae">Algae</a>
-      <a href="/store#media">Nutrient media</a>
-      <a href="/store#kits">Culture kits</a>
       <a href="/algaephyte/">Algaephyte</a>
       <a href="/phycolens">PhycoLens</a>
       <a href="/articles/">Articles</a>
@@ -136,6 +136,8 @@
     </nav>
   </div>
 </header>
+
+<div class="store-note"><div class="wrap"><span>All three groups are in the store</span><a href="/store">Open the store →</a></div></div>
 
 <main id="main">
   <section class="kit-hero">
@@ -302,11 +304,7 @@
       <div>
         <h2>Products</h2>
         <ul>
-          <li><a href="https://store.orrbiologicals.com/">Store — build an order</a></li>
-          <li><a href="/algae#strains">Live strains</a></li>
-          <li><a href="/algae#bundle-20">Culture, f/2 and salt</a></li>
-          <li><a href="/algae#media">f/2 nutrient media</a></li>
-          <li><a href="/culturekits">Microalgae culture kit</a></li>
+          <li><a href="/store">Store — algae, media and kits</a></li>
         </ul>
       </div>
       <div>

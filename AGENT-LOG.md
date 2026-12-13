@@ -1,5 +1,27 @@
 # Agent log
 
+## 2026-12-13 — one Store link, the three shop links removed
+
+- Removed Algae, Nutrient media and Culture kits from the primary header on
+  the 20 `site-head` pages. Store is now the only shop link there, followed by
+  Algaephyte, PhycoLens, Articles and About. The shared header (50 pages) and
+  the game and algae-growth navs already carried Store only.
+- Removed the same three links from the shop bar on `/store` (it keeps the
+  Shop label and `Cart in the store ↗`) and from the store subdomain's shop
+  bar (it keeps Shop and `All three on one page →`).
+- Removed every `/algae`, `/algae#…` and `/culturekits` link from the footer
+  link lists on every page, including the store subdomain's footer. The
+  footer's Store link now points at `/store` everywhere.
+- The store subdomain's header also lost its Algae dropdown and its Culture
+  kits link; it keeps Blends, Store, Articles, About and the cart.
+- No page or product was deleted. `/algae`, `/algae#media` and `/culturekits`
+  still load, and each now carries a strip under the header: “All three groups
+  are in the store — Open the store →”. No redirect was added, so the detail
+  pages and their anchors keep working.
+- `/store` keeps all three groups and the section jumps inside the page: the
+  hero buttons go to `#algae` and `#kits`, and each card links to its detail
+  page. Prices and names are unchanged.
+
 ## 2026-12-13 — one store page, Store in every header
 
 Two repositories were changed: this one and `cameronorr2011-beep/website-store`
