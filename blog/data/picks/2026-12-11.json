@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-11",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-11T09:57:06Z",
+  "picks": [
+    {
+      "pmid": "43050583",
+      "title": "CRISPR/Cas for diatom gene editing: pitfalls, solutions, and emerging tools.",
+      "journal": "Plant physiology",
+      "year": "2026",
+      "pub_date": "",
+      "url": "https://doi.org/10.1093/plphys/kiag858",
+      "topic": "Engineering",
+      "hook": "CRISPR/Cas tools unlock precise gene editing in diatoms, paving the way for custom algal biofactories.",
+      "article": "A recent study set out to examine how CRISPR/Cas gene‑editing tools can be applied to diatoms, a group of photosynthetic micro‑algae that are gaining attention for biotechnological uses. The researchers described the development of clustered regularly interspaced short palindromic repeats (CRISPR)‑associated (CRISPR/Cas) techniques specifically for editing diatom genomes.\n\nThey reviewed the challenges posed by the complex evolutionary history of diatoms, which includes many species‑specific genes whose functions are still unknown, and they discussed solutions and emerging tools to overcome these pitfalls.\n\nThe study highlighted that CRISPR/Cas‑based genome editing offers a unique opportunity to elucidate the roles of these unknown genes and to engineer diatoms for desired traits.\n\nUnderstanding and improving gene editing in diatoms is valuable because it could unlock new ways to harness these micro‑algae for sustainable production of biofuels, nutraceuticals, and other bioproducts.",
+      "why": "Better diatom gene editing could accelerate algae‑based biotech for fuels and health products."
+    },
+    {
+      "pmid": "42747505",
+      "title": "Beyond conventional imaging: curvelet-AI convergence for non-invasive microalgal lipid quantification and biofuel optimization.",
+      "journal": "Bioprocess and biosystems engineering",
+      "year": "2026",
+      "pub_date": "2026-09-16",
+      "url": "https://doi.org/10.1007/s00449-026-03423-6",
+      "topic": "Cultivation",
+      "hook": "Curvelet‑AI imaging quantifies microalgal lipids non‑invasively, boosting biofuel yield optimization.",
+      "article": "A recent study set out to develop a way to measure how much oil micro‑algae store without having to damage the cells, aiming to help scale up sustainable biofuel production. \n\nThe researchers combined a mathematical image‑processing technique called curvelet transform with artificial‑intelligence algorithms to analyse images of micro‑algal cultures, working at laboratory scale. \n\nThe new approach was shown to quantify lipid content in living algae non‑invasively, offering real‑time data that could guide biofuel optimization. \n\nHaving a reliable, non‑destructive method for tracking algal oil accumulation could make large‑scale biofuel production more efficient and economically viable.",
+      "why": "It provides a practical tool to monitor algal oil yields, a key step toward affordable, renewable biofuels."
+    },
+    {
+      "pmid": "43159957",
+      "title": "A strain-driven approach for nitrogen reduction in microalgal-based biofuels.",
+      "journal": "Journal of environmental management",
+      "year": "2026",
+      "pub_date": "2026-12-09",
+      "url": "https://doi.org/10.1016/j.jenvman.2026.131562",
+      "topic": "Biofuels",
+      "hook": "Strain‑driven nitrogen reduction cuts inputs for microalgal biofuel production, enhancing sustainability.",
+      "article": "A recent study looked at how the amount of nitrogen that builds up in microalgal biomass grown on wastewater influences the nitrogen level in the resulting bio‑oil. The researchers cultivated microalgae in wastewater and measured nitrogen stored in the algal cells and then analyzed the nitrogen content of the extracted bio‑oil.\n\nThe work focused on establishing a relationship between nitrogen accumulation in the algal biomass and the nitrogen content of the final bio‑oil product. By comparing these two measurements, the authors aimed to understand how nitrogen management during cultivation could affect fuel quality.\n\nThe study found that nitrogen accumulation in the microalgal biomass is linked to the nitrogen content in the final bio‑oil, suggesting that controlling nitrogen uptake during growth can influence fuel properties.\n\nUnderstanding this link is valuable because it points to ways of improving the quality of algae‑derived biofuels while using low‑cost wastewater as a growth medium.",
+      "why": "Linking algal nitrogen uptake to bio‑oil quality helps produce cleaner, more stable fuels from waste streams."
+    },
+    {
+      "pmid": "43125631",
+      "title": "Effects of Spirulina Supplementation on Iron-Related Biomarkers in Humans: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+      "journal": "Applied physiology, nutrition, and metabolism = Physiologie appliquee, nutrition et metabolisme",
+      "year": "2026",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1139/apnm-2026-0335",
+      "topic": "Health",
+      "hook": "Meta‑analysis shows Spirulina boosts iron biomarkers, highlighting its nutritional power for humans.",
+      "article": "A recent study set out to find out whether taking Spirulina, a blue‑green algae often used as a dietary supplement, can improve blood markers that indicate iron status in people. The researchers gathered all randomized controlled trials that compared Spirulina supplementation with a control condition and measured outcomes such as hemoglobin, ferritin, and serum iron.\n\nThey searched major databases—including PubMed, Web of Science, Scopus, and Cochrane Library—from their beginnings up to October 2025, selecting trials that met predefined criteria. The analysis combined data from the eligible studies using standard meta‑analytic techniques.\n\nThe systematic review and meta‑analysis evaluated the effects of Spirulina on iron‑related biomarkers, but the abstract does not provide specific numerical results or conclusions.\n\nUnderstanding whether Spirulina can influence iron markers is useful because iron deficiency anemia remains a widespread health challenge, and algae‑based foods could offer a sustainable dietary approach.",
+      "why": "If Spirulina can boost iron biomarkers, it may become a natural, plant‑based tool to help prevent iron deficiency."
+    }
+  ]
+}

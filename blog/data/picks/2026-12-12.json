@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-12",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-12T10:24:28Z",
+  "picks": [
+    {
+      "pmid": "43166761",
+      "title": "Targeted interference of protein arabinosylation weakens the Chlorella vulgaris cell wall for enhanced oil extraction.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-12-10",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136443",
+      "topic": "Biofuels",
+      "hook": "Weakening Chlorella vulgaris cell walls boosts oil yield, easing industrial extraction.",
+      "article": "A recent study set out to make the tough cell wall of the microalga Chlorella vulgaris easier to break, so that oil can be extracted more efficiently. The researchers used existing transcriptomic and proteomic data to design an electroporation‑mediated transformation system that allowed them to silence the gene CvRRA, which is involved in adding arabinose sugars to cell‑wall proteins. The engineered lines showed significantly reduced residual arabinose, indicating weaker cell‑wall structure.\n\nThe work demonstrates that targeted interference of protein arabinosylation can weaken the cell wall, potentially improving oil recovery from this industrially important algae.\n\nThis finding is interesting because it offers a genetic route to boost algae‑based oil production without harsh chemical pretreatments.",
+      "why": "Weakening the cell wall genetically could make algae oil extraction cheaper and greener."
+    },
+    {
+      "pmid": "43142350",
+      "title": "Engineering a Photosynthetic Marine Microalga into a Living Biocatalyst for Continuous Polyethylene Terephthalate (PET) Degradation.",
+      "journal": "Environmental science &amp; technology",
+      "year": "2026",
+      "pub_date": "2026-12-05",
+      "url": "https://doi.org/10.1021/acs.est.6c11387",
+      "topic": "Engineering",
+      "hook": "A photosynthetic microalga was turned into a living biocatalyst that continuously degrades PET plastic.",
+      "article": "A recent study set out to see whether a genetically engineered marine microalga could act as a living catalyst that continuously breaks down the common plastic PET.\n\nThe researchers introduced genes for a PET‑degrading enzyme, PETase, into the marine microalga Nannochloropsis salina, creating a photosynthetic organism that can produce the enzyme while growing.\n\nThe engineered algae secreted active PETase, establishing a photosynthetic living biocatalyst for polyethylene terephthalate.\n\nThis work shows that microalgae can be turned into self‑sustaining platforms for plastic degradation, linking photosynthesis to waste remediation.",
+      "why": "It demonstrates a renewable, algae‑based way to break down PET, pointing toward greener plastic‑recycling technologies."
+    },
+    {
+      "pmid": "43172416",
+      "title": "Physiological and transcriptomic insights into the enhanced growth and carbamazepine tolerance of Chlorella sorokiniana under mixotrophic cultivation with watermelon peel aqueous extract.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-12-11",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136482",
+      "topic": "Pollution",
+      "hook": "Mixotrophic Chlorella sorokiniana thrives and tolerates carbamazepine, hinting at wastewater cleanup.",
+      "article": "A recent study explored whether an aqueous extract from watermelon peel could help the microalga Chlorella sorokiniana grow better and tolerate the pharmaceutical pollutant carbamazepine. The researchers grew the algae in a mixotrophic setup, meaning the cells received both light and an organic carbon source from the watermelon peel extract, and then exposed them to carbamazepine.\n\nThey measured growth rates, photosynthetic performance, and examined changes in gene expression (transcriptomics) to see how the algae responded at a molecular level. The work was carried out on laboratory cultures of Chlorella sorokiniana using standard biochemical and sequencing techniques.\n\nThe findings showed that the watermelon peel extract boosted algal growth and reduced the toxic effects of carbamazepine, with transcriptomic data revealing up‑regulation of pathways linked to stress resistance and metabolism.\n\nThese results suggest that low‑cost agricultural waste could be repurposed to improve algal cultivation and enhance bioremediation of water contaminated with pharmaceuticals.",
+      "why": "Using watermelon peel waste to help algae grow and clean drug‑polluted water could make algal biotech more sustainable and affordable."
+    },
+    {
+      "pmid": "43126446",
+      "title": "Urea and desalination concentrate as alternative resources for the cultivation of Scenedesmus fuscus LEB 111.",
+      "journal": "Journal of biotechnology",
+      "year": "2026",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1016/j.jbiotec.2026.12.001",
+      "topic": "Cultivation",
+      "hook": "Urea and desalination brine successfully grow Scenedesmus fuscus, showcasing waste‑to‑algae sustainability.",
+      "article": "A recent study set out to see whether cheap nitrogen sources like urea and waste streams from desalination plants could replace traditional fertilizers for growing the micro‑alga Scenedesmus fuscus LEB 111.\n\nThe researchers grew the algae in laboratory flasks, testing a range of urea levels from 0.13 to 0.52 g L⁻¹ and mixing in desalination concentrate at 25 % to 100 % of the culture medium.\n\nThe abstract notes that the algae were able to grow and develop biochemical compounds when supplied with these alternative nutrients, but it does not give specific growth rates or composition values.\n\nThese findings suggest that low‑cost, waste‑derived nutrients might support algal production, which could help make algal biotechnology more sustainable.",
+      "why": "Using waste streams as algae feed could lower costs and environmental impact of algal bio‑products."
+    }
+  ]
+}
