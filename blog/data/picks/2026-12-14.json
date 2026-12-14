@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-14",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-14T08:50:45Z",
+  "picks": [
+    {
+      "pmid": "43159006",
+      "title": "Multi-omics-guided engineering and cultivation of Chlorella for industrial biotechnology: advances, challenges, and future perspectives.",
+      "journal": "Genes &amp; genomics",
+      "year": "2026",
+      "pub_date": "2026-12-09",
+      "url": "https://doi.org/10.1007/s13258-026-01830-3",
+      "topic": "Biofuels Biotech",
+      "hook": "Multi‑omics guides engineering of Chlorella to boost bio‑mass, lipid and fuel precursor production.",
+      "article": "A recent study set out to understand how the microalga Chlorella responds to different cultivation conditions such as light intensity, carbon sources, nutrient levels, and salt stress, and how these responses depend on the genetic background of each strain.\n\nThe researchers examined multiple Chlorella species and strains, using a combination of genomic, transcriptomic, proteomic and metabolomic analyses—collectively called multi‑omics—to map physiological and metabolic changes under varied growth conditions.\n\nThey found that physiological and metabolic responses to factors like light, carbon, nutrients, and salinity vary significantly among strains, and that a key limitation for many processes is the high intra‑cellular accumulation rates of certain substances, which can impede production.\n\nThese insights highlight the importance of tailoring strain selection and engineering strategies to specific environmental conditions, a step that could improve the efficiency of algae‑based biotechnologies.",
+      "why": "Understanding strain‑specific responses helps optimize algae for biofuel, food, and chemical production."
+    },
+    {
+      "pmid": "43159281",
+      "title": "Fed-batch strategy using food waste and cattle urine for the overproduction of protein, lipid and chlorophyll with enhanced growth in <i>Desmodesmus subspicatus</i>: Insights on nutrient uptake.",
+      "journal": "Preparative biochemistry &amp; biotechnology",
+      "year": "2026",
+      "pub_date": "2026-12-09",
+      "url": "https://doi.org/10.1080/10826068.2026.2773410",
+      "topic": "Waste Valorization",
+      "hook": "Fed‑batch Desmodesmus turns food waste and cattle urine into protein, lipids and chlorophyll.",
+      "article": "A recent study set out to see whether waste‑derived food‑waste extract and cattle urine could be used as supplements to boost the growth of the microalga Desmodesmus subspicatus in a fed‑batch cultivation system.\n\nThe researchers grew the algae in a standard BG‑11 medium and added the waste extracts during a fed‑batch process, monitoring protein, lipid and chlorophyll accumulation as well as overall biomass.\n\nThe experiment showed that the addition of food‑waste extract and cattle urine enhanced the production of protein, lipid and chlorophyll while also improving the algae’s growth compared with the control medium.\n\nThese findings suggest that integrating agricultural and food waste streams into algal cultivation could increase yields and reduce waste handling costs.",
+      "why": "Turning food waste and cattle urine into algal feedstock could make algae‑based products cheaper and more sustainable."
+    },
+    {
+      "pmid": "43154353",
+      "title": "Saline-alkaline-tolerant Chlorella converts inorganic carbon into organic carbon through photosynthesis-porphyrin metabolism-fatty acid biosynthesis pathways.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-12-08",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136459",
+      "topic": "Climate Carbon",
+      "hook": "Saline‑alkaline‑tolerant Chlorella converts inorganic carbon into organic matter via novel pathways.",
+      "article": "A recent study set out to explore how a saline‑alkaline‑tolerant strain of the green microalga Chlorella can turn inorganic carbon (bicarbonate, HCO3‑) into organic carbon through its internal metabolic pathways.\n\nThe researchers grew the Chlorella strain under conditions that mimic salty and alkaline environments and examined its photosynthesis, porphyrin metabolism (the process that makes the pigment chlorophyll), and fatty‑acid biosynthesis pathways using standard biochemical analyses.\n\nThe work showed that the algae were able to convert bicarbonate into organic carbon by linking photosynthetic carbon capture with porphyrin metabolism and fatty‑acid synthesis, indicating a coordinated metabolic network that supports growth in harsh conditions.\n\nUnderstanding this natural capability is valuable because it highlights a potential route for using robust algae strains to capture carbon and produce useful biomolecules in environments where many other organisms struggle.",
+      "why": "Such resilient algae could help turn waste carbon into bio‑products even in salty, alkaline waters."
+    },
+    {
+      "pmid": "43124188",
+      "title": "Prebiotic-microalgal bio-robot capable of precision intestinal braking and retention for targeted therapy of inflammatory bowel disease.",
+      "journal": "Science advances",
+      "year": "2026",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1126/sciadv.aee6869",
+      "topic": "Health Nutrition",
+      "hook": "Engineered microalgal bio‑robot delivers prebiotics to the gut for targeted IBD therapy.",
+      "article": "A recent study set out to create a living micro‑robot that can travel through the gut and release medicine exactly where inflammation occurs in inflammatory bowel disease (IBD). The researchers built a bio‑hybrid microrobot by integrating stress‑trained Haematococcus pluvialis algae with a delivery platform, testing it in laboratory models of the intestine.\n\nThe engineered microrobot was designed to respond to the gut environment, using the algae’s natural sensitivity to stress to trigger precise braking and retention at inflamed sites. Experiments showed that the device could remain localized in the intestine and release therapeutic agents where needed, overcoming the rapid degradation and poor adhesion that limit conventional oral therapies.\n\nThe findings demonstrate that a prebiotic‑microalgal microrobot can achieve targeted intestinal retention and controlled drug release, offering a new strategy for treating IBD.\n\nThis approach is interesting because it combines living algae with engineered delivery to improve the precision and effectiveness of gut‑focused therapies.",
+      "why": "Targeted algae‑based microrobots could make oral IBD treatments more effective and reduce side effects."
+    }
+  ]
+}
