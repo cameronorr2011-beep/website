@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T22:40:36Z",
+  "editor": "openai/gpt-oss-120b",
+  "scouts": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b"
+  ],
+  "count": 10,
+  "items": [
+    {
+      "pmid": "43159281",
+      "title": "Fed-batch strategy using food waste and cattle urine for the overproduction of protein, lipid and chlorophyll with enhanced growth in Desmodesmus subspicatus: Insights on nutrient uptake.",
+      "journal": "Preparative biochemistry &amp; biotechnology",
+      "pub_date": "2026-12-09",
+      "url": "https://doi.org/10.1080/10826068.2026.2773410",
+      "topic": "cultivation",
+      "hook": "Fed-batch strategy using food waste and cattle urine increased protein, lipid, and chlorophyll production in Desmodesmus subspicatus."
+    },
+    {
+      "pmid": "43159006",
+      "title": "Multi-omics-guided engineering and cultivation of Chlorella for industrial biotechnology: advances, challenges, and future perspectives.",
+      "journal": "Genes &amp; genomics",
+      "pub_date": "2026-12-09",
+      "url": "https://doi.org/10.1007/s13258-026-01830-3",
+      "topic": "cultivation",
+      "hook": "Multi-omics guided engineering and cultivation of Chlorella revealed key metabolic adjustments for industrial biotechnology."
+    },
+    {
+      "pmid": "43148792",
+      "title": "Effects of glucose and oligosaccharides on substrate-to-biomass conversion efficiency in Galdieria sulphuraria.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-07",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136433",
+      "topic": "cultivation",
+      "hook": "Glucose and oligosaccharides were tested for their effects on substrate-to-biomass conversion efficiency in Galdieria sulphuraria."
+    },
+    {
+      "pmid": "43198616",
+      "title": "Intracellular and extracellular metabolite remodelling in freshwater microalgae: A dual adaptation strategy in response to NaCl stress.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136508",
+      "topic": "feed",
+      "hook": "Freshwater microalgae remodel both intracellular and extracellular metabolites to adapt to NaCl stress, revealing a dual adaptation strategy."
+    },
+    {
+      "pmid": "42994775",
+      "title": "Deuterium at environmentally relevant concentrations modulates metabolite production and protein synthesis in Chlorella sp.",
+      "journal": "Environmental research",
+      "pub_date": "2026-11-06",
+      "url": "https://doi.org/10.1016/j.envres.2026.126127",
+      "topic": "feed",
+      "hook": "Deuterium at environmentally relevant concentrations modulates metabolite production and protein synthesis in Chlorella sp."
+    },
+    {
+      "pmid": "42950408",
+      "title": "Unveiling the inhibitory effect of curcumin on phycocyanin glycation, with insights into its application in spirulina biscuits.",
+      "journal": "Food chemistry",
+      "pub_date": "2026-10-23",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.151749",
+      "topic": "feed",
+      "hook": "Curcumin inhibits glycation of phycocyanin during thermal processing, suggesting a protective role for phycocyanin in spirulina biscuits."
+    },
+    {
+      "pmid": "43199527",
+      "title": "An uncultivated Rickettsiales is implicated in diatom mortality and nitrogen siphoning.",
+      "journal": "Nature microbiology",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1038/s41564-026-02553-7",
+      "topic": "water",
+      "hook": "Identifies an uncultivated Rickettsiales that causes diatom mortality and siphons nitrogen, revealing a new predator–prey dynamic."
+    },
+    {
+      "pmid": "43202104",
+      "title": "Cyanophycin synthesis in wastewater systems: biosynthetic pathways, metabolic regulations and future prospects.",
+      "journal": "RSC advances",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1039/d6ra06466c",
+      "topic": "water",
+      "hook": "Describes cyanophycin synthesis pathways in photosynthetic bacteria and algae for potential wastewater resource recovery."
+    },
+    {
+      "pmid": "43198133",
+      "title": "Recent advances in engineered nanoparticles-algae interactions: Environmental fate, cellular responses, multi-omics insights, and computational prediction.",
+      "journal": "Aquatic toxicology (Amsterdam, Netherlands)",
+      "pub_date": "2026-12-14",
+      "url": "https://doi.org/10.1016/j.aquatox.2026.108130",
+      "topic": "water",
+      "hook": "Reviews engineered nanoparticle interactions with algae, detailing cellular responses and multi-omics insights."
+    },
+    {
+      "pmid": "43204533",
+      "title": "Evidence for horizontal acquisition of a nif gene cluster in a unicellular Synechocystis lineage.",
+      "journal": "PLoS genetics",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1371/journal.pgen.1012376",
+      "topic": "methods",
+      "hook": "Shows a Synechocystis lineage acquired a nif gene cluster horizontally, indicating gene transfer shapes cyanobacterial nitrogen fixation."
+    }
+  ]
+}
