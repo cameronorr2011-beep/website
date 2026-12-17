@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-17",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-17T23:17:55Z",
+  "picks": [
+    {
+      "pmid": "43196143",
+      "title": "Adjacent Cu Dual-Single-Atom Sites Enable Carbonic Anhydrase-Like CO<sub>2</sub> Hydration for Microalgal Carbon Assimilation.",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "year": "2026",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1002/advs.79368",
+      "topic": "Engineering",
+      "hook": "Dual-atom copper sites boost microalgal CO₂ capture like carbonic anhydrase.",
+      "article": "A recent study set out to make the conversion of carbon dioxide into bicarbonate more robust for microalgal growth under engineered conditions. The researchers introduced adjacent copper dual‑single‑atom sites into porous carbon nitride, creating a stable heterogeneous nanocatalyst that mimics the action of the enzyme carbonic anhydrase, which normally speeds up CO₂ hydration.\n\nThey prepared the material by loading copper atoms onto a porous carbon nitride framework, arranging them as paired single‑atom sites. The resulting catalyst was tested for its ability to catalyze the conversion of CO₂ to HCO₃⁻, a key step in carbon assimilation by microalgae.\n\nThe study found that the copper dual‑single‑atom sites enabled cooperative CO₂/H₂O activation, enhancing the hydration reaction in a way comparable to natural carbonic anhydrase activity.\n\nThis finding is interesting because it offers a potentially more durable catalyst for improving carbon capture and utilization in algal biotechnology.",
+      "why": "A robust copper‑based catalyst could boost algae’s CO₂ uptake, supporting sustainable biofuel and bioproduct production."
+    },
+    {
+      "pmid": "43194630",
+      "title": "Lipidomics of Microalgae Extracts Targeting Obesity-Related Pathways: A Comparative Study of Limnospira platensis, Chlorella vulgaris, and Microchloropsis gaditana.",
+      "journal": "Journal of agricultural and food chemistry",
+      "year": "2026",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1021/acs.jafc.6c12278",
+      "topic": "Health",
+      "hook": "Lipidomics reveals microalgae extracts target obesity pathways.",
+      "article": "A recent study set out to compare the lipid (fat) profiles of three microalgae species that are thought to contain compounds helpful for managing obesity.\n\nThe researchers extracted lipids from Limnospira platensis, Chlorella vulgaris, and Microchloropsis gaditana using pressurized liquid extraction, a technique that uses high pressure to pull out chemicals from dried biomass.\n\nEach alga showed a distinct fatty acid and overall lipid composition. Limnospira platensis was rich in γ‑linolenic acid, Chlorella vulgaris contained α‑linolenic acid and galactolipids that include polyunsaturated fatty acids (PUFA), while the abstract indicates that Microchloropsis gaditana had its own characteristic profile, though the details were cut off.\n\nUnderstanding these species‑specific lipid signatures is useful because it helps identify which microalgae might be best suited for developing natural, algae‑derived ingredients aimed at obesity‑related health benefits.",
+      "why": "Knowing each alga’s unique fat profile guides the selection of the most promising species for anti‑obesity nutraceuticals."
+    },
+    {
+      "pmid": "43198616",
+      "title": "Intracellular and extracellular metabolite remodelling in freshwater microalgae: A dual adaptation strategy in response to NaCl stress.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136508",
+      "topic": "Climate",
+      "hook": "Algae remodel metabolites to survive sudden salinity spikes.",
+      "article": "A recent study examined how freshwater microalgae change the chemicals inside and outside their cells when exposed to salty conditions. The researchers grew three different microalgal strains and added increasing amounts of salt, then measured the total amounts of carbohydrates and lipids.\n\nThey found that at the highest salt concentrations, the total carbohydrate content rose by 1.5, 2.9, and 2.0‑fold, while the total lipid content also changed, although the exact figure was not fully captured in the abstract.\n\nThese results show that microalgae can remodel both internal and external metabolites as a dual strategy to cope with salt stress.",
+      "why": "Understanding algae’s salt‑stress responses helps develop robust strains for biofuel and bioproduct production in variable water conditions."
+    },
+    {
+      "pmid": "43147305",
+      "title": "Integrative RSM for growth optimization and molecular characterization of a novel cyanobiont from the Shola forests of Kodaikanal.",
+      "journal": "Archives of microbiology",
+      "year": "2026",
+      "pub_date": "2026-12-07",
+      "url": "https://doi.org/10.1007/s00203-026-05325-3",
+      "topic": "Cultivation",
+      "hook": "Optimized growth of a new cyanobiont from Indian forests via RSM.",
+      "article": "A recent study set out to isolate a previously unknown cyanobacterial strain from the Shola forest of the Kodaikanal hills and to determine the best conditions for growing it in the lab.\n\nThe researchers collected lichens from the forest, isolated the cyanobiont (the photosynthetic partner living inside the lichen), and sequenced its DNA to confirm it was a novel species. They then grew the strain in several standard algal media, adjusting factors such as nutrient concentration, light intensity, and temperature using a statistical approach called response surface methodology (RSM) to pinpoint the optimal growth medium.\n\nThe work identified a specific combination of medium components that supported the best growth of the new cyanobiont, and the DNA sequence placed the organism among known cyanobacterial groups, confirming its novelty.\n\nFinding a new cyanobacterial species and learning how to culture it efficiently opens the door to exploring its unique metabolites for biotechnological uses.",
+      "why": "Optimized cultivation of a novel cyanobacterium could yield new bioactive compounds for sustainable applications."
+    }
+  ]
+}
