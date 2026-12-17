@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-16",
+  "generated_at": "2026-12-17T00:45:24Z",
+  "editor": "openai/gpt-oss-120b",
+  "scouts": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b"
+  ],
+  "count": 10,
+  "items": [
+    {
+      "pmid": "43196143",
+      "title": "Adjacent Cu Dual-Single-Atom Sites Enable Carbonic Anhydrase-Like CO2 Hydration for Microalgal Carbon Assimilation.",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1002/advs.79368",
+      "topic": "Cultivation",
+      "hook": "Adjacent Cu dual-atom sites enable robust CO2 hydration for microalgal carbon assimilation, improving CO2-to-HCO3 conversion."
+    },
+    {
+      "pmid": "43172416",
+      "title": "Physiological and transcriptomic insights into the enhanced growth and carbamazepine tolerance of Chlorella sorokiniana under mixotrophic cultivation with watermelon peel aqueous extract.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-11",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136482",
+      "topic": "Cultivation",
+      "hook": "Mixotrophic cultivation with watermelon peel extract enhances growth and carbamazepine tolerance in Chlorella sorokiniana."
+    },
+    {
+      "pmid": "43159957",
+      "title": "A strain-driven approach for nitrogen reduction in microalgal-based biofuels.",
+      "journal": "Journal of environmental management",
+      "pub_date": "2026-12-09",
+      "url": "https://doi.org/10.1016/j.jenvman.2026.131562",
+      "topic": "Cultivation",
+      "hook": "A strain-driven strategy reduces nitrogen content in microalgal biofuels while maintaining biomass yield."
+    },
+    {
+      "pmid": "43197133",
+      "title": "Chlamydomonas reinhardtii for Recombinant Somatotropin Production: An Alternative Expression Vector.",
+      "journal": "Applied biochemistry and biotechnology",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1007/s12010-026-05972-8",
+      "topic": "Feed",
+      "hook": "Recombinant human growth hormone was expressed in the chloroplast of Chlamydomonas reinhardtii using an alternative expression vector."
+    },
+    {
+      "pmid": "43195346",
+      "title": "Investigations Into Cyanobacteria, Plant, and Insect Protein Extracts as Serum-Replacement Supplements for the Expansion of Cells for Cultivated Meat.",
+      "journal": "Food science &amp; nutrition",
+      "pub_date": "2026-12-14",
+      "url": "https://doi.org/10.1002/fsn3.72713",
+      "topic": "Feed",
+      "hook": "Cyanobacteria, plant, and insect protein extracts were evaluated as serum‑replacement supplements for expanding cells used in cultivated meat production."
+    },
+    {
+      "pmid": "43096020",
+      "title": "Transcriptomic insights into fermented Spirulina-mediated remodelling of lipid homeostasis to alleviate glucose-induced hyperlipidemia.",
+      "journal": "Food &amp; function",
+      "pub_date": "2026-12-14",
+      "url": "https://doi.org/10.1039/d6fo03271k",
+      "topic": "Feed",
+      "hook": "Fermented Spirulina remodeled lipid homeostasis, alleviating glucose‑induced hyperlipidemia in a transcriptomic study."
+    },
+    {
+      "pmid": "43192538",
+      "title": "Chemically mediated microalgae-bacteria interactions: Bioactive metabolites, ecological functions, and opportunities for natural product discovery.",
+      "journal": "The ISME journal",
+      "pub_date": "2026-12-15",
+      "url": "https://doi.org/10.1093/ismejo/wrag313",
+      "topic": "Water",
+      "hook": "Chemically mediated microalgae‑bacteria interactions reveal bioactive metabolites influencing carbon dynamics."
+    },
+    {
+      "pmid": "43179698",
+      "title": "Moderate salinity modulates the transformation depth of norfloxacin by halotolerant Chlorella sp. AMC-2: Physiological adaptation and metabolic reprogramming.",
+      "journal": "Journal of hazardous materials",
+      "pub_date": "2026-12-11",
+      "url": "https://doi.org/10.1016/j.jhazmat.2026.144496",
+      "topic": "Water",
+      "hook": "Moderate salinity alters norfloxacin transformation depth by halotolerant Chlorella sp. AMC‑2, showing physiological adaptation."
+    },
+    {
+      "pmid": "43166761",
+      "title": "Targeted interference of protein arabinosylation weakens the Chlorella vulgaris cell wall for enhanced oil extraction.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-10",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136443",
+      "topic": "Materials",
+      "hook": "Targeted interference of protein arabinosylation weakens the Chlorella vulgaris cell wall, improving oil extraction efficiency."
+    },
+    {
+      "pmid": "42892034",
+      "title": "The sodium hyaluronate/sodium caseinate complex improves the emulsifying stability of EPA algae oil by forming an interface network.",
+      "journal": "Food chemistry",
+      "pub_date": "2026-10-15",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.151565",
+      "topic": "Materials",
+      "hook": "A sodium hyaluronate/sodium caseinate complex forms an interface network that enhances the emulsifying stability of EPA algae oil."
+    }
+  ]
+}

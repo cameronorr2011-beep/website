@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-06",
-  "generated_at": "2026-12-07T00:59:21Z",
+  "date": "2026-12-16",
+  "generated_at": "2026-12-17T00:45:24Z",
   "editor": "openai/gpt-oss-120b",
   "scouts": [
     "openai/gpt-oss-20b",
@@ -12,94 +12,94 @@
   "count": 10,
   "items": [
     {
-      "pmid": "43143206",
-      "title": "Nordic polyculture-mediated wastewater treatment and bacterial biopolymer production: A waste-to-plastic initiative.",
+      "pmid": "43196143",
+      "title": "Adjacent Cu Dual-Single-Atom Sites Enable Carbonic Anhydrase-Like CO2 Hydration for Microalgal Carbon Assimilation.",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1002/advs.79368",
+      "topic": "Cultivation",
+      "hook": "Adjacent Cu dual-atom sites enable robust CO2 hydration for microalgal carbon assimilation, improving CO2-to-HCO3 conversion."
+    },
+    {
+      "pmid": "43172416",
+      "title": "Physiological and transcriptomic insights into the enhanced growth and carbamazepine tolerance of Chlorella sorokiniana under mixotrophic cultivation with watermelon peel aqueous extract.",
       "journal": "Bioresource technology",
-      "pub_date": "2026-12-05",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136422",
-      "topic": "cultivation",
-      "hook": "Combines microalgae-mediated biopolymer production with wastewater treatment in a Nordic polyculture system."
+      "pub_date": "2026-12-11",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136482",
+      "topic": "Cultivation",
+      "hook": "Mixotrophic cultivation with watermelon peel extract enhances growth and carbamazepine tolerance in Chlorella sorokiniana."
     },
     {
-      "pmid": "43126446",
-      "title": "Urea and desalination concentrate as alternative resources for the cultivation of Scenedesmus fuscus LEB 111.",
-      "journal": "Journal of biotechnology",
-      "pub_date": "2026-12-02",
-      "url": "https://doi.org/10.1016/j.jbiotec.2026.12.001",
-      "topic": "cultivation",
-      "hook": "Shows that urea and desalination concentrate can sustain growth and biochemical composition of Scenedesmus fuscus LEB 111."
+      "pmid": "43159957",
+      "title": "A strain-driven approach for nitrogen reduction in microalgal-based biofuels.",
+      "journal": "Journal of environmental management",
+      "pub_date": "2026-12-09",
+      "url": "https://doi.org/10.1016/j.jenvman.2026.131562",
+      "topic": "Cultivation",
+      "hook": "A strain-driven strategy reduces nitrogen content in microalgal biofuels while maintaining biomass yield."
     },
     {
-      "pmid": "43126305",
-      "title": "Hydrolysis-driven characterization of kitchen waste hydrolysates for regulating carbon allocation in heterotrophic Chlorella pyrenoidosa.",
-      "journal": "Environmental research",
-      "pub_date": "2026-12-02",
-      "url": "https://doi.org/10.1016/j.envres.2026.126345",
-      "topic": "cultivation",
-      "hook": "Uses kitchen waste hydrolysates to regulate carbon allocation in heterotrophic Chlorella pyrenoidosa."
+      "pmid": "43197133",
+      "title": "Chlamydomonas reinhardtii for Recombinant Somatotropin Production: An Alternative Expression Vector.",
+      "journal": "Applied biochemistry and biotechnology",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1007/s12010-026-05972-8",
+      "topic": "Feed",
+      "hook": "Recombinant human growth hormone was expressed in the chloroplast of Chlamydomonas reinhardtii using an alternative expression vector."
     },
     {
-      "pmid": "43132139",
-      "title": "From random mutation to rational design: Embedding life-cycle constraints into AI-driven microalgal breeding.",
+      "pmid": "43195346",
+      "title": "Investigations Into Cyanobacteria, Plant, and Insect Protein Extracts as Serum-Replacement Supplements for the Expansion of Cells for Cultivated Meat.",
+      "journal": "Food science &amp; nutrition",
+      "pub_date": "2026-12-14",
+      "url": "https://doi.org/10.1002/fsn3.72713",
+      "topic": "Feed",
+      "hook": "Cyanobacteria, plant, and insect protein extracts were evaluated as serum‑replacement supplements for expanding cells used in cultivated meat production."
+    },
+    {
+      "pmid": "43096020",
+      "title": "Transcriptomic insights into fermented Spirulina-mediated remodelling of lipid homeostasis to alleviate glucose-induced hyperlipidemia.",
+      "journal": "Food &amp; function",
+      "pub_date": "2026-12-14",
+      "url": "https://doi.org/10.1039/d6fo03271k",
+      "topic": "Feed",
+      "hook": "Fermented Spirulina remodeled lipid homeostasis, alleviating glucose‑induced hyperlipidemia in a transcriptomic study."
+    },
+    {
+      "pmid": "43192538",
+      "title": "Chemically mediated microalgae-bacteria interactions: Bioactive metabolites, ecological functions, and opportunities for natural product discovery.",
+      "journal": "The ISME journal",
+      "pub_date": "2026-12-15",
+      "url": "https://doi.org/10.1093/ismejo/wrag313",
+      "topic": "Water",
+      "hook": "Chemically mediated microalgae‑bacteria interactions reveal bioactive metabolites influencing carbon dynamics."
+    },
+    {
+      "pmid": "43179698",
+      "title": "Moderate salinity modulates the transformation depth of norfloxacin by halotolerant Chlorella sp. AMC-2: Physiological adaptation and metabolic reprogramming.",
+      "journal": "Journal of hazardous materials",
+      "pub_date": "2026-12-11",
+      "url": "https://doi.org/10.1016/j.jhazmat.2026.144496",
+      "topic": "Water",
+      "hook": "Moderate salinity alters norfloxacin transformation depth by halotolerant Chlorella sp. AMC‑2, showing physiological adaptation."
+    },
+    {
+      "pmid": "43166761",
+      "title": "Targeted interference of protein arabinosylation weakens the Chlorella vulgaris cell wall for enhanced oil extraction.",
       "journal": "Bioresource technology",
-      "pub_date": "2026-12-03",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136414",
-      "topic": "feed",
-      "hook": "Describes an AI-driven microalgal breeding framework that embeds life‑cycle constraints to accelerate high‑value product development."
+      "pub_date": "2026-12-10",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136443",
+      "topic": "Materials",
+      "hook": "Targeted interference of protein arabinosylation weakens the Chlorella vulgaris cell wall, improving oil extraction efficiency."
     },
     {
-      "pmid": "43143204",
-      "title": "Modulating initial phase algal-bacterial biofilm formation in wastewater systems via exogenous AHLs addition.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-05",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136425",
-      "topic": "water",
-      "hook": "Shows how exogenous AHLs modulate early algal-bacterial biofilm formation in wastewater reactors."
-    },
-    {
-      "pmid": "43139699",
-      "title": "Knockout of a &#x394;9 palmitic acid desaturase converts the fatty acid profile of the seawater microalga Nannochloropsis towards a palm oil-like &#x3c9;-3-enriched oil.",
-      "journal": "Trends in biotechnology",
-      "pub_date": "2026-12-04",
-      "url": "https://doi.org/10.1016/j.tibtech.2026.11.007",
-      "topic": "water",
-      "hook": "Knocking out Δ9 desaturase in Nannochloropsis shifts its fatty acid profile toward a palm‑oil‑like ω3‑enriched oil."
-    },
-    {
-      "pmid": "43119305",
-      "title": "An intergenic rbcS1-rbcS2 insertion mutant of Chlamydomonas reinhardtii with enhanced lipid content.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-01",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136377",
-      "topic": "materials",
-      "hook": "An intergenic rbcS1‑rbcS2 insertion mutant of Chlamydomonas reinhardtii shows enhanced lipid content."
-    },
-    {
-      "pmid": "43108945",
-      "title": "Evaluation of the combined effects of growth factors on the accumulation of astaxanthin and &#x3b2;-carotene in Haematococcus pluvialis at the laboratory level.",
-      "journal": "3 Biotech",
-      "pub_date": "2026-11-28",
-      "url": "https://doi.org/10.1007/s13205-026-05151-w",
-      "topic": "materials",
-      "hook": "Combined photoperiod, temperature and salinity effects on astaxanthin and β‑carotene accumulation in Haematococcus pluvialis were evaluated."
-    },
-    {
-      "pmid": "43142350",
-      "title": "Engineering a Photosynthetic Marine Microalga into a Living Biocatalyst for Continuous Polyethylene Terephthalate (PET) Degradation.",
-      "journal": "Environmental science &amp; technology",
-      "pub_date": "2026-12-05",
-      "url": "https://doi.org/10.1021/acs.est.6c11387",
-      "topic": "methods",
-      "hook": "Engineered a marine microalga to continuously degrade polyethylene terephthalate, demonstrating stable physiological performance."
-    },
-    {
-      "pmid": "43142781",
-      "title": "Volumetric flow imaging microscopy to enhance particle characterization.",
-      "journal": "Water research",
-      "pub_date": "2026-12-05",
-      "url": "https://doi.org/10.1016/j.watres.2026.127433",
-      "topic": "methods",
-      "hook": "Introduced volumetric flow imaging microscopy to improve high‑throughput characterization of microscopic particles and microorganisms."
+      "pmid": "42892034",
+      "title": "The sodium hyaluronate/sodium caseinate complex improves the emulsifying stability of EPA algae oil by forming an interface network.",
+      "journal": "Food chemistry",
+      "pub_date": "2026-10-15",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.151565",
+      "topic": "Materials",
+      "hook": "A sodium hyaluronate/sodium caseinate complex forms an interface network that enhances the emulsifying stability of EPA algae oil."
     }
   ]
 }
