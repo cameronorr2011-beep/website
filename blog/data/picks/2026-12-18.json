@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-18",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-18T23:16:05Z",
+  "picks": [
+    {
+      "pmid": "43159006",
+      "title": "Multi-omics-guided engineering and cultivation of Chlorella for industrial biotechnology: advances, challenges, and future perspectives.",
+      "journal": "Genes &amp; genomics",
+      "year": "2026",
+      "pub_date": "2026-12-09",
+      "url": "https://doi.org/10.1007/s13258-026-01830-3",
+      "topic": "Biotech",
+      "hook": "Multi‑omics guides engineering of Chlorella for bio‑mass, biofuel and lipid production.",
+      "article": "A recent study set out to understand how different growing conditions affect the physiology and metabolism of the microalga Chlorella, a widely used organism for producing biomass, fuels, lipids, and other valuable compounds. \n\nThe researchers examined Chlorella strains under varying light levels, carbon sources, nutrient availability, and salt stress, noting that the responses depend heavily on the genetic background of each species or strain. \n\nThey found that a key limitation in many processes is the high intracellular accumulation rates of certain substances, which can impede growth and product formation. \n\nThese insights are useful because they highlight genetic and environmental factors that must be managed to improve the efficiency of algae‑based biotechnologies.",
+      "why": "Understanding Chlorella’s stress responses helps optimize algae production for biofuels and other bioproducts."
+    },
+    {
+      "pmid": "42398323",
+      "title": "Study on the phycoremediation of aqueous chromium (VI) ion by Haematococcus pluvialis through FTIR spectroscopy.",
+      "journal": "Spectrochimica acta. Part A, Molecular and biomolecular spectroscopy",
+      "year": "2026",
+      "pub_date": "2026-06-30",
+      "url": "https://doi.org/10.1016/j.saa.2026.128341",
+      "topic": "Remediation",
+      "hook": "FTIR reveals how Haematococcus pluvialis removes toxic chromium(VI) from wastewater.",
+      "article": "A recent study set out to see how the micro‑alga Haematococcus pluvialis can clean water that contains low levels of the toxic chromium(VI) ion. The researchers grew the algae through three distinct growth stages and exposed them to the metal, then used FTIR spectroscopy – a technique that measures how molecules absorb infrared light – to track how the metal was taken up and transformed.\n\nThe experiment was carried out in batch cultures, meaning the algae were grown in closed containers with a fixed amount of water and chromium(VI) added. By comparing the FTIR spectra before and after exposure, the team could identify specific chemical groups on the algal cells that interacted with the metal.\n\nThe findings showed that Haematococcus pluvialis was able to sorb (attach to) and reduce low‑concentration chromium(VI) across all three cellular stages, with distinct spectral changes indicating involvement of functional groups such as hydroxyl and carboxyl groups. These changes confirmed that the algae not only bind the metal but also convert it to a less toxic form.\n\nThis work highlights the potential of using this algae species as a green, low‑cost tool for treating industrial wastewater containing chromium, offering an environmentally friendly alternative to conventional chemical methods.",
+      "why": "Algae like Haematococcus can safely remove toxic chromium from water, making wastewater treatment more sustainable."
+    },
+    {
+      "pmid": "43197628",
+      "title": "Single-cell genomics and fluorescence microscopy suggest a permanent plastid in a marine centrohelid.",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "year": "2026",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1073/pnas.2622971123",
+      "topic": "Single‑cell",
+      "hook": "Single‑cell genomics and fluorescence microscopy uncover a permanent plastid in a marine centrohelid.",
+      "article": "A recent study set out to determine whether a marine single‑celled organism called a centrohelid retains a permanent photosynthetic organelle, known as a plastid, rather than only acquiring it temporarily. The researchers examined individual cells using single‑cell genomics, which reads the DNA of a single organism, and paired this with fluorescence microscopy, a technique that makes specific cell parts glow under special light.\n\nBy sequencing the genome of single centrohelid cells and visualising their internal structures, the team found evidence that supports the presence of a permanent plastid within these marine organisms.\n\nThis finding is interesting because it suggests that plastid acquisition can become a stable, long‑term feature in some lineages, expanding our understanding of how photosynthetic capabilities evolve in the ocean.",
+      "why": "A permanent plastid could enable stable, algae‑like production of valuable compounds in marine microbes."
+    },
+    {
+      "pmid": "43116754",
+      "title": "Engineering Expression of Functional [FeFe] Hydrogenases in Unicellular Cyanobacteria via HydEFG Pathway Overexpression: Challenges and Success.",
+      "journal": "ACS synthetic biology",
+      "year": "2026",
+      "pub_date": "",
+      "url": "https://doi.org/10.1021/acssynbio.6c00792",
+      "topic": "Engineering",
+      "hook": "Overexpressing HydEFG enables functional [FeFe] hydrogenases in cyanobacteria for H₂ production.",
+      "article": "A recent study set out to see whether the more engineering‑friendly [FeFe] hydrogenases could be made functional in single‑cell cyanobacteria, which normally rely on less efficient [NiFe] enzymes for light‑driven hydrogen production.\n\nThe researchers introduced extra copies of the HydE, HydF, and HydG genes – the three proteins that assemble the active site of [FeFe] hydrogenases – into a model unicellular cyanobacterium and measured hydrogen‑evolving activity under laboratory conditions.\n\nThey report that overexpressing the HydEFG pathway enabled detectable activity of the introduced [FeFe] hydrogenases, demonstrating that the enzymes can be assembled and function in the cyanobacterial host despite previous challenges.\n\nThis finding is noteworthy because it opens a route to improve biological hydrogen production using cyanobacteria, a potential renewable energy feedstock.",
+      "why": "Functional [FeFe] hydrogenases in cyanobacteria could boost sustainable bio‑hydrogen generation."
+    }
+  ]
+}
