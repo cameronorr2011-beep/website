@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T22:39:20Z",
+  "editor": "openai/gpt-oss-120b",
+  "scouts": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b"
+  ],
+  "count": 10,
+  "items": [
+    {
+      "pmid": "43206199",
+      "title": "Microalgal growth and microbial community profiles during consortium cultivation in soy sauce manufacturing wastewater.",
+      "journal": "Journal of bioscience and bioengineering",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1016/j.jbiosc.2026.11.009",
+      "topic": "cultivation",
+      "hook": "Microalgal growth and microbial community profiles were monitored during consortium cultivation in soy sauce manufacturing wastewater, revealing carbon and nutrient utilization."
+    },
+    {
+      "pmid": "43143206",
+      "title": "Nordic polyculture-mediated wastewater treatment and bacterial biopolymer production: A waste-to-plastic initiative.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-05",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136422",
+      "topic": "cultivation",
+      "hook": "A Nordic polyculture approach combined microalgae-mediated biopolymer production with wastewater treatment, demonstrating waste-to-plastic potential."
+    },
+    {
+      "pmid": "42863305",
+      "title": "Non-covalent complexes of Chlorella pyrenoidosa antioxidant peptides with chlorogenic acid: structure-activity relationships and potential synergistic cytoprotection.",
+      "journal": "Food chemistry",
+      "pub_date": "2026-10-09",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.151526",
+      "topic": "feed",
+      "hook": "Non-covalent complexes of Chlorella pyrenoidosa antioxidant peptides with chlorogenic acid were characterized, revealing structure-activity relationships and potential synergistic cytoprotection."
+    },
+    {
+      "pmid": "43208564",
+      "title": "Glucose-Assisted Hydrothermal Carbonization of Defatted Microalgae into N/O-Rich Porous Carbon for Cd2+ Adsorption.",
+      "journal": "ACS omega",
+      "pub_date": "2026-11-26",
+      "url": "https://doi.org/10.1021/acsomega.6c09837",
+      "topic": "water",
+      "hook": "Glucose-assisted hydrothermal carbonization of defatted Chlorella pyrenoidosa produces N/O-rich porous carbon that adsorbs Cd2+."
+    },
+    {
+      "pmid": "43012561",
+      "title": "Integrated physiological and multiomic analyses reveal the multilayered aluminum tolerance mechanisms of acidophilic alga Coccomyxa sp. A2.",
+      "journal": "Applied and environmental microbiology",
+      "pub_date": "2026-11-11",
+      "url": "https://doi.org/10.1128/aem.01476-26",
+      "topic": "water",
+      "hook": "Multiomic analyses reveal how acidophilic alga Coccomyxa sp. A2 tolerates high aluminum concentrations in acid mine drainage."
+    },
+    {
+      "pmid": "42398323",
+      "title": "Study on the phycoremediation of aqueous chromium (VI) ion by Haematococcus pluvialis through FTIR spectroscopy.",
+      "journal": "Spectrochimica acta. Part A, Molecular and biomolecular spectroscopy",
+      "pub_date": "2026-06-30",
+      "url": "https://doi.org/10.1016/j.saa.2026.128341",
+      "topic": "water",
+      "hook": "Haematococcus pluvialis removes aqueous Cr(VI) ions, with FTIR indicating functional groups involved in binding."
+    },
+    {
+      "pmid": "43206311",
+      "title": "Evaluating the Efficacy of Copper and Organic Herbicide Mixtures in Managing Cyanobacterial Growth.",
+      "journal": "Integrated environmental assessment and management",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1093/inteam/vjag191",
+      "topic": "materials",
+      "hook": "Evaluated copper and organic herbicide mixtures for controlling cyanobacterial growth, finding copper more effective but short‑lived in water."
+    },
+    {
+      "pmid": "43203351",
+      "title": "Differential sensitivity to zinc nanoparticles in two model microalgae: higher photosynthetic toxic susceptibility of prokaryotic Synechococcus sp. compared with eukaryotic Chlorella sp.",
+      "journal": "Biometals : an international journal on the role of metal ions in biology, biochemistry, and medicine",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1007/s10534-026-00912-9",
+      "topic": "materials",
+      "hook": "Compared zinc nanoparticle sensitivity, showing prokaryotic Synechococcus sp. is more photosynthetically susceptible than eukaryotic Chlorella sp."
+    },
+    {
+      "pmid": "43194630",
+      "title": "Lipidomics of Microalgae Extracts Targeting Obesity-Related Pathways: A Comparative Study of Limnospira platensis, Chlorella vulgaris, and Microchloropsis gaditana.",
+      "journal": "Journal of agricultural and food chemistry",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1021/acs.jafc.6c12278",
+      "topic": "materials",
+      "hook": "Characterized lipid extracts from Limnospira platensis, Chlorella vulgaris, and Microchloropsis gaditana, identifying bioactive lipids targeting obesity pathways."
+    },
+    {
+      "pmid": "43202900",
+      "title": "Cyanophage piggybacking on host metabolism during infection-induced growth suppression.",
+      "journal": "mSystems",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1128/msystems.00700-26",
+      "topic": "methods",
+      "hook": "Described how cyanophages reprogram host metabolism during infection, suppressing host growth in freshwater nitrogen-fixing cyanobacteria."
+    }
+  ]
+}

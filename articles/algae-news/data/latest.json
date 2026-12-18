@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-17",
-  "generated_at": "2026-12-17T22:40:36Z",
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T22:39:20Z",
   "editor": "openai/gpt-oss-120b",
   "scouts": [
     "openai/gpt-oss-20b",
@@ -12,94 +12,94 @@
   "count": 10,
   "items": [
     {
-      "pmid": "43159281",
-      "title": "Fed-batch strategy using food waste and cattle urine for the overproduction of protein, lipid and chlorophyll with enhanced growth in Desmodesmus subspicatus: Insights on nutrient uptake.",
-      "journal": "Preparative biochemistry &amp; biotechnology",
-      "pub_date": "2026-12-09",
-      "url": "https://doi.org/10.1080/10826068.2026.2773410",
-      "topic": "cultivation",
-      "hook": "Fed-batch strategy using food waste and cattle urine increased protein, lipid, and chlorophyll production in Desmodesmus subspicatus."
-    },
-    {
-      "pmid": "43159006",
-      "title": "Multi-omics-guided engineering and cultivation of Chlorella for industrial biotechnology: advances, challenges, and future perspectives.",
-      "journal": "Genes &amp; genomics",
-      "pub_date": "2026-12-09",
-      "url": "https://doi.org/10.1007/s13258-026-01830-3",
-      "topic": "cultivation",
-      "hook": "Multi-omics guided engineering and cultivation of Chlorella revealed key metabolic adjustments for industrial biotechnology."
-    },
-    {
-      "pmid": "43148792",
-      "title": "Effects of glucose and oligosaccharides on substrate-to-biomass conversion efficiency in Galdieria sulphuraria.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-07",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136433",
-      "topic": "cultivation",
-      "hook": "Glucose and oligosaccharides were tested for their effects on substrate-to-biomass conversion efficiency in Galdieria sulphuraria."
-    },
-    {
-      "pmid": "43198616",
-      "title": "Intracellular and extracellular metabolite remodelling in freshwater microalgae: A dual adaptation strategy in response to NaCl stress.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-16",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136508",
-      "topic": "feed",
-      "hook": "Freshwater microalgae remodel both intracellular and extracellular metabolites to adapt to NaCl stress, revealing a dual adaptation strategy."
-    },
-    {
-      "pmid": "42994775",
-      "title": "Deuterium at environmentally relevant concentrations modulates metabolite production and protein synthesis in Chlorella sp.",
-      "journal": "Environmental research",
-      "pub_date": "2026-11-06",
-      "url": "https://doi.org/10.1016/j.envres.2026.126127",
-      "topic": "feed",
-      "hook": "Deuterium at environmentally relevant concentrations modulates metabolite production and protein synthesis in Chlorella sp."
-    },
-    {
-      "pmid": "42950408",
-      "title": "Unveiling the inhibitory effect of curcumin on phycocyanin glycation, with insights into its application in spirulina biscuits.",
-      "journal": "Food chemistry",
-      "pub_date": "2026-10-23",
-      "url": "https://doi.org/10.1016/j.foodchem.2026.151749",
-      "topic": "feed",
-      "hook": "Curcumin inhibits glycation of phycocyanin during thermal processing, suggesting a protective role for phycocyanin in spirulina biscuits."
-    },
-    {
-      "pmid": "43199527",
-      "title": "An uncultivated Rickettsiales is implicated in diatom mortality and nitrogen siphoning.",
-      "journal": "Nature microbiology",
-      "pub_date": "2026-12-16",
-      "url": "https://doi.org/10.1038/s41564-026-02553-7",
-      "topic": "water",
-      "hook": "Identifies an uncultivated Rickettsiales that causes diatom mortality and siphons nitrogen, revealing a new predator–prey dynamic."
-    },
-    {
-      "pmid": "43202104",
-      "title": "Cyanophycin synthesis in wastewater systems: biosynthetic pathways, metabolic regulations and future prospects.",
-      "journal": "RSC advances",
-      "pub_date": "2026-12-16",
-      "url": "https://doi.org/10.1039/d6ra06466c",
-      "topic": "water",
-      "hook": "Describes cyanophycin synthesis pathways in photosynthetic bacteria and algae for potential wastewater resource recovery."
-    },
-    {
-      "pmid": "43198133",
-      "title": "Recent advances in engineered nanoparticles-algae interactions: Environmental fate, cellular responses, multi-omics insights, and computational prediction.",
-      "journal": "Aquatic toxicology (Amsterdam, Netherlands)",
-      "pub_date": "2026-12-14",
-      "url": "https://doi.org/10.1016/j.aquatox.2026.108130",
-      "topic": "water",
-      "hook": "Reviews engineered nanoparticle interactions with algae, detailing cellular responses and multi-omics insights."
-    },
-    {
-      "pmid": "43204533",
-      "title": "Evidence for horizontal acquisition of a nif gene cluster in a unicellular Synechocystis lineage.",
-      "journal": "PLoS genetics",
+      "pmid": "43206199",
+      "title": "Microalgal growth and microbial community profiles during consortium cultivation in soy sauce manufacturing wastewater.",
+      "journal": "Journal of bioscience and bioengineering",
       "pub_date": "2026-12-17",
-      "url": "https://doi.org/10.1371/journal.pgen.1012376",
+      "url": "https://doi.org/10.1016/j.jbiosc.2026.11.009",
+      "topic": "cultivation",
+      "hook": "Microalgal growth and microbial community profiles were monitored during consortium cultivation in soy sauce manufacturing wastewater, revealing carbon and nutrient utilization."
+    },
+    {
+      "pmid": "43143206",
+      "title": "Nordic polyculture-mediated wastewater treatment and bacterial biopolymer production: A waste-to-plastic initiative.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-05",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136422",
+      "topic": "cultivation",
+      "hook": "A Nordic polyculture approach combined microalgae-mediated biopolymer production with wastewater treatment, demonstrating waste-to-plastic potential."
+    },
+    {
+      "pmid": "42863305",
+      "title": "Non-covalent complexes of Chlorella pyrenoidosa antioxidant peptides with chlorogenic acid: structure-activity relationships and potential synergistic cytoprotection.",
+      "journal": "Food chemistry",
+      "pub_date": "2026-10-09",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.151526",
+      "topic": "feed",
+      "hook": "Non-covalent complexes of Chlorella pyrenoidosa antioxidant peptides with chlorogenic acid were characterized, revealing structure-activity relationships and potential synergistic cytoprotection."
+    },
+    {
+      "pmid": "43208564",
+      "title": "Glucose-Assisted Hydrothermal Carbonization of Defatted Microalgae into N/O-Rich Porous Carbon for Cd2+ Adsorption.",
+      "journal": "ACS omega",
+      "pub_date": "2026-11-26",
+      "url": "https://doi.org/10.1021/acsomega.6c09837",
+      "topic": "water",
+      "hook": "Glucose-assisted hydrothermal carbonization of defatted Chlorella pyrenoidosa produces N/O-rich porous carbon that adsorbs Cd2+."
+    },
+    {
+      "pmid": "43012561",
+      "title": "Integrated physiological and multiomic analyses reveal the multilayered aluminum tolerance mechanisms of acidophilic alga Coccomyxa sp. A2.",
+      "journal": "Applied and environmental microbiology",
+      "pub_date": "2026-11-11",
+      "url": "https://doi.org/10.1128/aem.01476-26",
+      "topic": "water",
+      "hook": "Multiomic analyses reveal how acidophilic alga Coccomyxa sp. A2 tolerates high aluminum concentrations in acid mine drainage."
+    },
+    {
+      "pmid": "42398323",
+      "title": "Study on the phycoremediation of aqueous chromium (VI) ion by Haematococcus pluvialis through FTIR spectroscopy.",
+      "journal": "Spectrochimica acta. Part A, Molecular and biomolecular spectroscopy",
+      "pub_date": "2026-06-30",
+      "url": "https://doi.org/10.1016/j.saa.2026.128341",
+      "topic": "water",
+      "hook": "Haematococcus pluvialis removes aqueous Cr(VI) ions, with FTIR indicating functional groups involved in binding."
+    },
+    {
+      "pmid": "43206311",
+      "title": "Evaluating the Efficacy of Copper and Organic Herbicide Mixtures in Managing Cyanobacterial Growth.",
+      "journal": "Integrated environmental assessment and management",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1093/inteam/vjag191",
+      "topic": "materials",
+      "hook": "Evaluated copper and organic herbicide mixtures for controlling cyanobacterial growth, finding copper more effective but short‑lived in water."
+    },
+    {
+      "pmid": "43203351",
+      "title": "Differential sensitivity to zinc nanoparticles in two model microalgae: higher photosynthetic toxic susceptibility of prokaryotic Synechococcus sp. compared with eukaryotic Chlorella sp.",
+      "journal": "Biometals : an international journal on the role of metal ions in biology, biochemistry, and medicine",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1007/s10534-026-00912-9",
+      "topic": "materials",
+      "hook": "Compared zinc nanoparticle sensitivity, showing prokaryotic Synechococcus sp. is more photosynthetically susceptible than eukaryotic Chlorella sp."
+    },
+    {
+      "pmid": "43194630",
+      "title": "Lipidomics of Microalgae Extracts Targeting Obesity-Related Pathways: A Comparative Study of Limnospira platensis, Chlorella vulgaris, and Microchloropsis gaditana.",
+      "journal": "Journal of agricultural and food chemistry",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1021/acs.jafc.6c12278",
+      "topic": "materials",
+      "hook": "Characterized lipid extracts from Limnospira platensis, Chlorella vulgaris, and Microchloropsis gaditana, identifying bioactive lipids targeting obesity pathways."
+    },
+    {
+      "pmid": "43202900",
+      "title": "Cyanophage piggybacking on host metabolism during infection-induced growth suppression.",
+      "journal": "mSystems",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1128/msystems.00700-26",
       "topic": "methods",
-      "hook": "Shows a Synechocystis lineage acquired a nif gene cluster horizontally, indicating gene transfer shapes cyanobacterial nitrogen fixation."
+      "hook": "Described how cyanophages reprogram host metabolism during infection, suppressing host growth in freshwater nitrogen-fixing cyanobacteria."
     }
   ]
 }
