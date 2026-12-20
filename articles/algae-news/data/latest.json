@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-19",
-  "generated_at": "2026-12-19T21:54:33Z",
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T22:08:26Z",
   "editor": "openai/gpt-oss-120b",
   "scouts": [
     "openai/gpt-oss-20b",
@@ -12,13 +12,40 @@
   "count": 10,
   "items": [
     {
-      "pmid": "42946192",
-      "title": "Cellular responses of Microcystis aeruginosa to environmentally relevant PFBA concentrations under different nutrient conditions.",
-      "journal": "Environmental research",
-      "pub_date": "2026-10-27",
-      "url": "https://doi.org/10.1016/j.envres.2026.126026",
-      "topic": "Cultivation",
-      "hook": "Showed how Microcystis aeruginosa responds to PFBA exposure under varying nutrient conditions, indicating altered cellular responses."
+      "pmid": "43216727",
+      "title": "Microalgal extracellular polymeric substances arrest predator flagellar motility to control flagellate contamination.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-19",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136524",
+      "topic": "cultivation",
+      "hook": "Microalgal extracellular polymeric substances arrest predator flagellar motility to control flagellate contamination."
+    },
+    {
+      "pmid": "43206199",
+      "title": "Microalgal growth and microbial community profiles during consortium cultivation in soy sauce manufacturing wastewater.",
+      "journal": "Journal of bioscience and bioengineering",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1016/j.jbiosc.2026.11.009",
+      "topic": "cultivation",
+      "hook": "Microalgal growth and microbial community profiles during consortium cultivation in soy sauce manufacturing wastewater."
+    },
+    {
+      "pmid": "43196143",
+      "title": "Adjacent Cu Dual-Single-Atom Sites Enable Carbonic Anhydrase-Like CO2 Hydration for Microalgal Carbon Assimilation.",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1002/advs.79368",
+      "topic": "cultivation",
+      "hook": "Adjacent Cu dual-atom sites enable carbonic anhydrase-like CO2 hydration for microalgal carbon assimilation."
+    },
+    {
+      "pmid": "43216610",
+      "title": "Evaluation of fatty acid composition, process contaminants, and toxic elements in omega-3 food supplements derived from fish and microalgae oils commercialized in Brazil and Europe.",
+      "journal": "Food and chemical toxicology : an international journal published for the British Industrial Biological Research Association",
+      "pub_date": "2026-12-19",
+      "url": "https://doi.org/10.1016/j.fct.2026.116576",
+      "topic": "feed",
+      "hook": "Evaluation of fatty acid composition, process contaminants, and toxic elements in omega-3 food supplements derived from fish and microalgae oils."
     },
     {
       "pmid": "43211959",
@@ -26,35 +53,8 @@
       "journal": "International journal of biological macromolecules",
       "pub_date": "2026-12-18",
       "url": "https://doi.org/10.1016/j.ijbiomac.2026.155693",
-      "topic": "Feed",
-      "hook": "Compared isoelectric precipitation, solvent washing, and enzyme-assisted ultrafiltration to produce Chlorella vulgaris protein extracts with varied digestivity and techno-functional properties."
-    },
-    {
-      "pmid": "43211582",
-      "title": "Artificial intelligence in the discovery, characterization, and application of algal nutrients and bioactive compounds: A systematic review.",
-      "journal": "Food chemistry",
-      "pub_date": "2026-12-17",
-      "url": "https://doi.org/10.1016/j.foodchem.2026.152646",
-      "topic": "Feed",
-      "hook": "Systematically reviewed how artificial intelligence aids discovery, characterization, and application of algal nutrients and bioactive compounds."
-    },
-    {
-      "pmid": "43151584",
-      "title": "Hybrid energy-assisted biomass conversion: a review on integrating ultrasound, microwaves and data-driven optimization.",
-      "journal": "RSC advances",
-      "pub_date": "2026-12-07",
-      "url": "https://doi.org/10.1039/d6ra07691b",
-      "topic": "Feed",
-      "hook": "Reviewed integration of ultrasound, microwaves, and data-driven optimization for converting waste biomass into green chemicals, energy, and functional materials."
-    },
-    {
-      "pmid": "43207375",
-      "title": "Deep-Water Oxygen Supersaturation as a Predictor of Deoxygenation Resistance in Lakes.",
-      "journal": "Environmental science &amp; technology",
-      "pub_date": "2026-12-18",
-      "url": "https://doi.org/10.1021/acs.est.6c07460",
-      "topic": "Water",
-      "hook": "Shows deep‑water oxygen supersaturation predicts lakes’ resistance to deoxygenation."
+      "topic": "feed",
+      "hook": "Composition, digestibility and techno-functional properties of Chlorella vulgaris protein extracts produced by isoelectric precipitation, solvent washing and enzyme-assisted ultrafiltration."
     },
     {
       "pmid": "43211567",
@@ -62,8 +62,35 @@
       "journal": "Journal of hazardous materials",
       "pub_date": "2026-12-17",
       "url": "https://doi.org/10.1016/j.jhazmat.2026.144540",
-      "topic": "Water",
-      "hook": "Demonstrates a microalgae‑bacteria‑fungi symbiotic pellet system removes nutrients and antibiotic resistance genes from swine wastewater under polyethylene microplastic stress."
+      "topic": "water",
+      "hook": "Microalgae-bacteria-fungi symbiosis removes nutrients and antibiotic resistance genes from swine wastewater under polyethylene microplastic stress."
+    },
+    {
+      "pmid": "43199527",
+      "title": "An uncultivated Rickettsiales is implicated in diatom mortality and nitrogen siphoning.",
+      "journal": "Nature microbiology",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1038/s41564-026-02553-7",
+      "topic": "water",
+      "hook": "An uncultivated Rickettsiales is implicated in diatom mortality and nitrogen siphoning."
+    },
+    {
+      "pmid": "43216728",
+      "title": "A study on the mechanisms underlying the effects of light treatment on microalgal growth and Self-Flocculation.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-19",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136507",
+      "topic": "materials",
+      "hook": "The study shows how light quality controls microalgal growth and self‑flocculation by modulating photon energy and photoreceptor signals."
+    },
+    {
+      "pmid": "43206311",
+      "title": "Evaluating the Efficacy of Copper and Organic Herbicide Mixtures in Managing Cyanobacterial Growth.",
+      "journal": "Integrated environmental assessment and management",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1093/inteam/vjag191",
+      "topic": "materials",
+      "hook": "The paper evaluates copper‑based herbicide mixtures and finds they are more effective and affordable for controlling cyanobacterial growth than other options."
     },
     {
       "pmid": "43199528",
@@ -71,35 +98,8 @@
       "journal": "Nature microbiology",
       "pub_date": "2026-12-16",
       "url": "https://doi.org/10.1038/s41564-026-02558-2",
-      "topic": "Methods",
-      "hook": "The study shows that light history drives accumulation of heritable energy stores that enhance diatom growth."
-    },
-    {
-      "pmid": "43197668",
-      "title": "Cyanobacterial siderophore cyanochelin B serves as public good for heterotrophic community members.",
-      "journal": "The ISME journal",
-      "pub_date": "2026-12-16",
-      "url": "https://doi.org/10.1093/ismejo/wrag318",
-      "topic": "Methods",
-      "hook": "Cyanobacterial siderophore cyanochelin B acts as a public good for heterotrophic community members, aiding iron acquisition."
-    },
-    {
-      "pmid": "43116754",
-      "title": "Engineering Expression of Functional [FeFe] Hydrogenases in Unicellular Cyanobacteria via HydEFG Pathway Overexpression: Challenges and Success.",
-      "journal": "ACS synthetic biology",
-      "pub_date": "2026-12-01",
-      "url": "https://doi.org/10.1021/acssynbio.6c00792",
-      "topic": "Methods",
-      "hook": "It reports engineering of functional [FeFe] hydrogenases in unicellular cyanobacteria via HydEFG pathway overexpression."
-    },
-    {
-      "pmid": "43154769",
-      "title": "A comprehensive review of microalgal starch for bioplastics: From biosynthesis to material properties.",
-      "journal": "Carbohydrate polymers",
-      "pub_date": "2026-11-24",
-      "url": "https://doi.org/10.1016/j.carbpol.2026.126077",
-      "topic": "Cultivation",
-      "hook": "Comprehensive review of microalgal starch synthesis and its material properties for bioplastic applications."
+      "topic": "methods",
+      "hook": "Light history determines the accumulation of heritable energy stores in diatoms, boosting their growth when light conditions change."
     }
   ]
 }
