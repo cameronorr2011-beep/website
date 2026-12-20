@@ -1,6 +1,7 @@
 /* Render tools/algaephyte/spec-sheet/spec_sheet.html to:
      - algaephyte-a01-spec-sheet-source.png (2480x3508, A4 at 300 dpi) for Canva import
      - a fallback A4 PDF at assets/algaephyte/algaephyte-a01-spec-sheet.pdf
+   The published PDF is the Canva export fitted to A4 by make_a4_pdf.py (see README.md).
    Needs Playwright with Chromium:
      npm i playwright && npx playwright install chromium
      node tools/algaephyte/spec-sheet/render_spec_sheet.cjs
