@@ -1,7 +1,8 @@
 /* Render tools/algaephyte/spec-sheet/spec_sheet.html to:
      - algaephyte-a01-spec-sheet-source.png (2480x3508, A4 at 300 dpi) for Canva import
-     - a fallback A4 PDF at assets/algaephyte/algaephyte-a01-spec-sheet.pdf
-   The published PDF is the Canva export fitted to A4 by make_a4_pdf.py (see README.md).
+     - a fallback A4 PDF at tools/algaephyte/spec-sheet/fallback-a4.pdf
+   The published PDF is the Canva export fitted to A4 by make_a4_pdf.py (see README.md);
+   this script never overwrites it.
    Needs Playwright with Chromium:
      npm i playwright && npx playwright install chromium
      node tools/algaephyte/spec-sheet/render_spec_sheet.cjs
@@ -17,7 +18,7 @@ const { chromium } = require('playwright');
   const root = path.resolve(here, '../../..');
   const src = pathToFileURL(path.join(here, 'spec_sheet.html')).href;
   const pngOut = path.join(here, 'algaephyte-a01-spec-sheet-source.png');
-  const pdfOut = path.join(root, 'assets/algaephyte/algaephyte-a01-spec-sheet.pdf');
+  const pdfOut = path.join(here, 'fallback-a4.pdf');
   const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'] });
   const page = await browser.newPage({ viewport: { width: 1240, height: 1754 }, deviceScaleFactor: 2 });
   await page.goto(src, { waitUntil: 'load', timeout: 60000 });

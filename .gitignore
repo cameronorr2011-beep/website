@@ -12,6 +12,7 @@ shots/
 
 # Algaephyte Blender render logs (large, machine-specific)
 tools/algaephyte/blender/*.log
+tools/algaephyte/spec-sheet/fallback-a4.pdf
 
 # Secrets (Groq key etc) — never commit
 .env

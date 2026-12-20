@@ -154,13 +154,13 @@
         <button type="button" class="ap-pin" data-part="panel" style="--x:34.93%;--y:92.21%" aria-label="Part 06: front control panel" aria-pressed="false"><span>06</span></button>
         <button type="button" class="ap-pin" data-part="base" style="--x:73.03%;--y:93.04%" aria-label="Part 07: anodised base" aria-pressed="false"><span>07</span></button>
       </div>
-      <figcaption>Blender Cycles concept render · select a marker, or use the list. The numbers match the parts list.</figcaption>
+      <figcaption>Blender Cycles concept render · select a marker, or use the list. The render shows the six original lid glands; the EC/TDS, optical OD, aeration and sample ports in the revision A map are not yet modelled.</figcaption>
     </figure>
 
     <ol class="ap-part-list" id="apPartList" aria-label="Parts of the A-01">
       <li><button type="button" class="ap-part-btn is-active" data-part="vessel" aria-pressed="true"><span class="ap-part-idx">01</span><span class="ap-part-txt"><strong>Borosilicate vessel</strong><small>5.0 L · Ø 180 × 260 mm · 3.0 mm wall</small></span></button></li>
       <li><button type="button" class="ap-part-btn" data-part="lights" aria-pressed="false"><span class="ap-part-idx">02</span><span class="ap-part-txt"><strong>Light columns</strong><small>2 × 6 LEDs · 660 / 5700 / 450 nm · PWM</small></span></button></li>
-      <li><button type="button" class="ap-part-btn" data-part="lid" aria-pressed="false"><span class="ap-part-idx">03</span><span class="ap-part-txt"><strong>Stainless lid &amp; probes</strong><small>316L · Ø 196 mm · 6 ports · 3 × M4</small></span></button></li>
+      <li><button type="button" class="ap-part-btn" data-part="lid" aria-pressed="false"><span class="ap-part-idx">03</span><span class="ap-part-txt"><strong>Stainless lid &amp; probes</strong><small>316L · Ø 196 mm · 10 ports · 3 × M4</small></span></button></li>
       <li><button type="button" class="ap-part-btn" data-part="imager" aria-pressed="false"><span class="ap-part-idx">04</span><span class="ap-part-txt"><strong>Downward imager</strong><small>8 MP · ring of 6 warm-white LEDs</small></span></button></li>
       <li><button type="button" class="ap-part-btn" data-part="pump" aria-pressed="false"><span class="ap-part-idx">05</span><span class="ap-part-txt"><strong>Peristaltic pump</strong><small>12 V · 3 rollers · silicone 4 × 6 mm</small></span></button></li>
       <li><button type="button" class="ap-part-btn" data-part="panel" aria-pressed="false"><span class="ap-part-idx">06</span><span class="ap-part-txt"><strong>Front control panel</strong><small>2.4 in IPS · encoder · run button</small></span></button></li>
@@ -190,8 +190,8 @@
     <template data-part-detail="lid">
       <p class="ap-part-detail-kicker">Part 03 / 07</p>
       <h3>Stainless lid &amp; probes</h3>
-      <p>A 196 mm 316L stainless lid seals on a silicone gasket under three M4 captive thumbscrews. Six ports carry the imager, pH and DO probes, the temperature sheath, a 0.22 µm PTFE vent filter and the feed line.</p>
-      <dl class="ap-part-facts"><div><dt>Material</dt><dd>316L stainless steel</dd></div><div><dt>Ports</dt><dd>6 · imager, pH, DO, T, vent, feed</dd></div><div><dt>Seal</dt><dd>Silicone gasket · 3 × M4 thumbscrews</dd></div></dl>
+      <p>A 196 mm 316L stainless lid seals on a silicone gasket under three M4 captive thumbscrews. Ten ports carry the imager pod, the pH, DO, temperature and EC/TDS probes, a baffled 850 nm optical OD probe, the PTFE vent filter, the feed line, the aeration sparger line and the sample/drain dip tube. All wetted connections enter through the lid; the glass vessel has no base port.</p>
+      <dl class="ap-part-facts"><div><dt>Material</dt><dd>316L stainless steel</dd></div><div><dt>Ports</dt><dd>10 · imager, pH, DO, T, EC/TDS, OD, vent, feed, air, sample</dd></div><div><dt>Seal</dt><dd>Silicone gasket · 3 × M4 thumbscrews</dd></div></dl>
     </template>
     <template data-part-detail="imager">
       <p class="ap-part-detail-kicker">Part 04 / 07</p>
@@ -214,7 +214,7 @@
     <template data-part-detail="base">
       <p class="ap-part-detail-kicker">Part 07 / 07</p>
       <h3>Anodised base</h3>
-      <p>The 300 × 300 × 78 mm base is machined from 6061-T6 aluminium, bead-blasted and hard-anodised, with a 4 mm chamfer and four nitrile feet. It carries the pump, the aeration pump, the electronics tray and aseparate 12 V actuator loom.</p>
+      <p>The 300 × 300 × 78 mm base is machined from 6061-T6 aluminium, bead-blasted and hard-anodised, with a 4 mm chamfer and four nitrile feet. It carries the pump, the aeration pump, the electronics tray and a separate 12 V actuator loom.</p>
       <dl class="ap-part-facts"><div><dt>Alloy</dt><dd>6061-T6 aluminium</dd></div><div><dt>Finish</dt><dd>Bead-blast · hard-anodised charcoal-forest</dd></div><div><dt>Feet</dt><dd>4 × nitrile rubber · Ø 30 × 6 mm</dd></div></dl>
     </template>
 </section>
@@ -313,9 +313,9 @@
     </div>
     <div class="ap-spec-actions">
       <a class="ap-btn ap-btn--primary" href="/assets/algaephyte/algaephyte-a01-spec-sheet.pdf" type="application/pdf">Download spec sheet <span class="ap-btn-meta">PDF · A4 · 1 page</span></a>
-      <a class="ap-textlink" href="https://www.canva.com/design/DAHeOjqSMGU/edit" target="_blank" rel="noopener noreferrer">Open the editable Canva design <span aria-hidden="true">↗</span></a>
+      <a class="ap-textlink" href="https://www.canva.com/design/DAHeOjqSMGU/edit" target="_blank" rel="noopener noreferrer">Open the spec sheet in Canva <span aria-hidden="true">↗</span></a>
     </div>
-    <p class="ap-small-note">The sheet was laid out as an A4 design in Canva and exported for this page. The editable file lives in the Orr Biologicals Canva account; the PDF above is the public copy.</p>
+    <p class="ap-small-note">The sheet was designed as a one-page A4 layout, rendered at 300 dpi and placed in a Canva design (1240 × 1754 px, held as one full-page image) for export. The Canva file lives in the Orr Biologicals Canva account; the A4 PDF above is the public copy.</p>
   </div>
 
   <div class="ap-specs-tablewrap ap-reveal" role="region" aria-label="Algaephyte A-01 specifications" tabindex="0">
@@ -329,32 +329,32 @@
         <tr><th scope="row">Feet</th><td>4 × nitrile rubber · Ø 30 × 6 mm</td><td><span class="ap-basis">Off-the-shelf</span></td></tr>
         <tr><th scope="row">Dry mass</th><td>6.5 kg target without culture</td><td><span class="ap-basis">Design target</span></td></tr>
         <tr class="ap-group"><th colspan="3" scope="colgroup">Vessel &amp; light</th></tr>
-        <tr><th scope="row">Vessel</th><td>Borosilicate glass 3.3 · Ø 180 × 260 mm · 3.0 mm wall · rounded base</td><td><span class="ap-basis">Custom glass</span></td></tr>
+        <tr><th scope="row">Vessel</th><td>Borosilicate glass 3.3 · Ø 180 × 260 mm · 3.0 mm wall · rounded base · no base port; all wetted lines enter through the lid</td><td><span class="ap-basis">Custom glass</span></td></tr>
         <tr><th scope="row">Volume</th><td>5.0 L nominal · 4.2 L working · 0.8 L headspace · etched 1–4 L graduations</td><td><span class="ap-basis">Design</span></td></tr>
-        <tr><th scope="row">Lid</th><td>316L stainless · Ø 196 × 12 mm · silicone gasket · 3 × M4 captive thumbscrews · 6 ports</td><td><span class="ap-basis">Machined part</span></td></tr>
+        <tr><th scope="row">Lid</th><td>316L stainless · Ø 196 × 12 mm · silicone gasket · 3 × M4 thumbscrews · 10 ports: imager, pH, DO, T, EC/TDS, OD, vent, feed, air, sample</td><td><span class="ap-basis">Machined part</span></td></tr>
         <tr><th scope="row">Light columns</th><td>2 × 62 × 300 × 22 mm · 6 LEDs each: 2 × 660 nm, 2 × 5700 K, 2 × 450 nm · 2 mm frosted PC diffuser · rear fins</td><td><span class="ap-basis">Specified</span></td></tr>
         <tr><th scope="row">Light output</th><td>0–600 µmol m⁻² s⁻¹ at inner vessel wall · 0–100 % PWM at 20 kHz, two channels</td><td><span class="ap-basis ap-basis--target">Design target · to measure</span></td></tr>
         <tr class="ap-group"><th colspan="3" scope="colgroup">Sensing</th></tr>
-        <tr><th scope="row">pH</th><td>Glass electrode, BNC → analog conditioner → MCP3008 CH0 (SPI)</td><td><span class="ap-basis ap-basis--have">In bridge today</span></td></tr>
-        <tr><th scope="row">Temperature</th><td>DS18B20 in stainless sheath → 1-Wire GPIO4</td><td><span class="ap-basis ap-basis--have">In bridge today</span></td></tr>
-        <tr><th scope="row">Turbidity / OD proxy</th><td>850 nm NIR emitter + photodiode → conditioner → MCP3008 CH1</td><td><span class="ap-basis ap-basis--have">In bridge today</span></td></tr>
-        <tr><th scope="row">Dissolved oxygen</th><td>Galvanic or optical DO probe → conditioner → MCP3008 CH3</td><td><span class="ap-basis ap-basis--have">In bridge · optional</span></td></tr>
+        <tr><th scope="row">pH</th><td>Glass electrode (lid port 2), BNC → analog conditioner → MCP3008 CH0 (SPI)</td><td><span class="ap-basis ap-basis--have">In bridge today</span></td></tr>
+        <tr><th scope="row">Temperature</th><td>DS18B20 in stainless sheath (lid port 4) → 1-Wire GPIO4</td><td><span class="ap-basis ap-basis--have">In bridge today</span></td></tr>
+        <tr><th scope="row">Turbidity / OD proxy</th><td>850 nm emitter + photodiode in a baffled lid dip probe (port 6) → conditioner → MCP3008 CH1</td><td><span class="ap-basis ap-basis--have">In bridge today</span></td></tr>
+        <tr><th scope="row">Dissolved oxygen</th><td>Galvanic or optical DO probe (lid port 3) → conditioner → MCP3008 CH3</td><td><span class="ap-basis ap-basis--have">In bridge · optional</span></td></tr>
         <tr><th scope="row">Wall illuminance</th><td>BH1750, 16-bit, I²C · lux is a relative proxy, not PAR</td><td><span class="ap-basis">Design addition</span></td></tr>
-        <tr><th scope="row">TDS / conductivity</th><td>Analog EC/TDS conditioner → MCP3008 CH2</td><td><span class="ap-basis">Design addition</span></td></tr>
-        <tr><th scope="row">Imager</th><td>8 MP colour camera, CSI, fixed focus f/2.0 · 6-LED warm-white ring · ≈ 140 mm field at surface</td><td><span class="ap-basis">Design</span></td></tr>
+        <tr><th scope="row">TDS / conductivity</th><td>Two-electrode EC probe (lid port 5) → analog EC/TDS conditioner → MCP3008 CH2</td><td><span class="ap-basis">Design addition</span></td></tr>
+        <tr><th scope="row">Imager</th><td>8 MP colour camera (lid centre), CSI, fixed focus f/2.0 · 6-LED warm-white ring · ≈ 140 mm field at surface</td><td><span class="ap-basis">Design</span></td></tr>
         <tr class="ap-group"><th colspan="3" scope="colgroup">Fluidics</th></tr>
         <tr><th scope="row">Peristaltic pump</th><td>12 V DC · 3-roller head · 0.1–25 mL/min target · clear cover</td><td><span class="ap-basis ap-basis--target">Design target</span></td></tr>
-        <tr><th scope="row">Aeration</th><td>12 V micro diaphragm pump · 0.5 L/min target · check valve · 0.22 µm PTFE inline filter</td><td><span class="ap-basis ap-basis--target">Design target</span></td></tr>
-        <tr><th scope="row">Tubing</th><td>Silicone 4 × 6 mm · barbed fittings · pinch clamp on drain / sample line</td><td><span class="ap-basis">Off-the-shelf</span></td></tr>
-        <tr><th scope="row">Vent</th><td>0.22 µm PTFE disc filter on lid port 5</td><td><span class="ap-basis">Off-the-shelf</span></td></tr>
+        <tr><th scope="row">Aeration</th><td>12 V micro diaphragm pump · 0.5 L/min target · check valve · 0.22 µm PTFE inline filter · lid port 9 to sparger stone</td><td><span class="ap-basis ap-basis--target">Design target</span></td></tr>
+        <tr><th scope="row">Tubing</th><td>Silicone 4 × 6 mm · barbed fittings · feed via lid port 8 · sample/drain dip tube via lid port 10 · pinch clamp</td><td><span class="ap-basis">Off-the-shelf</span></td></tr>
+        <tr><th scope="row">Vent</th><td>0.22 µm PTFE disc filter on lid port 7</td><td><span class="ap-basis">Off-the-shelf</span></td></tr>
         <tr class="ap-group"><th colspan="3" scope="colgroup">Control &amp; power</th></tr>
-        <tr><th scope="row">Controller</th><td>Raspberry Pi 5 (4 GB) · 40-pin header · read-only sensor bridge from this repo</td><td><span class="ap-basis ap-basis--have">Off-the-shelf + repo</span></td></tr>
+        <tr><th scope="row">Controller</th><td>Raspberry Pi 5 (4 GB) · 40-pin header · target controller; the read-only bridge in this repo is tested on a Pi 3 B+ with the same pinout</td><td><span class="ap-basis ap-basis--have">Off-the-shelf · bridge on Pi 3 B+</span></td></tr>
         <tr><th scope="row">ADC</th><td>MCP3008 · 8 channels · 10-bit · SPI0 · CH0–CH3 assigned, CH4–CH7 spare</td><td><span class="ap-basis">Off-the-shelf</span></td></tr>
         <tr><th scope="row">Display</th><td>2.4 in IPS · 240 × 320 · ST7789 · SPI1 · behind 3 mm smoked polycarbonate</td><td><span class="ap-basis">Off-the-shelf</span></td></tr>
         <tr><th scope="row">Controls</th><td>Machined aluminium rotary encoder (Ø 22 mm) · illuminated run button (Ø 16 mm) · latching stop</td><td><span class="ap-basis">Specified</span></td></tr>
         <tr><th scope="row">Actuator safety</th><td>Low-side MOSFET drivers with flyback diodes and fuse · independent watchdog relay with RC timer</td><td><span class="ap-basis">Design</span></td></tr>
         <tr><th scope="row">Power</th><td>12 V 4 A external DC supply (48 W) · 5.1 V 5 A buck for the Pi · 3.3 V low-noise analog regulator · 2 A fuse</td><td><span class="ap-basis">Specified</span></td></tr>
-        <tr><th scope="row">Rear I/O</th><td>12 V DC jack · USB-C service · rocker switch · fuse · aeration inlet · vent holder · drain barb · 40 mm fan vent</td><td><span class="ap-basis">Machined panel</span></td></tr>
+        <tr><th scope="row">Rear I/O</th><td>12 V DC jack · USB-C service · rocker switch · fuse · air inlet · drain / sample barb · 40 mm fan vent</td><td><span class="ap-basis">Machined panel</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -365,39 +365,39 @@
   <header class="ap-section-head ap-reveal">
     <p class="ap-eyebrow">05 / Sensing</p>
     <h2 id="sensing-title">Six channels. No single health score.</h2>
-    <p class="ap-section-lede">Each sensor answers a different question, and each can be wrong or ambiguous. The bridge in this repository already reads four of these channels on a Raspberry Pi — read-only, with calibration state attached to every number.</p>
+    <p class="ap-section-lede">Each sensor answers a different question, and each can be wrong or ambiguous. The bridge in this repository already reads four of these channels on a Raspberry Pi 3 B+ — read-only, with calibration state attached to every number.</p>
   </header>
 
   <div class="ap-sensor-grid">
     <article class="ap-sensor ap-reveal">
       <header><span class="ap-sensor-ch">ADC 0</span><h3>pH</h3><span class="ap-badge ap-badge--have">In bridge today</span></header>
       <p>Rises as photosynthesis draws down CO₂ and falls when respiration or contamination takes over. A glass electrode on a BNC lead feeds an analog conditioner into MCP3008 channel 0.</p>
-      <dl><div><dt>Path</dt><dd>Probe → conditioner → MCP3008 CH0 (SPI)</dd></div><div><dt>Before use</dt><dd>Two-point calibration with reference buffers</dd></div></dl>
+      <dl><div><dt>Path</dt><dd>Probe (lid port 2) → conditioner → MCP3008 CH0 (SPI)</dd></div><div><dt>Before use</dt><dd>Two-point calibration with reference buffers</dd></div></dl>
     </article>
     <article class="ap-sensor ap-reveal">
       <header><span class="ap-sensor-ch">1-Wire</span><h3>Temperature</h3><span class="ap-badge ap-badge--have">In bridge today</span></header>
       <p>A DS18B20 digital sensor in a stainless sheath, on GPIO4 with a 4.7 kΩ pull-up. Steady temperature matters more than any single reading, so the log keeps time-stamped history.</p>
-      <dl><div><dt>Path</dt><dd>DS18B20 → 1-Wire GPIO4</dd></div><div><dt>Output</dt><dd>Digital °C, 12-bit</dd></div></dl>
+      <dl><div><dt>Path</dt><dd>DS18B20 (lid port 4) → 1-Wire GPIO4</dd></div><div><dt>Output</dt><dd>Digital °C, 12-bit</dd></div></dl>
     </article>
     <article class="ap-sensor ap-reveal">
       <header><span class="ap-sensor-ch">ADC 1</span><h3>Turbidity / OD proxy</h3><span class="ap-badge ap-badge--have">In bridge today</span></header>
-      <p>An 850 nm NIR emitter and photodiode read how much light the culture scatters. A useful biomass proxy — but wavelength, path length and organism change the calibration, so it is never “cells per mL” by default.</p>
-      <dl><div><dt>Path</dt><dd>850 nm pair → conditioner → MCP3008 CH1 (SPI)</dd></div><div><dt>Limit</dt><dd>Calibrate per organism and geometry</dd></div></dl>
+      <p>An 850 nm NIR emitter and photodiode at the tip of a baffled lid dip probe read how much light the culture scatters. A useful biomass proxy — but wavelength, path length and organism change the calibration, so it is never “cells per mL” by default.</p>
+      <dl><div><dt>Path</dt><dd>OD dip probe (lid port 6) → conditioner → MCP3008 CH1 (SPI)</dd></div><div><dt>Limit</dt><dd>Calibrate per organism and geometry</dd></div></dl>
     </article>
     <article class="ap-sensor ap-reveal">
       <header><span class="ap-sensor-ch">ADC 3</span><h3>Dissolved oxygen</h3><span class="ap-badge ap-badge--opt">In bridge · optional</span></header>
       <p>Galvanic or optical DO probe on channel 3; disabled by default in the bridge until it is calibrated. High DO can mean healthy photosynthesis or poor gas exchange — the reading needs light and mixing for context.</p>
-      <dl><div><dt>Path</dt><dd>DO probe → conditioner → MCP3008 CH3 (SPI)</dd></div><div><dt>Default</dt><dd>Disabled until calibrated</dd></div></dl>
+      <dl><div><dt>Path</dt><dd>Probe (lid port 3) → conditioner → MCP3008 CH3 (SPI)</dd></div><div><dt>Default</dt><dd>Disabled until calibrated</dd></div></dl>
     </article>
     <article class="ap-sensor ap-reveal">
       <header><span class="ap-sensor-ch">I²C</span><h3>Wall illuminance</h3><span class="ap-badge ap-badge--add">Design addition</span></header>
-      <p>A BH1750 16-bit light sensor on the inner face of a light column. Lux is not PAR: converting it to µmol m⁻² s⁻¹ needs a calibration against a quantum meter at the vessel wall.</p>
+      <p>A BH1750 16-bit light sensor on the inner face of a light column; it needs no vessel port. Lux is not PAR: converting it to µmol m⁻² s⁻¹ needs a calibration against a quantum meter at the vessel wall.</p>
       <dl><div><dt>Path</dt><dd>BH1750 → I²C · 3.3 V</dd></div><div><dt>Limit</dt><dd>Relative proxy until calibrated</dd></div></dl>
     </article>
     <article class="ap-sensor ap-reveal">
       <header><span class="ap-sensor-ch">ADC 2</span><h3>TDS / conductivity</h3><span class="ap-badge ap-badge--add">Design addition</span></header>
-      <p>An analog EC/TDS conditioner into channel 2 tracks ionic strength as a proxy for nutrient and salt concentration. Standard solutions set the slope; temperature compensation is applied in software.</p>
-      <dl><div><dt>Path</dt><dd>EC/TDS conditioner → MCP3008 CH2 (SPI)</dd></div><div><dt>Before use</dt><dd>Standard solutions and temperature compensation</dd></div></dl>
+      <p>A two-electrode EC probe on lid port 5 feeds an analog EC/TDS conditioner into channel 2, tracking ionic strength as a proxy for nutrient and salt concentration. Standard solutions set the slope; temperature compensation is applied in software.</p>
+      <dl><div><dt>Path</dt><dd>EC probe (lid port 5) → EC/TDS conditioner → MCP3008 CH2 (SPI)</dd></div><div><dt>Before use</dt><dd>Standard solutions and temperature compensation</dd></div></dl>
     </article>
   </div>
 
@@ -488,11 +488,11 @@
     <p>Measuring a culture is different from deciding how to change it. The proposed system keeps readings, predictions and permission to control equipment separate — and puts that separation into hardware, not only software.</p>
   </div>
   <ol class="algaephyte-loop-steps">
-    <li><span>01</span><h3>Sense</h3><p>Record light, temperature, chemistry, turbidity and an image on a steady cadence. Each reading tells a different part of the story.</p><small class="ap-step-hw">In hardware · 6 sensors + imager</small></li>
-    <li><span>02</span><h3>Model</h3><p>Use a growth model to explore how the culture might respond over the next hours, running offline on the controller.</p><small class="ap-step-hw">In hardware · model runs on the Pi</small></li>
-    <li><span>03</span><h3>Check</h3><p>Look for missing readings, conflicting signals and values outside allowed limits, with calibration state attached to each number.</p><small class="ap-step-hw">In hardware · range, freshness, rate checks</small></li>
-    <li><span>04</span><h3>Propose</h3><p>Suggest a change inside fixed limits, with units, volume and duration. A suggestion is not permission to run equipment.</p><small class="ap-step-hw">In hardware · logged proposal, never a command</small></li>
-    <li data-loop-step="verify"><span>05</span><h3>Verify</h3><p>Check what happened against separate observations before considering another change.</p><small class="ap-step-hw">In hardware · next readings + held-out runs</small></li>
+    <li><span>01</span><h3>Sense</h3><p>Record light, temperature, chemistry, turbidity and an image on a steady cadence. Each reading tells a different part of the story.</p><small class="ap-step-hw">A–01 design · 6 sensors + imager</small></li>
+    <li><span>02</span><h3>Model</h3><p>Use a growth model to explore how the culture might respond over the next hours, running offline on the controller.</p><small class="ap-step-hw">A–01 design · model runs on the Pi</small></li>
+    <li><span>03</span><h3>Check</h3><p>Look for missing readings, conflicting signals and values outside allowed limits, with calibration state attached to each number.</p><small class="ap-step-hw">A–01 design · range, freshness, rate checks</small></li>
+    <li><span>04</span><h3>Propose</h3><p>Suggest a change inside fixed limits, with units, volume and duration. A suggestion is not permission to run equipment.</p><small class="ap-step-hw">A–01 design · logged proposal, never a command</small></li>
+    <li data-loop-step="verify"><span>05</span><h3>Verify</h3><p>Check what happened against separate observations before considering another change.</p><small class="ap-step-hw">A–01 design · next readings + held-out runs</small></li>
   </ol>
 
   <div class="ap-faults">
@@ -529,7 +529,7 @@
       <h3><span class="ap-badge ap-badge--have">Exists</span> In the repository now</h3>
       <ol class="ap-status-list">
         <li><strong>Read-only sensor bridge.</strong> Python service for a Raspberry Pi 3 B+ header layout: DS18B20 temperature, MCP3008 CH0 pH, CH1 turbidity and optional CH3 dissolved oxygen, with calibration metadata, stale-reading rules, unit tests and no actuator routes. <a href="https://github.com/cameronorr2011-beep/website/tree/main/hardware/pi-sensors" target="_blank" rel="noopener noreferrer">hardware/pi-sensors ↗</a></li>
-        <li><strong>Revision A engineering spec.</strong> One document that fixes the envelope, materials, port map, sensor paths, fluidics and power tree used by the page, the renders and the spec sheet. <a href="https://github.com/cameronorr2011-beep/website/blob/main/tools/algaephyte/A01-SPEC.md" target="_blank" rel="noopener noreferrer">tools/algaephyte/A01-SPEC.md ↗</a></li>
+        <li><strong>Revision A engineering spec.</strong> One document that fixes the envelope, materials, port map, sensor paths, fluidics and power tree. The four glands added in revision A (EC/TDS, optical OD, aeration, sample) are not yet modelled in the concept renders. <a href="https://github.com/cameronorr2011-beep/website/blob/main/tools/algaephyte/A01-SPEC.md" target="_blank" rel="noopener noreferrer">tools/algaephyte/A01-SPEC.md ↗</a></li>
         <li><strong>Blender scene and renders.</strong> A scripted Cycles model that builds the instrument from primitives and produces the hero loop, anatomy, exploded view and five macro stills. <a href="https://github.com/cameronorr2011-beep/website/tree/main/tools/algaephyte/blender" target="_blank" rel="noopener noreferrer">tools/algaephyte/blender ↗</a></li>
         <li><strong>Design notes.</strong> Published reasoning on six culture signals, control-loop architecture, bounded autonomy, DO interpretation, digital twins and imaging limits.</li>
       </ol>
@@ -585,7 +585,7 @@
     <p class="ap-eyebrow">Take it to the bench</p>
     <h2 id="next-title">Read the sheet. Check the work. Ask hard questions.</h2>
     <p>The one-page spec sheet carries the same revision A targets as this page, laid out for print. If you build instruments, calibrate sensors or grow cultures for a living, we would like to hear what is wrong with it.</p>
-    <p class="ap-cta-credit">Renders: Blender 4.2 Cycles · Spec sheet: Canva · Source: MIT-licensed repository</p>
+    <p class="ap-cta-credit">Renders: Blender 4.2 Cycles · Spec sheet: Canva export · Source: MIT-licensed repository</p>
   </div>
   <div class="ap-cta-actions">
     <a class="ap-btn ap-btn--primary" href="/assets/algaephyte/algaephyte-a01-spec-sheet.pdf" type="application/pdf">Download the spec sheet <span class="ap-btn-meta">PDF · A4</span></a>

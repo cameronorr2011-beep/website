@@ -18,8 +18,9 @@ photograph of a built machine.
 - **Google Colab:** *File → Upload notebook*, *Runtime → Change runtime type →
   T4 GPU*, then *Run all*. Outputs land in `/content/algaephyte-render`.
 
-The first cell clones `https://github.com/cameronorr2011-beep/website.git` at
-`main`. Change `REPO_REF` in cell 2 if you want a different branch or tag.
+Cells 2–3 point at `https://github.com/cameronorr2011-beep/website.git` on
+`main` and clone it when the render scripts are not already present. Change
+`REPO_REF` in cell 2 if you want a different branch or tag.
 
 ## What the notebook does
 
@@ -44,8 +45,9 @@ The first cell clones `https://github.com/cameronorr2011-beep/website.git` at
 - The final assets in `assets/algaephyte/` were rendered on 4 CPU cores with
   Blender 4.2 Cycles; see `../blender/README.md` for measured CPU timings.
 - GPU timings are therefore not measured. Expect the eight stills plus the
-  loop to finish in minutes on a T4-class GPU rather than the roughly 45
-  minutes the CPU run took, but a GPU render is not pixel-identical to the CPU
+  loop to finish in minutes on a T4-class GPU rather than the roughly 42
+  minutes of CPU rendering (1613 s stills + 898 s loop, per
+  `../blender/README.md`), but a GPU render is not pixel-identical to the CPU
   master renders.
 - To run it from here you need a fresh Kaggle API token saved as `KAGGLE` in
   Freebuff project secrets (or a browser session: `kaggle` and `convex`

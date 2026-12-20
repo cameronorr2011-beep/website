@@ -79,11 +79,11 @@
   .specs{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:none}
   .spec-col{display:flex;flex-direction:column;gap:11px;min-width:0}
   .group{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
-  .group h4{margin:0;padding:8px 13px 7px;background:#0B120D;border-bottom:1px solid var(--line);font:600 9.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+  .group h4{margin:0;padding:7px 13px 6px;background:#0B120D;border-bottom:1px solid var(--line);font:600 9.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
   .group table{width:100%;border-collapse:collapse}
-  .group td{padding:5px 13px;vertical-align:top;border-bottom:1px solid var(--line2);font-size:12px;line-height:1.42;color:var(--ink2)}
+  .group td{padding:4px 13px;vertical-align:top;border-bottom:1px solid var(--line2);font-size:11.6px;line-height:1.38;color:var(--ink2)}
   .group tr:last-child td{border-bottom:0}
-  .group td:first-child{width:26%;padding-top:7.5px;font:500 8.5px/1.55 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+  .group td:first-child{width:26%;padding-top:6px;font:500 8.5px/1.55 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
   .group td em{font-style:normal;color:var(--amber2)}
   .group td b{font-weight:400;color:var(--lime)}
   .loop{padding:9px 14px 10px}
@@ -143,7 +143,7 @@
     <div class="panel intent">
       <div>
         <h3>Design intent</h3>
-        <p>A benchtop culture instrument specified as a real assembly: a 5.0 L borosilicate vessel, a stainless lid with six ports, two dimmable light columns, six sensing channels, one peristaltic line — and a controller that is not allowed to own the pump. Revision A fixes the envelope and part list so the bench build can be measured against it.</p>
+        <p>A benchtop culture instrument specified as a real assembly: a 5.0 L borosilicate vessel, a stainless lid with ten ports, two dimmable light columns, six sensing channels, one peristaltic line — and a controller that is not allowed to own the pump. Revision A fixes the envelope and part list so the bench build can be measured against it.</p>
       </div>
       <div class="stats">
         <div class="stat"><b>300 × 300 × 470 mm</b><span>Overall envelope · vessel and lid fitted</span></div>
@@ -172,9 +172,9 @@
       <div class="group">
         <h4>Vessel &amp; light</h4>
         <table>
-          <tr><td>Vessel</td><td>Borosilicate glass 3.3 · Ø 180 × 260 mm · 3.0 mm wall · rounded base · etched 1–4 L graduations</td></tr>
+          <tr><td>Vessel</td><td>Borosilicate glass 3.3 · Ø 180 × 260 mm · 3.0 mm wall · rounded base · no base port · etched 1–4 L graduations</td></tr>
           <tr><td>Volume</td><td>5.0 L nominal · 4.2 L working · 0.8 L headspace</td></tr>
-          <tr><td>Lid</td><td>316L stainless · Ø 196 × 12 mm · silicone gasket · 3 × M4 captive thumbscrews · 6 ports</td></tr>
+          <tr><td>Lid</td><td>316L stainless · Ø 196 × 12 mm · silicone gasket · 3 × M4 thumbscrews · 10 ports: imager, pH, DO, T, EC/TDS, OD, vent, feed, air, sample</td></tr>
           <tr><td>Light columns</td><td>2 × 62 × 300 × 22 mm · 6 LEDs each: 2 × 660 nm, 2 × 5700 K, 2 × 450 nm · 2 mm frosted PC diffuser · rear fins</td></tr>
           <tr><td>Light output</td><td><em>0–600 µmol m⁻² s⁻¹ at inner wall · to measure</em> · 0–100 % PWM at 20 kHz, two channels</td></tr>
         </table>
@@ -183,8 +183,8 @@
         <h4>Fluidics</h4>
         <table>
           <tr><td>Peristaltic pump</td><td>12 V DC · 3-roller head · <em>0.1–25 mL/min target</em> · clear cover · only tubing is wetted</td></tr>
-          <tr><td>Aeration</td><td>12 V micro diaphragm pump · <em>0.5 L/min target</em> · check valve · 0.22 µm PTFE inline filter</td></tr>
-          <tr><td>Tubing</td><td>Silicone 4 × 6 mm · barbed fittings · pinch clamp on drain / sample line · 0.22 µm PTFE vent filter on lid port 5</td></tr>
+          <tr><td>Aeration</td><td>12 V micro diaphragm pump · <em>0.5 L/min target</em> · check valve · 0.22 µm PTFE inline filter · port 9 to sparger stone</td></tr>
+          <tr><td>Tubing</td><td>Silicone 4 × 6 mm · barbed fittings · feed via port 8 · sample/drain dip tube via port 10 · pinch clamp · 0.22 µm PTFE vent on port 7</td></tr>
         </table>
       </div>
     </div>
@@ -192,24 +192,24 @@
       <div class="group">
         <h4>Sensing · six channels + one imager</h4>
         <table>
-          <tr><td>pH</td><td>Glass electrode, BNC → conditioner → MCP3008 CH0 · <b>in bridge today</b></td></tr>
-          <tr><td>Temperature</td><td>DS18B20, stainless sheath → 1-Wire GPIO4 · <b>in bridge today</b></td></tr>
-          <tr><td>Turbidity / OD</td><td>850 nm NIR emitter + photodiode → conditioner → MCP3008 CH1 · <b>in bridge today</b>; proxy, calibrate per organism</td></tr>
-          <tr><td>Dissolved O₂</td><td>Galvanic or optical probe → conditioner → MCP3008 CH3 · <b>in bridge, optional</b></td></tr>
-          <tr><td>Wall light</td><td>BH1750, 16-bit, I²C · lux proxy, not PAR, until calibrated</td></tr>
-          <tr><td>TDS / EC</td><td>Analog EC/TDS conditioner → MCP3008 CH2 · standard solutions required</td></tr>
-          <tr><td>Imager</td><td>8 MP colour, CSI, fixed focus f/2.0 · 6-LED warm-white ring · ≈ 140 mm field at surface</td></tr>
+          <tr><td>pH</td><td>Glass electrode (port 2), BNC → conditioner → MCP3008 CH0 · <b>in bridge today</b></td></tr>
+          <tr><td>Temperature</td><td>DS18B20, stainless sheath (port 4) → 1-Wire GPIO4 · <b>in bridge today</b></td></tr>
+          <tr><td>Turbidity / OD</td><td>850 nm emitter + photodiode in a baffled lid dip probe (port 6) → conditioner → MCP3008 CH1 · <b>in bridge today</b>; proxy, calibrate per organism</td></tr>
+          <tr><td>Dissolved O₂</td><td>Galvanic or optical probe (port 3) → conditioner → MCP3008 CH3 · <b>in bridge, optional</b></td></tr>
+          <tr><td>Wall light</td><td>BH1750 on light column, 16-bit, I²C · no vessel port · lux proxy, not PAR until calibrated</td></tr>
+          <tr><td>TDS / EC</td><td>Two-electrode probe (port 5) → EC/TDS conditioner → MCP3008 CH2 · standard solutions required</td></tr>
+          <tr><td>Imager</td><td>8 MP colour, CSI, fixed focus f/2.0 · lid centre · 6-LED warm-white ring · ≈ 140 mm field at surface</td></tr>
         </table>
       </div>
       <div class="group">
         <h4>Control &amp; power</h4>
         <table>
-          <tr><td>Controller</td><td>Raspberry Pi 5 (4 GB) · 40-pin header · read-only sensor bridge from this repo</td></tr>
+          <tr><td>Controller</td><td>Raspberry Pi 5 (4 GB) · 40-pin header · target controller; repo bridge tested on a Pi 3 B+</td></tr>
           <tr><td>ADC</td><td>MCP3008 · 8 channels · 10-bit · SPI0 · CH0–CH3 assigned, CH4–CH7 spare</td></tr>
           <tr><td>Display</td><td>2.4 in IPS · 240 × 320 · ST7789 · SPI1 · behind 3 mm smoked polycarbonate</td></tr>
           <tr><td>Actuator safety</td><td>Low-side MOSFET drivers with flyback diodes and fuse · independent watchdog relay with RC timer</td></tr>
           <tr><td>Power</td><td>12 V 4 A external supply (48 W) · 5.1 V 5 A buck for the Pi · 3.3 V low-noise analog regulator · 2 A fuse</td></tr>
-          <tr><td>Rear I/O</td><td>12 V DC jack · USB-C service · rocker switch · fuse · aeration inlet · vent holder · drain barb · 40 mm fan vent</td></tr>
+          <tr><td>Rear I/O</td><td>12 V DC jack · USB-C service · rocker switch · fuse · air inlet · drain barb · 40 mm fan vent</td></tr>
         </table>
       </div>
       <div class="group loop">

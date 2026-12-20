@@ -96,7 +96,7 @@ body.algaephyte-page .ap-textlink{
   display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:18px 0 6px;
   font:500 10px/1.5 var(--ap-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ap-faint);
 }
-.ap-crumbs a{color:var(--ap-muted);text-decoration:none}
+.ap-crumbs a{display:inline-flex;align-items:center;min-height:24px;color:var(--ap-muted);text-decoration:none}
 .ap-crumbs a:hover{color:var(--ap-ink);text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- hero ---------- */
@@ -536,7 +536,7 @@ body.algaephyte-page .ap-textlink{
 }
 .ap-cta h2{font-size:clamp(1.85rem,3.6vw,2.95rem);font-weight:800;line-height:1.03;letter-spacing:-.042em;margin:0 0 14px;text-wrap:balance}
 .ap-cta-copy p{max-width:52ch;margin:0 0 10px;font-size:15px;line-height:1.66;color:var(--ap-ink-2)}
-.ap-cta-credit{margin-top:16px!important;font:500 9.5px/1.6 var(--ap-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ap-faint)!important}
+.ap-cta-credit{margin-top:16px!important;font:500 9.5px/1.6 var(--ap-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ap-muted)!important}
 .ap-cta-actions{display:grid;gap:10px;justify-items:stretch;min-width:0}
 .ap-cta-actions .ap-textlink{justify-self:start;margin-top:4px}
 
@@ -629,6 +629,8 @@ body.algaephyte-page .ap-textlink{
   .ap-media-tag{left:8px;top:8px;max-width:calc(100% - 16px);white-space:normal;line-height:1.35}
   .ap-motion-toggle{right:8px;bottom:8px}
   .ap-pin{width:31px;height:31px;font-size:10px}
+  .ap-hotspot-stage .ap-pin[data-part="imager"]{left:48.2%!important;top:14.6%!important}
+  .ap-hotspot-stage .ap-pin[data-part="lid"]{left:59.2%!important;top:27.2%!important}
   .ap-part-detail{min-height:0;padding:17px 17px}
   .ap-part-facts div{flex-direction:column;gap:1px}
   .ap-part-facts dd{text-align:left}

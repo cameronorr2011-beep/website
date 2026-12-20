@@ -180,7 +180,7 @@
     }
     // vertical grid + time ticks
     ctx.strokeStyle = 'rgba(226,232,218,.1)';
-    ctx.fillStyle = 'rgba(226,232,218,.46)';
+    ctx.fillStyle = 'rgba(226,232,218,.7)';
     ctx.font = `500 10px ${mono}`;
     ctx.textAlign = 'center';
     const tickStep = narrow ? 120 : 60;
@@ -196,7 +196,7 @@
     ctx.font = `600 10px ${mono}`;
     ctx.fillText('SYNTHETIC TREND', narrow ? 12 : 20, narrow ? 20 : 22);
     ctx.textAlign = 'right';
-    ctx.fillStyle = 'rgba(226,232,218,.42)';
+    ctx.fillStyle = 'rgba(226,232,218,.62)';
     ctx.font = `500 9.5px ${mono}`;
     ctx.fillText('NOT TANK DATA', W - (narrow ? 12 : 20), narrow ? 20 : 22);
 
@@ -213,7 +213,7 @@
     series.forEach((s) => {
       ctx.fillStyle = s.color;
       ctx.beginPath(); ctx.arc(lx + 3, ly - 3.5, 3, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(226,232,218,.66)';
+      ctx.fillStyle = 'rgba(226,232,218,.82)';
       ctx.fillText(s.label, lx + 11, ly);
       lx += 22 + ctx.measureText(s.label).width + 12;
     });
