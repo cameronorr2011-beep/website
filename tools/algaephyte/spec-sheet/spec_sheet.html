@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Algaephyte A-01 — spec sheet (rev A)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Questrial&amp;display=swap">
+<style>
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#070B08}
+  body{
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    --bg:#070B08;--panel:#0E1510;--panel-2:#131C16;--ink:#F1EEE3;--ink2:#C6CCC2;--muted:#97A298;--faint:#6F7C71;
+    --line:rgba(226,232,218,.16);--line2:rgba(226,232,218,.085);--lime:#C9FF4A;--amber:#E2A85C;--amber2:#F0C48A;
+    font-family:"Questrial","Helvetica Neue",Arial,sans-serif;color:var(--ink2);
+  }
+  .sheet{
+    width:1240px;height:1754px;overflow:hidden;position:relative;background:var(--bg);
+    padding:34px 46px 26px;display:flex;flex-direction:column;gap:12px;
+  }
+  .sheet::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(620px 360px at 90% 0%,rgba(226,168,92,.15),transparent 68%),
+      radial-gradient(700px 420px at 12% 8%,rgba(78,170,112,.13),transparent 70%),
+      linear-gradient(rgba(226,232,218,.028) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(226,232,218,.028) 1px,transparent 1px);
+    background-size:auto,auto,62px 62px,62px 62px;
+  }
+  .sheet>*{position:relative;flex:none}
+  h1,h2,h3{margin:0;font-family:"Archivo","Helvetica Neue",Arial,sans-serif;color:var(--ink);letter-spacing:-.03em;line-height:1.02}
+  p{margin:0}
+  /* header */
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+  .kicker{display:flex;align-items:center;gap:9px;font:600 10px/1.4 "IBM Plex Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+  .kicker::before{content:"";width:26px;height:1px;background:currentColor}
+  .top h1{font-size:76px;font-weight:900;letter-spacing:-.055em;line:.86;text-transform:uppercase}
+  .top h1 em{font-style:normal;color:var(--lime)}
+  .sub{margin-top:10px;font-size:15px;line-height:1.4;color:var(--ink2);letter-spacing:.01em}
+  .stamp{flex:none;width:276px;padding:12px 14px 13px;border:1px solid rgba(226,168,92,.4);border-radius:12px;background:rgba(226,168,92,.08)}
+  .stamp b{display:flex;align-items:center;gap:7px;font:600 10px/1.4 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--amber2);margin-bottom:4px}
+  .stamp b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none}
+  .stamp span{display:block;font-size:12.5px;line-height:1.45;color:var(--ink2)}
+  .stamp small{display:block;margin-top:4px;font:500 8.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.05em;color:var(--muted)}
+  /* hero band */
+  .hero{display:grid;grid-template-columns:1fr 464px;height:348px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0B110D}
+  .hero .copy{padding:22px 26px 20px 28px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(420px 300px at 0% 100%,rgba(78,170,112,.16),transparent 70%),linear-gradient(160deg,#0E1711,#080D0A)}
+  .hero .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;border:1px solid rgba(226,232,218,.18);background:rgba(5,9,7,.4);font:500 8.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:rgba(241,238,227,.86)}
+  .chip.lime{color:#08100A;background:var(--lime);border-color:var(--lime);font-weight:600}
+  .hero h2{font-size:41px;font-weight:700;letter-spacing:-.04em;line-height:1.02;max-width:560px}
+  .hero h2 em{font-style:normal;color:var(--lime)}
+  .hero .meta{font:500 9.5px/1.7 "IBM Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .hero .meta b{color:var(--ink2);font-weight:500}
+  .hero .pic{position:relative;background:#070B08;overflow:hidden}
+  .hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+  .hero .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,10,.55),transparent 18%)}
+  .hero .pic .tag{position:absolute;z-index:2;right:14px;bottom:14px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(5,9,7,.76);font:500 8.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase;color:rgba(241,238,227,.9)}
+  /* middle row */
+  .mid{display:grid;grid-template-columns:1.06fr .94fr;gap:15px}
+  .panel{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:17px 19px 16px}
+  .panel h3{font-size:19.5px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+  .panel p{font-size:13px;line-height:1.5;color:var(--ink2)}
+  .intent{display:flex;flex-direction:column;gap:8px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:1px}
+  .stat{padding-top:6px;border-top:1px solid var(--line2)}
+  .stat b{display:block;font:700 16.5px/1.15 "Archivo",sans-serif;letter-spacing:-.02em;color:var(--ink)}
+  .stat b em{font-style:normal;color:var(--amber2)}
+  .stat span{display:block;margin-top:3px;font:500 8.5px/1.45 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .exploded{padding:0;overflow:hidden;display:flex;flex-direction:column}
+  .exploded .img{position:relative;height:204px;background:radial-gradient(70% 80% at 50% 45%,#152019,#090F0B 75%);overflow:hidden;border-bottom:1px solid var(--line2)}
+  .exploded .img img{width:100%;height:100%;object-fit:contain;display:block;padding:8px 0 4px}
+  .exploded .img span{position:absolute;left:12px;top:11px;padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(5,9,7,.72);font:500 8.5px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:rgba(241,238,227,.88)}
+  .exploded .cap{padding:11px 16px 12px;font-size:11.8px;line-height:1.52;color:var(--ink2)}
+  .exploded .cap b{font-family:"Archivo",sans-serif;font-weight:600;color:var(--ink)}
+  /* specs */
+  .specs{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:none}
+  .spec-col{display:flex;flex-direction:column;gap:11px;min-width:0}
+  .group{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+  .group h4{margin:0;padding:8px 13px 7px;background:#0B120D;border-bottom:1px solid var(--line);font:600 9.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+  .group table{width:100%;border-collapse:collapse}
+  .group td{padding:5px 13px;vertical-align:top;border-bottom:1px solid var(--line2);font-size:12px;line-height:1.42;color:var(--ink2)}
+  .group tr:last-child td{border-bottom:0}
+  .group td:first-child{width:26%;padding-top:7.5px;font:500 8.5px/1.55 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+  .group td em{font-style:normal;color:var(--amber2)}
+  .group td b{font-weight:400;color:var(--lime)}
+  .loop{padding:9px 14px 10px}
+  .loop h4{margin:-9px -14px 8px}
+  .loop .seq{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;font:600 10px/1.5 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:6px}
+  .loop .seq i{font-style:normal;color:var(--faint)}
+  .loop p{font-size:11.8px;line-height:1.52;color:var(--ink2)}
+  .loop p b{font-family:"Archivo",sans-serif;font-weight:600;color:var(--ink)}
+  /* status row */
+  .ledger{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ledger .panel{padding:10px 15px 11px}
+  .ledger h3{font-size:14px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .pill{display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;font:600 8px/1.2 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line)}
+  .pill.now{color:var(--lime);border-color:rgba(201,255,74,.34);background:rgba(201,255,74,.08)}
+  .pill.next{color:var(--amber2);border-color:rgba(226,168,92,.36);background:rgba(226,168,92,.08)}
+  .ledger p{font-size:11px;line-height:1.52;color:var(--ink2)}
+  .ledger p b{color:var(--ink);font-weight:400}
+  /* footer */
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-top:11px;border-top:1px solid var(--line);font:500 9px/1.5 "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .foot b{color:var(--ink);font-weight:600}
+  .foot .url{color:var(--lime)}
+  .foot span{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="top">
+    <div>
+      <p class="kicker">Orr Biologicals · Los Angeles · Engineering design study</p>
+      <h1>Algaephyte <em>A–01</em></h1>
+      <p class="sub">Benchtop culture instrument · revision A · 20 December 2026</p>
+    </div>
+    <div class="stamp">
+      <b>Concept design study</b>
+      <span>Not a built or validated unit. Every performance number is a design target.</span>
+      <small>Sheet 1 of 1 · A4 · orrbiologicals.com/algaephyte</small>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="copy">
+      <div class="chips">
+        <span class="chip lime">A–01 / rev A</span>
+        <span class="chip">Specification &amp; status</span>
+        <span class="chip">Design targets only</span>
+      </div>
+      <h2>Five litres of living culture. One instrument that <em>pays attention.</em></h2>
+      <p class="meta"><b>Glass vessel · 316L lid · 2 light columns · 6 sensing channels + imager · 1 peristaltic line</b><br>Concept visualisation, not a photograph. No physical unit has been built or measured.</p>
+    </div>
+    <div class="pic">
+      <img src="../../../assets/algaephyte/hero-still.png" alt="Blender concept render of the Algaephyte A-01 benchtop culture instrument">
+      <span class="tag">Blender Cycles render</span>
+    </div>
+  </section>
+
+  <section class="mid">
+    <div class="panel intent">
+      <div>
+        <h3>Design intent</h3>
+        <p>A benchtop culture instrument specified as a real assembly: a 5.0 L borosilicate vessel, a stainless lid with six ports, two dimmable light columns, six sensing channels, one peristaltic line — and a controller that is not allowed to own the pump. Revision A fixes the envelope and part list so the bench build can be measured against it.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>300 × 300 × 470 mm</b><span>Overall envelope · vessel and lid fitted</span></div>
+        <div class="stat"><b>6.5 kg <em>target</em></b><span>Dry mass without culture</span></div>
+        <div class="stat"><b>0–600 µmol m⁻² s⁻¹</b><span>Inner-wall light target · to measure</span></div>
+        <div class="stat"><b>6 + 1 channels</b><span>Six sensors plus one downward imager</span></div>
+      </div>
+    </div>
+    <div class="panel exploded">
+      <div class="img"><img src="../../../assets/algaephyte/exploded.png" alt="Exploded view: lid and probes, imager pod, glass vessel, light columns, pump, controller tray and base shell"><span>Exploded study</span></div>
+      <p class="cap"><b>1</b> Lid, probes &amp; cables · <b>2</b> Imager pod · <b>3</b> Glass vessel &amp; culture · <b>4</b> Light columns · <b>5</b> Peristaltic pump · <b>6</b> Controller, ADC &amp; relay · <b>7</b> Anodised base shell.</p>
+    </div>
+  </section>
+
+  <section class="specs" aria-label="Revision A specification">
+    <div class="spec-col">
+      <div class="group">
+        <h4>Envelope &amp; enclosure</h4>
+        <table>
+          <tr><td>Overall size</td><td>300 × 300 × 470 mm with vessel and lid fitted</td></tr>
+          <tr><td>Base enclosure</td><td>300 × 300 × 78 mm · 6061-T6 aluminium · bead-blasted, hard-anodised charcoal-forest · 4 mm chamfer · 4 nitrile feet Ø 30 × 6 mm</td></tr>
+          <tr><td>Fascia</td><td>3 mm smoked polycarbonate · laser-etched wordmark · 2.4 in IPS window · Ø 22 mm encoder · Ø 16 mm run button</td></tr>
+          <tr><td>Dry mass</td><td><em>6.5 kg target</em> without culture</td></tr>
+        </table>
+      </div>
+      <div class="group">
+        <h4>Vessel &amp; light</h4>
+        <table>
+          <tr><td>Vessel</td><td>Borosilicate glass 3.3 · Ø 180 × 260 mm · 3.0 mm wall · rounded base · etched 1–4 L graduations</td></tr>
+          <tr><td>Volume</td><td>5.0 L nominal · 4.2 L working · 0.8 L headspace</td></tr>
+          <tr><td>Lid</td><td>316L stainless · Ø 196 × 12 mm · silicone gasket · 3 × M4 captive thumbscrews · 6 ports</td></tr>
+          <tr><td>Light columns</td><td>2 × 62 × 300 × 22 mm · 6 LEDs each: 2 × 660 nm, 2 × 5700 K, 2 × 450 nm · 2 mm frosted PC diffuser · rear fins</td></tr>
+          <tr><td>Light output</td><td><em>0–600 µmol m⁻² s⁻¹ at inner wall · to measure</em> · 0–100 % PWM at 20 kHz, two channels</td></tr>
+        </table>
+      </div>
+      <div class="group">
+        <h4>Fluidics</h4>
+        <table>
+          <tr><td>Peristaltic pump</td><td>12 V DC · 3-roller head · <em>0.1–25 mL/min target</em> · clear cover · only tubing is wetted</td></tr>
+          <tr><td>Aeration</td><td>12 V micro diaphragm pump · <em>0.5 L/min target</em> · check valve · 0.22 µm PTFE inline filter</td></tr>
+          <tr><td>Tubing</td><td>Silicone 4 × 6 mm · barbed fittings · pinch clamp on drain / sample line · 0.22 µm PTFE vent filter on lid port 5</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="spec-col">
+      <div class="group">
+        <h4>Sensing · six channels + one imager</h4>
+        <table>
+          <tr><td>pH</td><td>Glass electrode, BNC → conditioner → MCP3008 CH0 · <b>in bridge today</b></td></tr>
+          <tr><td>Temperature</td><td>DS18B20, stainless sheath → 1-Wire GPIO4 · <b>in bridge today</b></td></tr>
+          <tr><td>Turbidity / OD</td><td>850 nm NIR emitter + photodiode → conditioner → MCP3008 CH1 · <b>in bridge today</b>; proxy, calibrate per organism</td></tr>
+          <tr><td>Dissolved O₂</td><td>Galvanic or optical probe → conditioner → MCP3008 CH3 · <b>in bridge, optional</b></td></tr>
+          <tr><td>Wall light</td><td>BH1750, 16-bit, I²C · lux proxy, not PAR, until calibrated</td></tr>
+          <tr><td>TDS / EC</td><td>Analog EC/TDS conditioner → MCP3008 CH2 · standard solutions required</td></tr>
+          <tr><td>Imager</td><td>8 MP colour, CSI, fixed focus f/2.0 · 6-LED warm-white ring · ≈ 140 mm field at surface</td></tr>
+        </table>
+      </div>
+      <div class="group">
+        <h4>Control &amp; power</h4>
+        <table>
+          <tr><td>Controller</td><td>Raspberry Pi 5 (4 GB) · 40-pin header · read-only sensor bridge from this repo</td></tr>
+          <tr><td>ADC</td><td>MCP3008 · 8 channels · 10-bit · SPI0 · CH0–CH3 assigned, CH4–CH7 spare</td></tr>
+          <tr><td>Display</td><td>2.4 in IPS · 240 × 320 · ST7789 · SPI1 · behind 3 mm smoked polycarbonate</td></tr>
+          <tr><td>Actuator safety</td><td>Low-side MOSFET drivers with flyback diodes and fuse · independent watchdog relay with RC timer</td></tr>
+          <tr><td>Power</td><td>12 V 4 A external supply (48 W) · 5.1 V 5 A buck for the Pi · 3.3 V low-noise analog regulator · 2 A fuse</td></tr>
+          <tr><td>Rear I/O</td><td>12 V DC jack · USB-C service · rocker switch · fuse · aeration inlet · vent holder · drain barb · 40 mm fan vent</td></tr>
+        </table>
+      </div>
+      <div class="group loop">
+        <h4>Control loop · design requirements</h4>
+        <div class="seq">SENSE <i>→</i> MODEL <i>→</i> CHECK <i>→</i> PROPOSE <i>→</i> VERIFY</div>
+        <p><b>Readings, predictions and permission stay separate.</b> The sensor bridge is read-only; actuator power passes through a watchdog relay; the run button stops the bench. A proposal is never a command. Fault rules to test: stale or implausible reading, malformed proposal, lost network, command/output disagreement.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ledger">
+    <div class="panel">
+      <h3><span class="pill now">Exists</span> In the repository today</h3>
+      <p><b>Read-only Pi bridge</b> (hardware/pi-sensors): DS18B20, MCP3008 CH0 pH, CH1 turbidity, optional CH3 DO; calibration metadata; 405 on writes; no actuator routes. · <b>Revision A spec</b> tools/algaephyte/A01-SPEC.md · <b>Blender scene</b> and renders (hero loop, anatomy, exploded, five macros).</p>
+    </div>
+    <div class="panel">
+      <h3><span class="pill next">Next</span> Bench build steps</h3>
+      <p><b>1</b> Source off-the-shelf parts; machine base, lid, fascia; cut vessel. <b>2</b> Dry-fit electronics and test rails, fuse, watchdog and stop path. <b>3</b> Leak-test and measure pump flow. <b>4</b> Calibrate pH, DO, EC/TDS, turbidity and wall light. <b>5</b> Run matched predictions on held-out cultures; publish failures and exclusions.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span><b>No physical A–01 has been built.</b> Nothing on this sheet is a measured result. No finished instrument is for sale.</span>
+    <span class="url">orrbiologicals.com/algaephyte</span>
+    <span>Blender 4.2 Cycles · rev A · <b>Orr Biologicals</b></span>
+  </footer>
+</div>
+</body>
+</html>

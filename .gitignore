@@ -10,6 +10,9 @@ build-run.log
 shots/
 .tmp/
 
+# Algaephyte Blender render logs (large, machine-specific)
+tools/algaephyte/blender/*.log
+
 # Secrets (Groq key etc) — never commit
 .env
 .env.local

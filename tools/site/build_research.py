@@ -130,6 +130,10 @@ def build():
         ('glossary.html', 'Algae Biotechnology Glossary: Models, Sensors & Cells | Orr Biologicals', 'Understand microalgae, cyanobacteria, optical density, photobioreactors, digital twins, microfluidics and phenotyping, with limitations and deeper reading.', glossary(), False),
         ('blog/single-cell-microalgae-microfluidics.html', 'Algae Cell Analysis: Single-Cell Methods Compared', 'How algae cell analysis works at single-cell scale: droplets versus microwells, imaging, tracking, phenotype validation, and the limits of each method.', GUIDE, True),
     ] + TOPICS:
+        if rel == 'algaephyte/index.html':
+            # /algaephyte/ is authored separately and built by build_algaephyte.py
+            # (called at the end of build()) so the hardware page has one owner.
+            continue
         algaephyte = rel == 'algaephyte/index.html'
         if algaephyte:
             dek_match = re.match(r'\s*<p class="dek">(.*?)</p>\s*', body, flags=re.S)
@@ -198,6 +202,8 @@ def build():
             page += '<p class="art-meta">By <a href="/research/">Orr Biologicals</a> · Published <time datetime="2026-10-04">October 4, 2026</time></p>\n' + banner + '<div class="prose">' + body + '</div>\n'
             page += '<nav class="art-foot" aria-label="Next reading"><a href="/research/">Research methods</a><a href="/glossary">Glossary</a><a href="/articles/">All research notes</a><a href="/cyanoflow">Cyanoflow</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></main>\n<script src="/js/navigation.js?v=20260930a" defer></script>\n</body>\n</html>\n'
         path = ROOT / rel; path.parent.mkdir(parents=True, exist_ok=True); path.write_text(page, encoding='utf-8')
+    from build_algaephyte import build as build_algaephyte
+    build_algaephyte()
     print('Built research hub, glossary, single-cell guide and four distinct topic pillars')
 
 

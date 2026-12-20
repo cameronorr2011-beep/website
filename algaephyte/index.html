@@ -4,28 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/js/consent.js?v=20261211d"></script>
-<title>AI-Assisted Microalgae Cultivation Research | Algaephyte</title>
-<meta name="description" content="Explore Algaephyte’s proposed sensor-based cultivation, digital twin and bounded automation. Research design goals, not validated hardware or deployed products.">
+<title>Algaephyte A-01: Benchtop Culture Instrument | Orr Biologicals</title>
+<meta name="description" content="Algaephyte A-01 is a 5 L benchtop culture instrument design study: glass vessel, six sensors, light columns and bounded control. Renders, specs and build status.">
 <link rel="canonical" href="https://orrbiologicals.com/algaephyte/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AI-Assisted Microalgae Cultivation Research | Algaephyte">
-<meta property="og:description" content="Explore Algaephyte’s proposed sensor-based cultivation, digital twin and bounded automation. Research design goals, not validated hardware or deployed products.">
+<meta property="og:title" content="Algaephyte A-01: Benchtop Culture Instrument | Orr Biologicals">
+<meta property="og:description" content="Algaephyte A-01 is a 5 L benchtop culture instrument design study: glass vessel, six sensors, light columns and bounded control. Renders, specs and build status.">
 <meta property="og:url" content="https://orrbiologicals.com/algaephyte/">
-<meta property="og:image" content="https://orrbiologicals.com/assets/og.jpg">
+<meta property="og:image" content="https://orrbiologicals.com/assets/algaephyte/og-algaephyte.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blender concept render of the Algaephyte A-01 benchtop culture instrument with the title Algaephyte A-01.">
 <meta property="og:site_name" content="Orr Biologicals">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI-Assisted Microalgae Cultivation Research | Algaephyte">
-<meta name="twitter:description" content="Explore Algaephyte’s proposed sensor-based cultivation, digital twin and bounded automation. Research design goals, not validated hardware or deployed products.">
-<meta name="twitter:image" content="https://orrbiologicals.com/assets/og.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://orrbiologicals.com/algaephyte/#page", "url": "https://orrbiologicals.com/algaephyte/", "name": "AI-Assisted Microalgae Cultivation Research | Algaephyte", "description": "Explore Algaephyte’s proposed sensor-based cultivation, digital twin and bounded automation. Research design goals, not validated hardware or deployed products.", "isPartOf": {"@id": "https://orrbiologicals.com/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Orr Biologicals", "item": "https://orrbiologicals.com/"}, {"@type": "ListItem", "position": 2, "name": "Microalgae cultivation", "item": "https://orrbiologicals.com/microalgae-cultivation/"}, {"@type": "ListItem", "position": 3, "name": "Algaephyte: a closer look at growth", "item": "https://orrbiologicals.com/algaephyte/"}]}]}</script>
+<meta name="twitter:title" content="Algaephyte A-01: Benchtop Culture Instrument | Orr Biologicals">
+<meta name="twitter:description" content="Algaephyte A-01 is a 5 L benchtop culture instrument design study: glass vessel, six sensors, light columns and bounded control. Renders, specs and build status.">
+<meta name="twitter:image" content="https://orrbiologicals.com/assets/algaephyte/og-algaephyte.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://orrbiologicals.com/algaephyte/#page", "url": "https://orrbiologicals.com/algaephyte/", "name": "Algaephyte A-01: Benchtop Culture Instrument | Orr Biologicals", "description": "Algaephyte A-01 is a 5 L benchtop culture instrument design study: glass vessel, six sensors, light columns and bounded control. Renders, specs and build status.", "isPartOf": {"@id": "https://orrbiologicals.com/#site"}, "about": {"@type": "Thing", "name": "Algaephyte A-01 benchtop culture instrument (engineering design study)"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://orrbiologicals.com/assets/algaephyte/og-algaephyte.jpg", "width": 1200, "height": 630}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Orr Biologicals", "item": "https://orrbiologicals.com/"}, {"@type": "ListItem", "position": 2, "name": "Microalgae cultivation", "item": "https://orrbiologicals.com/microalgae-cultivation/"}, {"@type": "ListItem", "position": 3, "name": "Algaephyte A-01", "item": "https://orrbiologicals.com/algaephyte/"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Questrial&amp;display=swap">
-<meta name="theme-color" content="#111A15">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Questrial&amp;display=swap">
+<meta name="theme-color" content="#080C09">
 <link rel="stylesheet" href="/styles.css?v=20261211">
 <link rel="stylesheet" href="/assets/cart.css?v=20261207a">
-<link rel="stylesheet" href="/css/algaephyte.css?v=20261211">
+<link rel="stylesheet" href="/css/algaephyte.css?v=20261220a">
 </head>
 <body class="algaephyte-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -56,39 +59,542 @@
     </nav>
   </div>
 </header>
-<main id="main" class="algaephyte-shell"><div class="algaephyte-container">
-<nav class="algaephyte-breadcrumb" aria-label="Breadcrumb"><a href="/">Orr Biologicals</a><span>/</span><a href="/microalgae-cultivation/">Microalgae cultivation</a><span>/</span><span aria-current="page">Algaephyte</span></nav>
-<section class="algaephyte-hero" aria-labelledby="algaephyte-title"><canvas class="algaephyte-hero-field" id="algaephyteHeroCanvas" aria-hidden="true"></canvas><div class="algaephyte-hero-copy"><p class="algaephyte-kicker">ALGAEPHYTE / A–01 <span class="algaephyte-kicker-status">Research concept</span></p><h1 id="algaephyte-title">A closer look<br>at <em>growth.</em></h1><p class="algaephyte-hero-dek">Algaephyte brings sensors, cameras, and a growth model together to explore what helps algae grow. The goal is a clearer view of a culture as its conditions change. It is a research concept in development, not a validated reactor or finished product.</p><div class="algaephyte-hero-actions"><a class="algaephyte-button algaephyte-button-primary" href="#chamber-controls">Explore the growing system <span>↘</span></a><a class="algaephyte-text-link" href="#reading">Read the research notes →</a></div><dl class="algaephyte-hero-ledger"><div><dt>Focus</dt><dd>A growing culture</dd></div><div><dt>Approach</dt><dd>Sensors + models</dd></div><div><dt>Status</dt><dd>In development</dd></div></dl><p class="algaephyte-hero-status"><span class="algaephyte-status-dot"></span><strong>A research concept.</strong> The scenes and readings are illustrations, not measurements from a working instrument.</p></div>
-<figure class="algaephyte-hero-figure"><div class="algaephyte-figure-topline"><span>Algaephyte / growing-system study</span><span class="algaephyte-figure-state">EXPLORE IN 3D</span></div><div class="algaephyte-3d-stage"><canvas id="algaephyteInstrumentCanvas" tabindex="0" aria-label="Interactive procedural 3D visualization of a proposed Algaephyte cultivation apparatus with vessel, culture, sensor probe, light bars, and tubing"></canvas><span>Procedural 3D illustration / research concept</span></div><div class="algaephyte-figure-topline algaephyte-schematic-label"><span>Signal-path schematic</span><span class="algaephyte-figure-state">2D FALLBACK</span></div><svg id="algaephyteChamber" class="algaephyte-chamber-svg" viewBox="0 0 620 520" role="img" aria-label="Synthetic Algaephyte culture chamber"><defs><linearGradient id="apSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#183a2b"/><stop offset="1" stop-color="#081b13"/></linearGradient><linearGradient id="apCulture" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8d88e"/><stop offset=".5" stop-color="#609c68"/><stop offset="1" stop-color="#1d604b"/></linearGradient><clipPath id="apClip"><rect x="197" y="137" width="210" height="284" rx="29"/></clipPath></defs><rect width="620" height="520" fill="url(#apSky)"/><g class="chamber-grid"><path d="M48 68H572M48 128H572M48 188H572M48 248H572M48 308H572M48 368H572M48 428H572M88 32V466M148 32V466M208 32V466M268 32V466M328 32V466M388 32V466M448 32V466M508 32V466"/></g><g class="chamber-lights"><rect x="135" y="112" width="48" height="304" rx="24" fill="#f1d98b"/><rect x="438" y="112" width="48" height="304" rx="24" fill="#f1d98b"/></g><path class="chamber-tube" d="M200 356C143 356 133 402 95 402H62"/><path class="chamber-tube" d="M404 258C470 258 477 190 521 190H563"/><path class="chamber-flow-line" d="M67 402C124 402 136 357 194 357"/><path class="chamber-flow-line" d="M407 258C470 258 480 190 556 190"/><rect x="197" y="137" width="210" height="284" rx="29" fill="#194f3d"/><g clip-path="url(#apClip)"><rect id="cultureFill" class="culture-fill" x="197" y="202" width="210" height="219" fill="url(#apCulture)"/><path class="culture-current" d="M180 289C239 255 303 319 424 268"/><path class="culture-current culture-current-b" d="M180 350C258 389 315 322 424 365"/><g class="chamber-bubbles"><circle data-bubble cx="241" cy="380" r="4"/><circle data-bubble cx="279" cy="336" r="3"/><circle data-bubble cx="329" cy="386" r="5"/><circle data-bubble cx="365" cy="312" r="3"/></g></g><rect class="chamber-vessel-outline" x="197" y="137" width="210" height="284" rx="29"/><rect class="chamber-lid" x="185" y="118" width="234" height="30" rx="9"/><path class="chamber-probe" d="M303 119V76"/><circle class="chamber-probe-cap" cx="303" cy="69" r="8"/><g class="chamber-nodes"><circle cx="119" cy="151" r="18"/><text x="119" y="155" text-anchor="middle">pH</text><circle cx="490" cy="328" r="18"/><text x="490" y="332" text-anchor="middle">DO</text><circle cx="485" cy="98" r="18"/><text x="485" y="102" text-anchor="middle">T°</text></g><g class="chamber-console"><rect class="console-body" x="225" y="430" width="154" height="43" rx="8"/><rect class="console-screen" x="244" y="441" width="64" height="20" rx="3"/><circle class="console-light" cx="337" cy="451" r="7"/></g></svg><figcaption>Proposed vessel + signal path · illustrative visual · not a live instrument</figcaption></figure></section>
-<section id="chamber-controls" class="algaephyte-chamber-section"><div class="algaephyte-section-intro"><p class="algaephyte-eyebrow">Explore the proposal / 01</p><h2>What happens when conditions change?</h2><p>Try changing the light, mixing, and carbon settings in this illustration. Then move forward a day to see how the example model responds.</p><p class="algaephyte-small-note">All readings are synthetic interface values, not measurements, setpoints, or operating instructions.</p></div><div class="algaephyte-console-panel"><form class="algaephyte-console-form"><fieldset><legend>Illustrative inputs <span>synthetic controls</span></legend><label class="algaephyte-range"><span><b>Light</b><output id="lightOutput">58%</output></span><small>Illustrative light level</small><input id="lightControl" data-control="light" type="range" min="20" max="100" value="58"></label><label class="algaephyte-range"><span><b>Mixing</b><output id="mixingOutput">66%</output></span><small>Illustrative circulation level</small><input id="mixingControl" data-control="mixing" type="range" min="0" max="100" value="66"></label><label class="algaephyte-range"><span><b>Carbon input</b><output id="carbonOutput">44%</output></span><small>Illustrative input signal only</small><input id="carbonControl" data-control="carbon" type="range" min="0" max="100" value="44"></label></fieldset><div class="algaephyte-console-actions"><button class="algaephyte-button algaephyte-button-primary" id="pulseModel" type="button">See the next 24 hours ＋</button><button class="algaephyte-button algaephyte-button-quiet" id="resetModel" type="button">Reset illustration</button></div></form><div class="algaephyte-readout"><div class="algaephyte-readout-topline"><span>Illustrative model readout</span><strong data-model-clock>T+00 h</strong></div><div class="algaephyte-readout-grid"><div class="algaephyte-readout-item"><span>Temperature</span><strong data-reading="temperature">24.1 °C</strong><small>proposed sensor</small></div><div class="algaephyte-readout-item"><span>pH</span><strong data-reading="ph">9.42</strong><small>proposed sensor</small></div><div class="algaephyte-readout-item"><span>Dissolved oxygen</span><strong data-reading="oxygen">78%</strong><small>proposed sensor</small></div><div class="algaephyte-readout-item"><span>Optical density</span><strong data-reading="density">0.42</strong><small>proxy · synthetic</small></div></div><p id="chamberAnnounce" class="algaephyte-live-note" aria-live="polite">Ready · showing the initial synthetic state.</p></div></div></section>
-<section class="algaephyte-loop"><p class="algaephyte-loop-sequence">SENSE <span>→</span> MODEL <span>→</span> CHECK <span>→</span> PROPOSE <span>→</span> VERIFY</p><div class="algaephyte-loop-heading"><div><p class="algaephyte-eyebrow">Proposed architecture / 02</p><h2>Understand first.<br>Change with care.</h2></div><p>Measuring a culture is different from deciding how to change it. Our proposed system keeps readings, predictions, and permission to control equipment separate.</p></div><ol class="algaephyte-loop-steps"><li><span>01</span><h3>Sense</h3><p>Record light, temperature, and chemistry. Each reading tells a different part of the story.</p></li><li><span>02</span><h3>Model</h3><p>Use a growth model to explore how the culture might respond.</p></li><li><span>03</span><h3>Check</h3><p>Look for missing readings, conflicting signals, and values outside allowed limits.</p></li><li><span>04</span><h3>Propose</h3><p>Suggest a change within fixed limits. A suggestion is not permission to run equipment.</p></li><li data-loop-step="verify"><span>05</span><h3>Verify</h3><p>Check what happened against separate observations before considering another change.</p></li></ol></section>
-<section class="algaephyte-reading" id="reading"><aside class="algaephyte-reading-rail"><p class="algaephyte-eyebrow">Field notes / 03</p><h2>Behind the idea.</h2><p>The biology, design questions, and tests that would help us take the next step.</p></aside><article class="algaephyte-prose"><h2>What question does Algaephyte address?</h2>
-<p>The question is whether documented observations and a calibrated model can help a grower understand changing conditions without handing unrestricted actuator control to an AI model. Unlike <a href="/cyanoflow">Cyanoflow's single-cell discovery workflow</a>, Algaephyte concerns the environment of a growing culture: chemistry, illumination, mixing and gas exchange.</p>
-<p><a href="/microalgae-cultivation/">Microalgae cultivation fundamentals</a> establish the biology; <a href="/photobioreactors/">photobioreactor design</a> establishes why vessel geometry and transport matter. The hardware/software proposals on the <a href="/#thesis">interactive architecture page</a> still require assembly, calibration and fault testing.</p>
-<h2>Sensors: different signals, not one health number</h2>
-<p>The proposed inputs are pH, temperature, wall irradiance, optical density, dissolved oxygen and conductivity. Each can be wrong or ambiguous. An optical-density calibration depends on wavelength, path length, organism and conditions; cameras measure image features, not biochemical composition [1].</p>
-<p>Read <a href="/blog/six-culture-signals-main-senses">the six-channel sensor concept</a>, <a href="/blog/dissolved-oxygen-stress-signal">DO interpretation</a> and <a href="/blog/alkalinity-as-a-control-variable">alkalinity and carbon chemistry</a>. Record the measurement process before claiming an instrument detects a biological change.</p>
-<h2>Digital twin: predictions need held-out tests</h2>
-<p>Candidate model components include nutrient-quota kinetics, light-response curves and light attenuation. Their presence does not establish correct parameters or a useful forecast horizon. <a href="/blog/digital-twins-biological-cultivation">A biological digital twin</a> must be connected to observations; <a href="/blog/digital-twin-droop-steele-model">Droop and Steele design notes</a> explain some selected assumptions.</p>
-<p>Test predictions on runs or time periods excluded from fitting, document residual errors and specify where the model should refuse a forecast. The <a href="/Simulation/">living culture simulation</a> is educational; its outputs are not measured reactor yield.</p>
-<h2>Computer vision and edge AI</h2>
-<p>Local camera inference may offer another evidence stream, but bubbles, debris, focus and unseen organisms can confound classification. The <a href="/blog/vision-contamination-detection">vision limitations note</a> and <a href="/blog/edge-ai-biological-systems">edge-AI tradeoffs</a> are design context. No accuracy, inference speed, power draw or contamination-detection performance is established for an assembled Algaephyte instrument.</p>
-<h2>Bounded automation: proposals do not own pumps</h2>
-<p>The proposed architecture separates fixed software limits, model-based checks and independent actuator-controller limits. Optional assistant output should never bypass these controls. <a href="/blog/control-loop-architecture">The control-loop design</a> and <a href="/blog/bounded-autonomy-safe-ai-proposals">bounded AI proposals</a> describe intended behavior, not safety certification.</p>
-<div class="app-table-wrap" role="region" aria-label="Scientific comparison table" tabindex="0"><table class="app-table"><thead><tr><th>Condition</th><th>Required design response to test</th></tr></thead><tbody>
-<tr><td>Stale or implausible sensor reading</td><td>Reject unsupported actions; expose uncertainty to the operator.</td></tr>
-<tr><td>Malformed assistant proposal</td><td>Reject incomplete units, rate or mass limits rather than guess.</td></tr>
-<tr><td>Lost network or optional inference</td><td>Do not rely on the missing component for actuator permission.</td></tr>
-<tr><td>Hardware command/output disagreement</td><td>Use independently tested watchdogs, clamps and physical stop paths.</td></tr>
-</tbody></table></div>
-<p>These are requirements for future tests. A plausible diagram or multiple software checks do not demonstrate independent physical protection.</p>
-<h2>Research status and next experiments</h2>
-<p>Priorities are sensor calibration, model identification, matched prediction/observation runs and fault injection. Any future performance report should disclose strain, medium, reactor geometry, energy inputs, replicates, exclusions and failed runs. A proposed parameter-sharing network also needs privacy and compatibility testing; read <a href="/blog/federated-learning-network">the mesh design</a>.</p>
-<p>The site makes no finished reactor offer, validated deployment, cultivation improvement or food-safety claim. <a href="/research/">Research status and methodology</a> defines the labels used here; <a href="/disclaimer">the scientific disclaimer</a> sets the safety scope.</p>
-<h2>Source reading and next steps</h2>
-<p>[1] <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9368473/">Schagerl et al. (2022), Estimating biomass and vitality of microalgae</a> supports the discussion of measurement proxies. For vessel selection, see <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9033726/">Benner et al. (2022), lab-scale photobioreactors</a>. Neither source validates Orr Biologicals hardware.</p>
-<p>Next: inspect <a href="/#systems">the existing proposed control loop</a>, explore <a href="/Simulation/">the model interface</a>, or <a href="/#deploy">discuss a research question</a>.</p>
-</article></section></div></main>
+<main id="main" class="algaephyte-shell">
+<div class="ap-wrap">
+
+<nav class="ap-crumbs" aria-label="Breadcrumb">
+  <a href="/">Orr Biologicals</a><span aria-hidden="true">/</span>
+  <a href="/microalgae-cultivation/">Microalgae cultivation</a><span aria-hidden="true">/</span>
+  <span aria-current="page">Algaephyte A–01</span>
+</nav>
+
+<!-- ============================== HERO ============================== -->
+<section class="ap-hero" id="top" aria-labelledby="algaephyte-title">
+  <div class="ap-hero-copy">
+    <p class="ap-kicker"><span class="ap-kicker-rule" aria-hidden="true"></span>Algaephyte A–01 · Engineering design study <span class="ap-chip ap-chip--amber">Rev A</span></p>
+    <h1 id="algaephyte-title"><span class="ap-h1-name">Algaephyte</span> <span class="ap-h1-model">A–01</span></h1>
+    <p class="ap-hero-claim">Five litres of living culture.<br>One instrument that <em>pays attention.</em></p>
+    <p class="ap-hero-lede">A benchtop culture instrument specified down to the last port, screw and gasket: a borosilicate vessel, a stainless lid, two dimmable light columns, six sensing channels, one peristaltic line — and a controller that is not allowed to own the pump.</p>
+    <div class="ap-hero-actions">
+      <a class="ap-btn ap-btn--primary" href="#anatomy">Inspect the hardware <span aria-hidden="true">↓</span></a>
+      <a class="ap-btn ap-btn--ghost" href="/assets/algaephyte/algaephyte-a01-spec-sheet.pdf" type="application/pdf">Spec sheet <span class="ap-btn-meta">PDF · A4</span></a>
+      <a class="ap-textlink" href="#desk">Try the control desk <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="ap-honesty"><span class="ap-dot" aria-hidden="true"></span><span><strong>Design study, not a product.</strong> Concept renders made in Blender. No A–01 unit has been built, measured or validated yet.</span></p>
+  </div>
+
+  <figure class="ap-hero-media">
+    <div class="ap-media-frame">
+      <div class="ap-media-top" aria-hidden="true">
+        <span class="ap-led"></span>
+        <span>A–01 / bench study</span>
+        <span class="ap-media-top-r">Blender Cycles · CPU</span>
+      </div>
+      <div class="ap-media-view">
+        <video id="apHeroVideo" width="1024" height="768" muted loop playsinline autoplay preload="metadata" poster="/assets/algaephyte/hero-poster.jpg" aria-label="Looping Blender concept render of the Algaephyte A-01 benchtop instrument: a glass vessel of green culture between two light columns, with a stainless lid, probes, peristaltic pump and lit front display.">
+          <source src="/assets/algaephyte/hero-loop.mp4" type="video/mp4">
+        </video>
+        <span class="ap-media-tag ap-media-tag--tl">Concept visualisation · not a photograph</span>
+        <button type="button" class="ap-motion-toggle" id="apMotionToggle" aria-pressed="false"><span class="ap-motion-icon" aria-hidden="true"></span><span class="ap-motion-label">Pause motion</span></button>
+      </div>
+    </div>
+    <figcaption>Hero loop · 3.0 s, 24 fps, rendered in Blender on four CPU cores: a ±3.4° camera drift, a slow LED pulse and a turning pump rotor.</figcaption>
+  </figure>
+
+  <dl class="ap-hero-specs">
+    <div><dt>Vessel</dt><dd>5.0 L nominal<small>4.2 L working · borosilicate 3.3</small></dd></div>
+    <div><dt>Sensing</dt><dd>6 channels + imager<small>pH · T · OD · DO · light · TDS</small></dd></div>
+    <div><dt>Light</dt><dd>2 columns × 6 LEDs<small>660 nm · 5700 K · 450 nm</small></dd></div>
+    <div><dt>Fluidics</dt><dd>1 peristaltic line<small>0.1–25 mL/min target · 0.22 µm vent</small></dd></div>
+    <div><dt>Envelope</dt><dd>300 × 300 × 470 mm<small>6.5 kg dry mass target</small></dd></div>
+  </dl>
+
+  <nav class="ap-rail" aria-label="On this page">
+    <a href="#anatomy">01 Anatomy</a>
+    <a href="#assembly">02 Exploded</a>
+    <a href="#details">03 Close-ups</a>
+    <a href="#specs">04 Specifications</a>
+    <a href="#sensing">05 Sensing</a>
+    <a href="#desk">06 Control desk</a>
+    <a href="#loop">07 Control loop</a>
+    <a href="#status">08 Build status</a>
+    <a href="#notes">09 Lab notes</a>
+  </nav>
+</section>
+
+<!-- ============================== MATERIAL TICKER ============================== -->
+<div class="ap-ticker" aria-hidden="true">
+  <div class="ap-ticker-track">
+    <ul class="ap-ticker-list">
+      <li>Borosilicate glass 3.3</li><li>316L stainless lid</li><li>6061-T6 aluminium</li><li>MCP3008 · SPI</li><li>DS18B20 · 1-Wire</li><li>BH1750 · I²C</li><li>0.22 µm PTFE vent</li><li>Silicone 4 × 6 mm</li><li>ST7789 · 240 × 320</li><li>12 V · 4 A · 48 W</li><li>Watchdog relay</li><li>Hard-anodised charcoal-forest</li>
+    </ul>
+    <ul class="ap-ticker-list">
+      <li>Borosilicate glass 3.3</li><li>316L stainless lid</li><li>6061-T6 aluminium</li><li>MCP3008 · SPI</li><li>DS18B20 · 1-Wire</li><li>BH1750 · I²C</li><li>0.22 µm PTFE vent</li><li>Silicone 4 × 6 mm</li><li>ST7789 · 240 × 320</li><li>12 V · 4 A · 48 W</li><li>Watchdog relay</li><li>Hard-anodised charcoal-forest</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================== 01 ANATOMY ============================== -->
+<section class="ap-section ap-anatomy" id="anatomy" aria-labelledby="anatomy-title">
+  <header class="ap-section-head ap-reveal">
+    <p class="ap-eyebrow">01 / Anatomy</p>
+    <h2 id="anatomy-title">Every part has a job.</h2>
+    <p class="ap-section-lede">Nothing here is a metaphor. A–01 is drawn as a real assembly: glass, stainless, anodised aluminium, silicone, a sensor head, and a controller kept on a short leash. Select a marker or a part name to see what it does.</p>
+  </header>
+
+  <div class="ap-anatomy-grid">
+    <figure class="ap-hotspot-figure ap-reveal">
+      <div class="ap-hotspot-stage" data-ap-anatomy>
+        <img src="/assets/algaephyte/anatomy.webp" width="1600" height="1200" alt="Blender concept render of the Algaephyte A-01 benchtop instrument: a glass vessel of green culture with etched graduations, a stainless lid with probes and cables, two vertical light columns, a peristaltic pump and a lit front panel with encoder and run button." fetchpriority="high" decoding="async">
+        <button type="button" class="ap-pin" data-part="vessel" style="--x:53.07%;--y:57.02%" aria-label="Part 01: borosilicate vessel" aria-pressed="true"><span>01</span></button>
+        <button type="button" class="ap-pin" data-part="lights" style="--x:66.9%;--y:35.7%" aria-label="Part 02: light columns" aria-pressed="false"><span>02</span></button>
+        <button type="button" class="ap-pin" data-part="lid" style="--x:56.24%;--y:24.49%" aria-label="Part 03: stainless lid and probes" aria-pressed="false"><span>03</span></button>
+        <button type="button" class="ap-pin" data-part="imager" style="--x:50%;--y:17.54%" aria-label="Part 04: downward imager pod" aria-pressed="false"><span>04</span></button>
+        <button type="button" class="ap-pin" data-part="pump" style="--x:67.56%;--y:76.46%" aria-label="Part 05: peristaltic pump" aria-pressed="false"><span>05</span></button>
+        <button type="button" class="ap-pin" data-part="panel" style="--x:34.93%;--y:92.21%" aria-label="Part 06: front control panel" aria-pressed="false"><span>06</span></button>
+        <button type="button" class="ap-pin" data-part="base" style="--x:73.03%;--y:93.04%" aria-label="Part 07: anodised base" aria-pressed="false"><span>07</span></button>
+      </div>
+      <figcaption>Blender Cycles concept render · select a marker, or use the list. The numbers match the parts list.</figcaption>
+    </figure>
+
+    <ol class="ap-part-list" id="apPartList" aria-label="Parts of the A-01">
+      <li><button type="button" class="ap-part-btn is-active" data-part="vessel" aria-pressed="true"><span class="ap-part-idx">01</span><span class="ap-part-txt"><strong>Borosilicate vessel</strong><small>5.0 L · Ø 180 × 260 mm · 3.0 mm wall</small></span></button></li>
+      <li><button type="button" class="ap-part-btn" data-part="lights" aria-pressed="false"><span class="ap-part-idx">02</span><span class="ap-part-txt"><strong>Light columns</strong><small>2 × 6 LEDs · 660 / 5700 / 450 nm · PWM</small></span></button></li>
+      <li><button type="button" class="ap-part-btn" data-part="lid" aria-pressed="false"><span class="ap-part-idx">03</span><span class="ap-part-txt"><strong>Stainless lid &amp; probes</strong><small>316L · Ø 196 mm · 6 ports · 3 × M4</small></span></button></li>
+      <li><button type="button" class="ap-part-btn" data-part="imager" aria-pressed="false"><span class="ap-part-idx">04</span><span class="ap-part-txt"><strong>Downward imager</strong><small>8 MP · ring of 6 warm-white LEDs</small></span></button></li>
+      <li><button type="button" class="ap-part-btn" data-part="pump" aria-pressed="false"><span class="ap-part-idx">05</span><span class="ap-part-txt"><strong>Peristaltic pump</strong><small>12 V · 3 rollers · silicone 4 × 6 mm</small></span></button></li>
+      <li><button type="button" class="ap-part-btn" data-part="panel" aria-pressed="false"><span class="ap-part-idx">06</span><span class="ap-part-txt"><strong>Front control panel</strong><small>2.4 in IPS · encoder · run button</small></span></button></li>
+      <li><button type="button" class="ap-part-btn" data-part="base" aria-pressed="false"><span class="ap-part-idx">07</span><span class="ap-part-txt"><strong>Anodised base</strong><small>6061-T6 · 300 × 300 × 78 mm · 4 feet</small></span></button></li>
+    </ol>
+
+    <div class="ap-part-detail" id="apPartDetail" aria-live="polite">
+      <p class="ap-part-detail-kicker">Part 01 / 07</p>
+      <h3>Borosilicate vessel</h3>
+      <p>A 180 mm glass cylinder with a 3 mm wall and a rounded base. The 4.2 L working fill leaves 0.8 L of headspace for foam and gas exchange. The 1–4 L scale is etched straight into the glass.</p>
+      <dl class="ap-part-facts"><div><dt>Material</dt><dd>Borosilicate glass 3.3</dd></div><div><dt>Size</dt><dd>Ø 180 × 260 mm · 3.0 mm wall</dd></div><div><dt>Volume</dt><dd>5.0 L nominal · 4.2 L working</dd></div></dl>
+    </div>
+  </div>
+
+    <template data-part-detail="vessel">
+      <p class="ap-part-detail-kicker">Part 01 / 07</p>
+      <h3>Borosilicate vessel</h3>
+      <p>A 180 mm glass cylinder with a 3 mm wall and a rounded base. The 4.2 L working fill leaves 0.8 L of headspace for foam and gas exchange. The 1–4 L scale is etched straight into the glass.</p>
+      <dl class="ap-part-facts"><div><dt>Material</dt><dd>Borosilicate glass 3.3</dd></div><div><dt>Size</dt><dd>Ø 180 × 260 mm · 3.0 mm wall</dd></div><div><dt>Volume</dt><dd>5.0 L nominal · 4.2 L working</dd></div></dl>
+    </template>
+    <template data-part-detail="lights">
+      <p class="ap-part-detail-kicker">Part 02 / 07</p>
+      <h3>Light columns</h3>
+      <p>Two 62 × 300 mm columns flank the vessel. Each carries six high-power LEDs — deep red 660 nm, warm white 5700 K and royal blue 450 nm — behind a 2 mm frosted polycarbonate diffuser, with cooling fins at the back and 20 kHz PWM dimming per side.</p>
+      <dl class="ap-part-facts"><div><dt>Target</dt><dd>0–600 µmol m⁻² s⁻¹ at inner wall</dd></div><div><dt>LEDs</dt><dd>6 per column · 12 total</dd></div><div><dt>Dimming</dt><dd>0–100 % PWM, 20 kHz</dd></div></dl>
+    </template>
+    <template data-part-detail="lid">
+      <p class="ap-part-detail-kicker">Part 03 / 07</p>
+      <h3>Stainless lid &amp; probes</h3>
+      <p>A 196 mm 316L stainless lid seals on a silicone gasket under three M4 captive thumbscrews. Six ports carry the imager, pH and DO probes, the temperature sheath, a 0.22 µm PTFE vent filter and the feed line.</p>
+      <dl class="ap-part-facts"><div><dt>Material</dt><dd>316L stainless steel</dd></div><div><dt>Ports</dt><dd>6 · imager, pH, DO, T, vent, feed</dd></div><div><dt>Seal</dt><dd>Silicone gasket · 3 × M4 thumbscrews</dd></div></dl>
+    </template>
+    <template data-part-detail="imager">
+      <p class="ap-part-detail-kicker">Part 04 / 07</p>
+      <h3>Downward imager</h3>
+      <p>An 8 MP colour camera looks straight down at the culture surface from the lid centre, ringed by six warm-white LEDs behind a diffuser. About 140 mm of surface fills the frame. It records images; it does not identify organisms by itself.</p>
+      <dl class="ap-part-facts"><div><dt>Sensor</dt><dd>8 MP colour · CSI · fixed focus f/2.0</dd></div><div><dt>Field</dt><dd>≈ 140 mm at the liquid surface</dd></div><div><dt>Lighting</dt><dd>6 warm-white LEDs behind a diffuser</dd></div></dl>
+    </template>
+    <template data-part-detail="pump">
+      <p class="ap-part-detail-kicker">Part 05 / 07</p>
+      <h3>Peristaltic pump</h3>
+      <p>A 12 V three-roller peristaltic head sits in the front-right bay under a clear cover. Only the 4 × 6 mm silicone tubing touches the culture. The design target is 0.1–25 mL/min, in either direction.</p>
+      <dl class="ap-part-facts"><div><dt>Drive</dt><dd>12 V DC · 3 rollers</dd></div><div><dt>Flow</dt><dd>0.1–25 mL/min (design target)</dd></div><div><dt>Wetted path</dt><dd>Silicone tubing 4 × 6 mm only</dd></div></dl>
+    </template>
+    <template data-part-detail="panel">
+      <p class="ap-part-detail-kicker">Part 06 / 07</p>
+      <h3>Front control panel</h3>
+      <p>A 2.4-inch 240 × 320 IPS display sits behind smoked polycarbonate, next to a machined 22 mm encoder and an illuminated run button. The screen shows state, the last valid readings and faults — never a made-up live value.</p>
+      <dl class="ap-part-facts"><div><dt>Display</dt><dd>2.4 in IPS · 240 × 320 · ST7789 · SPI</dd></div><div><dt>Inputs</dt><dd>Rotary encoder · run / stop button</dd></div><div><dt>Fascia</dt><dd>3 mm smoked polycarbonate</dd></div></dl>
+    </template>
+    <template data-part-detail="base">
+      <p class="ap-part-detail-kicker">Part 07 / 07</p>
+      <h3>Anodised base</h3>
+      <p>The 300 × 300 × 78 mm base is machined from 6061-T6 aluminium, bead-blasted and hard-anodised, with a 4 mm chamfer and four nitrile feet. It carries the pump, the aeration pump, the electronics tray and aseparate 12 V actuator loom.</p>
+      <dl class="ap-part-facts"><div><dt>Alloy</dt><dd>6061-T6 aluminium</dd></div><div><dt>Finish</dt><dd>Bead-blast · hard-anodised charcoal-forest</dd></div><div><dt>Feet</dt><dd>4 × nitrile rubber · Ø 30 × 6 mm</dd></div></dl>
+    </template>
+</section>
+
+<!-- ============================== 02 EXPLODED ============================== -->
+<section class="ap-section ap-exploded" id="assembly" aria-labelledby="assembly-title">
+  <header class="ap-section-head ap-reveal">
+    <p class="ap-eyebrow">02 / Exploded view</p>
+    <h2 id="assembly-title">Lifted apart, down to the fastener.</h2>
+    <p class="ap-section-lede">The same instrument with every layer separated: lid and probes at the top, glass vessel in the middle, light columns out to the sides, and the base tray carrying the pump, controller, ADC and relay. Hover or select a number to match a part to its place.</p>
+  </header>
+
+  <div class="ap-exploded-grid">
+    <figure class="ap-hotspot-figure ap-reveal">
+      <div class="ap-hotspot-stage" data-ap-exploded>
+        <img src="/assets/algaephyte/exploded.webp" width="1600" height="1200" alt="Exploded Blender concept render of the Algaephyte A-01: stainless lid with probes and imager pod at the top, glass vessel of green culture below, light columns to either side, and the anodised base with pump, tubing, controller board, ADC and relay visible." loading="lazy" decoding="async">
+        <button type="button" class="ap-pin ap-pin--amber is-active" data-part="1" style="--x:48.89%;--y:11.23%" aria-label="Exploded part 1: lid, probes and cables" aria-pressed="true"><span>1</span></button>
+        <button type="button" class="ap-pin ap-pin--amber" data-part="2" style="--x:50%;--y:5.66%" aria-label="Exploded part 2: downward imager pod" aria-pressed="false"><span>2</span></button>
+        <button type="button" class="ap-pin ap-pin--amber" data-part="3" style="--x:51.01%;--y:56.12%" aria-label="Exploded part 3: glass vessel and culture" aria-pressed="false"><span>3</span></button>
+        <button type="button" class="ap-pin ap-pin--amber" data-part="4" style="--x:70.64%;--y:54.4%" aria-label="Exploded part 4: light column" aria-pressed="false"><span>4</span></button>
+        <button type="button" class="ap-pin ap-pin--amber" data-part="5" style="--x:62.88%;--y:82.22%" aria-label="Exploded part 5: peristaltic pump" aria-pressed="false"><span>5</span></button>
+        <button type="button" class="ap-pin ap-pin--amber" data-part="6" style="--x:52.63%;--y:72.68%" aria-label="Exploded part 6: controller, ADC and relay" aria-pressed="false"><span>6</span></button>
+        <button type="button" class="ap-pin ap-pin--amber" data-part="7" style="--x:42.67%;--y:93.57%" aria-label="Exploded part 7: anodised base shell" aria-pressed="false"><span>7</span></button>
+      </div>
+      <figcaption>Exploded concept render · Blender Cycles. Part order is illustrative, not a build manual.</figcaption>
+    </figure>
+
+    <ol class="ap-bom" aria-label="Exploded parts list">
+      <li><button type="button" class="ap-bom-row is-active" data-part="1" aria-pressed="true"><span class="ap-bom-num">1</span><span class="ap-bom-txt"><strong>Lid, probes and cables</strong><small>316L stainless · Ø 196 mm · silicone gasket · 3 × M4 thumbscrews</small><em>Closes the vessel; carries every wetted probe.</em></span></button></li>
+      <li><button type="button" class="ap-bom-row" data-part="2" aria-pressed="false"><span class="ap-bom-num">2</span><span class="ap-bom-txt"><strong>Downward imager pod</strong><small>8 MP camera · 6-LED warm-white ring · machined aluminium barrel</small><em>Looks down at the surface; records images, claims nothing.</em></span></button></li>
+      <li><button type="button" class="ap-bom-row" data-part="3" aria-pressed="false"><span class="ap-bom-num">3</span><span class="ap-bom-txt"><strong>Glass vessel and culture</strong><small>Borosilicate 3.3 · 5.0 L nominal / 4.2 L working · etched 1–4 L scale</small><em>Holds the living culture and lets you see it.</em></span></button></li>
+      <li><button type="button" class="ap-bom-row" data-part="4" aria-pressed="false"><span class="ap-bom-num">4</span><span class="ap-bom-txt"><strong>Light columns, left and right</strong><small>2 × 62 × 300 mm · 6 LEDs each · frosted diffuser · rear fins</small><em>Lights the vessel from both sides; PWM dimmed.</em></span></button></li>
+      <li><button type="button" class="ap-bom-row" data-part="5" aria-pressed="false"><span class="ap-bom-num">5</span><span class="ap-bom-txt"><strong>Peristaltic pump</strong><small>12 V · 3-roller head · clear cover · silicone 4 × 6 mm</small><em>Moves feed and harvest volumes; only tubing is wetted.</em></span></button></li>
+      <li><button type="button" class="ap-bom-row" data-part="6" aria-pressed="false"><span class="ap-bom-num">6</span><span class="ap-bom-txt"><strong>Controller, ADC and relay</strong><small>Raspberry Pi 5 · MCP3008 carrier · watchdog relay · buck converter · looms</small><em>Reads sensors, drives the display, asks the actuators.</em></span></button></li>
+      <li><button type="button" class="ap-bom-row" data-part="7" aria-pressed="false"><span class="ap-bom-num">7</span><span class="ap-bom-txt"><strong>Anodised base shell</strong><small>6061-T6 aluminium · 300 × 300 × 78 mm · 4 mm chamfer · 4 nitrile feet</small><em>Holds fluidics and electronics; the bench sees one machined block.</em></span></button></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================== 03 CLOSE-UPS ============================== -->
+<section class="ap-section ap-details" id="details" aria-labelledby="details-title">
+  <header class="ap-section-head ap-reveal">
+    <p class="ap-eyebrow">03 / Close-ups</p>
+    <h2 id="details-title">The details you would actually touch.</h2>
+    <p class="ap-section-lede">Five macro renders of the parts a bench build lives or dies on: the lid seal, the fascia, the pump head, the light diffuser and the rear panel. Every image is a Blender concept visualisation, not a photograph of a built unit.</p>
+  </header>
+
+  <div class="ap-gallery">
+    <figure class="ap-shot ap-shot--7 ap-reveal">
+      <div class="ap-shot-img">
+        <img src="/assets/algaephyte/detail-lid.webp" width="1400" height="1050" alt="Macro Blender concept render of the A-01 stainless lid: pH probe with an orange cap, DO probe with a blue cap, temperature sheath, central imager pod with a dark lens, white PTFE vent filter, feed line and knurled thumbscrew above the green culture." loading="lazy" decoding="async">
+        <span class="ap-shot-tag">Concept render</span>
+      </div>
+      <figcaption><span class="ap-shot-idx">A / Lid</span><h3>Six ports, one seal.</h3><p>Imager pod at the centre, pH and DO probes, a stainless temperature sheath, the 0.22 µm PTFE vent filter and the feed line — all seated in a 316L lid clamped by three M4 thumbscrews.</p></figcaption>
+    </figure>
+    <figure class="ap-shot ap-shot--5 ap-reveal">
+      <div class="ap-shot-img">
+        <img src="/assets/algaephyte/detail-panel.webp" width="1400" height="1050" alt="Macro Blender concept render of the A-01 front fascia: a 2.4-inch display showing pH 8.12 and 24.4 C, etched ALGAEPHYTE A-01 wordmark, knurled metal rotary knob and illuminated emerald ring run button." loading="lazy" decoding="async">
+        <span class="ap-shot-tag">Concept render</span>
+      </div>
+      <figcaption><span class="ap-shot-idx">B / Fascia</span><h3>The bench face.</h3><p>A 2.4-inch IPS status window, a machined encoder, an illuminated run button and the wordmark laser-etched through smoked polycarbonate. Values shown in the render are a UI mock, not telemetry.</p></figcaption>
+    </figure>
+    <figure class="ap-shot ap-shot--4 ap-reveal">
+      <div class="ap-shot-img">
+        <img src="/assets/algaephyte/detail-pump.webp" width="1400" height="1050" alt="Macro Blender concept render of the A-01 peristaltic pump head: three rollers under a clear cover, white silicone tubing running up to the vessel, mounted on the anodised base beside the front panel." loading="lazy" decoding="async">
+        <span class="ap-shot-tag">Concept render</span>
+      </div>
+      <figcaption><span class="ap-shot-idx">C / Pump</span><h3>Only the tubing touches the culture.</h3><p>A 12 V three-roller head under a clear cover, with 4 × 6 mm silicone tubing clipped along the base. The design target is 0.1–25 mL/min in either direction.</p></figcaption>
+    </figure>
+    <figure class="ap-shot ap-shot--4 ap-reveal">
+      <div class="ap-shot-img">
+        <img src="/assets/algaephyte/detail-light.webp" width="1400" height="1050" alt="Macro Blender concept render of a frosted light column glowing beside the glass vessel with green culture, etched graduation marks, bubbles and silicone tubing." loading="lazy" decoding="async">
+        <span class="ap-shot-tag">Concept render</span>
+      </div>
+      <figcaption><span class="ap-shot-idx">D / Light</span><h3>Light from both sides.</h3><p>A frosted polycarbonate diffuser over six LEDs per column, close enough to read the etched graduations and bubbles through the glass. Output is a design target until a quantum meter says otherwise.</p></figcaption>
+    </figure>
+    <figure class="ap-shot ap-shot--4 ap-reveal">
+      <div class="ap-shot-img">
+        <img src="/assets/algaephyte/detail-rear.webp" width="1400" height="1050" alt="Macro Blender concept render of the A-01 rear panel: 40 mm circular fan vent, 12 V DC barrel jack, USB-C service port, rocker power switch, fuse holder, aeration and drain barbs with silicone tubing." loading="lazy" decoding="async">
+        <span class="ap-shot-tag">Concept render</span>
+      </div>
+      <figcaption><span class="ap-shot-idx">E / Rear I/O</span><h3>Service from the back.</h3><p>40 mm fan vent, 12 V DC input, USB-C service port, rocker switch, 2 A fuse, aeration inlet, vent holder and drain barb. Tiny silkscreen labels are approximate in this render.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================== 04 SPECIFICATIONS ============================== -->
+<section class="ap-section ap-specs" id="specs" aria-labelledby="specs-title">
+  <div class="ap-specs-intro ap-reveal">
+    <p class="ap-eyebrow">04 / Specifications</p>
+    <h2 id="specs-title">The numbers to build against.</h2>
+    <p>These are the design targets for revision A: what the bench build will be measured against. Some rows name off-the-shelf parts. Some name machined parts. None is a result.</p>
+    <div class="ap-callout ap-callout--amber">
+      <strong>Design targets, not measurements.</strong>
+      <p>No physical A–01 exists yet. Sensor and calibration rows marked “to calibrate” need reference standards and a written method before any reading is shown as valid.</p>
+    </div>
+    <div class="ap-spec-actions">
+      <a class="ap-btn ap-btn--primary" href="/assets/algaephyte/algaephyte-a01-spec-sheet.pdf" type="application/pdf">Download spec sheet <span class="ap-btn-meta">PDF · A4 · 1 page</span></a>
+    </div>
+    <p class="ap-small-note">The sheet was laid out as an A4 design in Canva and exported for this page. The editable file lives in the Orr Biologicals Canva account.</p>
+  </div>
+
+  <div class="ap-specs-tablewrap ap-reveal" role="region" aria-label="Algaephyte A-01 specifications" tabindex="0">
+    <table class="ap-spec-table">
+      <caption class="ap-sr">Algaephyte A-01 revision A design targets by subsystem</caption>
+      <thead><tr><th scope="col">Subsystem</th><th scope="col">Specification</th><th scope="col">Basis</th></tr></thead>
+      <tbody>
+        <tr class="ap-group"><th colspan="3" scope="colgroup">Envelope &amp; enclosure</th></tr>
+        <tr><th scope="row">Overall size</th><td>300 × 300 × 470 mm with vessel and lid fitted</td><td><span class="ap-basis">Design envelope</span></td></tr>
+        <tr><th scope="row">Base enclosure</th><td>300 × 300 × 78 mm · 6061-T6 aluminium · bead-blasted, hard-anodised charcoal-forest · 4 mm chamfer</td><td><span class="ap-basis">Machined part</span></td></tr>
+        <tr><th scope="row">Feet</th><td>4 × nitrile rubber · Ø 30 × 6 mm</td><td><span class="ap-basis">Off-the-shelf</span></td></tr>
+        <tr><th scope="row">Dry mass</th><td>6.5 kg target without culture</td><td><span class="ap-basis">Design target</span></td></tr>
+        <tr class="ap-group"><th colspan="3" scope="colgroup">Vessel &amp; light</th></tr>
+        <tr><th scope="row">Vessel</th><td>Borosilicate glass 3.3 · Ø 180 × 260 mm · 3.0 mm wall · rounded base</td><td><span class="ap-basis">Custom glass</span></td></tr>
+        <tr><th scope="row">Volume</th><td>5.0 L nominal · 4.2 L working · 0.8 L headspace · etched 1–4 L graduations</td><td><span class="ap-basis">Design</span></td></tr>
+        <tr><th scope="row">Lid</th><td>316L stainless · Ø 196 × 12 mm · silicone gasket · 3 × M4 captive thumbscrews · 6 ports</td><td><span class="ap-basis">Machined part</span></td></tr>
+        <tr><th scope="row">Light columns</th><td>2 × 62 × 300 × 22 mm · 6 LEDs each: 2 × 660 nm, 2 × 5700 K, 2 × 450 nm · 2 mm frosted PC diffuser · rear fins</td><td><span class="ap-basis">Specified</span></td></tr>
+        <tr><th scope="row">Light output</th><td>0–600 µmol m⁻² s⁻¹ at inner vessel wall · 0–100 % PWM at 20 kHz, two channels</td><td><span class="ap-basis ap-basis--target">Design target · to measure</span></td></tr>
+        <tr class="ap-group"><th colspan="3" scope="colgroup">Sensing</th></tr>
+        <tr><th scope="row">pH</th><td>Glass electrode, BNC → analog conditioner → MCP3008 CH0 (SPI)</td><td><span class="ap-basis ap-basis--have">In bridge today</span></td></tr>
+        <tr><th scope="row">Temperature</th><td>DS18B20 in stainless sheath → 1-Wire GPIO4</td><td><span class="ap-basis ap-basis--have">In bridge today</span></td></tr>
+        <tr><th scope="row">Turbidity / OD proxy</th><td>850 nm NIR emitter + photodiode → conditioner → MCP3008 CH1</td><td><span class="ap-basis ap-basis--have">In bridge today</span></td></tr>
+        <tr><th scope="row">Dissolved oxygen</th><td>Galvanic or optical DO probe → conditioner → MCP3008 CH3</td><td><span class="ap-basis ap-basis--have">In bridge · optional</span></td></tr>
+        <tr><th scope="row">Wall illuminance</th><td>BH1750, 16-bit, I²C · lux is a relative proxy, not PAR</td><td><span class="ap-basis">Design addition</span></td></tr>
+        <tr><th scope="row">TDS / conductivity</th><td>Analog EC/TDS conditioner → MCP3008 CH2</td><td><span class="ap-basis">Design addition</span></td></tr>
+        <tr><th scope="row">Imager</th><td>8 MP colour camera, CSI, fixed focus f/2.0 · 6-LED warm-white ring · ≈ 140 mm field at surface</td><td><span class="ap-basis">Design</span></td></tr>
+        <tr class="ap-group"><th colspan="3" scope="colgroup">Fluidics</th></tr>
+        <tr><th scope="row">Peristaltic pump</th><td>12 V DC · 3-roller head · 0.1–25 mL/min target · clear cover</td><td><span class="ap-basis ap-basis--target">Design target</span></td></tr>
+        <tr><th scope="row">Aeration</th><td>12 V micro diaphragm pump · 0.5 L/min target · check valve · 0.22 µm PTFE inline filter</td><td><span class="ap-basis ap-basis--target">Design target</span></td></tr>
+        <tr><th scope="row">Tubing</th><td>Silicone 4 × 6 mm · barbed fittings · pinch clamp on drain / sample line</td><td><span class="ap-basis">Off-the-shelf</span></td></tr>
+        <tr><th scope="row">Vent</th><td>0.22 µm PTFE disc filter on lid port 5</td><td><span class="ap-basis">Off-the-shelf</span></td></tr>
+        <tr class="ap-group"><th colspan="3" scope="colgroup">Control &amp; power</th></tr>
+        <tr><th scope="row">Controller</th><td>Raspberry Pi 5 (4 GB) · 40-pin header · read-only sensor bridge from this repo</td><td><span class="ap-basis ap-basis--have">Off-the-shelf + repo</span></td></tr>
+        <tr><th scope="row">ADC</th><td>MCP3008 · 8 channels · 10-bit · SPI0 · CH0–CH3 assigned, CH4–CH7 spare</td><td><span class="ap-basis">Off-the-shelf</span></td></tr>
+        <tr><th scope="row">Display</th><td>2.4 in IPS · 240 × 320 · ST7789 · SPI1 · behind 3 mm smoked polycarbonate</td><td><span class="ap-basis">Off-the-shelf</span></td></tr>
+        <tr><th scope="row">Controls</th><td>Machined aluminium rotary encoder (Ø 22 mm) · illuminated run button (Ø 16 mm) · latching stop</td><td><span class="ap-basis">Specified</span></td></tr>
+        <tr><th scope="row">Actuator safety</th><td>Low-side MOSFET drivers with flyback diodes and fuse · independent watchdog relay with RC timer</td><td><span class="ap-basis">Design</span></td></tr>
+        <tr><th scope="row">Power</th><td>12 V 4 A external DC supply (48 W) · 5.1 V 5 A buck for the Pi · 3.3 V low-noise analog regulator · 2 A fuse</td><td><span class="ap-basis">Specified</span></td></tr>
+        <tr><th scope="row">Rear I/O</th><td>12 V DC jack · USB-C service · rocker switch · fuse · aeration inlet · vent holder · drain barb · 40 mm fan vent</td><td><span class="ap-basis">Machined panel</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================== 05 SENSING ============================== -->
+<section class="ap-section ap-sensing" id="sensing" aria-labelledby="sensing-title">
+  <header class="ap-section-head ap-reveal">
+    <p class="ap-eyebrow">05 / Sensing</p>
+    <h2 id="sensing-title">Six channels. No single health score.</h2>
+    <p class="ap-section-lede">Each sensor answers a different question, and each can be wrong or ambiguous. The bridge in this repository already reads four of these channels on a Raspberry Pi — read-only, with calibration state attached to every number.</p>
+  </header>
+
+  <div class="ap-sensor-grid">
+    <article class="ap-sensor ap-reveal">
+      <header><span class="ap-sensor-ch">ADC 0</span><h3>pH</h3><span class="ap-badge ap-badge--have">In bridge today</span></header>
+      <p>Rises as photosynthesis draws down CO₂ and falls when respiration or contamination takes over. A glass electrode on a BNC lead feeds an analog conditioner into MCP3008 channel 0.</p>
+      <dl><div><dt>Path</dt><dd>Probe → conditioner → MCP3008 CH0 (SPI)</dd></div><div><dt>Before use</dt><dd>Two-point calibration with reference buffers</dd></div></dl>
+    </article>
+    <article class="ap-sensor ap-reveal">
+      <header><span class="ap-sensor-ch">1-Wire</span><h3>Temperature</h3><span class="ap-badge ap-badge--have">In bridge today</span></header>
+      <p>A DS18B20 digital sensor in a stainless sheath, on GPIO4 with a 4.7 kΩ pull-up. Steady temperature matters more than any single reading, so the log keeps time-stamped history.</p>
+      <dl><div><dt>Path</dt><dd>DS18B20 → 1-Wire GPIO4</dd></div><div><dt>Output</dt><dd>Digital °C, 12-bit</dd></div></dl>
+    </article>
+    <article class="ap-sensor ap-reveal">
+      <header><span class="ap-sensor-ch">ADC 1</span><h3>Turbidity / OD proxy</h3><span class="ap-badge ap-badge--have">In bridge today</span></header>
+      <p>An 850 nm NIR emitter and photodiode read how much light the culture scatters. A useful biomass proxy — but wavelength, path length and organism change the calibration, so it is never “cells per mL” by default.</p>
+      <dl><div><dt>Path</dt><dd>850 nm pair → conditioner → MCP3008 CH1 (SPI)</dd></div><div><dt>Limit</dt><dd>Calibrate per organism and geometry</dd></div></dl>
+    </article>
+    <article class="ap-sensor ap-reveal">
+      <header><span class="ap-sensor-ch">ADC 3</span><h3>Dissolved oxygen</h3><span class="ap-badge ap-badge--opt">In bridge · optional</span></header>
+      <p>Galvanic or optical DO probe on channel 3; disabled by default in the bridge until it is calibrated. High DO can mean healthy photosynthesis or poor gas exchange — the reading needs light and mixing for context.</p>
+      <dl><div><dt>Path</dt><dd>DO probe → conditioner → MCP3008 CH3 (SPI)</dd></div><div><dt>Default</dt><dd>Disabled until calibrated</dd></div></dl>
+    </article>
+    <article class="ap-sensor ap-reveal">
+      <header><span class="ap-sensor-ch">I²C</span><h3>Wall illuminance</h3><span class="ap-badge ap-badge--add">Design addition</span></header>
+      <p>A BH1750 16-bit light sensor on the inner face of a light column. Lux is not PAR: converting it to µmol m⁻² s⁻¹ needs a calibration against a quantum meter at the vessel wall.</p>
+      <dl><div><dt>Path</dt><dd>BH1750 → I²C · 3.3 V</dd></div><div><dt>Limit</dt><dd>Relative proxy until calibrated</dd></div></dl>
+    </article>
+    <article class="ap-sensor ap-reveal">
+      <header><span class="ap-sensor-ch">ADC 2</span><h3>TDS / conductivity</h3><span class="ap-badge ap-badge--add">Design addition</span></header>
+      <p>An analog EC/TDS conditioner into channel 2 tracks ionic strength as a proxy for nutrient and salt concentration. Standard solutions set the slope; temperature compensation is applied in software.</p>
+      <dl><div><dt>Path</dt><dd>EC/TDS conditioner → MCP3008 CH2 (SPI)</dd></div><div><dt>Before use</dt><dd>Standard solutions and temperature compensation</dd></div></dl>
+    </article>
+  </div>
+
+  <div class="ap-imager-panel ap-reveal">
+    <div class="ap-imager-copy">
+      <p class="ap-eyebrow">And one imager</p>
+      <h3>An 8 MP camera looks down from the lid.</h3>
+      <p>A colour camera in the lid centre, ringed by six warm-white LEDs behind a diffuser, adds a visual record to the log: surface colour, foam, bubbles and obvious fouling. Bubbles, debris, focus and unseen organisms can all confound a classifier, so the imager records images; it does not declare a species or a contamination verdict by itself.</p>
+    </div>
+    <dl class="ap-imager-facts">
+      <div><dt>Sensor</dt><dd>8 MP colour · CSI · fixed focus f/2.0</dd></div>
+      <div><dt>Field</dt><dd>≈ 140 mm at the liquid surface</dd></div>
+      <div><dt>Lighting</dt><dd>6 warm-white LEDs behind a diffuser</dd></div>
+      <div><dt>Status</dt><dd>Design · not built</dd></div>
+    </dl>
+  </div>
+
+  <div class="ap-readonly ap-reveal">
+    <div class="ap-readonly-mark" aria-hidden="true">RO</div>
+    <div class="ap-readonly-copy">
+      <h3>The bridge that exists today is read-only.</h3>
+      <p>In <code>hardware/pi-sensors</code>, <code>GET /api/v1/readings</code> returns versioned channels with calibration metadata. <code>POST</code>, <code>PUT</code>, <code>PATCH</code> and <code>DELETE</code> return 405. There are no actuator routes. Stale, uncalibrated or simulated readings are never shown as valid measurements.</p>
+    </div>
+    <div class="ap-readonly-links">
+      <a class="ap-textlink" href="https://github.com/cameronorr2011-beep/website/tree/main/hardware/pi-sensors" target="_blank" rel="noopener noreferrer">Read the bridge code <span aria-hidden="true">↗</span></a>
+      <a class="ap-textlink" href="/blog/six-culture-signals-main-senses">Six culture signals explained <span aria-hidden="true">→</span></a>
+      <a class="ap-textlink" href="/blog/dissolved-oxygen-stress-signal">Interpreting dissolved oxygen <span aria-hidden="true">→</span></a>
+      <a class="ap-textlink" href="/blog/alkalinity-as-a-control-variable">Alkalinity and carbon chemistry <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 06 CONTROL DESK ============================== -->
+<section class="ap-section ap-desk-section" id="desk" aria-labelledby="desk-title">
+  <div class="ap-desk-grid">
+    <div class="ap-desk-copy ap-reveal">
+      <p class="ap-eyebrow">06 / Control desk</p>
+      <h2 id="desk-title">Turn the settings. Watch the model answer.</h2>
+      <p>An illustrative console for the idea the instrument is built around: light, mixing and carbon shape what a culture does, and the readings only make sense together.</p>
+      <p>Move a control, then advance the clock by a day. The numbers come from simple example equations and are synthetic interface values — not measurements, setpoints or operating instructions.</p>
+      <ul class="ap-desk-links">
+        <li><a href="/blog/digital-twins-biological-cultivation">What a biological digital twin needs <span aria-hidden="true">→</span></a></li>
+        <li><a href="/blog/digital-twin-droop-steele-model">Droop, Steele and light attenuation notes <span aria-hidden="true">→</span></a></li>
+        <li><a href="/blog/bounded-autonomy-safe-ai-proposals">Why proposals do not own pumps <span aria-hidden="true">→</span></a></li>
+        <li><a href="/Simulation/">Open the Algal Digital Lab <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+
+    <div class="ap-console ap-reveal" role="group" aria-label="Synthetic Algaephyte control desk">
+      <div class="ap-console-bar">
+        <span class="ap-console-brand">ALGAEPHYTE <b>A–01</b></span>
+        <span class="ap-console-state"><i class="ap-led" aria-hidden="true"></i><span data-chamber-state>OBSERVING</span></span>
+        <span class="ap-console-clock" data-model-clock>T+00 h</span>
+      </div>
+      <div class="ap-console-screen">
+        <canvas id="algaephyteInstrumentCanvas" width="1280" height="520" role="img" aria-label="Synthetic trend chart of optical density, pH and temperature from T plus 0 to T plus 240 hours. It responds to the light, mixing and carbon sliders and to the advance button.">Synthetic trend chart. It needs JavaScript to draw.</canvas>
+        <p class="ap-console-caption"><span>Synthetic trend · T+00 h → T+240 h</span><span>Not tank data</span></p>
+      </div>
+      <div class="ap-readouts">
+        <div class="ap-readout"><span>Temperature</span><strong data-reading="temperature">24.1 °C</strong><small>synthetic · DS18B20 channel</small></div>
+        <div class="ap-readout"><span>pH</span><strong data-reading="ph">9.06</strong><small>synthetic · pH channel</small></div>
+        <div class="ap-readout"><span>Dissolved oxygen</span><strong data-reading="oxygen">78%</strong><small>synthetic · DO channel</small></div>
+        <div class="ap-readout"><span>Optical density</span><strong data-reading="density">0.49</strong><small>synthetic · turbidity proxy</small></div>
+      </div>
+      <div class="ap-console-controls">
+        <label class="ap-range"><span class="ap-range-top"><b>Light</b><output id="lightOutput" for="lightControl">58%</output></span><small>Light-column PWM · 0–600 µmol m⁻² s⁻¹ target</small><input id="lightControl" data-control="light" type="range" min="20" max="100" value="58" step="1"></label>
+        <label class="ap-range"><span class="ap-range-top"><b>Mixing</b><output id="mixingOutput" for="mixingControl">66%</output></span><small>Aeration and circulation input</small><input id="mixingControl" data-control="mixing" type="range" min="0" max="100" value="66" step="1"></label>
+        <label class="ap-range"><span class="ap-range-top"><b>Carbon input</b><output id="carbonOutput" for="carbonControl">44%</output></span><small>Illustrative input signal only</small><input id="carbonControl" data-control="carbon" type="range" min="0" max="100" value="44" step="1"></label>
+      </div>
+      <div class="ap-console-actions">
+        <button class="ap-btn ap-btn--primary" id="pulseModel" type="button">Advance 24 hours <span aria-hidden="true">+</span></button>
+        <button class="ap-btn ap-btn--ghost" id="resetModel" type="button">Reset console</button>
+        <span class="ap-console-note">No live system connected</span>
+      </div>
+      <p id="chamberAnnounce" class="ap-sr" aria-live="polite">Ready · showing the initial synthetic state.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 07 CONTROL LOOP ============================== -->
+<section class="ap-section algaephyte-loop" id="loop" aria-labelledby="loop-title">
+  <p class="algaephyte-loop-sequence">SENSE <span>→</span> MODEL <span>→</span> CHECK <span>→</span> PROPOSE <span>→</span> VERIFY</p>
+  <div class="algaephyte-loop-heading ap-reveal">
+    <div>
+      <p class="ap-eyebrow">07 / Control loop</p>
+      <h2 id="loop-title">Understand first.<br>Change with care.</h2>
+    </div>
+    <p>Measuring a culture is different from deciding how to change it. The proposed system keeps readings, predictions and permission to control equipment separate — and puts that separation into hardware, not only software.</p>
+  </div>
+  <ol class="algaephyte-loop-steps">
+    <li><span>01</span><h3>Sense</h3><p>Record light, temperature, chemistry, turbidity and an image on a steady cadence. Each reading tells a different part of the story.</p><small class="ap-step-hw">In hardware · 6 sensors + imager</small></li>
+    <li><span>02</span><h3>Model</h3><p>Use a growth model to explore how the culture might respond over the next hours, running offline on the controller.</p><small class="ap-step-hw">In hardware · model runs on the Pi</small></li>
+    <li><span>03</span><h3>Check</h3><p>Look for missing readings, conflicting signals and values outside allowed limits, with calibration state attached to each number.</p><small class="ap-step-hw">In hardware · range, freshness, rate checks</small></li>
+    <li><span>04</span><h3>Propose</h3><p>Suggest a change inside fixed limits, with units, volume and duration. A suggestion is not permission to run equipment.</p><small class="ap-step-hw">In hardware · logged proposal, never a command</small></li>
+    <li data-loop-step="verify"><span>05</span><h3>Verify</h3><p>Check what happened against separate observations before considering another change.</p><small class="ap-step-hw">In hardware · next readings + held-out runs</small></li>
+  </ol>
+
+  <div class="ap-faults">
+    <div class="ap-faults-copy ap-reveal">
+      <p class="ap-eyebrow">Fault rules</p>
+      <h3>Faults the bench build has to pass.</h3>
+      <p>These are design requirements for a future test programme, not claims of protection that already exists. A plausible diagram or several software checks do not demonstrate independent physical protection.</p>
+    </div>
+    <div class="ap-tablewrap ap-reveal" role="region" aria-label="Fault conditions and required design responses" tabindex="0">
+      <table class="ap-fault-table">
+        <thead><tr><th scope="col">Condition</th><th scope="col">Required design response to test</th></tr></thead>
+        <tbody>
+          <tr><td>Stale or implausible sensor reading</td><td>Reject unsupported actions; expose uncertainty to the operator.</td></tr>
+          <tr><td>Malformed assistant proposal</td><td>Reject incomplete units, rate or mass limits rather than guess.</td></tr>
+          <tr><td>Lost network or optional inference</td><td>Do not rely on the missing component for actuator permission.</td></tr>
+          <tr><td>Hardware command / output disagreement</td><td>Use independently tested watchdogs, clamps and physical stop paths.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="ap-small-note">The watchdog relay in the A–01 design drops actuator power if the controller stops ticking. The model, and any optional language-model assistant, only ever proposes. Read <a href="/blog/control-loop-architecture">the control-loop design</a> and <a href="/blog/bounded-autonomy-safe-ai-proposals">bounded AI proposals</a>.</p>
+</section>
+
+<!-- ============================== 08 BUILD STATUS ============================== -->
+<section class="ap-section ap-status" id="status" aria-labelledby="status-title">
+  <header class="ap-section-head ap-reveal">
+    <p class="ap-eyebrow">08 / Build status</p>
+    <h2 id="status-title">What is real today.</h2>
+    <p class="ap-section-lede">A hardware page should say what exists and what does not. Here is the honest ledger for revision A: the software and drawings that exist in the repository, and the bench work still ahead.</p>
+  </header>
+
+  <div class="ap-status-grid">
+    <article class="ap-status-col ap-status-col--now ap-reveal">
+      <h3><span class="ap-badge ap-badge--have">Exists</span> In the repository now</h3>
+      <ol class="ap-status-list">
+        <li><strong>Read-only sensor bridge.</strong> Python service for a Raspberry Pi 3 B+ header layout: DS18B20 temperature, MCP3008 CH0 pH, CH1 turbidity and optional CH3 dissolved oxygen, with calibration metadata, stale-reading rules, unit tests and no actuator routes. <a href="https://github.com/cameronorr2011-beep/website/tree/main/hardware/pi-sensors" target="_blank" rel="noopener noreferrer">hardware/pi-sensors ↗</a></li>
+        <li><strong>Revision A engineering spec.</strong> One document that fixes the envelope, materials, port map, sensor paths, fluidics and power tree used by the page, the renders and the spec sheet. <a href="https://github.com/cameronorr2011-beep/website/blob/main/tools/algaephyte/A01-SPEC.md" target="_blank" rel="noopener noreferrer">tools/algaephyte/A01-SPEC.md ↗</a></li>
+        <li><strong>Blender scene and renders.</strong> A scripted Cycles model that builds the instrument from primitives and produces the hero loop, anatomy, exploded view and five macro stills. <a href="https://github.com/cameronorr2011-beep/website/tree/main/tools/algaephyte/blender" target="_blank" rel="noopener noreferrer">tools/algaephyte/blender ↗</a></li>
+        <li><strong>Design notes.</strong> Published reasoning on six culture signals, control-loop architecture, bounded autonomy, DO interpretation, digital twins and imaging limits.</li>
+      </ol>
+    </article>
+    <article class="ap-status-col ap-status-col--next ap-reveal">
+      <h3><span class="ap-badge ap-badge--add">Next</span> Bench build steps</h3>
+      <ol class="ap-status-list">
+        <li><strong>Source and machine.</strong> Order off-the-shelf sensors, pump, LEDs, filters and tubing; machine the 6061-T6 base and 316L lid; cut the borosilicate vessel and fascia.</li>
+        <li><strong>Dry-fit the electronics.</strong> Check the 12 V, 5.1 V and 3.3 V rails, fuse, watchdog relay, run-button stop and MOSFET drivers with a dummy load before any liquid goes in.</li>
+        <li><strong>Plumb and leak-test.</strong> Pressure-check the vessel and lid gasket, confirm the vent path, measure pump flow against time and mass.</li>
+        <li><strong>Calibrate.</strong> pH with two buffers; DO, EC/TDS and turbidity against reference methods; light at the vessel wall with a quantum meter.</li>
+        <li><strong>Run and publish.</strong> Matched prediction and observation runs on cultures excluded from fitting, fault-injection results, and bench notes that include failures and exclusions.</li>
+      </ol>
+    </article>
+  </div>
+
+  <p class="ap-disclaimer ap-reveal"><strong>No physical A–01 has been built.</strong> No performance figure on this page has been measured. No finished instrument is for sale. The renders and the spec sheet are engineering visualisations, shared so the work can be checked. Read the <a href="/research/">research status and methodology</a> and the <a href="/disclaimer">scientific disclaimer</a>.</p>
+</section>
+
+<!-- ============================== 09 LAB NOTES ============================== -->
+<section class="ap-section ap-reading" id="notes" aria-labelledby="notes-title">
+  <aside class="ap-reading-rail">
+    <p class="ap-eyebrow">09 / Lab notes</p>
+    <h2 id="notes-title">Behind the idea.</h2>
+    <p>The biology, design questions and tests that would move A–01 from a design study to a measured prototype.</p>
+    <a class="ap-textlink" href="/research/">Research methods and status <span aria-hidden="true">→</span></a>
+  </aside>
+  <article class="ap-prose ap-reveal">
+    <h2>What question does Algaephyte address?</h2>
+    <p>Can documented observations and a calibrated model help a grower understand changing conditions without handing unrestricted actuator control to a model? Unlike <a href="/cyanoflow">Cyanoflow’s single-cell workflow</a>, Algaephyte concerns the environment of a growing culture: chemistry, illumination, mixing and gas exchange.</p>
+    <p><a href="/microalgae-cultivation/">Microalgae cultivation fundamentals</a> establish the biology; <a href="/photobioreactors/">photobioreactor design</a> explains why vessel geometry and transport matter. A–01 is the physical proposal those notes describe: a vessel, a lid, a sensor head, light columns, a pump and a controller with limits. It still needs assembly, calibration and fault testing.</p>
+    <h2>Sensors: six signals, not one health score</h2>
+    <p>The channels are pH, temperature, wall illuminance, turbidity as an optical-density proxy, dissolved oxygen and TDS/conductivity. Each can be wrong or ambiguous. An optical-density calibration depends on wavelength, path length, organism and conditions; a camera measures image features, not biochemical composition [1].</p>
+    <p>Read <a href="/blog/six-culture-signals-main-senses">the six-channel sensor concept</a>, <a href="/blog/dissolved-oxygen-stress-signal">DO interpretation</a> and <a href="/blog/alkalinity-as-a-control-variable">alkalinity and carbon chemistry</a>. Record the measurement process before claiming an instrument detects a biological change.</p>
+    <h2>Digital twin: predictions need held-out tests</h2>
+    <p>Candidate model components include nutrient-quota kinetics, light-response curves and light attenuation. Their presence does not establish correct parameters or a useful forecast horizon. <a href="/blog/digital-twins-biological-cultivation">A biological digital twin</a> must be connected to observations; <a href="/blog/digital-twin-droop-steele-model">Droop and Steele design notes</a> explain selected assumptions.</p>
+    <p>Test predictions on runs or time periods excluded from fitting, document residual errors and specify where the model should refuse a forecast. The <a href="/Simulation/">living culture simulation</a> and the control desk above are educational; their outputs are not measured reactor yield.</p>
+    <h2>Imaging and edge AI are evidence streams, not verdicts</h2>
+    <p>A camera in the lid may add a useful visual record, but bubbles, debris, focus and unseen organisms can confound classification. The <a href="/blog/vision-contamination-detection">vision limitations note</a> and <a href="/blog/edge-ai-biological-systems">edge-AI tradeoffs</a> are design context. No accuracy, inference speed, power draw or contamination-detection performance is established for an assembled Algaephyte instrument.</p>
+    <h2>Bounded automation: proposals do not own pumps</h2>
+    <p>The proposed architecture separates fixed software limits, model-based checks and independent actuator-controller limits. On A–01 that separation is physical: the sensor bridge is read-only, actuator power passes through a watchdog relay, and the run button stops the bench. Optional assistant output should never bypass these controls. <a href="/blog/control-loop-architecture">The control-loop design</a>, <a href="/blog/bounded-autonomy-safe-ai-proposals">bounded AI proposals</a> and <a href="/blog/how-main-keeps-culture-safe">safety design requirements</a> describe intended behaviour, not safety certification.</p>
+    <h2>Research status and next experiments</h2>
+    <p>Priorities are sensor calibration, model identification, matched prediction and observation runs, and fault injection. Any future performance report should disclose strain, medium, reactor geometry, energy inputs, replicates, exclusions and failed runs. A proposed parameter-sharing network also needs privacy and compatibility testing; read <a href="/blog/federated-learning-network">the mesh design</a>.</p>
+    <p>The site makes no finished reactor offer, validated deployment, cultivation improvement or food-safety claim. <a href="/research/">Research status and methodology</a> defines the labels used here; <a href="/disclaimer">the scientific disclaimer</a> sets the safety scope.</p>
+    <h2>Source reading</h2>
+    <p>[1] <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9368473/" target="_blank" rel="noopener noreferrer">Schagerl et al. (2022), Estimating biomass and vitality of microalgae</a> supports the discussion of measurement proxies. [2] <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9033726/" target="_blank" rel="noopener noreferrer">Benner et al. (2022), lab-scale photobioreactors</a> supports vessel selection. Neither source validates Orr Biologicals hardware.</p>
+  </article>
+</section>
+
+<!-- ============================== NEXT ============================== -->
+<section class="ap-cta ap-reveal" id="next" aria-labelledby="next-title">
+  <div class="ap-cta-copy">
+    <p class="ap-eyebrow">Take it to the bench</p>
+    <h2 id="next-title">Read the sheet. Check the work. Ask hard questions.</h2>
+    <p>The one-page spec sheet carries the same revision A targets as this page, laid out for print. If you build instruments, calibrate sensors or grow cultures for a living, we would like to hear what is wrong with it.</p>
+    <p class="ap-cta-credit">Renders: Blender 4.2 Cycles · Spec sheet: Canva · Source: MIT-licensed repository</p>
+  </div>
+  <div class="ap-cta-actions">
+    <a class="ap-btn ap-btn--primary" href="/assets/algaephyte/algaephyte-a01-spec-sheet.pdf" type="application/pdf">Download the spec sheet <span class="ap-btn-meta">PDF · A4</span></a>
+    <a class="ap-btn ap-btn--ghost" href="mailto:service@orrbiologicals.com?subject=Algaephyte%20A-01%20bench%20build">Ask about the bench build</a>
+    <a class="ap-textlink" href="/research/">Follow the research notes <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+</div>
+</main>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-grid">
@@ -139,7 +645,6 @@
   </div>
 </footer>
 <script src="/assets/cart.js?v=20261207a" defer></script>
-<script src="/js/algaephyte-app.js?v=20261211" defer></script>
-<script src="/js/biological-cinema.js?v=20261211" defer></script>
+<script src="/js/algaephyte-app.js?v=20261220a" defer></script>
 </body>
 </html>
