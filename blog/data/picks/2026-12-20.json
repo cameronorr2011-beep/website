@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-20",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-20T22:59:19Z",
+  "picks": [
+    {
+      "pmid": "43216727",
+      "title": "Microalgal extracellular polymeric substances arrest predator flagellar motility to control flagellate contamination.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-12-19",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136524",
+      "topic": "Cultivation",
+      "hook": "Algal secretions halt flagellate predators, offering a natural way to keep cultures clean.",
+      "article": "A recent study investigated how microalgae might defend themselves against tiny predators that can devastate algal cultures. The researchers focused on the flagellate predator Poteriochromonas malhamensis, which is known to cause over 90 % loss of Chlorella cultures.\n\nThey examined the extracellular polymeric substances (EPS) – sticky, sugar‑rich compounds secreted by the microalga Chlorella sorokiniana – and tested whether these substances could affect the predator’s flagella, the whip‑like structures used for swimming.\n\nThe study found that the tightly bound EPS released by C. sorokiniana arrested the flagellar motility of the predator, effectively immobilising it.\n\nThis insight is interesting because it suggests a natural, non‑chemical way to protect algal production systems from contamination.",
+      "why": "Using algae’s own secreted polymers to halt predator movement could help keep large‑scale algal farms clean and productive."
+    },
+    {
+      "pmid": "43192538",
+      "title": "Chemically mediated microalgae-bacteria interactions: Bioactive metabolites, ecological functions, and opportunities for natural product discovery.",
+      "journal": "The ISME journal",
+      "year": "2026",
+      "pub_date": "2026-12-15",
+      "url": "https://doi.org/10.1093/ismejo/wrag313",
+      "topic": "Ecology",
+      "hook": "Microalgae‑bacteria chemical talks reveal new bioactive compounds and ecosystem roles.",
+      "article": "A recent study set out to map the chemical conversations between microalgae and the bacteria that live with them, focusing on the bioactive compounds they exchange. Researchers examined microalgal isolates together with defined bacterial cultures, using metabolite‑addition experiments to see how these chemicals affect each other.\n\nThe work compiled evidence from these laboratory experiments and from observations of natural microalgae‑bacteria communities, revealing a wide variety of chemical interactions. The authors note that such metabolites mediate nutrient exchange, influence primary productivity, drive biogeochemical cycling, and affect carbon dynamics.\n\nThe review highlights that these chemically mediated interactions are diverse and hold promise for discovering new natural products, though specific numbers or novel compounds are not detailed in the abstract.\n\nUnderstanding these hidden chemical networks could help harness microalgae‑bacterial partnerships for biotechnological applications, such as sustainable production of valuable compounds.",
+      "why": "Decoding algae‑bacteria chemistry may unlock new natural products and improve sustainable algae‑based bioprocesses."
+    },
+    {
+      "pmid": "43211582",
+      "title": "Artificial intelligence in the discovery, characterization, and application of algal nutrients and bioactive compounds: A systematic review.",
+      "journal": "Food chemistry",
+      "year": "2026",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.152646",
+      "topic": "Health",
+      "hook": "AI scans algae for nutrients and bioactives, speeding discovery of functional food ingredients.",
+      "article": "A recent study set out to see how artificial intelligence (AI) can help identify and describe useful proteins, omega‑3 fats, sulfated polysaccharides, carotenoids, phycobiliproteins, flavonoids and peptides found in macro‑ and micro‑algae, which are currently measured slowly and vary a lot.\n\nThe authors performed a systematic review, searching the literature for primary studies published between 2020 and 2026 that applied data‑driven AI methods to problems in algal food chemistry and examined the analytical evidence presented.\n\nThey identified 22 primary studies that met their criteria, focusing on the analytical targets rather than on specific algorithms.\n\nUnderstanding how AI is already being used to speed up the detection of algal nutrients can guide future research and accelerate the development of algae‑based foods and supplements.",
+      "why": "AI‑driven analysis could make algae nutrients easier to discover and use in sustainable food products."
+    },
+    {
+      "pmid": "43166761",
+      "title": "Targeted interference of protein arabinosylation weakens the Chlorella vulgaris cell wall for enhanced oil extraction.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-12-10",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136443",
+      "topic": "Biofuels",
+      "hook": "Disrupting Chlorella cell‑wall sugars boosts oil release, cutting a key bottleneck for algal fuel.",
+      "article": "A recent study set out to make the tough cell wall of the microalga Chlorella vulgaris easier to break, aiming to improve the extraction of intracellular oils at an industrial scale.\n\nThe researchers used existing transcriptomic and proteomic data to design an electroporation‑mediated transformation system, allowing them to silence the CvRRA gene in C. vulgaris. This gene knock‑down resulted in a significant reduction of residual arabinose, a sugar that contributes to cell‑wall rigidity.\n\nThe study found that targeting protein arabinosylation weakened the cell wall, facilitating more efficient oil recovery.\n\nWeakening the cell wall in this way could help make algal oil production more cost‑effective and scalable.",
+      "why": "Easier cell‑wall breakage can boost algal oil yields, supporting sustainable biofuel and bioproduct manufacturing."
+    }
+  ]
+}

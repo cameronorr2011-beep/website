@@ -1,5 +1,37 @@
 # Agent log
 
+## 2026-12-21 — preorder option per product
+
+Two repositories: this one and `cameronorr2011-beep/website-store` (cloned at
+`.store/`).
+
+- Store (`assets/store.js`): each product in `CATALOG` has `preorder: false`
+  and `ships: ""`. Setting `preorder: true` and adding a ship date or window
+  turns it on. The script then adds a **Preorder** badge and a short ship line
+  to the product card, a preorder tag on the cart line, a note under the cart
+  subtotal, and tags each preorder line, the subtotal and the subject in the
+  order email. Normal cart, checkout and in-stock orders are unchanged.
+- Store (`assets/store.css`): badge, ship line, cart tag and cart note styles
+  in the existing palette and mono type.
+- Store (`index.html`): `store.css` and `store.js` versions bumped to
+  `20261221a`.
+- Main site (`store.html`): added `.shop-card__preorder` and
+  `.shop-card__ship` styles for a preorder card, ready to use when an item is
+  marked. No product, price or copy changed.
+- No product is marked preorder yet; the store's `CATALOG` and the main
+  `/store` cards stay in stock until Cameron picks items and ship dates.
+
+### How to mark a product
+
+1. In `.store/assets/store.js`, find the product in `CATALOG` and change
+   `preorder: false` to `preorder: true`. Optionally set `ships` to plain text
+   like `"Ships January 12"` or `"Ships in 2–3 weeks"`. Leave `ships: ""` for
+   “Ships later”.
+2. On `/store` in `store.html`, add the badge and ship line to the same card
+   and change its JSON-LD availability to `https://schema.org/PreOrder`.
+3. Bump the `?v=` version on `store.css` and `store.js` in the store's
+   `index.html`.
+
 ## 2026-12-21 — plain-language copy rework and real photos
 
 - Rewrote public copy across the homepage, store, algae, culture kits, company,

@@ -34,4 +34,10 @@ Work on the shop pages, the product copy, the guides or the `/phycolens` page be
 
 Write your entry under this line, dated, newest last.
 
+- 2026-12-21: preorder is ready in the store (`website-store`,
+  `assets/store.js`): set `preorder: true` and optional `ships` in `CATALOG`.
+  The main `/store` page has the badge styling ready (`.shop-card__preorder`,
+  `.shop-card__ship`); copy the badge and ship line into a card when that item
+  is marked preorder in the store. No product is marked preorder yet.
+
 ---
