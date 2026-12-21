@@ -1,0 +1,84 @@
+{
+ "generated": "2026-12-20T01:48:23Z",
+ "source": "tools/algaephyte/blender/a01_build.py",
+ "renderer": "Blender 4.2.3 LTS Cycles CPU + OpenImageDenoise",
+ "files": [
+  {
+   "file": "hero-still.webp",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 83092,
+   "description": "Hero three-quarter studio render of the complete Algaephyte A-01 instrument",
+   "jpg": {
+    "file": "hero-still.jpg",
+    "bytes": 163436
+   }
+  },
+  {
+   "file": "anatomy.webp",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 79494,
+   "description": "Clean three-quarter view used for the interactive anatomy hotspots"
+  },
+  {
+   "file": "exploded.webp",
+   "width": 1600,
+   "height": 1200,
+   "bytes": 71450,
+   "description": "Exploded view: lid and probes, imager pod, vessel, light columns, pump, electronics tray and base shell"
+  },
+  {
+   "file": "detail-lid.webp",
+   "width": 1400,
+   "height": 1050,
+   "bytes": 62256,
+   "description": "Macro: 316L lid, imager pod, pH/DO/temperature probes, vent filter and feed line"
+  },
+  {
+   "file": "detail-panel.webp",
+   "width": 1400,
+   "height": 1050,
+   "bytes": 69772,
+   "description": "Macro: front fascia display, rotary encoder, illuminated run button and etched wordmark"
+  },
+  {
+   "file": "detail-pump.webp",
+   "width": 1400,
+   "height": 1050,
+   "bytes": 66718,
+   "description": "Macro: peristaltic pump head with three rollers, clear cover and silicone tubing"
+  },
+  {
+   "file": "detail-light.webp",
+   "width": 1400,
+   "height": 1050,
+   "bytes": 60178,
+   "description": "Macro: light column diffuser beside the culture with graduations and bubbles"
+  },
+  {
+   "file": "detail-rear.webp",
+   "width": 1400,
+   "height": 1050,
+   "bytes": 75440,
+   "description": "Macro: rear I/O panel with DC jack, USB-C service port, rocker switch, fuse, fan and barbs"
+  },
+  {
+   "file": "og-algaephyte.jpg",
+   "width": 1200,
+   "height": 630,
+   "bytes": 100653,
+   "description": "Social share card built from the hero render"
+  },
+  {
+   "file": "hero-loop.mp4",
+   "bytes": 466730,
+   "description": "Seamless hero loop (Blender Cycles, 72 frames at 24 fps, 1024x768, 3.0 s, no audio)"
+  },
+  {
+   "file": "hero-poster.jpg",
+   "bytes": 101365,
+   "description": "Hero poster frame"
+  }
+ ]
+}

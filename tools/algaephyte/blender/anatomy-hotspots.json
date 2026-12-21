@@ -1,0 +1,37 @@
+{
+ "vessel": {
+  "x": 53.07,
+  "y": 57.02,
+  "name": "Borosilicate vessel"
+ },
+ "lights": {
+  "x": 66.9,
+  "y": 35.7,
+  "name": "Light columns"
+ },
+ "lid": {
+  "x": 56.24,
+  "y": 24.49,
+  "name": "Stainless lid and probes"
+ },
+ "imager": {
+  "x": 50.0,
+  "y": 17.54,
+  "name": "Downward imager"
+ },
+ "pump": {
+  "x": 67.56,
+  "y": 76.46,
+  "name": "Peristaltic pump"
+ },
+ "panel": {
+  "x": 34.93,
+  "y": 92.21,
+  "name": "Front control panel"
+ },
+ "base": {
+  "x": 73.03,
+  "y": 93.04,
+  "name": "Anodised base"
+ }
+}
