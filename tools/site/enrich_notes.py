@@ -34,12 +34,12 @@ def build():
             if path.stem in SHARED:
                 context += '<a href="/blog/single-cell-microalgae-microfluidics">Single-cell microalgae microfluidics and validation</a> · <a href="/cyanoflow">The proposed Cyanoflow workflow</a>'
             else:
-                context += '<a href="/#thesis">The proposed Algaephyte cultivation architecture</a> · <a href="/articles/#kb">All cultivation and control notes</a>'
+                context += '<a href="/algaephyte/">The proposed Algaephyte cultivation monitor</a> · <a href="/articles/#kb">All cultivation and control notes</a>'
             context += '</p><p><a href="/disclaimer">Scientific and safety limitations</a>: visual appearance and high pH do not certify culture identity or food safety.</p>\n<!-- SEO:CONTEXT:END --></section>\n'
             text = text.replace('  <nav class="art-foot"', context + '  <nav class="art-foot"', 1)
         # Existing commercial CTA conflicts with the current project status.
-        text = text.replace('Reserve a reactor', 'Discuss the research concept')
-        text = text.replace('href="/#deploy">Pilot access', 'href="/#deploy">Contact')
+        text = text.replace('Reserve a reactor', 'Read the Algaephyte proposal').replace('Discuss the research concept', 'Read the Algaephyte proposal')
+        text = text.replace('href="/company#contact">Contact', 'href="/company#contact">Contact')
         # Preserve original schema author/publication, align updated navigation date.
         def schema(match):
             data = json.loads(match.group(1)); graph = data.get('@graph', [data])

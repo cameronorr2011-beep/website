@@ -121,7 +121,7 @@ class SEOTests(unittest.TestCase):
         self.assertEqual(h1, 'live microalgae, for hatcheries and reef tanks.')
         self.assertIn('class="site-head"', page)
         self.assertIn('class="hero2"', page)
-        self.assertIn('What leaves this bench', page)
+        self.assertIn('What we grow and sell', page)
         self.assertIn('$35', page)
         for name in ('build.ps1', 'rebuild.ps1'):
             text = (ROOT / name).read_text(encoding='utf-8-sig')
@@ -142,7 +142,7 @@ class SEOTests(unittest.TestCase):
         for public in ('/blog/', '/cyanoflow', '/assets/', '/blog/data/'):
             self.assertNotIn('Disallow: ' + public, (ROOT / 'robots.txt').read_text())
         app_hub = (ROOT / 'applications/index.html').read_text(encoding='utf-8')
-        self.assertIn('The mechanism, the evidence,', app_hub)
+        self.assertIn('How algae biotechnology is used', app_hub)
         self.assertIn('href="/applications/phytoplankton-for-bivalves/"', app_hub)
 
     def test_header_navigation_is_consistent(self):
@@ -240,7 +240,7 @@ class SEOTests(unittest.TestCase):
                 self.assertNotIn('fully reconstructed', text)
                 self.assertNotIn('synaptic-resolution whole', text)
         # The developers page is honest about having no public API.
-        self.assertIn('Nothing here responds yet', dev)
+        self.assertIn('No API is live.', dev)
         self.assertNotIn('/api/v1/neurons/{id}', dev)
         # The developers page remains reachable from the shared site navigation.
         self.assertIn('/developers/', dev)

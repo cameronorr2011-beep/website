@@ -1955,29 +1955,6 @@ mount("#cyanoflowHeroCanvas", (canvas) => attachAmbientField(canvas, {
 /* The sales hero: drawn cells in a lit, moving water column. */
 mount("#heroFieldCanvas", attachCultureField);
 
-/* A quiet field continues beyond the dedicated heroes on public pages.
-   Immersive workspaces keep their own rendering loop and palette. */
-(function mountSitewideField() {
-  if (document.querySelector("#heroFieldCanvas,#biorealmApp,.sim-app,.lab-shell")) return;
-  const canvas = document.createElement("canvas");
-  canvas.className = "ob-page-field";
-  canvas.setAttribute("aria-hidden", "true");
-  canvas.dataset.ambient = "page";
-  document.body.insertBefore(canvas, document.body.firstElementChild);
-  active.push(attachAmbientField(canvas, {
-    seed: 23, variant: "colony", transparent: true,
-    fog: 0x2a5c3c, fogDensity: 0.009, spread: 8.5,
-    cellCount: 64, clusters: 5, cellColor: 0x7b986b,
-    cellEmissive: 0x839e63, cellEmissiveIntensity: 0.12, cellOpacity: 0.45,
-    clusterRadius: 0.9, cellSize: 0.12,
-    glowColor: 0xc8d9ab, glowSize: 0.2, glowOpacity: 0.08,
-    shaftCount: 0,
-    moteColor: 0xc8d9ab, moteOpacity: 0.22, moteCount: 60, moteSize: 0.04,
-    exposure: 1.05, keyColor: 0xd8ffd0, keyIntensity: 1.05,
-    scrollDolly: 0.7, scrollZoom: 0.7,
-  }));
-})();
-
 window.addEventListener("pagehide", (event) => {
   if (!event.persisted) active.forEach((scene) => scene?.stop?.());
 });

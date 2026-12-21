@@ -1,4 +1,4 @@
-"""Idempotent topic links; stable article/pillar URLs remain intact."""
+"""Idempotent topic links; stable article and guide URLs remain intact."""
 import html
 import re
 from seo_audit import ROOT
@@ -6,22 +6,22 @@ from seo_audit import ROOT
 
 def block_for(path):
     if path.parent == ROOT / 'applications' and path.name == 'index.html':
-        return '<p>Each dossier states mechanism, evidence, limits and sources. Open the live dossier (aquaculture live feeds) or follow the evidence map to <a href="/microalgae-cultivation/">cultivation fundamentals</a>, <a href="/photobioreactors/">reactor engineering</a> and <a href="/research/">our methodology</a>.</p>'
+        return '<p>Each guide states the mechanism, the evidence, the limits and the sources. Open the full guide on aquaculture live feeds, or start with <a href="/microalgae-cultivation/">cultivation conditions</a>, <a href="/photobioreactors/">photobioreactor design</a> and <a href="/research/">research methods</a>.</p>'
     if ROOT / 'applications' in path.parents:
         topic = path.parent.name
         current = html.escape(path.parent.parent.name + '/' + path.parent.name + '/', quote=False)
-        return f'<p>This protocol connects to <a href="/algae-biotechnology/">algae biotechnology fundamentals</a>, <a href="/microalgae-cultivation/">cultivation conditions and monitoring</a>, and <a href="/research/">how we separate observations from guesses</a>. Protocols are educational starting points — not validated production protocols.</p>'
+        return f'<p>This guide is part of <a href="/algae-biotechnology/">algae biotechnology</a>. For background, read <a href="/microalgae-cultivation/">cultivation conditions and monitoring</a> and <a href="/research/">research methods</a>. These pages are educational starting points, not validated production protocols.</p>'
     imaging = path.stem in ('vision-contamination-detection', 'edge-ai-biological-systems')
     if imaging:
-        return '<p>Image measurements connect <a href="/cyanoflow">Cyanoflow single-cell research</a> and <a href="/algaephyte/">Algaephyte cultivation monitoring</a>, but the questions differ. Read <a href="/blog/single-cell-microalgae-microfluidics">single-cell tracking and phenotype validation</a> before interpreting image-derived candidates.</p>'
-    return '<p>This supporting note connects to <a href="/microalgae-cultivation/">microalgae cultivation fundamentals</a>, <a href="/photobioreactors/">photobioreactor design and measurement</a>, and <a href="/algaephyte/">Algaephyte’s proposed cultivation architecture</a>. Follow those pillars for related light, chemistry, sensor and control explanations.</p>'
+        return '<p>Image measurements relate to both <a href="/cyanoflow">Cyanoflow single-cell research</a> and <a href="/algaephyte/">Algaephyte cultivation monitoring</a>, but the two ask different questions. Read <a href="/blog/single-cell-microalgae-microfluidics">single-cell tracking and phenotype validation</a> before you interpret candidates found from images.</p>'
+    return '<p>This note supports <a href="/microalgae-cultivation/">microalgae cultivation</a>, <a href="/photobioreactors/">photobioreactor design and measurement</a>, and <a href="/algaephyte/">Algaephyte’s proposed cultivation system</a>. Those pages explain light, chemistry, sensors and control in more detail.</p>'
 
 
-TRAILER = '<p><a href="/research/">Methodology and evidence status</a> · <a href="/glossary">Scientific definitions</a> · <a href="/disclaimer">Safety and scope</a>.</p><!-- SEO:TOPICS:END --></section>\n'
+TRAILER = '<p><a href="/research/">Research methods</a> · <a href="/glossary">Glossary</a> · <a href="/disclaimer">Safety and disclaimer</a>.</p><!-- SEO:TOPICS:END --></section>\n'
 
 
 def section(inner):
-    return '<section class="prose" aria-label="Connected topics"><!-- SEO:TOPICS:START --><h2>Connect this guide to the wider research</h2>' + inner + TRAILER
+    return '<section class="prose" aria-label="Connected topics"><!-- SEO:TOPICS:START --><h2>Related pages</h2>' + inner + TRAILER
 
 
 def build():
@@ -41,7 +41,7 @@ def build():
                 raise ValueError('Missing topic insertion point: ' + str(path))
             text = text.replace(marker, block + marker, 1)
         path.write_text(text, encoding='utf-8')
-    print('Built contextual topic links across applications, blog and pillars')
+    print('Built contextual topic links across applications, blog and guide pages')
 
 
 if __name__ == '__main__':

@@ -30,8 +30,8 @@ def build():
           'cyanoflow': [a for a in articles if a['product'] == 'Cyanoflow']}
     (ROOT / 'blog/data/kb.json').write_text(json.dumps(kb, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     directory = []
-    for key, label in (('algaephyte', 'Algaephyte — growing and understanding algae'),
-                       ('cyanoflow', 'Cyanoflow — a closer look at cells')):
+    for key, label in (('algaephyte', 'Algaephyte — algae cultivation notes'),
+                       ('cyanoflow', 'Cyanoflow — single-cell algae analysis')):
         directory.append('<div class="kb-group">')
         directory.append('<h3 class="kb-h">' + label + '</h3>')
         directory.append('<ul class="kb-list">')

@@ -4,10 +4,10 @@
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
   var count = document.getElementById('countUp');
   if (count) count.textContent = '2.34';
-  var targets = document.querySelectorAll('.section-reveal,.hr-section,.hr-domain,.hr-method-row,.hr-ledger>div,.hr-feature,.hr-journal-list a');
+  var targets = document.querySelectorAll('.rv,.section-reveal,.hr-section,.hr-domain,.hr-method-row,.hr-ledger>div,.hr-feature,.hr-journal-list a');
   var seen = [];
   targets.forEach(function (node) {
-    node.classList.add('rv');
+    if (!node.classList.contains('rv')) node.classList.add('rv');
     var siblings = seen.filter(function (other) { return other.parentNode === node.parentNode; });
     node.style.setProperty('--rv-d', Math.min(siblings.length, 5) * 70 + 'ms');
     seen.push(node);

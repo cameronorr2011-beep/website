@@ -357,18 +357,18 @@
       el.results.hidden = false;
       if (!payload.items.length) {
         el.empty.hidden = false;
-        setStatus('No indexed results · the providers only hold metadata for records they have', '');
+        setStatus('No results. Crossref and OpenAlex hold only the records they index.', '');
         return;
       }
       var totalLabel = payload.total == null ? 'unknown' : String(payload.total);
-      var moreLabel = nextCursor ? 'Load more indexed records' : (payload.total > currentOffset ? 'Load more' : '');
+      var moreLabel = nextCursor ? 'Load more results' : (payload.total > currentOffset ? 'Load more' : '');
       if (moreLabel) {
         text(el.loadMore, moreLabel);
         el.moreRow.hidden = false;
         el.loadMore.hidden = false;
       }
       setStatus(rendered + (offset ? ' more ' : ' ') + 'record' + (rendered === 1 ? '' : 's') +
-        ' of roughly ' + totalLabel + ' indexed · ' + (Date.now() - startedAt) + ' ms', '');
+        ' of roughly ' + totalLabel + ' results · ' + (Date.now() - startedAt) + ' ms', '');
     }).catch(function (error) {
       if (signal.aborted || token !== searchToken) return;
       showError(explain(error.message || String(error)));
@@ -439,7 +439,7 @@
       inFlight = new AbortController();
       var signal = inFlight.signal;
       var startedAt = Date.now();
-      setStatus('Loading further indexed records …', 'busy');
+      setStatus('Loading more results …', 'busy');
       fetchJson(openAlexUrl(nextCursor), signal).then(function (json) {
         if (token !== searchToken || signal.aborted) return;
         var payload = { items: (json.results || []).map(mapOpenAlex), total: json.meta && json.meta.count, next: json.meta && json.meta.next_cursor };

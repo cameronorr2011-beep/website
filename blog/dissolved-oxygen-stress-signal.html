@@ -5,26 +5,26 @@
 <script src="/js/consent.js?v=20261211d"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Dissolved Oxygen as a Stress Signal | Orr Biologicals</title>
-<meta name="description" content="Afternoon oxygen plateaus explained: supersaturation, self-poisoning of photosynthesis, and how a twin treats DO as a state variable rather than a footnote.">
+<title>Dissolved Oxygen in Algae Culture: When Too Much Slows Growth | Orr Biologicals</title>
+<meta name="description" content="In a dense, brightly lit culture, oxygen can rise well above air saturation and slow photosynthesis. Here is why, and how the Algaephyte model handles it.">
 <link rel="canonical" href="https://orrbiologicals.com/blog/dissolved-oxygen-stress-signal">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<meta property="og:title" content="Dissolved Oxygen as a Stress Signal | Orr Biologicals">
-<meta property="og:description" content="Afternoon oxygen plateaus explained: supersaturation, self-poisoning of photosynthesis, and how a twin treats DO as a state variable rather than a footnote.">
+<meta property="og:title" content="Dissolved Oxygen in Algae Culture: When Too Much Slows Growth | Orr Biologicals">
+<meta property="og:description" content="In a dense, brightly lit culture, oxygen can rise well above air saturation and slow photosynthesis. Here is why, and how the Algaephyte model handles it.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://orrbiologicals.com/blog/dissolved-oxygen-stress-signal">
 <meta property="og:image" content="https://orrbiologicals.com/assets/og.jpg">
 <meta property="article:published_time" content="2026-07-19">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Dissolved Oxygen as a Stress Signal", "description": "Afternoon oxygen plateaus explained: supersaturation, self-poisoning of photosynthesis, and how a twin treats DO as a state variable rather than a footnote.", "datePublished": "2026-07-19", "author": {"@type": "Organization", "name": "Orr Biologicals", "url": "https://orrbiologicals.com/research/"}, "publisher": {"@type": "Organization", "name": "Orr Biologicals", "url": "https://orrbiologicals.com/"}, "mainEntityOfPage": "https://orrbiologicals.com/blog/dissolved-oxygen-stress-signal", "dateModified": "2026-10-04"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Dissolved oxygen: when too much oxygen slows growth", "description": "In a dense, brightly lit culture, oxygen can rise well above air saturation and slow photosynthesis. Here is why, and how the Algaephyte model handles it.", "datePublished": "2026-07-19", "author": {"@type": "Organization", "name": "Orr Biologicals", "url": "https://orrbiologicals.com/research/"}, "publisher": {"@type": "Organization", "name": "Orr Biologicals", "url": "https://orrbiologicals.com/"}, "mainEntityOfPage": "https://orrbiologicals.com/blog/dissolved-oxygen-stress-signal", "dateModified": "2026-10-04"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../css/extras.css">
 <meta property="article:modified_time" content="2026-10-04">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Orr Biologicals", "item": "https://orrbiologicals.com/"}, {"@type": "ListItem", "position": 2, "name": "Research notes", "item": "https://orrbiologicals.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "Dissolved Oxygen as a Stress Signal", "item": "https://orrbiologicals.com/blog/dissolved-oxygen-stress-signal"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Orr Biologicals", "item": "https://orrbiologicals.com/"}, {"@type": "ListItem", "position": 2, "name": "Research notes", "item": "https://orrbiologicals.com/articles/"}, {"@type": "ListItem", "position": 3, "name": "Dissolved oxygen: when too much oxygen slows growth", "item": "https://orrbiologicals.com/blog/dissolved-oxygen-stress-signal"}]}</script>
 <meta property="og:site_name" content="Orr Biologicals">
-<meta name="twitter:title" content="Dissolved Oxygen as a Stress Signal | Orr Biologicals">
-<meta name="twitter:description" content="Afternoon oxygen plateaus explained: supersaturation, self-poisoning of photosynthesis, and how a twin treats DO as a state variable rather than a footnote.">
+<meta name="twitter:title" content="Dissolved Oxygen in Algae Culture: When Too Much Slows Growth | Orr Biologicals">
+<meta name="twitter:description" content="In a dense, brightly lit culture, oxygen can rise well above air saturation and slow photosynthesis. Here is why, and how the Algaephyte model handles it.">
 <meta name="twitter:image" content="https://orrbiologicals.com/assets/og.jpg">
 <link rel="stylesheet" href="/css/global.css?v=20261115">
 <link rel="stylesheet" href="/css/header.css?v=20261115">
@@ -37,27 +37,27 @@
 <body class="art-body">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
-<div class="nav-in"><a class="mark" href="/" aria-label="Orr Biologicals — Live microalgae · 16 oz — home">
+<div class="nav-in"><a class="mark" href="/" aria-label="Orr Biologicals home">
 <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor"/><path d="M9 23c6-3 0-14 7-14s1 11 7 14M8 15c4-5 12-5 16 0" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-<span><b>Orr Biologicals</b><small>Biology, built in the open</small></span></a>
-<nav class="nav-links" aria-label="Primary"><a href="/store">Store</a><a href="/articles/">Articles</a><a href="/applications/">Applications</a><a href="/inventions/">Inventions</a><a href="/phycolens">PhycoLens</a><a href="https://experiment.com/projects/can-ai-make-microalgae-cultivation-more-efficient-and-affordable" target="_blank" rel="noopener noreferrer">Algaephyte</a></nav>
+<span><b>Orr Biologicals</b><small>Live microalgae · 16 oz</small></span></a>
+<nav class="nav-links" aria-label="Primary"><a href="/store">Store</a><a href="/algaephyte/">Algaephyte</a><a href="/phycolens">PhycoLens</a><a href="/articles/">Articles</a><a href="/applications/">Applications</a><a href="/inventions/">Inventions</a><a href="/company">About</a></nav>
 <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileMenu">Menu</button></div></header>
 <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile primary" hidden>
-<a href="/store">Store / live algae, media and kits</a><a href="/articles/">Articles / the scientific publication</a><a href="/applications/">Applications / evidence-led dossiers</a><a href="/inventions/">Inventions / Algaephyte &amp; Cyanoflow</a><a href="/phycolens">PhycoLens / microalgae habitat map</a><a href="https://experiment.com/projects/can-ai-make-microalgae-cultivation-more-efficient-and-affordable" target="_blank" rel="noopener noreferrer">Algaephyte / research fundraiser</a><a href="/research/">Research methodology</a><a href="/developers/">Developer documentation</a><a href="/#about">About Orr Biologicals</a><a href="/#deploy">Contact the project</a>
+<a href="/store">Store</a><a href="/algaephyte/">Algaephyte</a><a href="/phycolens">PhycoLens</a><a href="/articles/">Articles</a><a href="/applications/">Applications</a><a href="/inventions/">Inventions</a><a href="/research/">Research methods</a><a href="/glossary">Glossary</a><a href="/company">About</a><a href="/company#contact">Contact</a>
 </nav>
 <main id="main" class="art-shell">
-  <nav class="art-top" aria-label="Breadcrumb"><a href="/">Orr Biologicals</a> / <a href="/articles/">Research notes</a> / <span>Dissolved Oxygen as a Stress Signal</span></nav>
+  <nav class="art-top" aria-label="Breadcrumb"><a href="/">Orr Biologicals</a> / <a href="/articles/">Research notes</a> / <span>Dissolved oxygen: when too much oxygen slows growth</span></nav>
   <p class="art-cat">Photobioreactors · Field note</p>
-  <h1>Dissolved Oxygen as a Stress Signal</h1>
+  <h1>Dissolved oxygen: when too much oxygen slows growth</h1>
   <p class="art-meta">By <a href="/research/">Orr Biologicals</a> · Published <time datetime="2026-07-19">July 19, 2026</time> · Navigation and context updated <time datetime="2026-10-04">October 4, 2026</time></p>
   <div class="prose">
 
-      <p class="dek">In a bright, dense culture, photosynthetic oxygen can supersaturate to levels that inhibit the very growth that produced it.</p>
-      <div class="keyfacts"><div class="h">Key facts</div><ul><li>Dense, lit cultures can supersaturate O2 far above 100% air saturation</li><li>High O2 drives photorespiration and reactive-oxygen stress, cutting productivity</li><li>Aeration and mixing strip excess O2; Algaephyte&#x27;s model penalizes growth above ~300% sat</li></ul></div>
-      <div class="prose"><p>Oxygen is the product of photosynthesis, and it is easy to assume more of it means a healthier culture. In a photobioreactor, the opposite can be true. Photosynthesis splits water and releases O2 inside the vessel; a dense, brightly lit culture generates O2 faster than it can escape, so dissolved oxygen can climb well above air saturation — 200%, 300%, or more is routinely reported in productive closed reactors.</p><p>That excess oxygen harms growth two ways. It fuels photorespiration — Rubisco, which fixes CO2, also reacts with O2, wasting energy when the O2-to-CO2 ratio rises. And high O2 with strong light promotes reactive oxygen species that damage the photosynthetic apparatus, compounding photoinhibition. The culture is poisoned by its own success.</p><p>Algaephyte’s digital twin encodes this: its dissolved-oxygen term leaves growth unaffected up to a threshold — configured near 300% saturation in the Spirulina preset — then applies a smoothly increasing penalty. The practical remedy is physical: mixing and aeration strip excess O2 (and bring carbon to the cells and keep filaments suspended). Read this way, sustained supersaturation says the culture is over-lit or under-mixed relative to its density — and the fix is more turbulence, not more light.</p></div>
+      <p class="dek">In a bright, dense culture, photosynthesis can push dissolved oxygen far above air saturation, and the excess slows the growth that produced it.</p>
+      <div class="keyfacts"><div class="h">Key facts</div><ul><li>Dense, lit cultures can raise dissolved oxygen far above 100% air saturation.</li><li>High oxygen increases photorespiration and reactive oxygen stress, which lowers productivity.</li><li>Aeration and mixing remove excess oxygen. The Algaephyte model penalizes growth above about 300% saturation.</li></ul></div>
+      <div class="prose"><p>Oxygen is a product of photosynthesis, so it is easy to assume that more oxygen means a healthier culture. In a closed photobioreactor, the opposite can be true. Photosynthesis splits water and releases O2 inside the vessel. A dense, brightly lit culture makes O2 faster than it can escape, so dissolved oxygen can rise well above air saturation. Values of 200%, 300% or more are common in productive closed reactors.</p><p>That excess oxygen slows growth in two ways. It increases photorespiration: Rubisco, which fixes CO2, also reacts with O2, so energy is wasted when the O2-to-CO2 ratio rises. And high O2 with strong light produces reactive oxygen species that damage the photosynthetic apparatus, adding to photoinhibition. The culture is limited by its own output.</p><p>The Algaephyte digital twin includes this effect. Its dissolved-oxygen term leaves growth unchanged up to a threshold, set near 300% saturation in the Spirulina preset, and then applies a growing penalty. The practical fix is physical: mixing and aeration remove excess O2, bring carbon to the cells and keep the filaments suspended. A sustained reading above the threshold means the culture is over-lit or under-mixed for its density. The answer is more mixing, not more light.</p></div>
       <div class="article-foot">
         <a class="btn btn-ghost" href="/articles/">All Algaephyte articles</a>
-        <a class="btn btn-primary" href="/#deploy">Discuss the research concept <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-primary" href="/algaephyte/">Read the Algaephyte proposal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     
   </div>
@@ -65,25 +65,24 @@
 <section class="prose" aria-label="Research context"><!-- SEO:CONTEXT:START -->
 <h2>Research context and limitations</h2><p>This note belongs to <a href="/research/">Algaephyte cultivation and control</a>. Algaephyte and Cyanoflow are research concepts in development. Architecture descriptions are design goals; simulations are not laboratory measurements. Older numerical, biological and safety statements need checking against the relevant source and conditions.</p>
 <h2>Source-linked reading</h2><p>For optical measurements and biomass proxies, see <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9368473/">Schagerl et al. (2022), the roadmap for reliable microalgal biomass and vitality measurements</a>. This is methodological background, not verification of every claim in this note.</p>
-<h2>Continue the topic</h2><p><a href="/research/">Research methods and topic directory</a> · <a href="/glossary">Definitions of cultivation, sensing and single-cell terms</a> · <a href="/#thesis">The proposed Algaephyte cultivation architecture</a> · <a href="/articles/#kb">All cultivation and control notes</a></p><p><a href="/disclaimer">Scientific and safety limitations</a>: visual appearance and high pH do not certify culture identity or food safety.</p>
+<h2>Continue the topic</h2><p><a href="/research/">Research methods and topic directory</a> · <a href="/glossary">Definitions of cultivation, sensing and single-cell terms</a> · <a href="/algaephyte/">The proposed Algaephyte cultivation monitor</a> · <a href="/articles/#kb">All cultivation and control notes</a></p><p><a href="/disclaimer">Scientific and safety limitations</a>: visual appearance and high pH do not certify culture identity or food safety.</p>
 <!-- SEO:CONTEXT:END --></section>
-  <section class="prose" aria-label="Connected topics"><!-- SEO:TOPICS:START --><h2>Connect this guide to the wider research</h2><p>This supporting note connects to <a href="/microalgae-cultivation/">microalgae cultivation fundamentals</a>, <a href="/photobioreactors/">photobioreactor design and measurement</a>, and <a href="/algaephyte/">Algaephyte’s proposed cultivation architecture</a>. Follow those pillars for related light, chemistry, sensor and control explanations.</p><p><a href="/research/">Methodology and evidence status</a> · <a href="/glossary">Scientific definitions</a> · <a href="/disclaimer">Safety and scope</a>.</p><!-- SEO:TOPICS:END --></section>
+  <section class="prose" aria-label="Connected topics"><!-- SEO:TOPICS:START --><h2>Related pages</h2><p>This note supports <a href="/microalgae-cultivation/">microalgae cultivation</a>, <a href="/photobioreactors/">photobioreactor design and measurement</a>, and <a href="/algaephyte/">Algaephyte’s proposed cultivation system</a>. Those pages explain light, chemistry, sensors and control in more detail.</p><p><a href="/research/">Research methods</a> · <a href="/glossary">Glossary</a> · <a href="/disclaimer">Safety and disclaimer</a>.</p><!-- SEO:TOPICS:END --></section>
 <nav class="art-foot" aria-label="Related">
-    <a href="/blog/alkalinity-as-a-control-variable">Alkalinity as a Control Variable</a>
+    <a href="/blog/alkalinity-as-a-control-variable">Why alkalinity is the control variable in Spirulina culture</a>
     <a href="/blog/six-culture-signals-main-senses">Six Culture Signals</a>
     <a href="/blog/reading-your-culture">Reading Your Culture</a>
     <a href="/research/">Read the research methods</a>
-    <a href="/#systems">The Algaephyte system</a>
+    <a href="/algaephyte/">The proposed Algaephyte monitor</a>
     <a href="/articles/">All field notes</a>
   <a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
 </main><footer class="science-footer"><div class="wrap footer-layout">
-<div><a class="footer-brand" href="/">Orr Biologicals</a><p>Biology, built in the open.<br>Explore · Build · Apply · Invent.</p><small>Educational notes, not food-safety certification.<br>Inventions — Algaephyte and Cyanoflow — are research concepts in development; no validated hardware or commercial deployment claimed.</small></div>
-<nav aria-label="Footer divisions"><h2>Divisions</h2><a href="/store">Store / live algae, media and kits</a><a href="/articles/">Articles / the scientific publication</a><a href="/applications/">Applications / evidence-led dossiers</a><a href="/applications/phytoplankton-for-bivalves/">Phytoplankton for bivalves / live feed</a><a href="/inventions/">Inventions / Algaephyte &amp; Cyanoflow</a><a href="/phycolens">PhycoLens / microalgae habitat map</a><a href="/algaephyte/">Algaephyte / cultivation systems</a><a href="/cyanoflow">Cyanoflow / single-cell tools</a></nav>
-<nav aria-label="Footer open"><h2>Open &amp; accessible</h2><a href="/research/">Research methodology</a><a href="/literature/">Literature search / DOI lookup</a><a href="/developers/">Developer documentation</a><a href="/downloads/">App downloads</a><a href="/support/">Support the work</a><a href="/LICENSE" download>Licensing / MIT</a><a href="/#deploy">Contact</a></nav>
-<div><h2>Say hello</h2><a href="mailto:service@orrbiologicals.com">service@orrbiologicals.com</a><p><a href="https://www.youtube.com/@OrrBiologicals" target="_blank" rel="noreferrer">Research updates on YouTube ↗</a></p><small>Open source site code / built to be readable, keyboard-friendly and honest about what is not known.</small></div>
-</div><div class="wrap footer-base"><span>© 2026 Orr Biologicals / Biology, built in the open</span><nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Scientific disclaimer</a><a href="/LICENSE" download>MIT License</a><a href="/privacy#cookies" data-cookie-settings>Cookie settings</a></nav></div></footer><script defer src="/js/animations.js?v=20261115"></script>
+<div><a class="footer-brand" href="/">Orr Biologicals</a><p>Live marine microalgae, f/2 nutrient concentrate and culture kits.<br>Research notes on algae cultivation.</p><small>Live cultures and kits are sold for aquaculture, research and education. Inventions — Algaephyte and Cyanoflow — are research concepts in development; no validated hardware is for sale.</small></div>
+<nav aria-label="Footer site map"><h2>Site map</h2><a href="/store">Store</a><a href="/articles/">Articles</a><a href="/applications/">Applications</a><a href="/applications/phytoplankton-for-bivalves/">Phytoplankton for bivalves</a><a href="/inventions/">Inventions</a><a href="/phycolens">PhycoLens</a><a href="/algaephyte/">Algaephyte</a><a href="/cyanoflow">Cyanoflow</a></nav>
+<nav aria-label="Footer research"><h2>Research</h2><a href="/research/">Research methods</a><a href="/literature/">Literature search</a><a href="/glossary">Glossary</a><a href="/developers/">Developer notes</a><a href="/downloads/">App downloads</a><a href="/support/">Support</a><a href="/LICENSE" download>MIT License</a><a href="/company#contact">Contact</a></nav>
+<div><h2>Email</h2><a href="mailto:service@orrbiologicals.com">service@orrbiologicals.com</a><p><a href="https://www.youtube.com/@OrrBiologicals" target="_blank" rel="noreferrer">YouTube: @OrrBiologicals ↗</a></p><small>Open-source site code (MIT). Built to work with a keyboard and a screen reader.</small></div>
+</div><div class="wrap footer-base"><span>© 2026 Orr Biologicals</span><nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Scientific disclaimer</a><a href="/LICENSE" download>MIT License</a><a href="/privacy#cookies" data-cookie-settings>Cookie settings</a></nav></div></footer><script defer src="/js/animations.js?v=20261115"></script>
 <script defer src="/js/navigation.js?v=20261115"></script>
-<script defer src="/js/cell-cursor.js?v=20261115"></script>
 <script defer src="/js/biological-cinema.js?v=20261115"></script>
 </body>
 </html>

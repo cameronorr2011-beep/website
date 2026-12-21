@@ -58,10 +58,11 @@ class DesignSystemTests(unittest.TestCase):
         text=(ROOT/'index.html').read_text(encoding='utf-8')
         for anchor in ('main','top','about','systems','thesis','deploy','kit-teaser','faq-h'):
             self.assertIn('id="'+anchor+'"',text)
-        for qualification in ('Generated image','illustrative','not a photograph'):
-            self.assertIn(qualification,text)
-        for asset in ('/styles.css','/assets/hero.css','/assets/hero.js','/site.js'):
+        for credit in ('/assets/real/tubular-pbr.jpg','AlgaEnergy','not Orr Biologicals equipment'):
+            self.assertIn(credit,text)
+        for asset in ('/styles.css','/assets/hero.css','/site.js'):
             self.assertIn(asset,text)
+        self.assertNotIn('/assets/hero.js',text)
         self.assertNotIn('/papertrail/',text)
         self.assertNotIn('/culturetrace/',text)
         self.assertNotIn('$59',text)

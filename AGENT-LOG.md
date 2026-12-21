@@ -1,5 +1,31 @@
 # Agent log
 
+## 2026-12-21 — plain-language copy rework and real photos
+
+- Rewrote public copy across the homepage, store, algae, culture kits, company,
+  PhycoLens, 404, articles, research topics, applications, blog notes, projects
+  and support pages: short sentences, active voice, headings that name the topic.
+  Removed slogans and vague phrases such as "built in the open", "evidence-led
+  dossiers", "pillar", "honest", "bounded", "the mechanism, the evidence" and
+  "Bench" as a brand metaphor. Facts, prices ($15/$20/$35/$24/$10), links and
+  strain names are unchanged. T-Iso is written as *Tisochrysis lutea* (T-Iso)
+  everywhere; the kit lists the same eight items on `/store` and `/culturekits`.
+- Header and footer shells rewritten once in `sections/` and applied to legacy
+  pages by `design_system.build()`; the navigation callout now says the live
+  cultures, f/2 and kits are for sale in the store.
+- Graphics: removed the sitewide ambient canvas and the legacy hero canvases,
+  replaced the homepage immersion art, kit shelf drawing and Algaephyte 3D
+  canvas with real photos or a labelled generated concept image. New real photos
+  live in `assets/real/` with licences in `assets/real/CREDITS.md`; article
+  Wikimedia hotlinks are now self-hosted. Added real banners to the cultivation,
+  photobioreactor and algae biotechnology topic pages and the bivalves guide.
+  Generated images: `assets/images/kit-flatlay.jpg`, `algaephyte-concept.jpg`,
+  both labelled as generated on their pages.
+- Fixed `js/animations.js` so existing `.rv` elements (Cyanoflow) get the `.in`
+  class and become visible. `/algaephyte/` example model copy kept and still
+  runs from `js/algaephyte-app.js`. Build and `npm test` pass.
+- `video/` and `.tmp/` remain scratch and are not committed.
+
 ## 2026-12-13 — one Store link, the three shop links removed
 
 - Removed Algae, Nutrient media and Culture kits from the primary header on

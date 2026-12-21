@@ -96,8 +96,6 @@ def apply(text):
     text = text.replace('</body>', f'<script defer src="/js/animations.js?v={VERSION}"></script>\n</body>')
     if '/js/navigation.js' not in text and './navigation.js' not in text:
         text = text.replace('</body>', f'<script defer src="/js/navigation.js?v={VERSION}"></script>\n</body>')
-    if '/js/cell-cursor.js' not in text and not rebrand:
-        text = text.replace('</body>', f'<script defer src="/js/cell-cursor.js?v={VERSION}"></script>\n</body>')
     # Every public page carries its own quiet living background field.
     # The script is stripped above and re-injected once, at the canonical end
     # position, so apply() remains idempotent for every page regardless of

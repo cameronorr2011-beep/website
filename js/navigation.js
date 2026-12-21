@@ -9,7 +9,7 @@
   var notice=document.createElement('aside');
   notice.className="callout";
   notice.setAttribute('aria-label','Project status');
-  notice.textContent="Project status: Algaephyte and Cyanoflow are research concepts in development, not validated products. These notes explore ideas that still need testing. Images and simulations are illustrative unless stated otherwise. No products are currently offered for sale.";
+  notice.textContent="Project status: Algaephyte and Cyanoflow are research concepts in development, not validated products. Images and simulations are illustrative unless stated otherwise. Live algae, f/2 nutrient media and culture kits are for sale in the store.";
   article.parentNode.insertBefore(notice,article);
 })();
 /* ---------- nav state ---------- */
