@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-21",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-22T02:00:39Z",
+  "picks": [
+    {
+      "pmid": "43221862",
+      "title": "Cyanobacterial carbon excretion is a crucial driver of community assembly and bioplastic production in hybrid photosynthetic microbiomes.",
+      "journal": "The ISME journal",
+      "year": "2026",
+      "pub_date": "2026-12-21",
+      "url": "https://doi.org/10.1093/ismejo/wrag321",
+      "topic": "Community & Bioplastics",
+      "hook": "Cyanobacteria excrete carbon, shaping microbes and boosting bioplastic yields in hybrid photosynthetic consortia.",
+      "article": "A recent study set out to find out how the amount of carbon that cyanobacteria release influences which microbes join a community and how much bioplastic they can make. The researchers grew a strain of Synechococcus sp. PCC 6803 that had been genetically engineered, and they measured its carbon excretion and the resulting community composition and polymer production in laboratory microcosms. They found that the extent to which the cyanobacteria’s metabolic state determines the composition and function of the associated microbiome remains poorly understood, even though it is essential for rational microbiome engineering. The work highlights that controlling cyanobacterial carbon release could be a key lever for shaping microbial consortia and boosting bioplastic yields.",
+      "why": "Understanding cyanobacterial carbon excretion helps design algae‑based systems that produce sustainable plastics."
+    },
+    {
+      "pmid": "43196143",
+      "title": "Adjacent Cu Dual-Single-Atom Sites Enable Carbonic Anhydrase-Like CO<sub>2</sub> Hydration for Microalgal Carbon Assimilation.",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "year": "2026",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1002/advs.79368",
+      "topic": "Engineering CO2",
+      "hook": "Dual‑single‑atom copper sites act like carbonic anhydrase, speeding CO₂ hydration for microalgal growth.",
+      "article": "A recent study set out to improve the conversion of carbon dioxide (CO₂) into bicarbonate (HCO₃⁻), a key step that microalgae need to capture carbon for growth, by creating a more robust catalyst that works under engineered cultivation conditions.\n\nThe researchers introduced adjacent copper (Cu) dual‑single‑atom sites into porous carbon nitride, forming a stable heterogeneous nanzyme that mimics the natural enzyme carbonic anhydrase, which normally speeds up CO₂ hydration.\n\nTuning of the Cu loading and porosity was performed, although the abstract does not give specific numbers, to achieve the desired catalytic activity.\n\nThe resulting material showed cooperative CO₂/H₂O activation, suggesting it can efficiently hydrate CO₂ for microalgal carbon assimilation.\n\nSuch a catalyst could help make algal cultivation more efficient by ensuring a steady supply of usable carbon under industrial conditions.",
+      "why": "It offers a more durable way to supply algae with carbon, potentially boosting biofuel and bioproduct yields."
+    },
+    {
+      "pmid": "43194630",
+      "title": "Lipidomics of Microalgae Extracts Targeting Obesity-Related Pathways: A Comparative Study of Limnospira platensis, Chlorella vulgaris, and Microchloropsis gaditana.",
+      "journal": "Journal of agricultural and food chemistry",
+      "year": "2026",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1021/acs.jafc.6c12278",
+      "topic": "Health Lipids",
+      "hook": "Lipidomics of three microalgae reveal bioactive fats that target obesity‑related pathways.",
+      "article": "A recent study set out to compare the lipid (fat) composition of three microalgae species that are being explored for obesity‑related health benefits. The researchers extracted lipids from Limnospira platensis, Chlorella vulgaris, and Microchloropsis gaditana using pressurized liquid extraction, a technique that uses high pressure to pull out compounds from dried biomass.\n\nEach algae was analyzed for its fatty acid (FA) and broader lipid profile. The analysis showed that Limnospira platensis was rich in γ‑linolenic acid, Chlorella vulgaris contained α‑linolenic acid and galactolipids that also included PUFAs (poly‑unsaturated fatty acids), while Microchloropsis gaditana displayed its own distinct profile.\n\nThese distinct lipid signatures suggest that different microalgae could be tailored to target specific metabolic pathways involved in obesity. Understanding which algae supply which bioactive fats helps guide their use in functional foods or nutraceuticals.",
+      "why": "Knowing each algae's unique fat profile aids the design of algae‑based products for weight‑management and metabolic health."
+    },
+    {
+      "pmid": "43202104",
+      "title": "Cyanophycin synthesis in wastewater systems: biosynthetic pathways, metabolic regulations and future prospects.",
+      "journal": "RSC advances",
+      "year": "2026",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1039/d6ra06466c",
+      "topic": "Wastewater Biotech",
+      "hook": "Cyanophycin production in wastewater streams is mapped, offering a new route for sustainable biopolymer synthesis.",
+      "article": "A recent study examined how cyanophycin, a nitrogen‑rich biopolymer, can be produced by photosynthetic bacteria and algae grown in wastewater, aiming to turn waste streams into valuable resources.\n\nThe researchers reviewed the biochemical pathway that assembles cyanophycin in these microorganisms and discussed how metabolic regulation influences its synthesis, focusing on systems that use wastewater as their growth medium.\n\nThey highlighted that cyanophycin contains 24 % nitrogen by mass, making it a promising intracellular reservoir for carbon and nitrogen recovery from waste streams.\n\nUnderstanding these pathways could help develop sustainable bioprocesses that capture nutrients from wastewater while generating useful biopolymers.",
+      "why": "It shows a way to turn wastewater nitrogen into a valuable biopolymer, supporting greener algae‑based resource recovery."
+    }
+  ]
+}
