@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-21",
-  "generated_at": "2026-12-22T01:12:11Z",
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T23:40:35Z",
   "editor": "openai/gpt-oss-120b",
   "scouts": [
     "openai/gpt-oss-20b",
@@ -12,94 +12,94 @@
   "count": 10,
   "items": [
     {
-      "pmid": "43216727",
-      "title": "Microalgal extracellular polymeric substances arrest predator flagellar motility to control flagellate contamination.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-19",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136524",
-      "topic": "cultivation",
-      "hook": "Microalgal extracellular polymeric substances arrest predator flagellar motility to control flagellate contamination."
+      "pmid": "43142350",
+      "title": "Engineering a Photosynthetic Marine Microalga into a Living Biocatalyst for Continuous Polyethylene Terephthalate (PET) Degradation.",
+      "journal": "Environmental science &amp; technology",
+      "pub_date": "2026-12-06",
+      "url": "https://doi.org/10.1021/acs.est.6c11387",
+      "topic": "Cultivation",
+      "hook": "Engineered a marine microalga to continuously degrade PET, demonstrating stable physiological performance and measurable biological activity."
     },
     {
-      "pmid": "43206199",
-      "title": "Microalgal growth and microbial community profiles during consortium cultivation in soy sauce manufacturing wastewater.",
-      "journal": "Journal of bioscience and bioengineering",
-      "pub_date": "2026-12-17",
-      "url": "https://doi.org/10.1016/j.jbiosc.2026.11.009",
-      "topic": "cultivation",
-      "hook": "Microalgal growth and microbial community profiles during consortium cultivation in soy sauce manufacturing wastewater."
+      "pmid": "43224603",
+      "title": "Effects of dietary supplementation with microalgae Schizochytrium spp. and Nannochloropsis gaditana on ruminal fatty acid profiles, fermentation, enzyme activities, and microbial communities in dairy ewes.",
+      "journal": "Journal of animal science",
+      "pub_date": "2026-12-21",
+      "url": "https://doi.org/10.1093/jas/skag411",
+      "topic": "Feed",
+      "hook": "Evaluated dietary supplementation with Schizochytrium spp. and Nannochloropsis gaditana and its effects on ruminal fatty acid profiles, fermentation, enzyme activities, and microbial communities in da"
     },
     {
-      "pmid": "43216610",
-      "title": "Evaluation of fatty acid composition, process contaminants, and toxic elements in omega-3 food supplements derived from fish and microalgae oils commercialized in Brazil and Europe.",
-      "journal": "Food and chemical toxicology : an international journal published for the British Industrial Biological Research Association",
-      "pub_date": "2026-12-19",
-      "url": "https://doi.org/10.1016/j.fct.2026.116576",
-      "topic": "feed",
-      "hook": "Evaluation of fatty acid composition, process contaminants, and toxic elements in omega‑3 food supplements derived from fish and microalgae oils."
-    },
-    {
-      "pmid": "43211959",
-      "title": "Composition, digestibility and techno-functional properties of Chlorella vulgaris protein extracts produced by isoelectric precipitation, solvent washing and enzyme-assisted ultrafiltration.",
-      "journal": "International journal of biological macromolecules",
+      "pmid": "43205897",
+      "title": "Engineering Bioactive Pickering Interfaces from Natural Building Blocks for Enhanced Skin Photoprotection.",
+      "journal": "Langmuir : the ACS journal of surfaces and colloids",
       "pub_date": "2026-12-18",
-      "url": "https://doi.org/10.1016/j.ijbiomac.2026.155693",
-      "topic": "feed",
-      "hook": "Composition, digestibility and techno‑functional properties of Chlorella vulgaris protein extracts produced by isoelectric precipitation, solvent washing and enzyme‑assisted ultrafiltration."
+      "url": "https://doi.org/10.1021/acs.langmuir.6c05713",
+      "topic": "Feed",
+      "hook": "Developed bioactive Pickering interfaces from natural building blocks to enhance skin photoprotection against UV-induced reactive oxygen species."
     },
     {
-      "pmid": "43211567",
-      "title": "Microalgae-bacteria-fungi symbiosis for removing nutrients and antibiotic resistance genes from swine wastewater under polyethylene microplastic stress.",
+      "pmid": "43216433",
+      "title": "Exchangeable phosphate in seawater (EPS) from reef sediment: Converging microbial, coral and algal responses on a minimally bleached Indonesian reef.",
+      "journal": "Marine pollution bulletin",
+      "pub_date": "2026-12-19",
+      "url": "https://doi.org/10.1016/j.marpolbul.2026.120722",
+      "topic": "Water",
+      "hook": "Exchangeable phosphate in reef sediment triggers coordinated responses among microbes, corals, and algae, linking chemical loading to biological condition on a minimally bleached Indonesian reef."
+    },
+    {
+      "pmid": "43222761",
+      "title": "Microalgae-biochar hybrids sustain sulfamethoxazole removal under Cr(VI) co-stress through interfacial regulation.",
       "journal": "Journal of hazardous materials",
       "pub_date": "2026-12-17",
-      "url": "https://doi.org/10.1016/j.jhazmat.2026.144540",
-      "topic": "water",
-      "hook": "A microalgae‑bacteria‑fungi consortium removes nutrients and antibiotic resistance genes from swine wastewater even with polyethylene microplastics."
+      "url": "https://doi.org/10.1016/j.jhazmat.2026.144541",
+      "topic": "Water",
+      "hook": "The study demonstrates that Chlorella vulgaris–Fe-modified biochar hybrids effectively remove sulfamethoxazole from wastewater even under chromium(VI) co‑stress by regulating interfacial reactions."
     },
     {
-      "pmid": "43216728",
-      "title": "A study on the mechanisms underlying the effects of light treatment on microalgal growth and Self-Flocculation.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-19",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136507",
-      "topic": "materials",
-      "hook": "The study shows how light quality controls microalgal growth and self‑flocculation by modulating photon energy and photoreceptor signals."
+      "pmid": "43125087",
+      "title": "Biomass-Derived Supramolecular Living Hydrogels for Adaptive Dye Wastewater Remediation.",
+      "journal": "Environmental science &amp; technology",
+      "pub_date": "2026-12-02",
+      "url": "https://doi.org/10.1021/acs.est.6c12269",
+      "topic": "Water",
+      "hook": "Biomass-derived supramolecular living hydrogels incorporating microalgae adaptively degrade dye pollutants from textile, leather, and paper wastewater."
     },
     {
-      "pmid": "43211582",
-      "title": "Artificial intelligence in the discovery, characterization, and application of algal nutrients and bioactive compounds: A systematic review.",
-      "journal": "Food chemistry",
-      "pub_date": "2026-12-17",
-      "url": "https://doi.org/10.1016/j.foodchem.2026.152646",
-      "topic": "materials",
-      "hook": "A systematic review applies artificial intelligence to discover, characterize, and evaluate algal nutrients and bioactive compounds."
-    },
-    {
-      "pmid": "43221862",
-      "title": "Cyanobacterial carbon excretion is a crucial driver of community assembly and bioplastic production in hybrid photosynthetic microbiomes.",
-      "journal": "The ISME journal",
+      "pmid": "43223112",
+      "title": "A multi-endpoint assessment of the enhanced toxicity of colored microplastic leachates to Microcystis aeruginosa under humic acid-mediated photochemistry.",
+      "journal": "Ecotoxicology and environmental safety",
       "pub_date": "2026-12-21",
-      "url": "https://doi.org/10.1093/ismejo/wrag321",
-      "topic": "methods",
-      "hook": "Cyanobacterial carbon excretion drives community assembly and bioplastic production in hybrid photosynthetic microbiomes."
+      "url": "https://doi.org/10.1016/j.ecoenv.2026.121216",
+      "topic": "Materials",
+      "hook": "Microplastic leachates with inorganic metallic pigments release toxic metal ions into freshwaters, and humic acid-mediated photochemistry enhances their toxicity to Microcystis aeruginosa."
     },
     {
-      "pmid": "43199528",
-      "title": "Light history drives accumulation of heritable energy stores that enhance diatom growth.",
-      "journal": "Nature microbiology",
-      "pub_date": "2026-12-16",
-      "url": "https://doi.org/10.1038/s41564-026-02558-2",
-      "topic": "methods",
-      "hook": "Light history builds heritable energy stores that boost diatom growth and resilience."
+      "pmid": "43226070",
+      "title": "Habitat-Associated Variation in Genome Architecture and Gene Content in Marine and Freshwater Diatoms.",
+      "journal": "Genome biology and evolution",
+      "pub_date": "2026-12-22",
+      "url": "https://doi.org/10.1093/gbe/evag312",
+      "topic": "Methods",
+      "hook": "Showed that habitat‑associated variation in genome architecture and gene content drives ecological adaptation in marine and freshwater diatoms."
     },
     {
-      "pmid": "43196143",
-      "title": "Adjacent Cu Dual-Single-Atom Sites Enable Carbonic Anhydrase-Like CO2 Hydration for Microalgal Carbon Assimilation.",
-      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
-      "pub_date": "2026-12-16",
-      "url": "https://doi.org/10.1002/advs.79368",
-      "topic": "Carbon",
-      "hook": "Adjacent Cu dual-single-atom sites enable carbonic anhydrase-like CO2 hydration for microalgal carbon assimilation."
+      "pmid": "42969329",
+      "title": "Identification and characterization of a periplasmic phosphate-binding protein in phosphorus-starved Pyropia yezoensis.",
+      "journal": "Bioscience, biotechnology, and biochemistry",
+      "pub_date": "2026-11-02",
+      "url": "https://doi.org/10.1093/bbb/zbag163",
+      "topic": "Methods",
+      "hook": "Identified and characterized a periplasmic phosphate‑binding protein that is highly induced in phosphorus‑starved Pyropia yezoensis."
+    },
+    {
+      "pmid": "43062245",
+      "title": "The ecological impact of Ulva prolifera green tide outbreaks: microbial connectivity and metabolic divergence.",
+      "journal": "mSystems",
+      "pub_date": "2026-11-20",
+      "url": "https://doi.org/10.1128/msystems.01133-26",
+      "topic": "Ecology",
+      "hook": "The research shows that Ulva prolifera green tide outbreaks alter microbial connectivity and metabolic pathways, impacting coastal ecosystem function."
     }
   ]
 }
