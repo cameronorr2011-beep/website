@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-22T01:12:11Z",
+  "editor": "openai/gpt-oss-120b",
+  "scouts": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b"
+  ],
+  "count": 10,
+  "items": [
+    {
+      "pmid": "43216727",
+      "title": "Microalgal extracellular polymeric substances arrest predator flagellar motility to control flagellate contamination.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-19",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136524",
+      "topic": "cultivation",
+      "hook": "Microalgal extracellular polymeric substances arrest predator flagellar motility to control flagellate contamination."
+    },
+    {
+      "pmid": "43206199",
+      "title": "Microalgal growth and microbial community profiles during consortium cultivation in soy sauce manufacturing wastewater.",
+      "journal": "Journal of bioscience and bioengineering",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1016/j.jbiosc.2026.11.009",
+      "topic": "cultivation",
+      "hook": "Microalgal growth and microbial community profiles during consortium cultivation in soy sauce manufacturing wastewater."
+    },
+    {
+      "pmid": "43216610",
+      "title": "Evaluation of fatty acid composition, process contaminants, and toxic elements in omega-3 food supplements derived from fish and microalgae oils commercialized in Brazil and Europe.",
+      "journal": "Food and chemical toxicology : an international journal published for the British Industrial Biological Research Association",
+      "pub_date": "2026-12-19",
+      "url": "https://doi.org/10.1016/j.fct.2026.116576",
+      "topic": "feed",
+      "hook": "Evaluation of fatty acid composition, process contaminants, and toxic elements in omega‑3 food supplements derived from fish and microalgae oils."
+    },
+    {
+      "pmid": "43211959",
+      "title": "Composition, digestibility and techno-functional properties of Chlorella vulgaris protein extracts produced by isoelectric precipitation, solvent washing and enzyme-assisted ultrafiltration.",
+      "journal": "International journal of biological macromolecules",
+      "pub_date": "2026-12-18",
+      "url": "https://doi.org/10.1016/j.ijbiomac.2026.155693",
+      "topic": "feed",
+      "hook": "Composition, digestibility and techno‑functional properties of Chlorella vulgaris protein extracts produced by isoelectric precipitation, solvent washing and enzyme‑assisted ultrafiltration."
+    },
+    {
+      "pmid": "43211567",
+      "title": "Microalgae-bacteria-fungi symbiosis for removing nutrients and antibiotic resistance genes from swine wastewater under polyethylene microplastic stress.",
+      "journal": "Journal of hazardous materials",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1016/j.jhazmat.2026.144540",
+      "topic": "water",
+      "hook": "A microalgae‑bacteria‑fungi consortium removes nutrients and antibiotic resistance genes from swine wastewater even with polyethylene microplastics."
+    },
+    {
+      "pmid": "43216728",
+      "title": "A study on the mechanisms underlying the effects of light treatment on microalgal growth and Self-Flocculation.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-19",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136507",
+      "topic": "materials",
+      "hook": "The study shows how light quality controls microalgal growth and self‑flocculation by modulating photon energy and photoreceptor signals."
+    },
+    {
+      "pmid": "43211582",
+      "title": "Artificial intelligence in the discovery, characterization, and application of algal nutrients and bioactive compounds: A systematic review.",
+      "journal": "Food chemistry",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.152646",
+      "topic": "materials",
+      "hook": "A systematic review applies artificial intelligence to discover, characterize, and evaluate algal nutrients and bioactive compounds."
+    },
+    {
+      "pmid": "43221862",
+      "title": "Cyanobacterial carbon excretion is a crucial driver of community assembly and bioplastic production in hybrid photosynthetic microbiomes.",
+      "journal": "The ISME journal",
+      "pub_date": "2026-12-21",
+      "url": "https://doi.org/10.1093/ismejo/wrag321",
+      "topic": "methods",
+      "hook": "Cyanobacterial carbon excretion drives community assembly and bioplastic production in hybrid photosynthetic microbiomes."
+    },
+    {
+      "pmid": "43199528",
+      "title": "Light history drives accumulation of heritable energy stores that enhance diatom growth.",
+      "journal": "Nature microbiology",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1038/s41564-026-02558-2",
+      "topic": "methods",
+      "hook": "Light history builds heritable energy stores that boost diatom growth and resilience."
+    },
+    {
+      "pmid": "43196143",
+      "title": "Adjacent Cu Dual-Single-Atom Sites Enable Carbonic Anhydrase-Like CO2 Hydration for Microalgal Carbon Assimilation.",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1002/advs.79368",
+      "topic": "Carbon",
+      "hook": "Adjacent Cu dual-single-atom sites enable carbonic anhydrase-like CO2 hydration for microalgal carbon assimilation."
+    }
+  ]
+}
