@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-23",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-23T23:56:03Z",
+  "picks": [
+    {
+      "pmid": "43228215",
+      "title": "Multi&#x2011;level cellular homeostasis rewiring underlies thermotolerance and sustains outdoor cultivation of Chlorella.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-12-22",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136535",
+      "topic": "Cultivation",
+      "hook": "Thermotolerant Chlorella rewires cellular homeostasis, enabling stable outdoor growth under heat stress.",
+      "article": "A recent study set out to create a heat‑tolerant strain of the microalga Chlorella that could keep growing under the high temperatures and intense, fluctuating sunlight typical of outdoor ponds.\n\nThe researchers used adaptive laboratory evolution, repeatedly exposing a Chlorella strain (CPP‑OS) to stressful conditions until a more robust variant (CPP‑TR43) emerged, and then they compared the two strains using physiological tests, biochemical assays, ultrastructural imaging, transcriptomics (gene‑expression profiling), and proteomics (protein analysis).\n\nThe evolved strain, CPP‑TR43, maintained growth at 43 °C, whereas the original strain quickly lost viability under the same conditions. Multi‑level analyses revealed coordinated changes in cellular homeostasis that underlie this thermotolerance.\n\nThese findings show that directed evolution can rewire cellular networks to produce algae that thrive in harsh outdoor environments, a step toward more reliable large‑scale algal production.",
+      "why": "Heat‑tolerant algae could keep biofuel and feed production stable despite hot, sunny weather."
+    },
+    {
+      "pmid": "43116754",
+      "title": "Engineering Expression of Functional [FeFe] Hydrogenases in Unicellular Cyanobacteria via HydEFG Pathway Overexpression: Challenges and Success.",
+      "journal": "ACS synthetic biology",
+      "year": "2026",
+      "pub_date": "",
+      "url": "https://doi.org/10.1021/acssynbio.6c00792",
+      "topic": "Engineering",
+      "hook": "Overexpressing HydEFG lets cyanobacteria produce functional [FeFe] hydrogenases, a step toward algal bio‑hydrogen.",
+      "article": "A recent study set out to see whether the more engineering‑friendly [FeFe] hydrogenases could be made functional in single‑cell cyanobacteria, which normally rely on less efficient [NiFe] enzymes for light‑driven hydrogen production.\n\nThe researchers introduced extra copies of the HydEFG proteins, which together assemble the active site of [FeFe] hydrogenases, into a model unicellular cyanobacterium and examined hydrogen‑evolving activity under laboratory conditions.\n\nThey reported that overexpressing the HydEFG pathway enabled detectable activity of the introduced [FeFe] hydrogenases, demonstrating that the enzymes could be functionally expressed despite the host’s native electron‑transport and oxygen‑sensitive environment.\n\nThis finding shows a path toward more tractable cyanobacterial platforms for sustainable hydrogen generation.",
+      "why": "Functional [FeFe] hydrogenases could make cyanobacterial hydrogen production more efficient for bioenergy."
+    },
+    {
+      "pmid": "43096020",
+      "title": "Transcriptomic insights into fermented <i>Spirulina</i>-mediated remodelling of lipid homeostasis to alleviate glucose-induced hyperlipidemia.",
+      "journal": "Food &amp; function",
+      "year": "2026",
+      "pub_date": "2026-12-14",
+      "url": "https://doi.org/10.1039/d6fo03271k",
+      "topic": "Health",
+      "hook": "Spirulina‑fermented feed reshapes lipid genes, lowering glucose‑induced hyperlipidemia in mice.",
+      "article": "A recent study set out to understand how fermented Spirulina might help control blood lipids that become elevated when glucose levels are high. The researchers grew Spirulina, fermented it with probiotic bacteria, and then exposed the material to high‑glucose conditions while measuring changes in gene activity (transcriptomics) to see how lipid metabolism was affected.\n\nUsing transcriptomic analysis, they identified shifts in the expression of genes involved in lipid homeostasis, indicating that the fermented product can remodel lipid pathways under glucose stress.\n\nThe findings suggest that probiotic‑fermented Spirulina triggers molecular changes that could counteract glucose‑induced hyperlipidemia.\n\nUnderstanding these gene‑level responses may guide the development of functional foods that support metabolic health.",
+      "why": "Such gene‑level insights could help create algae‑based foods that naturally help manage blood fat levels."
+    },
+    {
+      "pmid": "43227699",
+      "title": "Seagrass allelopathy against harmful algae: Mechanisms, environmental relevance, and management implications.",
+      "journal": "Marine environmental research",
+      "year": "2026",
+      "pub_date": "2026-12-20",
+      "url": "https://doi.org/10.1016/j.marenvres.2026.108663",
+      "topic": "Blooms",
+      "hook": "Seagrass chemicals suppress harmful algae, offering a natural tool for bloom management.",
+      "article": "A recent study set out to understand how chemicals released by seagrasses can suppress harmful algae and what this means for natural ecosystems. Researchers grew harmful algal species in laboratory tests and exposed them to extracts from different seagrass species, while also reviewing field observations and chemical analyses.\n\nThe work combined experimental assays, chemical profiling, microbial studies, and field evidence to examine the role of seagrass‑associated algae regulation. They focused on phenolic compounds and flavonoids, which are known for inhibitory and defensive activities.\n\nThe review found that phenolic compounds and flavonoids from seagrasses can inhibit selected harmful algae in laboratory assays, but their ecological impact depends on the identity, origin, release, and environmental exposure of the active compounds.\n\nThese insights suggest that seagrass chemistry may be a natural tool for managing harmful algal blooms, offering a potential avenue for ecosystem‑based strategies.",
+      "why": "Understanding seagrass chemicals could help develop greener ways to curb harmful algal blooms."
+    }
+  ]
+}
