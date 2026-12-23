@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T23:39:51Z",
+  "editor": "openai/gpt-oss-120b",
+  "scouts": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b"
+  ],
+  "count": 10,
+  "items": [
+    {
+      "pmid": "43228215",
+      "title": "Multi&#x2011;level cellular homeostasis rewiring underlies thermotolerance and sustains outdoor cultivation of Chlorella.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-22",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136535",
+      "topic": "Cultivation",
+      "hook": "Developed a thermotolerant Chlorella sp. strain, CPP-TR43, that maintains outdoor cultivation under high temperature and fluctuating solar irradiance."
+    },
+    {
+      "pmid": "43216727",
+      "title": "Microalgal extracellular polymeric substances arrest predator flagellar motility to control flagellate contamination.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-19",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136524",
+      "topic": "Cultivation",
+      "hook": "Demonstrated that microalgal extracellular polymeric substances can arrest predator flagellar motility, reducing flagellate contamination in algal biomass production."
+    },
+    {
+      "pmid": "43206199",
+      "title": "Microalgal growth and microbial community profiles during consortium cultivation in soy sauce manufacturing wastewater.",
+      "journal": "Journal of bioscience and bioengineering",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1016/j.jbiosc.2026.11.009",
+      "topic": "Cultivation",
+      "hook": "Showed that consortium cultivation of microalgae in soy sauce manufacturing wastewater supports growth and shapes microbial community profiles."
+    },
+    {
+      "pmid": "43224603",
+      "title": "Effects of dietary supplementation with microalgae Schizochytrium spp. and Nannochloropsis gaditana on ruminal fatty acid profiles, fermentation, enzyme activities, and microbial communities in dairy ewes.",
+      "journal": "Journal of animal science",
+      "pub_date": "2026-12-21",
+      "url": "https://doi.org/10.1093/jas/skag411",
+      "topic": "Feed",
+      "hook": "Evaluated how dietary microalgae Schizochytrium spp. and Nannochloropsis gaditana alter ruminal fatty acid profiles, fermentation, enzyme activities, and microbial communities in dairy ewes."
+    },
+    {
+      "pmid": "43216610",
+      "title": "Evaluation of fatty acid composition, process contaminants, and toxic elements in omega-3 food supplements derived from fish and microalgae oils commercialized in Brazil and Europe.",
+      "journal": "Food and chemical toxicology : an international journal published for the British Industrial Biological Research Association",
+      "pub_date": "2026-12-19",
+      "url": "https://doi.org/10.1016/j.fct.2026.116576",
+      "topic": "Feed",
+      "hook": "Assessed fatty acid composition, process contaminants, and toxic elements in omega‑3 food supplements derived from fish and microalgae oils sold in Brazil and Europe."
+    },
+    {
+      "pmid": "43211959",
+      "title": "Composition, digestibility and techno-functional properties of Chlorella vulgaris protein extracts produced by isoelectric precipitation, solvent washing and enzyme-assisted ultrafiltration.",
+      "journal": "International journal of biological macromolecules",
+      "pub_date": "2026-12-18",
+      "url": "https://doi.org/10.1016/j.ijbiomac.2026.155693",
+      "topic": "Feed",
+      "hook": "Compared isoelectric precipitation, solvent washing, and enzyme‑assisted ultrafiltration for producing Chlorella vulgaris protein extracts and evaluated their digestibility and techno‑functional prope"
+    },
+    {
+      "pmid": "43228539",
+      "title": "Pilot-Scale Graphitic Carbon Nitride (g-C3N4) Photocatalytic Curtain Protects Shellfish from HABs, Alexandrium catenella.",
+      "journal": "Environmental science &amp; technology",
+      "pub_date": "2026-12-23",
+      "url": "https://doi.org/10.1021/acs.est.6c10082",
+      "topic": "Water",
+      "hook": "Pilot-scale graphitic carbon nitride photocatalytic curtain protects shellfish from Alexandrium catenella harmful algal blooms."
+    },
+    {
+      "pmid": "43222761",
+      "title": "Microalgae-biochar hybrids sustain sulfamethoxazole removal under Cr(VI) co-stress through interfacial regulation.",
+      "journal": "Journal of hazardous materials",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1016/j.jhazmat.2026.144541",
+      "topic": "Water",
+      "hook": "Microalgae-biochar hybrids sustain sulfamethoxazole removal under Cr(VI) co-stress through interfacial regulation."
+    },
+    {
+      "pmid": "43216728",
+      "title": "A study on the mechanisms underlying the effects of light treatment on microalgal growth and Self-Flocculation.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-19",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136507",
+      "topic": "Materials",
+      "hook": "Investigated how light quality influences microalgal growth and self‑flocculation, revealing coordination between photon energy and cell aggregation."
+    },
+    {
+      "pmid": "43211567",
+      "title": "Microalgae-bacteria-fungi symbiosis for removing nutrients and antibiotic resistance genes from swine wastewater under polyethylene microplastic stress.",
+      "journal": "Journal of hazardous materials",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1016/j.jhazmat.2026.144540",
+      "topic": "Materials",
+      "hook": "Demonstrated that a microalgae‑bacteria‑fungi symbiotic pellet can remove nutrients and antibiotic resistance genes from swine wastewater even under polyethylene microplastic stress."
+    }
+  ]
+}
