@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-22",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-23T00:05:12Z",
+  "picks": [
+    {
+      "pmid": "43142350",
+      "title": "Engineering a Photosynthetic Marine Microalga into a Living Biocatalyst for Continuous Polyethylene Terephthalate (PET) Degradation.",
+      "journal": "Environmental science &amp; technology",
+      "year": "2026",
+      "pub_date": "",
+      "url": "https://doi.org/10.1021/acs.est.6c11387",
+      "topic": "Engineering",
+      "hook": "Engineered marine microalga continuously degrades PET plastic, turning waste into harmless compounds.",
+      "article": "A recent study set out to see whether a marine microalga could be turned into a living catalyst that continuously breaks down the plastic PET. The researchers genetically engineered the marine microalga Nannochloropsis salina to produce an enzyme called PETase, which can hydrolyze PET into its building blocks.\n\nThey introduced the PETase gene into the alga and grew the modified cells under standard laboratory conditions, monitoring enzyme secretion and plastic degradation. The work was done at the laboratory scale using cultured algal cells.\n\nThe engineered Nannochloropsis salina successfully secreted active PETase and demonstrated continuous PET degradation, establishing a photosynthetic living biocatalyst for this purpose.\n\nThis approach shows promise for sustainable, light‑driven recycling of plastic waste using algae.",
+      "why": "Algal PETase production could enable greener, continuous plastic recycling powered by sunlight."
+    },
+    {
+      "pmid": "43226852",
+      "title": "Integrated biodiesel and green hydrogen production in circular biorefineries: a prisma-compliant systematic review of waste valorisation pathways, circular loop closure, life cycle assessment, and techno-economic performance.",
+      "journal": "Bioresources and bioprocessing",
+      "year": "2026",
+      "pub_date": "2026-12-22",
+      "url": "https://doi.org/10.1186/s40643-026-01178-2",
+      "topic": "Biofuels",
+      "hook": "Circular biorefineries co‑produce biodiesel and green hydrogen from waste streams, boosting sustainability.",
+      "article": "A recent study set out to map how waste streams can be turned into both biodiesel and green hydrogen inside circular biorefineries. The authors gathered and examined existing research to see how well these processes close material loops and what their environmental and economic impacts are.\n\nThe team performed a PRISMA‑compliant systematic review, meaning they followed a standardized method for searching, selecting, and evaluating literature. They screened peer‑reviewed articles and verified grey literature published between 2016 and 2026, ultimately synthesizing data from 76 studies.\n\nThe review identified the main feedstocks—such as transesterification residues, crude glycerol, and lipid‑extracted biomass—and evaluated the pathways that convert them into additional energy carriers. It also compared life‑cycle assessment results and techno‑economic performance across the studies, highlighting where circular loops are most effectively closed.\n\nUnderstanding which waste valorisation routes deliver the best environmental and cost outcomes helps guide future biorefinery designs toward more sustainable fuel production.",
+      "why": "It shows which waste‑to‑fuel routes are most efficient, aiding greener biodiesel and hydrogen production."
+    },
+    {
+      "pmid": "42994775",
+      "title": "Deuterium at environmentally relevant concentrations modulates metabolite production and protein synthesis in Chlorella sp.",
+      "journal": "Environmental research",
+      "year": "2026",
+      "pub_date": "2026-11-06",
+      "url": "https://doi.org/10.1016/j.envres.2026.126127",
+      "topic": "Physiology",
+      "hook": "Low‑level deuterium reshapes metabolite profiles and protein synthesis in Chlorella, hinting at climate impacts.",
+      "article": "A recent study set out to see how low levels of deuterium, a heavy form of hydrogen that naturally varies in water, affect the biology of a common micro‑alga, Chlorella sp.\n\nThe researchers grew the algae for eight days in three types of water: deuterium‑depleted water (about 20 ppm), normal water with natural deuterium levels (about 150 ppm), and water that was moderately enriched with deuterium (about 750 ppm). They then measured changes in metabolites – the small molecules involved in metabolism – and in overall protein synthesis.\n\nThe study found that even at these environmentally relevant concentrations, deuterium altered the pattern of metabolite production and reduced the rate of protein synthesis in the algae.\n\nThese findings are interesting because they show that subtle shifts in natural deuterium levels can influence algal metabolism, which may have implications for ecosystem health and biotechnological processes that rely on algae.",
+      "why": "Understanding deuterium's impact on algae helps refine cultivation conditions for bio‑products and assess ecosystem responses to natural water chemistry changes."
+    },
+    {
+      "pmid": "43222761",
+      "title": "Microalgae-biochar hybrids sustain sulfamethoxazole removal under Cr(VI) co-stress through interfacial regulation.",
+      "journal": "Journal of hazardous materials",
+      "year": "2026",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1016/j.jhazmat.2026.144541",
+      "topic": "Remediation",
+      "hook": "Microalgae‑biochar hybrids remove sulfamethoxazole even under chromium stress via interfacial regulation.",
+      "article": "A recent study set out to see whether a hybrid material made from the microalga *Chlorella vulgaris* and iron‑modified biochar could keep removing the antibiotic sulfamethoxazole (SMX) when the water also contained toxic chromium VI.\n\nThe researchers grew *Chlorella vulgaris* on iron‑modified biochar, creating a porous composite, and then tested its ability to capture SMX in water that also held Cr(VI). Microscopy confirmed that the microalgal cells attached to the porous biochar surface, and they varied the amount of biochar added to find a balance between fast capture and steady removal.\n\nThe hybrid material was able to sustain SMX removal under the combined stress of Cr(VI), indicating that the interfacial attachment of algae to the biochar helped maintain performance despite heavy‑metal inhibition.\n\nThis finding suggests a promising route for treating wastewater that contains both pharmaceutical residues and heavy metals, using a low‑cost, biologically based adsorbent.",
+      "why": "Algae‑biochar hybrids could help clean water of antibiotics even when toxic metals are present."
+    }
+  ]
+}
