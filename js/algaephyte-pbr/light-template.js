@@ -6,11 +6,11 @@
 
 const BANDS = ["450", "525", "660", "730", "warm_white"];
 const META = {
-  "450": { label: "450 nm", sub: "royal blue", color: "#7D9BFF" },
-  "525": { label: "525 nm", sub: "green", color: "#5ED7A0" },
-  "660": { label: "660 nm", sub: "deep red", color: "#FF6B5F" },
-  "730": { label: "730 nm", sub: "far-red · optional", color: "#D7896F" },
-  warm_white: { label: "Warm white", sub: "2700–3000 K", color: "#FFC989" },
+  "450": { label: "450 nm", sub: "royal blue", color: "#3F5BD9" },
+  "525": { label: "525 nm", sub: "green", color: "#1F8A5C" },
+  "660": { label: "660 nm", sub: "deep red", color: "#D6423A" },
+  "730": { label: "730 nm", sub: "far-red · optional", color: "#B5643A" },
+  warm_white: { label: "Warm white", sub: "2700–3000 K", color: "#C08A2E" },
 };
 const MIDDAY = { "450": 0.24, "525": 0.05, "660": 0.52, "730": 0.03, warm_white: 0.16 };
 const SHOULDER = { "450": 0.17, "525": 0.05, "660": 0.48, "730": 0.03, warm_white: 0.27 };
@@ -147,10 +147,10 @@ export function initLightTemplate() {
     const sans = '"Archivo", "Avenir Next", "Segoe UI", Arial, sans-serif';
 
     // Dark and ramp windows
-    ctx.fillStyle = "rgba(255,255,255,0.022)";
+    ctx.fillStyle = "rgba(11,11,11,0.04)";
     ctx.fillRect(xOf(0), T, xOf(6) - xOf(0), ph);
     ctx.fillRect(xOf(20), T, xOf(24) - xOf(20), ph);
-    ctx.fillStyle = "rgba(255,201,137,0.07)";
+    ctx.fillStyle = "rgba(192,138,46,0.09)";
     ctx.fillRect(xOf(6), T, xOf(7.5) - xOf(6), ph);
     ctx.fillRect(xOf(18.5), T, xOf(20) - xOf(18.5), ph);
 
@@ -161,36 +161,36 @@ export function initLightTemplate() {
     ctx.textBaseline = "middle";
     for (const pct of [0, 25, 50, 75, 100]) {
       const y = Math.round(yOf(pct)) + 0.5;
-      ctx.strokeStyle = pct === 0 ? "rgba(214,225,214,0.26)" : "rgba(214,225,214,0.09)";
+      ctx.strokeStyle = pct === 0 ? "rgba(11,11,11,0.3)" : "rgba(11,11,11,0.09)";
       ctx.beginPath();
       ctx.moveTo(L, y);
       ctx.lineTo(L + pw, y);
       ctx.stroke();
-      ctx.fillStyle = "rgba(203,216,204,0.58)";
+      ctx.fillStyle = "rgba(11,11,11,0.62)";
       ctx.fillText(`${pct}%`, L - 8, y);
     }
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
     for (let hr = 0; hr <= 24; hr += 3) {
       const x = xOf(hr);
-      ctx.strokeStyle = "rgba(214,225,214,0.07)";
+      ctx.strokeStyle = "rgba(11,11,11,0.07)";
       ctx.beginPath();
       ctx.moveTo(Math.round(x) + 0.5, T);
       ctx.lineTo(Math.round(x) + 0.5, T + ph);
       ctx.stroke();
-      ctx.fillStyle = "rgba(203,216,204,0.62)";
+      ctx.fillStyle = "rgba(11,11,11,0.66)";
       ctx.fillText(String(hr).padStart(2, "0"), x, T + ph + 9);
     }
 
     // Zone labels
     ctx.font = `600 9.5px ${mono}`;
-    ctx.fillStyle = "rgba(203,216,204,0.5)";
+    ctx.fillStyle = "rgba(11,11,11,0.56)";
     ctx.textAlign = "left";
     ctx.fillText("DARK · 10 h", L + 6, 8);
     ctx.textAlign = "center";
     ctx.fillText("LIGHT · 14 h template · 90 min ramps", xOf(13), 8);
     ctx.textAlign = "right";
-    ctx.fillStyle = "rgba(203,216,204,0.45)";
+    ctx.fillStyle = "rgba(11,11,11,0.52)";
     ctx.fillText("DARK", L + pw - 6, 8);
 
     // Channel curves (% of peak PAR)
@@ -214,7 +214,7 @@ export function initLightTemplate() {
         ctx.lineTo(xOf(24), yOf(0));
         ctx.lineTo(xOf(0), yOf(0));
         ctx.closePath();
-        ctx.fillStyle = "rgba(255,107,95,0.075)";
+        ctx.fillStyle = "rgba(214,66,58,0.09)";
         ctx.fill();
         ctx.restore();
         ctx.beginPath();
@@ -240,7 +240,7 @@ export function initLightTemplate() {
       if (i === 0) ctx.moveTo(xOf(hr), y);
       else ctx.lineTo(xOf(hr), y);
     }
-    ctx.strokeStyle = "rgba(244,239,228,0.55)";
+    ctx.strokeStyle = "rgba(11,11,11,0.6)";
     ctx.lineWidth = 1.3;
     ctx.setLineDash([2, 4]);
     ctx.stroke();
@@ -248,7 +248,7 @@ export function initLightTemplate() {
 
     // Selected hour
     const sx = xOf(state.hour);
-    ctx.strokeStyle = "rgba(244,239,228,0.75)";
+    ctx.strokeStyle = "rgba(11,11,11,0.8)";
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(Math.round(sx) + 0.5, T);
@@ -261,7 +261,7 @@ export function initLightTemplate() {
       const y = yOf(share);
       ctx.beginPath();
       ctx.arc(sx, y, 3.4, 0, Math.PI * 2);
-      ctx.fillStyle = "#0C1712";
+      ctx.fillStyle = "#F3EFE3";
       ctx.fill();
       ctx.lineWidth = 1.8;
       ctx.strokeStyle = META[b].color;
@@ -272,13 +272,13 @@ export function initLightTemplate() {
     ctx.font = `600 10px ${mono}`;
     const tw = ctx.measureText(tag).width + 12;
     const tx = Math.min(L + pw - tw, Math.max(L, sx - tw / 2));
-    ctx.fillStyle = "rgba(9,16,12,0.92)";
-    ctx.strokeStyle = "rgba(214,225,214,0.28)";
+    ctx.fillStyle = "#0B0B0B";
+    ctx.strokeStyle = "#0B0B0B";
     ctx.lineWidth = 1;
     roundRect(ctx, tx, T + ph - 22, tw, 18, 4);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = "#F4EFE4";
+    ctx.fillStyle = "#FFFFFF";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(tag, tx + tw / 2, T + ph - 13);
@@ -288,7 +288,7 @@ export function initLightTemplate() {
     ctx.translate(11, T + ph / 2);
     ctx.rotate(-Math.PI / 2);
     ctx.font = `500 9.5px ${mono}`;
-    ctx.fillStyle = "rgba(203,216,204,0.5)";
+    ctx.fillStyle = "rgba(11,11,11,0.56)";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText("SHARE OF PEAK PAR", 0, 0);
