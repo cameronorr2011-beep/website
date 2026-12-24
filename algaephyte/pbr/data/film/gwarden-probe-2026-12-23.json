@@ -1,0 +1,56 @@
+{
+  "probe": "gwarden-media-capability",
+  "date": "2026-12-23",
+  "purpose": "Check whether the provided Gwarden API key could generate video, image or audio assets for the Algaephyte PBR-1 concept film.",
+  "gateway": "https://gwarden.su",
+  "api_style": "OpenAI-compatible",
+  "credential": {
+    "source": "project secret GWARDEN",
+    "stored_in_repo": false,
+    "notes": "Key value, prefix and length are deliberately not recorded here."
+  },
+  "outcome": "no_media_generated",
+  "media_used_in_film": false,
+  "results": [
+    {
+      "endpoint": "GET /v1/models",
+      "result": "ok",
+      "detail": "Authenticated OpenAI-compatible model listing returned."
+    },
+    {
+      "endpoint": "POST /v1/videos",
+      "model": "minimax-h3",
+      "http_status": 402,
+      "error_code": "plan_required",
+      "detail": "Video generation requires a paid General plan (listed at about 55 USD per month). No video job was created."
+    },
+    {
+      "endpoint": "POST /v1/images/generations",
+      "model": "gpt-image-2",
+      "http_status": 400,
+      "error_code": "upstream_error",
+      "detail": "Image generation failed upstream (status 404). No charge. Tried on main, dev and boost hosts and at two image sizes."
+    },
+    {
+      "endpoint": "POST /v1/audio/speech",
+      "http_status": 403,
+      "error_code": "upstream_error",
+      "detail": "Speech route returned an upstream 403."
+    },
+    {
+      "endpoint": "POST /v1/chat/completions",
+      "models": ["deepseek-v4.1-flash-1017", "gemini-4-argon"],
+      "http_status": [502, 405],
+      "detail": "Free chat model routes failed or rejected the request."
+    },
+    {
+      "endpoint": "POST /v1/chat/completions",
+      "models": ["gwarden-ai", "glm-5.3"],
+      "http_status": 402,
+      "error_code": "gateway_required",
+      "detail": "Gateway-hosted chat models require a paid gateway plan."
+    }
+  ],
+  "consequence": "Every frame of the film is rendered by Blender 4.5.3 Cycles from the PBR-1 scene driven by the Kaggle timeline notebook. Overlay typography is drawn locally with Pillow. No Gwarden output is used.",
+  "reproduce_note": "Probe commands and raw responses are not committed because they could expose gateway or account metadata. Re-test with the key held in the GWARDEN secret; never place keys in files, logs or chat."
+}

@@ -1,0 +1,89 @@
+{
+  "model_version": "pbr1-bounded-twin-1.0.0",
+  "weights_sha256": "39dc9da7b4de4660fdcaf0424518d9ad2d40702db2ca694f66381ecc947a00b4",
+  "accepted": true,
+  "data_origin": "synthetic-only",
+  "seed": 20261223,
+  "client_units": [
+    0,
+    1,
+    2
+  ],
+  "holdout_unit": 3,
+  "baseline_params": {
+    "mu_max": 0.9,
+    "i_opt": 140.0,
+    "k_a": 0.078,
+    "q_min": 0.038,
+    "rho_max": 0.11
+  },
+  "client_fits": {
+    "0": {
+      "mu_max": 1.08,
+      "i_opt": 110.75,
+      "k_a": 0.063,
+      "q_min": 0.03275,
+      "rho_max": 0.1275
+    },
+    "1": {
+      "mu_max": 1.095,
+      "i_opt": 113.0,
+      "k_a": 0.063,
+      "q_min": 0.0305,
+      "rho_max": 0.1275
+    },
+    "2": {
+      "mu_max": 1.095,
+      "i_opt": 113.0,
+      "k_a": 0.063,
+      "q_min": 0.029,
+      "rho_max": 0.1275
+    }
+  },
+  "median_client_deltas": {
+    "mu_max": 0.195,
+    "i_opt": -27.0,
+    "k_a": -0.015,
+    "q_min": -0.0075,
+    "rho_max": 0.0175
+  },
+  "clipped_deltas": {
+    "mu_max": 0.195,
+    "i_opt": -27.0,
+    "k_a": -0.015,
+    "q_min": -0.0075,
+    "rho_max": 0.0175
+  },
+  "candidate_params": {
+    "mu_max": 1.095,
+    "i_opt": 113.0,
+    "k_a": 0.063,
+    "q_min": 0.0305,
+    "rho_max": 0.1275
+  },
+  "final_params": {
+    "mu_max": 1.095,
+    "i_opt": 113.0,
+    "k_a": 0.063,
+    "q_min": 0.0305,
+    "rho_max": 0.1275
+  },
+  "holdout_baseline_loss": 0.480907,
+  "holdout_candidate_loss": 0.019277,
+  "relative_improvement": 0.959915,
+  "acceptance_min_relative_improvement": 0.03,
+  "bounds_ok": true,
+  "holdout_baseline_metrics": {
+    "X_g_l": 0.20743,
+    "Q_gN_g": 0.01421,
+    "DO_mg_l": 0.58096,
+    "S_mgN_l": 5.06571
+  },
+  "holdout_candidate_metrics": {
+    "X_g_l": 0.02972,
+    "Q_gN_g": 0.0034,
+    "DO_mg_l": 0.108,
+    "S_mgN_l": 0.66522
+  },
+  "limits": "Metrics are computed on synthetic data from the same model family. They do not validate growth, lipid, pigment or reactor performance."
+}

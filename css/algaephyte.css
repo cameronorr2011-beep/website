@@ -323,3 +323,15 @@ body.algaephyte-page{isolation:isolate}
   .chamber-flow-line,.culture-current,.chamber-bubbles circle{animation:none}
   .algaephyte-button{transition:none}
 }
+
+/* ---------- PBR-1 dossier teaser (links to /algaephyte/pbr/) ---------- */
+.algaephyte-pbr-link{
+  display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;
+  margin:0 0 var(--ap-gap);padding:clamp(22px,3vw,34px);border:1px solid var(--ap-rule);border-radius:var(--ap-radius);
+  background:radial-gradient(ellipse 60% 130% at 6% 0%,rgba(169,195,171,.12),transparent 62%),linear-gradient(150deg,#15241C,#0E1813);
+}
+.algaephyte-pbr-link>div{max-width:720px}
+.algaephyte-pbr-link h2{margin:0 0 10px;font-size:clamp(1.55rem,2.7vw,2.15rem)}
+.algaephyte-pbr-link h2 em{color:var(--ap-gold);font-style:italic}
+.algaephyte-pbr-link p:last-child{margin:0;color:var(--ap-soft);font-size:1rem;line-height:1.6}
+.algaephyte-pbr-link .algaephyte-button{flex:none;white-space:nowrap}

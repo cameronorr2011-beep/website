@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PBR-1 social card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0A1410; }
+  .card { position: relative; width: 1200px; height: 630px; overflow: hidden; color: #EEF2E9;
+    background: radial-gradient(ellipse 58% 88% at 84% 42%, #27503E 0%, #152D22 42%, rgba(10,20,15,0) 72%), linear-gradient(140deg, #0D1A14 0%, #0A1410 55%, #07100B 100%);
+    font-family: "Archivo", "Segoe UI", Arial, sans-serif; }
+  .grid { position: absolute; inset: 0; opacity: .5;
+    background-image: linear-gradient(rgba(211,226,214,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(211,226,214,.05) 1px, transparent 1px);
+    background-size: 46px 46px; -webkit-mask-image: linear-gradient(90deg, #000, transparent 72%); mask-image: linear-gradient(90deg, #000, transparent 72%); }
+  .copy { position: absolute; left: 64px; top: 58px; bottom: 56px; width: 650px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 12px; color: #B4D6B5; font: 600 12px/1 "IBM Plex Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .brand i { width: 22px; height: 22px; border: 1.5px solid currentColor; border-radius: 50%; position: relative; }
+  .brand i::before { content: ""; position: absolute; left: 6px; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .kicker { margin: 46px 0 16px; display: flex; align-items: center; gap: 12px; color: #E0BE8C; font: 600 13px/1 "IBM Plex Mono", monospace; letter-spacing: .15em; text-transform: uppercase; }
+  .kicker::before { content: ""; width: 36px; height: 1px; background: currentColor; }
+  h1 { margin: 0; font: 400 96px/.9 "Instrument Serif", Georgia, serif; letter-spacing: -.025em; color: #F4EFE4; }
+  h1 em { display: block; color: #E0BE8C; font-style: italic; font-size: 60px; line-height: 1; margin-top: 14px; letter-spacing: -.015em; }
+  .dek { margin: 26px 0 0; max-width: 560px; color: #C8D2C6; font-size: 19px; line-height: 1.5; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .chips span { padding: 8px 13px; border: 1px solid rgba(211,226,214,.24); border-radius: 999px; color: #DDE6DB; font: 500 11px/1.2 "IBM Plex Mono", monospace; letter-spacing: .07em; text-transform: uppercase; }
+  .chips span b { color: #B4D6B5; font-weight: 600; }
+  .stage { position: absolute; right: 58px; top: 44px; width: 410px; height: 542px; border: 1px solid rgba(211,226,214,.22); border-radius: 26px; padding: 10px; background: linear-gradient(170deg, rgba(23,40,31,.9), rgba(8,15,11,.94)); box-shadow: 0 34px 70px rgba(0,0,0,.5); transform: rotate(1.2deg); }
+  .stage img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; border-radius: 18px; }
+  .stage .tag { position: absolute; left: 22px; top: 22px; padding: 6px 11px; border: 1px solid rgba(211,226,214,.28); border-radius: 999px; background: rgba(7,13,10,.68); color: #B4D6B5; font: 500 10px/1.2 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
+  .url { position: absolute; left: 64px; bottom: 24px; color: #93A297; font: 500 12px/1 "IBM Plex Mono", monospace; letter-spacing: .08em; }
+  .badge { position: absolute; right: 64px; bottom: 22px; padding: 8px 13px; border: 1px solid rgba(224,190,140,.4); border-radius: 6px; color: #E0BE8C; font: 600 10px/1.2 "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; transform: rotate(-1.4deg); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="grid"></div>
+  <div class="copy">
+    <div class="brand"><i></i> Orr Biologicals · Algaephyte</div>
+    <p class="kicker">PBR-1 / research concept</p>
+    <h1>Algaephyte PBR-1<em>drawn before it is built.</em></h1>
+    <p class="dek">A 20 L photobioreactor concept with a sealed five-channel light core, porous bubble curtain, bounded digital twin and an honest fact sheet.</p>
+    <div class="chips">
+      <span><b>20.0 L</b> annular</span>
+      <span><b>5</b> light channels</span>
+      <span><b>0.3 vvm · 10 min</b> pulse cap</span>
+      <span>Not built · not validated</span>
+    </div>
+  </div>
+  <div class="stage">
+    <span class="tag">Blender Cycles render</span>
+    <img src="../../assets/algaephyte-pbr/pbr-1-hero-800.jpg" alt="">
+  </div>
+  <span class="url">orrbiologicals.com/algaephyte/pbr/</span>
+  <span class="badge">Research concept · not a product</span>
+</div>
+</body>
+</html>

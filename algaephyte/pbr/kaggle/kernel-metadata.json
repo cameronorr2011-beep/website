@@ -1,0 +1,15 @@
+{
+  "id": "cameronorrx/algaephyte-pbr-1-bounded-twin",
+  "title": "Algaephyte PBR-1 Bounded Twin",
+  "code_file": "algaephyte_pbr1_bounded_twin.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
