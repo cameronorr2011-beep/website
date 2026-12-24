@@ -2,7 +2,7 @@
 import re
 from seo_audit import ROOT, pages
 
-VERSION = '20261115'
+VERSION = '20261224a'
 
 
 def migrate_legacy_application_links(text):
@@ -75,7 +75,7 @@ def apply(text):
     text = re.sub(r'\s*<footer\b[^>]*>.*?</footer>\s*', '', text, flags=re.S)
     # Eliminate per-page external font families and repeated token definitions.
     text = re.sub(r'<link[^>]+href="https://fonts.googleapis.com/[^>]+>\s*', '', text)
-    text = re.sub(r'<link[^>]+href="/?css/(?:global|header|animations|site-redesign|biological-cinema|home-rebrand|kitchen)\.css[^>]+>\s*', '', text)
+    text = re.sub(r'<link[^>]+href="/?css/(?:global|header|animations|site-redesign|biological-cinema|home-rebrand|kitchen|site-theme)\.css[^>]+>\s*', '', text)
     text = re.sub(r'<script[^>]+src="/?js/(?:animations|navigation|cell-cursor|biological-cinema)\.js[^>]*>\s*</script>\s*', '', text)
     text = re.sub(r'<link[^>]+href="/?css/orr-home\.css[^>]+>\s*', '', text)
     text = re.sub(r'<link[^>]+href="/?css/home-premium\.css[^>]+>\s*', '', text)
@@ -89,9 +89,10 @@ def apply(text):
     rebrand = 'class="home-rebrand' in text or 'product-rebrand' in text
     if rebrand:
         css += f'\n<link rel="stylesheet" href="/css/home-rebrand.css?v={VERSION}">'
-    # The kitchen layer always loads last: it restates the home-rebrand tokens
-    # in the forest/rose palette and owns the public reading surface.
+    # The kitchen layer loads before the site theme; the site theme is always last
+    # and gives every shared page the same homepage palette and type.
     css += f'\n<link rel="stylesheet" href="/css/kitchen.css?v={VERSION}">'
+    css += f'\n<link rel="stylesheet" href="/css/site-theme.css?v={VERSION}">'
     text = text.replace('</head>', css + '\n</head>')
     text = text.replace('</body>', f'<script defer src="/js/animations.js?v={VERSION}"></script>\n</body>')
     if '/js/navigation.js' not in text and './navigation.js' not in text:
@@ -108,7 +109,7 @@ def apply(text):
     # behaviour does; normalising it with the shared shell would silently pin
     # an old gate and break build idempotency.
     text = re.sub(r'(<(?:link|script)\b[^>]*(?:href|src)="/?(?!(?:js)/consent\.js)(?:css|js)/[^"?]+)(?:\?[^" ]*)?("[^>]*>)', r'\1?v=' + VERSION + r'\2', text)
-    theme = '#111A15'
+    theme = '#000000'
     text = re.sub(r'(<meta name="theme-color" content=")[^"]+', r'\g<1>' + theme, text)
     # Preserve existing main targets; older article pages used a div shell.
     if '<main' not in text:
