@@ -1,0 +1,377 @@
+{
+  "schema": "algaephyte.pbr1.bounded_weights.v1",
+  "model_version": "pbr1-bounded-twin-1.0.0",
+  "precision": "float32 state outputs; fixed order; scalar math in Python float64 then cast",
+  "provenance": {
+    "data": "synthetic-only",
+    "seed": 20261223,
+    "generated": "2026-12-23",
+    "measured_performance": false,
+    "validated_setpoints": false,
+    "description": "Synthetic calibration demo on a 20 L annular bubble-column geometry. Not trained on reactor data."
+  },
+  "core_parameter_order": [
+    "mu_max",
+    "i_opt",
+    "k_a",
+    "q_min",
+    "rho_max"
+  ],
+  "core_parameters": {
+    "mu_max": 1.095,
+    "i_opt": 113.0,
+    "k_a": 0.063,
+    "q_min": 0.0305,
+    "rho_max": 0.1275
+  },
+  "fit_bounds": {
+    "mu_max": [
+      0.35,
+      1.6
+    ],
+    "i_opt": [
+      40.0,
+      300.0
+    ],
+    "k_a": [
+      0.02,
+      0.18
+    ],
+    "q_min": [
+      0.02,
+      0.06
+    ],
+    "rho_max": [
+      0.05,
+      0.25
+    ]
+  },
+  "core_units": {
+    "mu_max": "1/day",
+    "i_opt": "umol m-2 s-1",
+    "k_a": "m2/g",
+    "q_min": "g N/g biomass",
+    "rho_max": "g N/g biomass/day"
+  },
+  "dosing_template": {
+    "volume_l": 20.0,
+    "n_stock_mg_ml": 25.0
+  },
+  "geometry": {
+    "nominal_working_volume_l": 20.0,
+    "vessel_id_m": 0.2334,
+    "vessel_radius_m": 0.1167,
+    "light_sleeve_radius_m": 0.022,
+    "annulus_fill_height_m": 0.4847,
+    "annular_volume_l": 20.0
+  },
+  "species_profiles": {
+    "nannochloropsis_oculata": {
+      "label": "Nannochloropsis oculata",
+      "group": "marine eustigmatophyte",
+      "water": "marine, 30-35 g/L salinity",
+      "status": "template_hypothesis_not_validated",
+      "core": {
+        "q_max": 0.14,
+        "k_s": 2.0,
+        "t_sigma": 5.0,
+        "ph_sigma": 0.75,
+        "do_sat_mg_l": 6.8,
+        "do_sat_temp_coeff": -0.02,
+        "do_inhibit_start_pct": 125.0,
+        "do_inhibit_span_pct": 85.0,
+        "yield_o2": 1.35,
+        "k_resp_per_day": 0.01,
+        "kla_ref_per_h": 8.0,
+        "vvm_ref": 0.16,
+        "kla_exponent": 0.7,
+        "mu_max": 1.095,
+        "i_opt": 113.0,
+        "k_a": 0.063,
+        "q_min": 0.0305,
+        "rho_max": 0.1275,
+        "t_opt": 24.0,
+        "ph_opt": 8.0
+      },
+      "envelope": {
+        "temp_c": [
+          17.0,
+          28.0
+        ],
+        "ph": [
+          7.3,
+          8.8
+        ],
+        "light_min_umol": 100.0,
+        "light_max_umol": 550.0,
+        "dark_hours_min": 8.0,
+        "do_pct_max": 180.0,
+        "air_vvm": [
+          0.03,
+          0.3
+        ],
+        "biofilm_pulse_vvm_max": 0.3,
+        "biofilm_pulse_max_min": 10.0,
+        "n_dose_ml_h_max": 12.0,
+        "acid_base_ml_h_max": 2.0,
+        "n_target_mg_l": 15.0
+      },
+      "planner": {
+        "growth_days": 14,
+        "growth_light_frac": 0.72,
+        "growth_stage_days_lipid": 6,
+        "growth_stage_days_pigment": 5,
+        "stress_light_frac_lipid": 0.62,
+        "stress_light_frac_pigment": 1.0,
+        "stress_temp_c": 24.0,
+        "n_cut_fraction": 0.08,
+        "q_crit": 0.065,
+        "max_stress_days": 10,
+        "n_dose_growth_max_mg_l_day": 7.5,
+        "n_dose_cut_max_mg_l_day": 0.3,
+        "absorbed_par_limit": 1200.0
+      }
+    },
+    "tisochrysis_lutea": {
+      "label": "Tisochrysis lutea (T-Iso)",
+      "group": "marine haptophyte",
+      "water": "marine, 25-35 g/L salinity",
+      "status": "template_hypothesis_not_validated",
+      "core": {
+        "q_max": 0.15,
+        "k_s": 2.0,
+        "t_sigma": 4.5,
+        "ph_sigma": 0.7,
+        "do_sat_mg_l": 6.9,
+        "do_sat_temp_coeff": -0.02,
+        "do_inhibit_start_pct": 125.0,
+        "do_inhibit_span_pct": 85.0,
+        "yield_o2": 1.35,
+        "k_resp_per_day": 0.01,
+        "kla_ref_per_h": 8.0,
+        "vvm_ref": 0.16,
+        "kla_exponent": 0.7,
+        "mu_max": 1.05,
+        "i_opt": 130.0,
+        "k_a": 0.07,
+        "q_min": 0.036,
+        "rho_max": 0.12,
+        "t_opt": 23.0,
+        "ph_opt": 8.0
+      },
+      "envelope": {
+        "temp_c": [
+          16.0,
+          27.0
+        ],
+        "ph": [
+          7.3,
+          8.6
+        ],
+        "light_min_umol": 100.0,
+        "light_max_umol": 500.0,
+        "dark_hours_min": 8.0,
+        "do_pct_max": 170.0,
+        "air_vvm": [
+          0.03,
+          0.3
+        ],
+        "biofilm_pulse_vvm_max": 0.3,
+        "biofilm_pulse_max_min": 10.0,
+        "n_dose_ml_h_max": 12.0,
+        "acid_base_ml_h_max": 2.0,
+        "n_target_mg_l": 15.0
+      },
+      "planner": {
+        "growth_days": 14,
+        "growth_light_frac": 0.72,
+        "growth_stage_days_lipid": 6,
+        "growth_stage_days_pigment": 5,
+        "stress_light_frac_lipid": 0.62,
+        "stress_light_frac_pigment": 1.0,
+        "stress_temp_c": 23.0,
+        "n_cut_fraction": 0.08,
+        "q_crit": 0.065,
+        "max_stress_days": 10,
+        "n_dose_growth_max_mg_l_day": 7.5,
+        "n_dose_cut_max_mg_l_day": 0.3,
+        "absorbed_par_limit": 1200.0
+      }
+    },
+    "arthrospira_platensis": {
+      "label": "Arthrospira platensis (Spirulina)",
+      "group": "freshwater cyanobacterium",
+      "water": "freshwater, alkaline, 1-3 g/L bicarbonate",
+      "status": "template_hypothesis_not_validated",
+      "core": {
+        "q_max": 0.16,
+        "k_s": 2.5,
+        "t_sigma": 5.0,
+        "ph_sigma": 0.65,
+        "do_sat_mg_l": 7.6,
+        "do_sat_temp_coeff": -0.02,
+        "do_inhibit_start_pct": 125.0,
+        "do_inhibit_span_pct": 85.0,
+        "yield_o2": 1.35,
+        "k_resp_per_day": 0.01,
+        "kla_ref_per_h": 8.0,
+        "vvm_ref": 0.16,
+        "kla_exponent": 0.7,
+        "mu_max": 1.0,
+        "i_opt": 160.0,
+        "k_a": 0.085,
+        "q_min": 0.04,
+        "rho_max": 0.14,
+        "t_opt": 30.0,
+        "ph_opt": 9.5
+      },
+      "envelope": {
+        "temp_c": [
+          22.0,
+          36.0
+        ],
+        "ph": [
+          8.8,
+          10.5
+        ],
+        "light_min_umol": 100.0,
+        "light_max_umol": 450.0,
+        "dark_hours_min": 8.0,
+        "do_pct_max": 180.0,
+        "air_vvm": [
+          0.03,
+          0.3
+        ],
+        "biofilm_pulse_vvm_max": 0.3,
+        "biofilm_pulse_max_min": 10.0,
+        "n_dose_ml_h_max": 12.0,
+        "acid_base_ml_h_max": 2.0,
+        "n_target_mg_l": 18.0
+      },
+      "planner": {
+        "growth_days": 14,
+        "growth_light_frac": 0.75,
+        "growth_stage_days_lipid": 6,
+        "growth_stage_days_pigment": 5,
+        "stress_light_frac_lipid": 0.65,
+        "stress_light_frac_pigment": 0.95,
+        "stress_temp_c": 30.0,
+        "n_cut_fraction": 0.1,
+        "q_crit": 0.07,
+        "max_stress_days": 9,
+        "n_dose_growth_max_mg_l_day": 8.0,
+        "n_dose_cut_max_mg_l_day": 0.35,
+        "absorbed_par_limit": 1400.0
+      }
+    },
+    "haematococcus_pluvialis": {
+      "label": "Haematococcus pluvialis",
+      "group": "freshwater green microalga, two-stage",
+      "water": "freshwater, growth then carotenogenic stress",
+      "status": "template_hypothesis_not_validated",
+      "core": {
+        "q_max": 0.16,
+        "k_s": 2.0,
+        "t_sigma": 4.5,
+        "ph_sigma": 0.65,
+        "do_sat_mg_l": 8.2,
+        "do_sat_temp_coeff": -0.02,
+        "do_inhibit_start_pct": 125.0,
+        "do_inhibit_span_pct": 85.0,
+        "yield_o2": 1.35,
+        "k_resp_per_day": 0.01,
+        "kla_ref_per_h": 8.0,
+        "vvm_ref": 0.16,
+        "kla_exponent": 0.7,
+        "mu_max": 0.65,
+        "i_opt": 150.0,
+        "k_a": 0.072,
+        "q_min": 0.042,
+        "rho_max": 0.11,
+        "t_opt": 22.0,
+        "ph_opt": 7.2
+      },
+      "envelope": {
+        "temp_c": [
+          15.0,
+          27.0
+        ],
+        "ph": [
+          6.8,
+          8.0
+        ],
+        "light_min_umol": 80.0,
+        "light_max_umol": 600.0,
+        "dark_hours_min": 8.0,
+        "do_pct_max": 170.0,
+        "air_vvm": [
+          0.03,
+          0.3
+        ],
+        "biofilm_pulse_vvm_max": 0.3,
+        "biofilm_pulse_max_min": 10.0,
+        "n_dose_ml_h_max": 12.0,
+        "acid_base_ml_h_max": 2.0,
+        "n_target_mg_l": 15.0
+      },
+      "planner": {
+        "growth_days": 14,
+        "growth_light_frac": 0.55,
+        "growth_stage_days_lipid": 5,
+        "growth_stage_days_pigment": 4,
+        "stress_light_frac_lipid": 0.65,
+        "stress_light_frac_pigment": 1.0,
+        "stress_temp_c": 26.0,
+        "n_cut_fraction": 0.05,
+        "q_crit": 0.07,
+        "max_stress_days": 9,
+        "n_dose_growth_max_mg_l_day": 6.0,
+        "n_dose_cut_max_mg_l_day": 0.25,
+        "absorbed_par_limit": 1400.0
+      }
+    }
+  },
+  "goal_planner": {
+    "goals": [
+      "biomass",
+      "lipid",
+      "pigment"
+    ],
+    "goal_selector": "operator_only",
+    "ai_selects_goal": false,
+    "proposal_only": true,
+    "requires_operator_approval_for_stress_stage": true,
+    "offline_assay_requirements": {
+      "biomass": [
+        "OD/backscatter is a proxy only; gravimetric dry weight or validated cell count for calibration"
+      ],
+      "lipid": [
+        "strain-specific Nile red/fluorescence or gravimetric/GC lipid reference; off-line, at stage gate and harvest"
+      ],
+      "pigment": [
+        "strain-specific spectrophotometric or HPLC pigment assay; off-line, at stage gate and harvest"
+      ]
+    },
+    "camera_or_od_cannot_confirm_oil": true,
+    "unknown_species_path": "monitoring_only"
+  },
+  "federated_round": {
+    "method": "coordinate-wise median of local parameter deltas from baseline",
+    "max_relative_delta": 0.25,
+    "clients": 3,
+    "held_out_synthetic_unit": 3,
+    "acceptance_rule": "held-out synthetic composite loss improvement >= 3% and bounds satisfied",
+    "accepted": true,
+    "candidate_sha256_source": "output/validation-report.json"
+  },
+  "disclaimer": "Research concept only. Synthetic data. Not a medical, food-safety, or reactor-control device. No validated setpoints or performance claims.",
+  "integrity": {
+    "canonicalization": "json.dumps(sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False)",
+    "signature": {
+      "status": "unsigned_research_build",
+      "planned_algorithm": "Ed25519 over canonical body bytes",
+      "signed_by": null
+    },
+    "sha256": "39dc9da7b4de4660fdcaf0424518d9ad2d40702db2ca694f66381ecc947a00b4"
+  }
+}

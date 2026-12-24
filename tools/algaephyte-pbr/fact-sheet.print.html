@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algaephyte PBR-1 — Fact sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Archivo", "Avenir Next", "Segoe UI", Arial, sans-serif; color: #EEF2E9; background: #0B1410; font-size: 8pt; line-height: 1.5; }
+  .serif { font-family: "Instrument Serif", "Iowan Old Style", Georgia, serif; font-weight: 400; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+  .page { width: 210mm; height: 297mm; padding: 11mm 13mm 9mm; overflow: hidden; position: relative; break-after: page; page-break-after: always; display: flex; flex-direction: column; }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+  .dark { color: #EEF2E9; background: radial-gradient(ellipse 62% 46% at 78% 22%, #234A39 0%, rgba(20,40,31,0) 66%), linear-gradient(160deg, #0D1913 0%, #0A1410 55%, #070F0B 100%); }
+  .paper { color: #17251D; background: #EFE8D8; }
+  .masthead { display: flex; justify-content: space-between; align-items: center; gap: 6mm; padding-bottom: 3mm; border-bottom: 0.35mm solid rgba(211,226,214,.24); }
+  .paper .masthead { border-bottom-color: #16231B; border-bottom-width: 0.55mm; }
+  .brandline { display: flex; align-items: center; gap: 2.2mm; font: 600 7pt/1 "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+  .brand-mark { width: 4.4mm; height: 4.4mm; border: 0.3mm solid currentColor; border-radius: 50%; display: inline-block; position: relative; }
+  .brand-mark::before { content: ""; position: absolute; left: 1.1mm; top: 1.1mm; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: currentColor; }
+  .masthead .meta { font: 500 6.4pt/1.4 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: #9AA99E; text-align: right; }
+  .paper .masthead .meta { color: #4C6252; }
+
+  /* ---------- cover page ---------- */
+  .cover { flex: 1; display: grid; grid-template-columns: 1.05fr .84fr; gap: 8mm; padding-top: 7mm; min-height: 0; }
+  .cover-copy { display: flex; flex-direction: column; min-width: 0; }
+  .cover .eyebrow { display: flex; align-items: center; gap: 2.2mm; margin: 0 0 4mm; color: #B4D6B5; font: 600 6.8pt/1.4 "IBM Plex Mono", monospace; letter-spacing: .15em; text-transform: uppercase; }
+  .cover .eyebrow::before { content: ""; width: 7mm; height: .3mm; background: currentColor; }
+  .cover h1 { margin: 0 0 4mm; font: 400 34pt/.92 "Instrument Serif", Georgia, serif; letter-spacing: -.02em; color: #F4EFE4; }
+  .cover h1 em { display: block; color: #E0BE8C; font-style: italic; font-size: 25pt; line-height: 1; margin-top: 1.6mm; }
+  .cover .lede { margin: 0 0 4.5mm; font-size: 9.3pt; line-height: 1.55; color: #C8D2C6; max-width: 82mm; }
+  .warning { margin: 0 0 6mm; padding: 3mm 3.6mm; border-left: 0.6mm solid #E0BE8C; background: rgba(224,190,140,.09); border-radius: 0 2mm 2mm 0; font-size: 7.6pt; line-height: 1.5; color: #D9E1D6; }
+  .warning b { color: #F4EFE4; }
+  .cover h2 { margin: 0 0 2.2mm; font: 400 14pt/1.1 "Instrument Serif", Georgia, serif; color: #F4EFE4; letter-spacing: -.01em; }
+  .corrections { margin-bottom: 6mm; }
+  .corrections ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2.1mm; counter-reset: c; }
+  .corrections li { position: relative; padding-left: 8mm; font-size: 7.6pt; line-height: 1.5; color: #BFCBC0; counter-increment: c; }
+  .corrections li::before { content: "0" counter(c); position: absolute; left: 0; top: .1mm; color: #E0BE8C; font: 500 6.4pt/1.5 "IBM Plex Mono", monospace; letter-spacing: .06em; }
+  .corrections b { display: block; color: #F4EFE4; font-weight: 600; }
+  .build { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.2mm; margin: 0 0 5mm; }
+  .build div { border-top: .3mm solid rgba(211,226,214,.24); padding-top: 1.9mm; font-size: 6.7pt; line-height: 1.48; color: #A9B8AD; }
+  .build span { display: block; margin-bottom: .7mm; color: #E0BE8C; font: 600 5.6pt/1.4 "IBM Plex Mono", monospace; letter-spacing: .12em; }
+  .build b { display: block; margin-bottom: .6mm; color: #F4EFE4; font-weight: 600; font-size: 7.6pt; line-height: 1.3; }
+  .numbers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 6mm; margin-top: auto; padding-top: 2mm; }
+  .numbers div { padding: 2.4mm 0 2.2mm; border-top: .3mm solid rgba(211,226,214,.22); }
+  .numbers span { display: block; margin-bottom: .7mm; color: #93A297; font: 500 5.9pt/1.4 "IBM Plex Mono", monospace; letter-spacing: .11em; text-transform: uppercase; }
+  .numbers b { display: block; color: #F4EFE4; font: 400 14pt/1.05 "Instrument Serif", Georgia, serif; letter-spacing: -.005em; }
+  .numbers b small { font: 500 6.5pt/1.3 "Archivo", sans-serif; color: #C8D2C6; letter-spacing: .01em; }
+  .cover-figure { display: flex; flex-direction: column; min-width: 0; }
+  .frame { border: .35mm solid rgba(211,226,214,.2); border-radius: 3.2mm; overflow: hidden; background: #0A1410; }
+  .frame img { display: block; width: 100%; height: auto; }
+  .cover-figure .frame.main { aspect-ratio: 4 / 5; }
+  .cover-figure .frame.main img { height: 100%; object-fit: cover; }
+  .cover-figure .frame.small { aspect-ratio: 4 / 3; margin-top: 4mm; }
+  .cover-figure .frame.small img { height: 100%; object-fit: cover; }
+  .cover-figure figcaption { margin: 1.7mm 0 0; color: #93A297; font-size: 6.5pt; line-height: 1.45; }
+  .cover-figure figcaption b { color: #E0BE8C; font: 600 5.8pt/1.4 "IBM Plex Mono", monospace; letter-spacing: .1em; margin-right: 1.2mm; }
+  .page-foot { display: flex; justify-content: space-between; gap: 4mm; align-items: center; padding-top: 3mm; margin-top: 3mm; border-top: .3mm solid rgba(211,226,214,.22); color: #8C9B90; font: 500 6pt/1.45 "IBM Plex Mono", monospace; letter-spacing: .04em; }
+  .paper .page-foot { border-top-color: #16231B; border-top-width: .5mm; color: #4C6252; }
+
+  /* ---------- paper page ---------- */
+  .paper-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; }
+  .paper-head h2 { margin: 0; font: 400 23pt/.98 "Instrument Serif", Georgia, serif; letter-spacing: -.015em; color: #132018; }
+  .paper-head h2 em { color: #8A5E2B; font-style: italic; }
+  .paper-head p { margin: 1.4mm 0 0; color: #455A4C; font-size: 7pt; line-height: 1.45; }
+  .stamp { flex: none; padding: 1.8mm 2.6mm; border: .45mm solid #8B4C2C; border-radius: 1.4mm; color: #8B4C2C; font: 600 6pt/1.45 "IBM Plex Mono", monospace; letter-spacing: .12em; text-align: center; white-space: nowrap; transform: rotate(1.4deg); }
+  .cols { display: grid; grid-template-columns: 1.42fr .78fr; gap: 6mm; margin-top: 3.6mm; }
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 5mm; align-content: start; }
+  .spec-grid > div { padding: 1.15mm 0 1.25mm; border-bottom: .22mm solid rgba(23,35,28,.2); break-inside: avoid; }
+  .spec-grid dt { margin: 0 0 .35mm; color: #5A6F60; font: 600 5.7pt/1.35 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
+  .spec-grid dd { margin: 0; color: #19281F; font-size: 6.9pt; line-height: 1.44; }
+  .spec-grid dd b { font-weight: 600; }
+  .side { display: flex; flex-direction: column; gap: 2.6mm; }
+  .side-box { border: .22mm solid rgba(23,35,28,.24); border-radius: 2mm; padding: 2.4mm 3mm; background: rgba(255,255,255,.24); break-inside: avoid; }
+  .side-box h3 { margin: 0 0 1.5mm; color: #7B4B28; font: 600 5.9pt/1.4 "IBM Plex Mono", monospace; letter-spacing: .11em; text-transform: uppercase; }
+  .side-box p { margin: 0 0 1.3mm; font-size: 6.8pt; line-height: 1.48; color: #263A2E; }
+  .side-box p:last-child { margin-bottom: 0; }
+  .side-box table { width: 100%; border-collapse: collapse; font-size: 6.5pt; line-height: 1.35; }
+  .side-box td { padding: .9mm 0; border-bottom: .18mm solid rgba(23,35,28,.16); vertical-align: top; }
+  .side-box tr:last-child td { border-bottom: 0; }
+  .side-box td:first-child { color: #4C6252; padding-right: 2mm; }
+  .side-box td:last-child { text-align: right; font-family: "IBM Plex Mono", monospace; font-size: 6pt; color: #16231B; white-space: nowrap; }
+  .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 3.2mm; }
+  .thumb { margin: 0; }
+  .thumb .frame { border-color: rgba(23,35,28,.28); border-radius: 2mm; background: #0A1410; aspect-ratio: 16 / 8.4; }
+  .thumb.contain .frame img { object-fit: contain; }
+  .thumb .frame img { height: 100%; object-fit: cover; }
+  .thumb figcaption { margin-top: 1.3mm; color: #3A4E40; font-size: 6.1pt; line-height: 1.42; }
+  .thumb figcaption b { display: block; margin-bottom: .4mm; color: #7B4B28; font: 600 5.5pt/1.4 "IBM Plex Mono", monospace; letter-spacing: .09em; text-transform: uppercase; }
+  .tests { margin-top: 3.2mm; padding-top: 2.2mm; border-top: .5mm solid #16231B; }
+  .tests h3 { margin: 0 0 2mm; color: #7B4B28; font: 600 5.9pt/1.4 "IBM Plex Mono", monospace; letter-spacing: .11em; text-transform: uppercase; }
+  .tests ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm; }
+  .tests li { font-size: 6.05pt; line-height: 1.4; color: #263A2E; }
+  .tests li b { display: block; margin-bottom: .6mm; color: #16231B; font: 600 5.6pt/1.4 "IBM Plex Mono", monospace; letter-spacing: .05em; }
+  .paper-foot { margin-top: auto; }
+</style>
+</head>
+<body>
+
+<!-- ============================== PAGE 1 ============================== -->
+<section class="page dark">
+  <header class="masthead">
+    <div class="brandline"><i class="brand-mark"></i> Orr Biologicals · Algaephyte</div>
+    <div class="meta">Fact sheet · Rev 0.1 · 23 December 2026<br>Research concept · not a product</div>
+  </header>
+
+  <div class="cover">
+    <div class="cover-copy">
+      <p class="eyebrow">PBR-1 / 20 L photobioreactor concept</p>
+      <h1>Algaephyte PBR-1<em>drawn before it is built.</em></h1>
+      <p class="lede">A cylindrical bubble-column photobioreactor concept with a sealed five-channel light core, a porous PTFE bubble curtain, bubble-free optical density, heat-pipe cooling, peristaltic dosing and a bounded digital twin on an NVIDIA Jetson Orin Nano Super.</p>
+      <div class="warning"><b>Research concept.</b> No reactor has been built or tested. Every image is a render. All model metrics are synthetic. No growth, lipid, pigment, yield, cleaning or safety performance is validated.</div>
+
+      <div class="corrections">
+        <h2>What the pushback changed</h2>
+        <ol>
+          <li><b>OD leaves the bubble column.</b> Bubbles scatter light and inflate optical density. OD and turbidity move to a bubble-free side-loop flow cell with a blank and dark reading.</li>
+          <li><b>Bubbles are a pulse, not a cleaner.</b> Scour is capped at ≤0.3 vvm for ≤10 min (6 L/min for 20 L). Adhered biofilm is hard to detach and can be compacted, so manual cleaning stays the baseline.</li>
+          <li><b>The operator picks the goal.</b> A person selects Biomass, Lipid or Pigment. The twin only proposes bounded setpoints; lipid and pigment stress stages wait for operator approval and an offline assay protocol.</li>
+          <li><b>ADS1115 is an ADC, not a MOSFET driver.</b> The TI ADS1115 reads conditioned analogue signals. The safety MCU drives MOSFETs and owns every actuator; the Jetson Orin Nano Super is not the safety layer.</li>
+        </ol>
+      </div>
+
+      <div class="build">
+        <div><span>3D</span><b>Procedural Blender</b>Blender 4.5.3 LTS scene, 335 objects, four cameras, packed OLED texture, four renders and a 4.1 MB GLB.</div>
+        <div><span>TWIN</span><b>Executed notebook</b>17-cell Kaggle notebook, fixed seeds, five bounded parameters, weights pbr1-bounded-twin-1.0.0 and a validation report.</div>
+        <div><span>PARTS</span><b>49-item BOM</b>Seven groups with supplier links and price ranges, generated as CSV from one JSON source.</div>
+      </div>
+
+      <div class="numbers">
+        <div><span>Working volume</span><b>20.0 L <small>annular</small></b></div>
+        <div><span>Vessel</span><b>Ø240 mm <small>borosilicate glass</small></b></div>
+        <div><span>Light</span><b>5 channels <small>450 · 525 · 660 · 730 nm + warm white</small></b></div>
+        <div><span>Parts estimate</span><b>≈US$3,337 <small>49 items · ±30%</small></b></div>
+      </div>
+    </div>
+
+    <figure class="cover-figure">
+      <div class="frame main"><img src="../../assets/algaephyte-pbr/pbr-1-hero.webp" alt="Cycles render of the Algaephyte PBR-1 research concept"></div>
+      <figcaption><b>FIG. 01</b> PBR-1 front three-quarter. Procedural Blender 4.5.3 LTS scene, 335 objects, Cycles with OpenImageDenoise. A rendering, not a photograph of a built device.</figcaption>
+      <div class="frame small"><img src="../../assets/algaephyte-pbr/pbr-1-cutaway-800.webp" alt="Cutaway render of PBR-1 showing the light spine, sparger ring and bubbles"></div>
+      <figcaption><b>FIG. 02</b> Cutaway. Glass, culture and diffuser hidden: exposed light spine, quartz sleeve, sintered PTFE sparger ring and bubble curtain.</figcaption>
+    </figure>
+  </div>
+
+  <footer class="page-foot">
+    <span>orrbiologicals.com/algaephyte/pbr/</span>
+    <span>Not for construction, clinical use, or autonomous control of a live culture.</span>
+    <span>01 / 02</span>
+  </footer>
+</section>
+
+<!-- ============================== PAGE 2 ============================== -->
+<section class="page paper">
+  <header class="masthead">
+    <div class="brandline"><i class="brand-mark"></i> Orr Biologicals · Algaephyte PBR-1</div>
+    <div class="meta">Fact sheet · specification, evidence &amp; first tests<br>Rev 0.1 · 23 December 2026</div>
+  </header>
+
+  <div class="paper-head" style="margin-top:5mm">
+    <div>
+      <h2>Specification, <em>evidence and first tests.</em></h2>
+      <p>Locked geometry for Rev 0.1 and the status of each claim. Items marked “template”, “target” or “design intent” are not validated setpoints.</p>
+    </div>
+    <div class="stamp">RESEARCH CONCEPT<br>NOT A PRODUCT DATASHEET</div>
+  </div>
+
+  <div class="cols">
+    <dl class="spec-grid">
+      <div><dt>Working volume</dt><dd>20.0 L annular; 484.7 mm fill height; 22 mm light-sleeve radius</dd></div>
+      <div><dt>Vessel</dt><dd>Borosilicate glass, Ø240 mm OD, 3.3 mm wall, 574 mm tall; machined 316L flanges</dd></div>
+      <div><dt>Light core</dt><dd>Sealed fused-quartz sleeve Ø44 mm; 48 emitters on four strips across five spectral channel types</dd></div>
+      <div><dt>Photoperiod</dt><dd>14 h light (06:00–20:00) / 10 h dark template; 90-minute smoothstep ramps; not a validated circadian protocol</dd></div>
+      <div><dt>Sparger</dt><dd>Annular sintered PTFE ring, ID 46 mm / OD 114 mm × 32 mm, around the sleeve base; 20–40 µm pore target</dd></div>
+      <div><dt>Aeration</dt><dd>0.03–0.3 vvm envelope; 0.16 vvm template (3.2 L/min); scour pulse ≤0.3 vvm for ≤10 min (6 L/min)</dd></div>
+      <div><dt>Gas filtration</dt><dd>2 × 0.2 µm hydrophobic PTFE vent filters, 50 mm capsules (inlet and exhaust); check valve; digital flow sensor</dd></div>
+      <div><dt>OD / turbidity</dt><dd>Bubble-free side-loop flow cell: 10 mm path target, 720 nm scatter + 680 nm channels, blank and dark reading; calibration against dry weight is mandatory</dd></div>
+      <div><dt>Other sensing</dt><dd>Flow-through optical DO; double-junction pH electrode; 2 × PT1000 with MAX31865; ambient T/RH; leak and level switches; TI ADS1115 for conditioned analogue signals</dd></div>
+      <div><dt>Imaging</dt><dd>Arducam B0499 IMX296, 1.58 MP colour global shutter, USB 3.0, 6 mm CS lens, short warm-white ring flash; colour is a proxy only</dd></div>
+      <div><dt>Dosing</dt><dd>4 peristaltic pumps: nutrient, acid, base, harvest (5–40 mL/min); separate 20–80 mL/min OD-loop pump; twin limits ≤12 mL/h nutrient, ≤2 mL/h acid/base</dd></div>
+      <div><dt>Thermal</dt><dd>Copper heat pipes → top radial fin stack Ø148 mm + 92 mm PWM fan; culture trim loop → side radiator + 92 mm fan; 75 °C thermal cutoff. At 25 °C ambient a passive radiator cannot hold 25 °C while adding 35 W</dd></div>
+      <div><dt>Compute</dt><dd>NVIDIA Jetson Orin Nano Super Developer Kit: 8 GB LPDDR5, 67 INT8 sparse TOPS, 6-core Cortex-A78AE, 1024-core Ampere GPU, 7–25 W; M.2 NVMe; independent safety MCU owns actuators</dd></div>
+      <div><dt>Digital twin</dt><dd>Droop quota + Steele light inhibition + radial Beer–Lambert light + Gaussian T/pH factors + DO proxy; five bounded parameters; hourly step; float32 outputs; fixed update order</dd></div>
+      <div><dt>Fleet package</dt><dd>Parameter deltas only; coordinate-wise median + ±25% clip + bounds + hold-out gate ≥3%; pbr1-bounded-twin-1.0.0; SHA-256 39dc9da7…ea00b4; unsigned research build</dd></div>
+      <div><dt>Envelope / status</dt><dd>Species templates: Nannochloropsis oculata, Tisochrysis lutea, Arthrospira platensis, Haematococcus pluvialis. Unknown species → monitoring only. All are template hypotheses, not validated setpoints</dd></div>
+    </dl>
+
+    <aside class="side">
+      <div class="side-box">
+        <h3>Status</h3>
+        <p>Research concept. No reactor exists. Twin outputs come from synthetic data generated by the same model family. The “96% improvement” is a software correctness check, not a reactor result.</p>
+        <p>What is real: manufacturer datasheets, a deterministic executed notebook, a procedural Blender scene and GLB, an indicative parts estimate.</p>
+      </div>
+      <div class="side-box">
+        <h3>Synthetic round check</h3>
+        <table>
+          <tr><td>Hold-out loss, baseline → candidate</td><td>0.4809 → 0.0193</td></tr>
+          <tr><td>Relative improvement (gate ≥3%)</td><td>95.99%</td></tr>
+          <tr><td>Candidate RMSE X / Q</td><td>0.0297 g/L / 0.0034 g N/g</td></tr>
+          <tr><td>Candidate RMSE DO proxy</td><td>0.108 mg/L</td></tr>
+          <tr><td>Two 48 h forecasts</td><td>bitwise identical</td></tr>
+          <tr><td>Clients / held-out unit</td><td>3 synthetic / 1</td></tr>
+          <tr><td>Bounds satisfied</td><td>yes</td></tr>
+        </table>
+      </div>
+      <div class="side-box">
+        <h3>Parts estimate</h3>
+        <p><b>≈US$3,337 ±30%</b> for one research prototype, 49 line items in seven groups. Excludes assembly labour, calibration, assays, shared lab instruments, tax and shipping. Custom glass, quartz, sintered PTFE and machined base/top head dominate cost and lead time.</p>
+      </div>
+      <div class="side-box">
+        <h3>Read &amp; download</h3>
+        <p>orrbiologicals.com/algaephyte/pbr/ — full dossier, live 3D viewer, editable light-template canvas, 49-item BOM CSV, weights, validation report and Kaggle notebook mirror.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="thumbs">
+    <figure class="thumb">
+      <div class="frame"><img src="../../assets/algaephyte-pbr/pbr-1-cutaway-800.webp" alt="Cutaway render of PBR-1"></div>
+      <figcaption><b>Fig. 03 · Cutaway</b> Exposed light spine, annular sparger ring and bubble plume. Internal wiring is not modelled.</figcaption>
+    </figure>
+    <figure class="thumb">
+      <div class="frame"><img src="../../assets/algaephyte-pbr/pbr-1-rear-800.webp" alt="Rear render of PBR-1"></div>
+      <figcaption><b>Fig. 04 · Rear</b> Four process tubes, camera mast, trim radiator, power panel and vent filter. GLB omits hidden pump hardware.</figcaption>
+    </figure>
+    <figure class="thumb contain">
+      <div class="frame"><img src="../../algaephyte/pbr/data/model/fig1_circadian_template.png" alt="Notebook figure of the five-channel light template"></div>
+      <figcaption><b>Fig. 05 · Notebook</b> Five-channel daily light template from the executed Kaggle notebook: 14 h light, 10 h dark, 90-min ramps.</figcaption>
+    </figure>
+  </div>
+
+  <div class="tests">
+    <h3>First tests before glass is ordered</h3>
+    <ol>
+      <li><b>E1 · Thermal mock-up</b>Couple a mock heater to the core neck and fin stack. Hold culture target ±0.5 °C at 25 °C ambient with a 30–40 W load, or stop glass purchase.</li>
+      <li><b>E3 · Gas transfer</b>Measure dynamic k<sub>L</sub>a at 0.03, 0.16 and 0.30 vvm. Stop scale-up if 0.3 vvm cannot keep DO below the 180% ceiling at peak light.</li>
+      <li><b>E4 · OD flow cell</b>Calibrate 720/680 nm against dry weight and cell count. Fail if bubble spikes persist, drift exceeds limit, or pigment state shifts the calibration.</li>
+      <li><b>E6 · Biofilm pulse</b>Compare 5 and 10 min pulses at ≤0.3 vvm with no pulse and a manual-wipe control. Stop the cleaning claim if biofilm is compacted or not removed.</li>
+      <li><b>E9 · Fault injection</b>Hang the Jetson, pull cables, block the filter and force over-temperature. Any failure of fail-off or alarm blocks live-culture operation.</li>
+    </ol>
+  </div>
+
+  <footer class="page-foot paper-foot">
+    <span>Orr Biologicals · service@orrbiologicals.com · orrbiologicals.com/algaephyte/pbr/</span>
+    <span>Reference author lists, DOIs and datasheets are on the page under “Sources”.</span>
+    <span>02 / 02</span>
+  </footer>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+{
+  "schema": "algaephyte.pbr1.bom.v1",
+  "revision": "2026-12-23",
+  "status": "research_concept",
+  "currency": "USD",
+  "price_basis": "Indicative single-unit estimate for a research prototype, 2026, rounded. Not a quote. Prices vary by region, vendor, specification and quantity. Excludes assembly labour, calibration services, assays, shared lab instruments, taxes and shipping.",
+  "notes": [
+    "Quantities describe one PBR-1 research prototype. Some items are design targets and must be selected after bench tests.",
+    "Custom glass, quartz, sintered PTFE and machined parts are the largest cost and schedule risk.",
+    "OD/turbidity flow cell, sparger pore size, emitter mix and thermal components require bench verification before any performance claim.",
+    "The Jetson Orin Nano Super Developer Kit price is NVIDIA's listed MSRP (market prices vary)."
+  ],
+  "groups": [
+    {
+      "id": "vessel",
+      "name": "Vessel & structure",
+      "items": [
+        {"item": "Borosilicate glass cylinder", "spec": "Ø240 mm OD × 574 mm, 3.3 mm wall, open ends; 20.0 L annular working volume with 22 mm sleeve radius", "qty": 1, "usd": 240, "role": "Culture vessel", "note": "Custom. Fill height 484.7 mm. Needs edge grinding and annealed flanges."},
+        {"item": "Flange pair with gaskets", "spec": "Machined 316L stainless top and bottom flanges; PTFE or silicone seals", "qty": 1, "usd": 190, "role": "Seal vessel", "note": "Sold as a set. Verify seal compatibility with 70% ethanol and culture salinity."},
+        {"item": "Fused-quartz light sleeve", "spec": "Ø44 mm OD × 480 mm, 3 mm wall, closed end, UV-grade fused quartz", "qty": 1, "usd": 280, "role": "Sealed dry light core", "note": "Custom. Keeps LEDs, PCBs and wiring out of the liquid; quartz passes 730 nm."},
+        {"item": "Core end caps and cable gland", "spec": "PEEK or PTFE caps, compression seal, strain relief and IP-rated cable pass-through", "qty": 1, "usd": 95, "role": "Seal the light core", "note": "Leak test before fitting."},
+        {"item": "Sintered PTFE annular sparger", "spec": "ID 46 mm / OD 114 mm × 32 mm ring, sintered PTFE, target 20–40 µm pore class", "qty": 1, "usd": 165, "role": "Bubble curtain", "note": "Custom porous ring around the sleeve. Pore size, bubble size and cleaning effect are design targets to test."},
+        {"item": "Base, top head and deck", "spec": "Anodized 6061 aluminium: base 330 × 300 × 100 mm, top head, deck, posts and tube retainer", "qty": 1, "usd": 280, "role": "Structure and enclosure", "note": "Machined set. Electronics and pump compartment need a separate splash-proof lid."},
+        {"item": "Tie rods and fasteners", "spec": "316L rods, PEEK spacers, stainless screws", "qty": 1, "usd": 28, "role": "Clamp flange stack", "note": "Set. Use torque markings and check for crevice corrosion."},
+        {"item": "Mast, brackets and tube rail", "spec": "Anodized aluminium mast, camera arm, retainer rail and wire clips", "qty": 1, "usd": 22, "role": "Mount camera and route tubes", "note": "Set."}
+      ]
+    },
+    {
+      "id": "light",
+      "name": "Light core",
+      "items": [
+        {"item": "Five-channel LED emitter set", "spec": "450 nm, 525 nm, 660 nm, 730 nm and warm white 2700–3000 K; 48 emitters on 4 MCPCB strips", "qty": 1, "usd": 75, "role": "Photosynthetic and signalling light", "note": "Emitter count and ratio are template choices. Spectral output must be measured; 730 nm is optional and species-dependent."},
+        {"item": "Constant-current LED drivers", "spec": "350 mA buck, 9–56 V input, PWM dimming (Mean Well LDD-350H class)", "qty": 5, "usd": 7, "role": "Drive LED strings", "note": "DIM logic: >2.5–6 V ON, <0.8 V OFF. A 3.3 V GPIO may not cross the ON threshold, so add a 3.3 V → 5 V level shifter."},
+        {"item": "Dim level shifters", "spec": "5 V buffer or open-drain driver for DIM lines", "qty": 1, "usd": 8, "role": "LED dimming interface", "note": "Set."},
+        {"item": "24 V enclosed power supply", "spec": "24 V, 150 W, fan-cooled or convection-cooled (Mean Well LRS-150-24 class)", "qty": 1, "usd": 32, "role": "Main DC bus", "note": "LEDs, fans, pumps and heater share the bus through separate fuses."},
+        {"item": "Step-down converters", "spec": "24 → 12 V 5 A and 24 → 5 V 3 A buck modules, fused", "qty": 2, "usd": 10, "role": "Auxiliary rails", "note": "Check thermal margin inside the sealed base."}
+      ]
+    },
+    {
+      "id": "thermal",
+      "name": "Thermal",
+      "items": [
+        {"item": "Copper heat pipes", "spec": "Ø6 mm × 112 mm, sintered wick, 6 pcs", "qty": 6, "usd": 4, "role": "Move LED heat to top fins", "note": "Heat pipes couple the core neck to the fin stack in the render; exact coupling needs a thermal mock-up."},
+        {"item": "Radial fin stack", "spec": "Aluminium annulus fins Ø148 mm, 17 fins, hub and riser", "qty": 1, "usd": 85, "role": "Dissipate LED heat", "note": "Set. Fin spacing and airflow are unverified in this concept."},
+        {"item": "Top axial fan", "spec": "92 mm, 24 V, PWM, tachometer", "qty": 1, "usd": 16, "role": "Forced air through top fin stack", "note": "Default off until LED temperature requires it; PWM below 2.5–6 V threshold needs level shifting."},
+        {"item": "Side radiator fan", "spec": "92 mm, 24 V, PWM, tachometer", "qty": 1, "usd": 16, "role": "Airflow through trim radiator", "note": "Side-mounted on the base."},
+        {"item": "Trim radiator loop", "spec": "30 × 90 × 80 mm liquid-to-air core, 24 V circulation pump, small reservoir and 6 mm tubing", "qty": 1, "usd": 95, "role": "Remove residual culture heat", "note": "Set. Not shown in full in the render. At 25 °C ambient a passive radiator cannot hold 25 °C while adding 35 W."},
+        {"item": "PT1000 temperature probes", "spec": "3-wire PT1000, 3 mm sheath, 2 m cable", "qty": 2, "usd": 14, "role": "Culture and sleeve temperature", "note": "Separate trails; calibrate in a stirred bath."},
+        {"item": "RTD amplifier breakouts", "spec": "MAX31865 breakouts with connectors", "qty": 2, "usd": 13, "role": "PT1000 to digital", "note": "SPI. Do not route as ordinary low-impedance analog into the ADS1115."},
+        {"item": "Trim heater", "spec": "24 V, 30 W silicone or immersion heater with thermal fuse", "qty": 1, "usd": 24, "role": "Low-power temperature trim", "note": "Controlled by the safety MCU only. Hard series thermal cutoff required."}
+      ]
+    },
+    {
+      "id": "gas",
+      "name": "Gas supply",
+      "items": [
+        {"item": "Diaphragm air pump", "spec": "24 V, ≥8 L/min free flow, ≥6 L/min at 100 mbar, quiet", "qty": 1, "usd": 48, "role": "Culture aeration", "note": "0.3 vvm × 20 L = 6 L/min for the short cleaning pulse; routine 0.16 vvm = 3.2 L/min."},
+        {"item": "Digital gas flow sensor", "spec": "0–10 SLPM, I²C or analog output (Sensirion SFM3000 class)", "qty": 1, "usd": 85, "role": "Measure air flow", "note": "Flow is the controlled variable; vvm is derived from working volume."},
+        {"item": "Hydrophobic PTFE vent filters", "spec": "0.2 µm, 50 mm capsule, ≥8 L/min at 0.2 bar, autoclavable", "qty": 2, "usd": 19, "role": "Air inlet and exhaust filtration", "note": "One inlet, one exhaust. Replace on schedule; filter does not sterilise the vessel."},
+        {"item": "Check valve and sparger line", "spec": "Check valve, 4 × 6 mm PTFE/silicone tube, hose barbs", "qty": 1, "usd": 18, "role": "Prevent backflow", "note": "Set. Place the check valve downstream of the filter and upstream of the sparger."}
+      ]
+    },
+    {
+      "id": "fluidics",
+      "name": "Dosing & fluidics",
+      "items": [
+        {"item": "Peristaltic dosing pumps", "spec": "12 V, 5–40 mL/min with 2 × 4 mm tubing (INTLLAB class)", "qty": 4, "usd": 21, "role": "Nutrient, acid, base and harvest", "note": "Duty is limited by software to ≤12 mL/h nutrient and ≤2 mL/h acid/base in the twin envelope."},
+        {"item": "OD side-loop pump", "spec": "24 V micro diaphragm or gear pump, 20–80 mL/min", "qty": 1, "usd": 42, "role": "Bubble-free flow through OD cell", "note": "Internal, not shown in the render. Flow must be smooth and non-pulsating enough for OD."},
+        {"item": "Reservoirs and waste vessel", "spec": "3 × 500 mL dosing bottles, harvest/waste bottle, caps with dip tubes and vent filters", "qty": 1, "usd": 38, "role": "Store inputs and harvest", "note": "Set. Photoprotect all reservoirs."},
+        {"item": "Tubing and bubble trap", "spec": "Silicone tube 2 × 4 mm and 4 × 6 mm, Y/T connectors, inline bubble trap, zip ties", "qty": 1, "usd": 36, "role": "Fluid routing", "note": "Set. Replace pump tubing on a schedule; silicone is oxygen-permeable."}
+      ]
+    },
+    {
+      "id": "sensing",
+      "name": "Sensing & imaging",
+      "items": [
+        {"item": "Optical dissolved-oxygen probe", "spec": "Flow-through luminescence DO probe, 0–20 mg/L, 0–50 °C", "qty": 1, "usd": 220, "role": "Measure dissolved oxygen", "note": "Mount in a flow cell or side stream. Calibrate at two points; high DO is a stress signal, not proof of damage."},
+        {"item": "pH electrode and interface", "spec": "Double-junction pH electrode, BNC, plus EZO-pH class I²C/UART interface", "qty": 1, "usd": 145, "role": "Measure pH", "note": "Set. Needs two-point calibration and storage solution; pH is temperature-dependent."},
+        {"item": "ADS1115 ADC breakouts", "spec": "TI ADS1115, 16-bit, 4 single-ended / 2 differential inputs, 860 SPS, 2.0–5.5 V supply", "qty": 2, "usd": 11, "role": "Read conditioned analog signals", "note": "Inputs must stay between −0.3 V and VDD + 0.3 V. It is an ADC, not a MOSFET driver."},
+        {"item": "Analog signal conditioning", "spec": "3.3 V reference, op-amp buffers, dividers, RC filters and protection", "qty": 1, "usd": 14, "role": "Keep ADS1115 inputs in range", "note": "Set. Verify with a multimeter before connecting the ADC."},
+        {"item": "OD/turbidity flow cell", "spec": "10 mm path borosilicate cell, 720 nm LED + reference photodiode, 680 nm LED, OPT101-class transimpedance stage, optical mount", "qty": 1, "usd": 95, "role": "Bubble-free OD and turbidity", "note": "Design target. A blank plus dark reading is needed; calibration against dry weight and cell count is mandatory."},
+        {"item": "Colour camera", "spec": "Arducam B0499, 1.58 MP IMX296 colour global shutter, USB 3.0 UVC, 1456 × 1088, 6 mm CS lens", "qty": 1, "usd": 68, "role": "Colour imaging and culture appearance", "note": "Images are proxies for colour and turbidity, never proof of lipid or pigment content."},
+        {"item": "Camera ring illuminator", "spec": "8 warm-white LEDs, dimmable driver, linear polarizer film", "qty": 1, "usd": 16, "role": "Short colour-imaging flashes", "note": "Separate from actinic light. Keep flashes short and record exposure energy."},
+        {"item": "Ambient temperature/humidity sensor", "spec": "SHT31 or SHT41 class, I²C", "qty": 1, "usd": 14, "role": "Ambient conditions for thermal model", "note": "Mount outside the warm air plume."},
+        {"item": "Leak and level switches", "spec": "Leak sensor pad plus float or optical level switch", "qty": 2, "usd": 9, "role": "Safety interlocks", "note": "Fail-off inputs wired to the safety MCU."}
+      ]
+    },
+    {
+      "id": "compute",
+      "name": "Compute, control & enclosure",
+      "items": [
+        {"item": "NVIDIA Jetson Orin Nano Super Developer Kit", "spec": "8 GB LPDDR5, 67 INT8 sparse TOPS, 6-core Cortex-A78AE, 1024-core Ampere GPU, 7–25 W, 2 × MIPI CSI-2, 4 × USB 3.2 Gen2, Gigabit Ethernet", "qty": 1, "usd": 249, "role": "Vision, digital twin, UI, optional federated round", "note": "MSRP $249; market prices vary. Not the safety controller."},
+        {"item": "M.2 NVMe SSD", "spec": "256 GB, M.2 2280", "qty": 1, "usd": 32, "role": "Local logs, images, model packages", "note": "Use signed, checksummed model packages."},
+        {"item": "Safety MCU board", "spec": "RP2040 (Pico 2 class) or STM32 board, independent watchdog and real-time clock", "qty": 1, "usd": 9, "role": "Owns pumps, heater, fans, LED enable, interlocks", "note": "Must remain able to shut down safely if the Jetson hangs or is unplugged."},
+        {"item": "MOSFET driver stage", "spec": "8-channel opto-isolated driver board, logic-level N-channel MOSFETs (IRLZ44N class), flyback diodes, gate resistors", "qty": 1, "usd": 26, "role": "Switch 12/24 V loads", "note": "Set. Gates are driven by the safety MCU (or 5 V level shifter), never by the ADS1115."},
+        {"item": "Current/voltage monitors", "spec": "INA226 breakouts, 16-bit, I²C", "qty": 2, "usd": 9, "role": "LED rail and pump/heater power monitoring", "note": "Detect open/short loads and track energy."},
+        {"item": "Real-time clock", "spec": "DS3231 module with backup cell", "qty": 1, "usd": 7, "role": "Keep photoperiod time if network is lost", "note": "Safety MCU owns the light enable window."},
+        {"item": "Cutoffs, fuses and main relay", "spec": "75 °C normally closed thermal cutoff, 5 A blade fuses, 24 V relay/contactor", "qty": 1, "usd": 16, "role": "Hardware safety chain", "note": "Set. Thermal cutoff in series with heater and LED supply."},
+        {"item": "OLED display", "spec": "Waveshare 2.42 inch OLED, 128 × 64, SSD1309, SPI/I²C", "qty": 1, "usd": 19, "role": "Status and menu output", "note": "Output only. Use the rotary encoder to select species and goal."},
+        {"item": "Rotary encoder and knob", "spec": "Bourns PEC11R class, quadrature with push switch, aluminium knob", "qty": 1, "usd": 5, "role": "Operator input", "note": "The brief's input device; a touchscreen is not required."},
+        {"item": "Status LEDs and buzzer", "spec": "RGB status LED, alarm LED, piezo buzzer with driver", "qty": 1, "usd": 6, "role": "Local status and alarm", "note": "Set."},
+        {"item": "Carrier PCB and wiring", "spec": "2-layer carrier PCB prototype, JST-XH and USB-C connectors, DIN rail, cable glands, ferrules, heatshrink", "qty": 1, "usd": 165, "role": "Connect electronics safely", "note": "Set. Keep mains voltage in a separate grounded compartment."}
+      ]
+    }
+  ]
+}

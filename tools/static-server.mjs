@@ -15,6 +15,10 @@ const TYPES = new Map([
   [".webp", "image/webp"],   [".txt", "text/plain; charset=utf-8"],
   [".markdown", "text/markdown; charset=utf-8"],
   [".md", "text/markdown; charset=utf-8"],
+  [".glb", "model/gltf-binary"], [".gltf", "model/gltf+json"],
+  [".pdf", "application/pdf"], [".csv", "text/csv; charset=utf-8"],
+  [".ipynb", "application/x-ipynb+json"], [".blend", "application/octet-stream"],
+  [".mp4", "video/mp4"], [".webm", "video/webm"],
 ]);
 
 function safePath(requestUrl) {
@@ -42,7 +46,26 @@ const server = http.createServer(async (request, response) => {
     const file = await resolveFile(safePath(request.url));
     if (!file) { response.writeHead(404); response.end("Not found\n"); return; }
     const contentType = TYPES.get(path.extname(file).toLowerCase()) || "application/octet-stream";
-    response.writeHead(200, { "Content-Type": contentType, "X-Content-Type-Options": "nosniff" });
+    const size = (await stat(file)).size;
+    const headers = { "Content-Type": contentType, "Accept-Ranges": "bytes", "X-Content-Type-Options": "nosniff" };
+    // Byte ranges let the browser seek inside the 24 s film and its WebM/MP4 sources.
+    const range = typeof request.headers.range === "string" ? /^bytes=(\d*)-(\d*)$/.exec(request.headers.range.trim()) : null;
+    if (range && (range[1] || range[2])) {
+      let start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+      let end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+      if (!range[1] && range[2]) end = size - 1;
+      if (Number.isNaN(start) || Number.isNaN(end) || start > end || start >= size) {
+        response.writeHead(416, { "Content-Range": `bytes */${size}` });
+        response.end();
+        return;
+      }
+      response.writeHead(206, { ...headers, "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": end - start + 1 });
+      if (request.method === "HEAD") { response.end(); return; }
+      createReadStream(file, { start, end }).on("error", () => response.destroy()).pipe(response);
+      return;
+    }
+    response.writeHead(200, { ...headers, "Content-Length": size });
+    if (request.method === "HEAD") { response.end(); return; }
     createReadStream(file).on("error", () => response.destroy()).pipe(response);
   } catch {
     response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });

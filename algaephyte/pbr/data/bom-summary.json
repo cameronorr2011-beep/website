@@ -1,0 +1,48 @@
+{
+  "total_estimate_usd": 3337,
+  "groups": [
+    {
+      "id": "vessel",
+      "name": "Vessel & structure",
+      "items": 8,
+      "subtotal_usd": 1300
+    },
+    {
+      "id": "light",
+      "name": "Light core",
+      "items": 5,
+      "subtotal_usd": 170
+    },
+    {
+      "id": "thermal",
+      "name": "Thermal",
+      "items": 8,
+      "subtotal_usd": 314
+    },
+    {
+      "id": "gas",
+      "name": "Gas supply",
+      "items": 4,
+      "subtotal_usd": 189
+    },
+    {
+      "id": "fluidics",
+      "name": "Dosing & fluidics",
+      "items": 4,
+      "subtotal_usd": 200
+    },
+    {
+      "id": "sensing",
+      "name": "Sensing & imaging",
+      "items": 9,
+      "subtotal_usd": 612
+    },
+    {
+      "id": "compute",
+      "name": "Compute, control & enclosure",
+      "items": 11,
+      "subtotal_usd": 552
+    }
+  ],
+  "price_basis": "Indicative single-unit estimate for a research prototype, 2026, rounded. Not a quote. Prices vary by region, vendor, specification and quantity. Excludes assembly labour, calibration services, assays, shared lab instruments, taxes and shipping."
+}

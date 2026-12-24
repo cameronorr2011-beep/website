@@ -10,6 +10,9 @@ build-run.log
 shots/
 .tmp/
 
+# Staged static copy for the temporary Freebuff Sites film preview
+sites-preview/
+
 # Secrets (Groq key etc) — never commit
 .env
 .env.local
