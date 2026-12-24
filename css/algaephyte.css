@@ -80,6 +80,13 @@ body.algaephyte-page{isolation:isolate}
   padding:4px 9px;border:1px solid var(--ap-rule);border-radius:999px;
   color:var(--ap-mute);font-size:10.5px;letter-spacing:.06em;white-space:nowrap;
 }
+/* Top-of-page link to the PBR-1 dossier, next to the kicker status pill. */
+.algaephyte-page a.algaephyte-kicker-link{
+  padding:4px 10px;border:1px solid rgba(201,177,149,.55);border-radius:999px;
+  color:var(--ap-gold);font-size:10.5px;letter-spacing:.06em;white-space:nowrap;
+  text-decoration:none;transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+.algaephyte-page a.algaephyte-kicker-link:hover{background:var(--ap-gold);border-color:var(--ap-gold);color:#0B1310}
 .algaephyte-page .algaephyte-small-note{margin:14px 0 0;color:var(--ap-mute);font:14px/1.6 var(--ap-sans)}
 .algaephyte-page .algaephyte-live-note{margin:14px 0 0;color:var(--ap-mute);font:14px/1.6 var(--ap-mono);letter-spacing:.01em}
 
