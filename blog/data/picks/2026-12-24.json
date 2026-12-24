@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-24",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-24T23:52:25Z",
+  "picks": [
+    {
+      "pmid": "42398323",
+      "title": "Study on the phycoremediation of aqueous chromium (VI) ion by Haematococcus pluvialis through FTIR spectroscopy.",
+      "journal": "Spectrochimica acta. Part A, Molecular and biomolecular spectroscopy",
+      "year": "2026",
+      "pub_date": "2026-06-30",
+      "url": "https://doi.org/10.1016/j.saa.2026.128341",
+      "topic": "Bioremediation",
+      "hook": "Haematococcus pluvialis removes toxic Cr(VI) from water, revealed by FTIR spectroscopy.",
+      "article": "A recent study set out to see how well the green microalga Haematococcus pluvialis can clean water that contains low levels of the toxic chromium(VI) ion.\n\nThe researchers grew H. pluvialis through three distinct cellular stages and exposed the cultures to chromium(VI) solutions, then used FTIR spectroscopy—a technique that measures how molecules absorb infrared light—to track changes in the algae’s chemistry.\n\nThe batch experiments showed that the algae were able to sorb (attach to) and reduce (convert) the chromium(VI) from the water, indicating a phycoremediation capability.\n\nUnderstanding this natural removal process could help develop greener ways to treat industrial wastewater containing heavy metals.",
+      "why": "Algal removal of chromium offers a low‑impact, cost‑effective tool for cleaning heavy‑metal polluted water."
+    },
+    {
+      "pmid": "43227205",
+      "title": "A Carotenoid-Rich Extract From the Cyanobacterium Desertifilum tharense Modulates Growth, Health Status, Intestinal Integrity, and Gene Expression in Grass Carp (Ctenopharyngodon Idella).",
+      "journal": "Journal of animal physiology and animal nutrition",
+      "year": "2026",
+      "pub_date": "2026-12-22",
+      "url": "https://doi.org/10.1111/jpn.70138",
+      "topic": "Health Nutrition",
+      "hook": "Desertifilum tharense carotenoids boost growth and gut health in farmed grass carp.",
+      "article": "A recent study set out to see whether a carotenoid‑rich extract from the cyanobacterium Desertifilum tharense could serve as a functional feed additive for grass carp, a common aquaculture species. \n\nThe researchers prepared a dry extract (designated NIOF 17/006) that contains the pigments β‑carotene, lutein, zeaxanthin and fucoxanthin, and they added it to the fish diet. The work involved feeding trials with grass carp and analysing growth, health indicators, intestinal integrity and gene expression, using standard laboratory techniques such as HPLC to profile the extract.\n\nThe study found that the carotenoid‑rich extract modulated growth, health status, intestinal integrity and gene expression in the fish. \n\nThese results suggest that cyanobacterial carotenoids could be a natural, eco‑friendly way to improve fish health and performance in aquaculture.",
+      "why": "Cyanobacterial carotenoids may boost fish growth and gut health, offering a sustainable feed supplement for aquaculture."
+    },
+    {
+      "pmid": "43188507",
+      "title": "Spectral adaptive vision transformers are beyond pixels: unreconstructed holographic microalgae dataset and benchmark.",
+      "journal": "Optics express",
+      "year": "2026",
+      "pub_date": "2026-12-04",
+      "url": "https://doi.org/10.1364/OE.605762",
+      "topic": "Single-cell Tech",
+      "hook": "New holographic microalgae image set powers vision‑transformer AI for real‑time monitoring.",
+      "article": "A new study set out to create a fast, automated way to identify marine micro‑algae for real‑time environmental monitoring. The researchers built a holographic imaging system that captures three‑dimensional light patterns of individual algae cells and then trained a vision‑transformer model—a type of artificial‑intelligence algorithm that processes whole images rather than individual pixels—to recognize them.\n\nThey collected a large, unreconstructed holographic dataset of micro‑algae, meaning the raw interference patterns were used directly without converting them into conventional pictures. The vision‑transformer was adapted to work with these spectral holograms and benchmarked against existing methods.\n\nThe study found that the spectral adaptive vision transformer performed beyond pixel‑based approaches on the holographic micro‑algae dataset, establishing a new benchmark for accuracy and speed in label‑free algae identification.\n\nThis advancement could make algae monitoring faster and more scalable, helping scientists track ecological changes more effectively.",
+      "why": "Better AI analysis of holographic algae images could improve real‑time monitoring of water quality and climate impacts."
+    },
+    {
+      "pmid": "43198346",
+      "title": "Microbial interactions with micro- and nano plastics: Mechanisms, biodegradation, and ecological consequences.",
+      "journal": "Chemosphere",
+      "year": "2026",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1016/j.chemosphere.2026.145169",
+      "topic": "Pollution Ecology",
+      "hook": "Micro‑ and nanoplastics interact with algae, altering degradation pathways and ecosystem impacts.",
+      "article": "A recent study set out to examine how tiny plastic particles, both micro- and nano-sized, interact with microbes and what that means for the environment. The authors surveyed the ways these plastics influence microbial communities and explored the potential of microbes to break down the particles.\n\nThe work was conducted as a literature review, summarising existing research on microbial mechanisms that attach to, colonise, and possibly degrade micro‑ and nanoplastics across various habitats.\n\nThe authors highlight that micro‑organisms are the primary drivers of the ecological impact of these plastics and also represent the most promising avenue for their removal, contrasting their synthesis with earlier reviews that mainly catalog sources and physical properties of the particles.\n\nUnderstanding these microbial pathways is important because it points to natural processes that could be harnessed to mitigate plastic pollution.",
+      "why": "It shows how microbes might help clean micro‑plastics, offering a natural tool for reducing plastic waste."
+    }
+  ]
+}
