@@ -73,24 +73,29 @@ def main():
         raise SystemExit("frames must start at final-0001.jpg")
     ff = imageio_ffmpeg.get_ffmpeg_exe()
     seq = str(final_dir / "final-%04d.jpg")
-    # If frames were composited below 1920x1080 (e.g. a reduced CPU render), scale up so the
-    # 1080p deliverables are true 1920x1080. Native 1080p frames pass through untouched.
+    # JPEG frames are full-range BT.601. Phone hardware decoders (iOS/Safari) reject
+    # full-range yuvj420p H.264, so every MP4 is converted to standard limited-range
+    # BT.709 yuv420p and tagged as such.
     size = Image.open(frames[0]).size
+    range_tv = "in_range=full:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709,format=yuv420p"
+    color_tags = ["-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709",
+                  "-color_primaries", "bt709", "-color_trc", "bt709"]
     scale1080 = [] if size == (1920, 1080) else ["-vf", "scale=1920:1080:flags=lanczos"]
     print(f"final frame size {size}; 1080p scaling {'off' if not scale1080 else 'on'}", flush=True)
 
     # 1) 1080p H.264 MP4
     mp4_1080 = out / "algaephyte-pbr-1-film-1080p.mp4"
     run([ff, "-y", "-hide_banner", "-loglevel", "warning", "-framerate", "24", "-start_number", "1", "-i", seq,
-         *scale1080, "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1",
-         "-movflags", "+faststart", "-an", mp4_1080], "encode 1080p mp4")
+         "-vf", f"scale=1920:1080:flags=lanczos:{range_tv}", "-c:v", "libx264", "-preset", "slow", "-crf", "21",
+         "-profile:v", "high", "-level", "4.0", *color_tags, "-movflags", "+faststart", "-an", mp4_1080],
+        "encode 1080p mp4")
 
     # 2) 720p H.264 MP4
     if not args.skip_720:
         mp4_720 = out / "algaephyte-pbr-1-film-720p.mp4"
         run([ff, "-y", "-hide_banner", "-loglevel", "warning", "-framerate", "24", "-start_number", "1", "-i", seq,
-             "-vf", "scale=1280:720:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "20",
-             "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "3.1", "-movflags", "+faststart", "-an", mp4_720],
+             "-vf", f"scale=1280:720:flags=lanczos:{range_tv}", "-c:v", "libx264", "-preset", "slow", "-crf", "21",
+             "-profile:v", "high", "-level", "3.1", *color_tags, "-movflags", "+faststart", "-an", mp4_720],
             "encode 720p mp4")
 
     # 3) 1080p VP9 WebM (smaller web source for modern browsers)

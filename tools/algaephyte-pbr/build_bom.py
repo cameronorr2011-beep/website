@@ -45,10 +45,10 @@ def write_csv(data):
 
 def table_html(data):
     out = []
-    out.append('<div class="pbr-bom-total"><p class="pbr-eyebrow">Indicative single-unit estimate</p>'
+    out.append('<div class="pbr-bom-total"><p class="pbr-eyebrow">Guide price for one unit</p>'
                f'<p class="pbr-bom-figure">≈ US${data["total"]:,}</p>'
-               '<p class="pbr-small">Rounded 2026 research-prototype estimate, ±30%. Not a quote. '
-               'Excludes assembly labour, calibration services, assays, shared lab instruments, taxes and shipping.</p></div>')
+               '<p class="pbr-small">Rounded 2026 estimate for one research prototype, ±30%. Not a quote. '
+               'Leaves out assembly work, calibration services, lab tests, shared lab instruments, tax and shipping.</p></div>')
     for gi, group in enumerate(data["groups"]):
         rows = []
         for i in group["items"]:
@@ -63,8 +63,8 @@ def table_html(data):
             f'<details class="pbr-bom-group"{" open" if gi == 0 else ""}><summary><span class="pbr-bom-name">{html.escape(group["name"])}</span>'
             f'<span class="pbr-bom-meta">{group["count"]} items · est. ${group["subtotal"]:,}</span></summary>'
             '<div class="pbr-table-wrap"><table class="pbr-table pbr-bom-table"><thead><tr>'
-            '<th scope="col">Part</th><th scope="col">Specification</th><th scope="col">Qty</th>'
-            '<th scope="col">Role</th><th scope="col">Design / correction note</th><th scope="col">Est. USD</th>'
+            '<th scope="col">Part</th><th scope="col">What it is</th><th scope="col">Qty</th>'
+            '<th scope="col">What it does</th><th scope="col">Design note / correction</th><th scope="col">Est. USD</th>'
             '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></div></details>')
     return "\n".join(out)
 
