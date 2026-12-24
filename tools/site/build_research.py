@@ -181,10 +181,10 @@ def build():
             page += ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
                      '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
                      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Questrial&amp;display=swap">\n'
-                     '<meta name="theme-color" content="#111A15">\n'
+                     '<meta name="theme-color" content="#000000">\n'
                      '<link rel="stylesheet" href="/styles.css?v=20261211">\n'
                      '<link rel="stylesheet" href="/assets/cart.css?v=20261207a">\n'
-                     '<link rel="stylesheet" href="/css/algaephyte.css?v=20261224a">\n'
+                     '<link rel="stylesheet" href="/css/algaephyte.css?v=20261224b">\n'
                      '</head>\n<body class="algaephyte-page">\n'
                      '<a class="skip" href="#main">Skip to content</a>\n' + shop_header)
             page += algaephyte_surface(dek, body) + '\n' + shop_footer
