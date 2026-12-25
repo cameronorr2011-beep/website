@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-25",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-25T23:39:29Z",
+  "picks": [
+    {
+      "pmid": "43240881",
+      "title": "Sub-micron Magnesium-Zinc spinel Ferrite: Structural-Electrical properties and biostimulatory Effect on Chlorella sorokiniana for sequential Biodiesel-Bioethanol production.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-12-24",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136552",
+      "topic": "Biofuels",
+      "hook": "Magnesium‑zinc spinel ferrite boosts Chlorella growth for sequential biodiesel‑bioethanol production.",
+      "article": "A recent study set out to make a tiny magnesium‑zinc spinel ferrite particle and see whether it could boost the growth of the microalga Chlorella sorokiniana, which is used for making biodiesel and bioethanol.\n\nThe researchers produced the Mg0.9Zn0.1Fe2O4 spinel ferrite by high‑energy ball milling of MgO, ZnO and Fe2O3, then sintered the powder at 1200 °C. They confirmed the crystal structure with FTIR spectroscopy, which showed metal‑oxygen bands at 406 and 495 cm⁻¹, and examined the particle shape with scanning electron microscopy, revealing agglomerated sub‑micron grains of about 0.58–0.79 µm.\n\nThe abstract reports that the material displayed ferromagnetic properties, but the excerpt ends before any specific biological results are given.\n\nUnderstanding how such nanomaterials interact with algae could help develop more efficient, sequential processes for converting algal biomass into renewable fuels.",
+      "why": "If the ferrite enhances algal growth, it could improve yields for biodiesel‑bioethanol production from algae."
+    },
+    {
+      "pmid": "43240754",
+      "title": "Hormesis in green microalgae exposed to TiO<sub>2</sub>nanoparticles: Insights from targeted metabolomics.",
+      "journal": "NanoImpact",
+      "year": "2026",
+      "pub_date": "2026-12-24",
+      "url": "https://doi.org/10.1016/j.impact.2026.100663",
+      "topic": "Nanoparticle Toxicity",
+      "hook": "Low‑dose TiO₂ triggers hormesis in green microalgae, revealed by targeted metabolomics.",
+      "article": "A recent study set out to uncover how tiny titanium dioxide particles affect the physiology of a common green microalga, looking for the characteristic low‑dose growth boost known as hormesis.\n\nThe researchers grew the microalga Rapdhiocelis subcapitata in laboratory cultures and exposed it to a range of concentrations of nano‑titanium dioxide (nTiO₂). They measured growth and applied targeted metabolomics, a technique that quantifies specific small molecules to see how metabolism changes.\n\nThe work confirmed that low‑to‑intermediate levels of nTiO₂ stimulated algal growth, while higher concentrations inhibited it, illustrating a classic hormetic response. Metabolomic profiling revealed shifts in metabolic pathways associated with this response, providing clues to the underlying mechanisms.\n\nUnderstanding how nanomaterials influence algal metabolism is useful for assessing environmental risks and could inform the safe design of nanotech applications that intersect with aquatic ecosystems.",
+      "why": "It helps gauge the ecological safety of nanomaterials that may enter waterways, protecting both algae and water quality."
+    },
+    {
+      "pmid": "43221862",
+      "title": "Cyanobacterial carbon excretion is a crucial driver of community assembly and bioplastic production in hybrid photosynthetic microbiomes.",
+      "journal": "The ISME journal",
+      "year": "2026",
+      "pub_date": "2026-12-21",
+      "url": "https://doi.org/10.1093/ismejo/wrag321",
+      "topic": "Cyanobacteria Community",
+      "hook": "Cyanobacterial carbon excretion drives microbiome assembly and bioplastic output in hybrid photosynthetic systems.",
+      "article": "A recent study set out to understand how the amount of carbon that cyanobacteria release influences which microbes join a community and how much bioplastic they can make.\n\nThe researchers used a genetically engineered strain of Synechococcus sp. PCC 6803, a model cyanobacterium, and measured its carbon excretion while observing the resulting microbial community composition in laboratory cultures.\n\nThey found that the extent to which the cyanobacterium’s metabolic state determines the composition and function of the associated microbiome remains poorly understood, despite its importance for rational microbiome engineering.\n\nThese insights highlight a key gap in our knowledge of how cyanobacterial carbon output shapes microbial partnerships, which is essential for designing efficient photosynthetic systems for bioplastic production.",
+      "why": "Understanding cyanobacterial carbon release can help build better algae‑based bioplastic factories."
+    },
+    {
+      "pmid": "43211582",
+      "title": "Artificial intelligence in the discovery, characterization, and application of algal nutrients and bioactive compounds: A systematic review.",
+      "journal": "Food chemistry",
+      "year": "2026",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.152646",
+      "topic": "AI Discovery",
+      "hook": "AI accelerates finding and applying algal nutrients and bioactive compounds for health and industry.",
+      "article": "A recent study set out to examine how artificial‑intelligence methods are being used to speed up the discovery and analysis of nutrients and bioactive compounds in macro‑ and micro‑algae. The authors surveyed the literature to see which data‑driven approaches are currently applied to algal food chemistry problems and what analytical evidence supports them. They identified 22 primary studies published between 2020 and 2026 and reviewed them with a focus on the analytical targets rather than the algorithms themselves. The review found that AI techniques are being employed to address the wide variation and slow measurement of proteins, omega‑3 fatty acids, sulfated polysaccharides, carotenoids, phycobiliproteins, phlorotannins, and peptides in algal supplies. This work highlights the growing role of AI in streamlining the characterization of valuable algal compounds.",
+      "why": "Understanding AI‑assisted analysis can accelerate algae‑based nutrient production for food and health applications."
+    }
+  ]
+}
