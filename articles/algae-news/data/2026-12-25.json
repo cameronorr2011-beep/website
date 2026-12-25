@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T23:18:59Z",
+  "editor": "openai/gpt-oss-120b",
+  "scouts": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b"
+  ],
+  "count": 10,
+  "items": [
+    {
+      "pmid": "43172416",
+      "title": "Physiological and transcriptomic insights into the enhanced growth and carbamazepine tolerance of Chlorella sorokiniana under mixotrophic cultivation with watermelon peel aqueous extract.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-11",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136482",
+      "topic": "Cultivation",
+      "hook": "The study shows that mixotrophic cultivation of Chlorella sorokiniana with watermelon peel aqueous extract enhances growth and improves carbamazepine tolerance."
+    },
+    {
+      "pmid": "42838484",
+      "title": "Microalgae pathway to premium vegetable oil: Fermentation strategy to produce Auxenochlorella protothecoides single cell oil analogue to olive oil.",
+      "journal": "New biotechnology",
+      "pub_date": "2026-10-06",
+      "url": "https://doi.org/10.1016/j.nbt.2026.10.003",
+      "topic": "Cultivation",
+      "hook": "A scalable heterotrophic high‑cell‑density fermentation strategy was developed to produce Auxenochlorella protothecoides single‑cell oil comparable to olive oil."
+    },
+    {
+      "pmid": "43240488",
+      "title": "Effects of light quality and darkness on growth and nutritional partitioning of Auxenochlorella pyrenoidosa under glucose supplementation.",
+      "journal": "Food chemistry",
+      "pub_date": "2026-12-22",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.152816",
+      "topic": "Feed",
+      "hook": "Optimized growth and nutrient composition of Auxenochlorella pyrenoidosa by varying light quality and darkness with glucose supplementation."
+    },
+    {
+      "pmid": "43240367",
+      "title": "Species-specific biomass responses of five Mediterranean marine sponges to experimental feeding regimes.",
+      "journal": "Marine environmental research",
+      "pub_date": "2026-12-23",
+      "url": "https://doi.org/10.1016/j.marenvres.2026.108672",
+      "topic": "Feed",
+      "hook": "Assessed species-specific biomass responses of five Mediterranean marine sponges to different experimental feeding regimes."
+    },
+    {
+      "pmid": "43240754",
+      "title": "Hormesis in green microalgae exposed to TiO2nanoparticles: Insights from targeted metabolomics.",
+      "journal": "NanoImpact",
+      "pub_date": "2026-12-24",
+      "url": "https://doi.org/10.1016/j.impact.2026.100663",
+      "topic": "Water",
+      "hook": "The study shows that low-to-intermediate TiO2 nanoparticle exposure stimulates growth in green microalgae, while higher levels inhibit it, as revealed by targeted metabolomics."
+    },
+    {
+      "pmid": "43240881",
+      "title": "Sub-micron Magnesium-Zinc spinel Ferrite: Structural-Electrical properties and biostimulatory Effect on Chlorella sorokiniana for sequential Biodiesel-Bioethanol production.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-24",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136552",
+      "topic": "Materials",
+      "hook": "Synthesizes sub‑micron Mg‑Zn spinel ferrite that boosts Chlorella sorokiniana growth for sequential biodiesel‑bioethanol production."
+    },
+    {
+      "pmid": "43197628",
+      "title": "Single-cell genomics and fluorescence microscopy suggest a permanent plastid in a marine centrohelid.",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1073/pnas.2622971123",
+      "topic": "Methods",
+      "hook": "Single‑cell genomics and fluorescence microscopy revealed a permanent plastid in the marine centrohelid, indicating a retained photosynthetic organelle."
+    },
+    {
+      "pmid": "43226852",
+      "title": "Integrated biodiesel and green hydrogen production in circular biorefineries: a prisma-compliant systematic review of waste valorisation pathways, circular loop closure, life cycle assessment, and techno-economic performance.",
+      "journal": "Bioresources and bioprocessing",
+      "pub_date": "2026-12-22",
+      "url": "https://doi.org/10.1186/s40643-026-01178-2",
+      "topic": "Biorefineries",
+      "hook": "Reviews integrated biodiesel and green hydrogen production in circular biorefineries, assessing waste valorisation, life cycle, and techno‑economic aspects."
+    },
+    {
+      "pmid": "43240819",
+      "title": "Long-term plastic film mulching: associations with soil microplastic accumulation, soil biological characteristics, greenhouse gas emissions, and soil carbon dynamics.",
+      "journal": "Environmental research",
+      "pub_date": "2026-12-24",
+      "url": "https://doi.org/10.1016/j.envres.2026.126534",
+      "topic": "Research",
+      "hook": "Plastic film mulching is widespread in dryland agriculture, but its long-term effects on greenhouse gas emissions and microbial carbon accumulation remain unclear."
+    },
+    {
+      "pmid": "43234154",
+      "title": "Occurrence of anatoxin-a and its analogues in food matrices: A review.",
+      "journal": "Toxicon : official journal of the International Society on Toxinology",
+      "pub_date": "2026-12-23",
+      "url": "https://doi.org/10.1016/j.toxicon.2026.109406",
+      "topic": "Research",
+      "hook": "Cyanobacterial harmful algal blooms and their associated toxins represent an emerging threat to global food safety."
+    }
+  ]
+}

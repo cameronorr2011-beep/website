@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-24",
-  "generated_at": "2026-12-24T23:21:59Z",
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T23:18:59Z",
   "editor": "openai/gpt-oss-120b",
   "scouts": [
     "openai/gpt-oss-20b",
@@ -12,94 +12,94 @@
   "count": 10,
   "items": [
     {
-      "pmid": "43228215",
-      "title": "Cellular remodeling associated with thermotolerance of Chlorella and its potential for outdoor application.",
+      "pmid": "43172416",
+      "title": "Physiological and transcriptomic insights into the enhanced growth and carbamazepine tolerance of Chlorella sorokiniana under mixotrophic cultivation with watermelon peel aqueous extract.",
       "journal": "Bioresource technology",
+      "pub_date": "2026-12-11",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136482",
+      "topic": "Cultivation",
+      "hook": "The study shows that mixotrophic cultivation of Chlorella sorokiniana with watermelon peel aqueous extract enhances growth and improves carbamazepine tolerance."
+    },
+    {
+      "pmid": "42838484",
+      "title": "Microalgae pathway to premium vegetable oil: Fermentation strategy to produce Auxenochlorella protothecoides single cell oil analogue to olive oil.",
+      "journal": "New biotechnology",
+      "pub_date": "2026-10-06",
+      "url": "https://doi.org/10.1016/j.nbt.2026.10.003",
+      "topic": "Cultivation",
+      "hook": "A scalable heterotrophic high‑cell‑density fermentation strategy was developed to produce Auxenochlorella protothecoides single‑cell oil comparable to olive oil."
+    },
+    {
+      "pmid": "43240488",
+      "title": "Effects of light quality and darkness on growth and nutritional partitioning of Auxenochlorella pyrenoidosa under glucose supplementation.",
+      "journal": "Food chemistry",
       "pub_date": "2026-12-22",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136535",
-      "topic": "Cultivation",
-      "hook": "Developed a thermotolerant Chlorella sp. strain, CPP-TR43, showing cellular remodeling that enhances outdoor thermotolerance."
-    },
-    {
-      "pmid": "43216727",
-      "title": "Microalgal extracellular polymeric substances arrest predator flagellar motility to control flagellate contamination.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-19",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136524",
-      "topic": "Cultivation",
-      "hook": "Demonstrated that microalgal extracellular polymeric substances can arrest predator flagellar motility, reducing flagellate contamination."
-    },
-    {
-      "pmid": "43206199",
-      "title": "Microalgal growth and microbial community profiles during consortium cultivation in soy sauce manufacturing wastewater.",
-      "journal": "Journal of bioscience and bioengineering",
-      "pub_date": "2026-12-17",
-      "url": "https://doi.org/10.1016/j.jbiosc.2026.11.009",
-      "topic": "Cultivation",
-      "hook": "Showed microalgal growth and microbial community dynamics during consortium cultivation in soy sauce manufacturing wastewater."
-    },
-    {
-      "pmid": "43224603",
-      "title": "Effects of dietary supplementation with microalgae Schizochytrium spp. and Nannochloropsis gaditana on ruminal fatty acid profiles, fermentation, enzyme activities, and microbial communities in dairy ewes.",
-      "journal": "Journal of animal science",
-      "pub_date": "2026-12-21",
-      "url": "https://doi.org/10.1093/jas/skag411",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.152816",
       "topic": "Feed",
-      "hook": "Dietary supplementation with Schizochytrium spp. and Nannochloropsis gaditana altered ruminal fatty acid profiles, fermentation, enzyme activities, and microbial communities in dairy ewes."
+      "hook": "Optimized growth and nutrient composition of Auxenochlorella pyrenoidosa by varying light quality and darkness with glucose supplementation."
     },
     {
-      "pmid": "43216610",
-      "title": "Evaluation of fatty acid composition, process contaminants, and toxic elements in omega-3 food supplements derived from fish and microalgae oils commercialized in Brazil and Europe.",
-      "journal": "Food and chemical toxicology : an international journal published for the British Industrial Biological Research Association",
-      "pub_date": "2026-12-19",
-      "url": "https://doi.org/10.1016/j.fct.2026.116576",
-      "topic": "Feed",
-      "hook": "Omega‑3 food supplements from fish and microalgae oils were evaluated for fatty acid composition, process contaminants, and toxic elements in Brazil and Europe."
-    },
-    {
-      "pmid": "43211959",
-      "title": "Composition, digestibility and techno-functional properties of Chlorella vulgaris protein extracts produced by isoelectric precipitation, solvent washing and enzyme-assisted ultrafiltration.",
-      "journal": "International journal of biological macromolecules",
-      "pub_date": "2026-12-18",
-      "url": "https://doi.org/10.1016/j.ijbiomac.2026.155693",
-      "topic": "Feed",
-      "hook": "Isoelectric precipitation, solvent washing, and enzyme‑assisted ultrafiltration were compared for producing Chlorella vulgaris protein extracts with different digestibility and techno‑functional prope"
-    },
-    {
-      "pmid": "43228539",
-      "title": "Pilot-Scale Graphitic Carbon Nitride (g-C3N4) Photocatalytic Curtain Protects Shellfish from HABs, Alexandrium catenella.",
-      "journal": "Environmental science &amp; technology",
+      "pmid": "43240367",
+      "title": "Species-specific biomass responses of five Mediterranean marine sponges to experimental feeding regimes.",
+      "journal": "Marine environmental research",
       "pub_date": "2026-12-23",
-      "url": "https://doi.org/10.1021/acs.est.6c10082",
-      "topic": "Water",
-      "hook": "Pilot-scale graphitic carbon nitride photocatalytic curtain protects shellfish farms from Alexandrium catenella harmful algal blooms."
+      "url": "https://doi.org/10.1016/j.marenvres.2026.108672",
+      "topic": "Feed",
+      "hook": "Assessed species-specific biomass responses of five Mediterranean marine sponges to different experimental feeding regimes."
     },
     {
-      "pmid": "43125087",
-      "title": "Biomass-Derived Supramolecular Living Hydrogels for Adaptive Dye Wastewater Remediation.",
-      "journal": "Environmental science &amp; technology",
-      "pub_date": "2026-12-02",
-      "url": "https://doi.org/10.1021/acs.est.6c12269",
+      "pmid": "43240754",
+      "title": "Hormesis in green microalgae exposed to TiO2nanoparticles: Insights from targeted metabolomics.",
+      "journal": "NanoImpact",
+      "pub_date": "2026-12-24",
+      "url": "https://doi.org/10.1016/j.impact.2026.100663",
       "topic": "Water",
-      "hook": "Biomass-derived supramolecular living hydrogels with microalgae adaptively remediate dye wastewater from textile, leather, and paper industries."
+      "hook": "The study shows that low-to-intermediate TiO2 nanoparticle exposure stimulates growth in green microalgae, while higher levels inhibit it, as revealed by targeted metabolomics."
     },
     {
-      "pmid": "43216728",
-      "title": "A study on the mechanisms underlying the effects of light treatment on microalgal growth and Self-Flocculation.",
+      "pmid": "43240881",
+      "title": "Sub-micron Magnesium-Zinc spinel Ferrite: Structural-Electrical properties and biostimulatory Effect on Chlorella sorokiniana for sequential Biodiesel-Bioethanol production.",
       "journal": "Bioresource technology",
-      "pub_date": "2026-12-19",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136507",
+      "pub_date": "2026-12-24",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136552",
       "topic": "Materials",
-      "hook": "Showed how light quality controls microalgal growth and self‑flocculation, revealing coordination between photosynthesis and aggregation."
+      "hook": "Synthesizes sub‑micron Mg‑Zn spinel ferrite that boosts Chlorella sorokiniana growth for sequential biodiesel‑bioethanol production."
     },
     {
-      "pmid": "43196143",
-      "title": "Adjacent Cu Dual-Single-Atom Sites Enable Carbonic Anhydrase-Like CO2 Hydration for Microalgal Carbon Assimilation.",
-      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "pmid": "43197628",
+      "title": "Single-cell genomics and fluorescence microscopy suggest a permanent plastid in a marine centrohelid.",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
       "pub_date": "2026-12-16",
-      "url": "https://doi.org/10.1002/advs.79368",
-      "topic": "Cultivation",
-      "hook": "Engineered adjacent Cu dual-single-atom sites to enable carbonic anhydrase-like CO2 hydration, improving microalgal carbon assimilation."
+      "url": "https://doi.org/10.1073/pnas.2622971123",
+      "topic": "Methods",
+      "hook": "Single‑cell genomics and fluorescence microscopy revealed a permanent plastid in the marine centrohelid, indicating a retained photosynthetic organelle."
+    },
+    {
+      "pmid": "43226852",
+      "title": "Integrated biodiesel and green hydrogen production in circular biorefineries: a prisma-compliant systematic review of waste valorisation pathways, circular loop closure, life cycle assessment, and techno-economic performance.",
+      "journal": "Bioresources and bioprocessing",
+      "pub_date": "2026-12-22",
+      "url": "https://doi.org/10.1186/s40643-026-01178-2",
+      "topic": "Biorefineries",
+      "hook": "Reviews integrated biodiesel and green hydrogen production in circular biorefineries, assessing waste valorisation, life cycle, and techno‑economic aspects."
+    },
+    {
+      "pmid": "43240819",
+      "title": "Long-term plastic film mulching: associations with soil microplastic accumulation, soil biological characteristics, greenhouse gas emissions, and soil carbon dynamics.",
+      "journal": "Environmental research",
+      "pub_date": "2026-12-24",
+      "url": "https://doi.org/10.1016/j.envres.2026.126534",
+      "topic": "Research",
+      "hook": "Plastic film mulching is widespread in dryland agriculture, but its long-term effects on greenhouse gas emissions and microbial carbon accumulation remain unclear."
+    },
+    {
+      "pmid": "43234154",
+      "title": "Occurrence of anatoxin-a and its analogues in food matrices: A review.",
+      "journal": "Toxicon : official journal of the International Society on Toxinology",
+      "pub_date": "2026-12-23",
+      "url": "https://doi.org/10.1016/j.toxicon.2026.109406",
+      "topic": "Research",
+      "hook": "Cyanobacterial harmful algal blooms and their associated toxins represent an emerging threat to global food safety."
     }
   ]
 }
