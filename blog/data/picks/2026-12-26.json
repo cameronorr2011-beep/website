@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-26",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-26T23:16:21Z",
+  "picks": [
+    {
+      "pmid": "43242740",
+      "title": "Fluorometric Detection of Cyanobacterial Biomass in a Freshwater Recreational Environment: A Four Year Investigation as a Citizen Science Initiative at a Community Sailing Organization.",
+      "journal": "Integrated environmental assessment and management",
+      "year": "2026",
+      "pub_date": "2026-12-26",
+      "url": "https://doi.org/10.1093/inteam/vjag195",
+      "topic": "Ecology",
+      "hook": "Four-year citizen science study tracks cyanobacterial blooms in a recreational lake using fluorometric biomass detection.",
+      "article": "A recent study set out to track harmful cyanobacterial blooms (HCB) in a popular freshwater recreation area using a simple fluorescence method that anyone could apply. \n\nThe researchers equipped volunteers from a community sailing club with handheld fluorometers, devices that measure the natural glow of cyanobacteria, and collected water samples over four years during regular sailing activities. \n\nThe long‑term monitoring revealed seasonal patterns of cyanobacterial biomass and showed that the citizen‑science approach could reliably detect changes in bloom intensity across the study period. \n\nThese results demonstrate that low‑cost, volunteer‑driven fluorescence monitoring can provide valuable early warnings for water‑based recreation safety.",
+      "why": "It shows how everyday participants can help monitor algae risks, supporting safer lakes for swimming and boating."
+    },
+    {
+      "pmid": "43211567",
+      "title": "Microalgae-bacteria-fungi symbiosis for removing nutrients and antibiotic resistance genes from swine wastewater under polyethylene microplastic stress.",
+      "journal": "Journal of hazardous materials",
+      "year": "2026",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1016/j.jhazmat.2026.144540",
+      "topic": "Biotech",
+      "hook": "A microalgae‑bacteria‑fungi consortium removes nutrients and antibiotic genes from swine waste despite microplastic stress.",
+      "article": "A recent study set out to see whether a three‑partner microbial community could clean swine wastewater that contains tiny pieces of polyethylene plastic and antibiotic resistance genes. The researchers built a ternary symbiotic pellet made of the alga Chlorella vulgaris, the bacterium Bacillus licheniformis and the fungus Aspergillus niger, and exposed it to the wastewater under controlled laboratory conditions.\n\nThey tested how the plastic particles affected the removal of nutrients and the attachment of intracellular and extracellular antibiotic resistance genes (iARGs, eARGs). The gradual tests showed that the symbiotic pellets were able to treat the waste even in the presence of the microplastics, influencing both nutrient removal and gene attenuation.\n\nThe findings demonstrate that a combined algae‑bacteria‑fungi system can function under polyethylene microplastic stress, maintaining its capacity to reduce pollutants and limit the spread of resistance genes.\n\nThis is interesting because it suggests a resilient, multi‑microbe approach could be used to safeguard water and soil from waste‑linked contaminants.",
+      "why": "A robust algae‑bacteria‑fungi mix may help clean farm runoff even when microplastics are present."
+    },
+    {
+      "pmid": "43202104",
+      "title": "Cyanophycin synthesis in wastewater systems: biosynthetic pathways, metabolic regulations and future prospects.",
+      "journal": "RSC advances",
+      "year": "2026",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1039/d6ra06466c",
+      "topic": "Engineering",
+      "hook": "Cyanophycin production pathways in wastewater microbes are mapped, revealing new routes for nitrogen recovery.",
+      "article": "A recent study examined how cyanophycin, a nitrogen‑rich polymer, can be produced by photosynthetic bacteria and algae when they are grown in wastewater. The researchers focused on the biochemical pathways that assemble cyanophycin and the metabolic controls that regulate its synthesis.\n\nThey reviewed the biosynthetic steps in cyanobacteria and algal‑bacterial consortia cultivated on wastewater streams, describing the enzymes involved and how nitrogen availability influences production. The work was carried out at laboratory scale, using mixed cultures that mimic real wastewater treatment conditions.\n\nThe authors highlight that cyanophycin contains 24 % nitrogen by mass, making it a promising intracellular reservoir for carbon and nitrogen recovery from waste streams.\n\nUnderstanding these pathways could help develop sustainable bioprocesses that turn wastewater pollutants into valuable biomaterials.",
+      "why": "It shows how waste water can be turned into a nitrogen‑rich biopolymer, linking pollution cleanup to useful algae‑based products."
+    },
+    {
+      "pmid": "43234154",
+      "title": "Occurrence of anatoxin-a and its analogues in food matrices: A review.",
+      "journal": "Toxicon : official journal of the International Society on Toxinology",
+      "year": "2026",
+      "pub_date": "2026-12-23",
+      "url": "https://doi.org/10.1016/j.toxicon.2026.109406",
+      "topic": "Health",
+      "hook": "Review uncovers widespread anatoxin‑a contamination in foods, highlighting emerging food‑safety risks.",
+      "article": "A recent study set out to gather what is known about the presence of the cyanobacterial toxin anatoxin‑a and its chemically related forms in foods. The authors examined published reports that measured anatoxin‑a, homoanatoxin‑a, dihydroanatoxin‑a and dihydrohomoanatoxin‑a in various food items.\n\nThey compiled data from the scientific literature, focusing on studies that sampled foods potentially contaminated by freshwater cyanobacterial blooms, which are known to cause animal poisonings.\n\nThe review found that anatoxin‑a and its analogues have been detected in a range of food matrices, reflecting their widespread occurrence in freshwater systems and the risk they pose to global food safety.\n\nUnderstanding how often these toxins appear in foods helps guide monitoring and risk‑management strategies for safer food supplies.",
+      "why": "Knowing which foods may contain cyanobacterial toxins informs safe algae‑based products and protects consumers."
+    }
+  ]
+}
