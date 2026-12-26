@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T22:38:31Z",
+  "editor": "openai/gpt-oss-120b",
+  "scouts": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b"
+  ],
+  "count": 10,
+  "items": [
+    {
+      "pmid": "43228215",
+      "title": "Cellular remodeling associated with thermotolerance of Chlorella and its potential for outdoor application.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-22",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136535",
+      "topic": "cultivation",
+      "hook": "Developed a thermotolerant Chlorella sp. strain, CPP-TR43, that tolerates high temperatures for outdoor cultivation."
+    },
+    {
+      "pmid": "43216727",
+      "title": "Microalgal extracellular polymeric substances arrest predator flagellar motility to control flagellate contamination.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-19",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136524",
+      "topic": "cultivation",
+      "hook": "Showed that microalgal extracellular polymeric substances can arrest predator flagellar motility, reducing flagellate contamination."
+    },
+    {
+      "pmid": "43206199",
+      "title": "Microalgal growth and microbial community profiles during consortium cultivation in soy sauce manufacturing wastewater.",
+      "journal": "Journal of bioscience and bioengineering",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1016/j.jbiosc.2026.11.009",
+      "topic": "cultivation",
+      "hook": "Demonstrated microalgal growth and microbial community dynamics during consortium cultivation in soy sauce manufacturing wastewater."
+    },
+    {
+      "pmid": "43240488",
+      "title": "Effects of light quality and darkness on growth and nutritional partitioning of Auxenochlorella pyrenoidosa under glucose supplementation.",
+      "journal": "Food chemistry",
+      "pub_date": "2026-12-22",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.152816",
+      "topic": "feed",
+      "hook": "Optimized light quality and glucose supplementation improved Auxenochlorella pyrenoidosa biomass and altered its protein, lipid, and carbohydrate composition."
+    },
+    {
+      "pmid": "43224603",
+      "title": "Effects of dietary supplementation with microalgae Schizochytrium spp. and Nannochloropsis gaditana on ruminal fatty acid profiles, fermentation, enzyme activities, and microbial communities in dairy ewes.",
+      "journal": "Journal of animal science",
+      "pub_date": "2026-12-21",
+      "url": "https://doi.org/10.1093/jas/skag411",
+      "topic": "feed",
+      "hook": "Supplementing dairy ewe diets with Schizochytrium spp. and Nannochloropsis gaditana altered ruminal fatty acid profiles, fermentation patterns, enzyme activities, and microbial community structure."
+    },
+    {
+      "pmid": "43242740",
+      "title": "Fluorometric Detection of Cyanobacterial Biomass in a Freshwater Recreational Environment: A Four Year Investigation as a Citizen Science Initiative at a Community Sailing Organization.",
+      "journal": "Integrated environmental assessment and management",
+      "pub_date": "2026-12-26",
+      "url": "https://doi.org/10.1093/inteam/vjag195",
+      "topic": "water",
+      "hook": "Fluorometric method quantified cyanobacterial biomass in a freshwater recreational setting over four years, enabling citizen science monitoring."
+    },
+    {
+      "pmid": "43240754",
+      "title": "Hormesis in green microalgae exposed to TiO2 nanoparticles: Insights from targeted metabolomics.",
+      "journal": "NanoImpact",
+      "pub_date": "2026-12-24",
+      "url": "https://doi.org/10.1016/j.impact.2026.100663",
+      "topic": "water",
+      "hook": "Targeted metabolomics revealed hormesis in green microalgae exposed to TiO₂ nanoparticles, showing growth stimulation at low doses."
+    },
+    {
+      "pmid": "43240881",
+      "title": "Sub-micron Magnesium-Zinc spinel Ferrite: Structural-Electrical properties and biostimulatory Effect on Chlorella sorokiniana for sequential Biodiesel-Bioethanol production.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-12-24",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136552",
+      "topic": "materials",
+      "hook": "Sub‑micron magnesium‑zinc spinel ferrite stimulates growth of Chlorella sorokiniana for sequential biodiesel‑bioethanol production."
+    },
+    {
+      "pmid": "42838484",
+      "title": "Microalgae pathway to premium vegetable oil: Fermentation strategy to produce Auxenochlorella protothecoides single cell oil analogue to olive oil.",
+      "journal": "New biotechnology",
+      "pub_date": "2026-10-06",
+      "url": "https://doi.org/10.1016/j.nbt.2026.10.003",
+      "topic": "methods",
+      "hook": "A scalable heterotrophic high‑cell‑density fermentation strategy produced Auxenochlorella protothecoides single‑cell oil comparable to olive oil."
+    },
+    {
+      "pmid": "43196143",
+      "title": "Adjacent Cu Dual-Single-Atom Sites Enable Carbonic Anhydrase-Like CO2 Hydration for Microalgal Carbon Assimilation.",
+      "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1002/advs.79368",
+      "topic": "Carbon",
+      "hook": "Engineered adjacent Cu dual-single-atom sites to enhance CO2 hydration, improving microalgal carbon assimilation."
+    }
+  ]
+}
