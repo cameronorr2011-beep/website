@@ -1,0 +1,942 @@
+[
+  {
+    "text": "Think",
+    "start": 0.1,
+    "end": 0.2989
+  },
+  {
+    "text": "your",
+    "start": 0.3083,
+    "end": 0.3746
+  },
+  {
+    "text": "bed",
+    "start": 0.3841,
+    "end": 0.5261
+  },
+  {
+    "text": "is",
+    "start": 0.5356,
+    "end": 0.6114
+  },
+  {
+    "text": "hard",
+    "start": 0.6208,
+    "end": 0.886
+  },
+  {
+    "text": "You",
+    "start": 1.1485,
+    "end": 1.2905
+  },
+  {
+    "text": "have",
+    "start": 1.3,
+    "end": 1.3947
+  },
+  {
+    "text": "no",
+    "start": 1.4042,
+    "end": 1.5652
+  },
+  {
+    "text": "idea",
+    "start": 1.5746,
+    "end": 1.944
+  },
+  {
+    "text": "Ten",
+    "start": 2.2185,
+    "end": 2.4363
+  },
+  {
+    "text": "sleeping",
+    "start": 2.4458,
+    "end": 2.7394
+  },
+  {
+    "text": "spots",
+    "start": 2.7489,
+    "end": 3.1371
+  },
+  {
+    "text": "Brutal",
+    "start": 3.4118,
+    "end": 3.7243
+  },
+  {
+    "text": "to",
+    "start": 3.7337,
+    "end": 3.7905
+  },
+  {
+    "text": "bliss",
+    "start": 3.8,
+    "end": 4.1788
+  },
+  {
+    "text": "Number",
+    "start": 4.4534,
+    "end": 4.7186
+  },
+  {
+    "text": "ten",
+    "start": 4.728,
+    "end": 4.9364
+  },
+  {
+    "text": "bare",
+    "start": 5.2489,
+    "end": 5.3909
+  },
+  {
+    "text": "floor",
+    "start": 5.4004,
+    "end": 5.6939
+  },
+  {
+    "text": "Hardness",
+    "start": 5.9685,
+    "end": 6.4136
+  },
+  {
+    "text": "ten",
+    "start": 6.6315,
+    "end": 6.8966
+  },
+  {
+    "text": "Just",
+    "start": 7.1712,
+    "end": 7.3985
+  },
+  {
+    "text": "you",
+    "start": 7.408,
+    "end": 7.5311
+  },
+  {
+    "text": "the",
+    "start": 7.7867,
+    "end": 7.853
+  },
+  {
+    "text": "ground",
+    "start": 7.8625,
+    "end": 8.175
+  },
+  {
+    "text": "and",
+    "start": 8.4023,
+    "end": 8.478
+  },
+  {
+    "text": "regret",
+    "start": 8.4875,
+    "end": 8.8473
+  },
+  {
+    "text": "Nine",
+    "start": 9.122,
+    "end": 9.4818
+  },
+  {
+    "text": "concrete",
+    "start": 9.7659,
+    "end": 10.0879
+  },
+  {
+    "text": "slab",
+    "start": 10.0973,
+    "end": 10.3814
+  },
+  {
+    "text": "Nine",
+    "start": 10.656,
+    "end": 10.9212
+  },
+  {
+    "text": "point",
+    "start": 10.9307,
+    "end": 11.139
+  },
+  {
+    "text": "six",
+    "start": 11.1485,
+    "end": 11.5273
+  },
+  {
+    "text": "Cold",
+    "start": 11.8019,
+    "end": 12.086
+  },
+  {
+    "text": "as",
+    "start": 12.0955,
+    "end": 12.1617
+  },
+  {
+    "text": "a",
+    "start": 12.1712,
+    "end": 12.2185
+  },
+  {
+    "text": "freezer",
+    "start": 12.228,
+    "end": 12.5974
+  },
+  {
+    "text": "Bouncy",
+    "start": 12.872,
+    "end": 13.2413
+  },
+  {
+    "text": "as",
+    "start": 13.2508,
+    "end": 13.3265
+  },
+  {
+    "text": "a",
+    "start": 13.336,
+    "end": 13.3739
+  },
+  {
+    "text": "parking",
+    "start": 13.3833,
+    "end": 13.6864
+  },
+  {
+    "text": "lot",
+    "start": 13.6958,
+    "end": 13.8852
+  },
+  {
+    "text": "Eight",
+    "start": 14.1598,
+    "end": 14.4155
+  },
+  {
+    "text": "solid",
+    "start": 14.7375,
+    "end": 15.0121
+  },
+  {
+    "text": "rock",
+    "start": 15.0216,
+    "end": 15.2583
+  },
+  {
+    "text": "Nine",
+    "start": 15.533,
+    "end": 15.7886
+  },
+  {
+    "text": "point",
+    "start": 15.7981,
+    "end": 16.0254
+  },
+  {
+    "text": "two",
+    "start": 16.0348,
+    "end": 16.281
+  },
+  {
+    "text": "Sleep",
+    "start": 16.5557,
+    "end": 16.8587
+  },
+  {
+    "text": "like",
+    "start": 16.8682,
+    "end": 16.9913
+  },
+  {
+    "text": "a",
+    "start": 17.0008,
+    "end": 17.0386
+  },
+  {
+    "text": "caveman",
+    "start": 17.0481,
+    "end": 17.4743
+  },
+  {
+    "text": "Wake",
+    "start": 17.7489,
+    "end": 17.9572
+  },
+  {
+    "text": "up",
+    "start": 17.9667,
+    "end": 18.014
+  },
+  {
+    "text": "shaped",
+    "start": 18.0235,
+    "end": 18.2318
+  },
+  {
+    "text": "like",
+    "start": 18.2413,
+    "end": 18.317
+  },
+  {
+    "text": "a",
+    "start": 18.3265,
+    "end": 18.3549
+  },
+  {
+    "text": "question",
+    "start": 18.3644,
+    "end": 18.6485
+  },
+  {
+    "text": "mark",
+    "start": 18.658,
+    "end": 18.8947
+  },
+  {
+    "text": "Seven",
+    "start": 19.1693,
+    "end": 19.5481
+  },
+  {
+    "text": "straw",
+    "start": 19.8133,
+    "end": 20.0405
+  },
+  {
+    "text": "pallet",
+    "start": 20.05,
+    "end": 20.4004
+  },
+  {
+    "text": "Eight",
+    "start": 20.675,
+    "end": 20.8549
+  },
+  {
+    "text": "point",
+    "start": 20.8644,
+    "end": 21.0727
+  },
+  {
+    "text": "five",
+    "start": 21.0822,
+    "end": 21.4137
+  },
+  {
+    "text": "Hay",
+    "start": 21.6883,
+    "end": 21.8493
+  },
+  {
+    "text": "on",
+    "start": 21.8587,
+    "end": 21.9345
+  },
+  {
+    "text": "stone",
+    "start": 21.944,
+    "end": 22.2375
+  },
+  {
+    "text": "Rustic",
+    "start": 22.5121,
+    "end": 22.9004
+  },
+  {
+    "text": "Yes",
+    "start": 23.175,
+    "end": 23.5633
+  },
+  {
+    "text": "Comfortable",
+    "start": 23.8379,
+    "end": 24.3114
+  },
+  {
+    "text": "No.",
+    "start": 24.586,
+    "end": 24.8985
+  },
+  {
+    "text": "Six",
+    "start": 25.1731,
+    "end": 25.6371
+  },
+  {
+    "text": "wooden",
+    "start": 25.8928,
+    "end": 26.0727
+  },
+  {
+    "text": "plank",
+    "start": 26.0822,
+    "end": 26.4042
+  },
+  {
+    "text": "Seven",
+    "start": 26.6788,
+    "end": 26.9629
+  },
+  {
+    "text": "point",
+    "start": 26.9723,
+    "end": 27.1996
+  },
+  {
+    "text": "eight",
+    "start": 27.2091,
+    "end": 27.389
+  },
+  {
+    "text": "Pirates",
+    "start": 27.6636,
+    "end": 28.0235
+  },
+  {
+    "text": "slept",
+    "start": 28.0424,
+    "end": 28.2507
+  },
+  {
+    "text": "here",
+    "start": 28.2602,
+    "end": 28.4496
+  },
+  {
+    "text": "You",
+    "start": 28.7243,
+    "end": 28.8663
+  },
+  {
+    "text": "will",
+    "start": 28.8758,
+    "end": 28.961
+  },
+  {
+    "text": "not",
+    "start": 28.9705,
+    "end": 29.2167
+  },
+  {
+    "text": "Five",
+    "start": 29.4913,
+    "end": 29.8795
+  },
+  {
+    "text": "prison",
+    "start": 30.1542,
+    "end": 30.3909
+  },
+  {
+    "text": "cot",
+    "start": 30.4004,
+    "end": 30.656
+  },
+  {
+    "text": "Six",
+    "start": 30.9307,
+    "end": 31.1769
+  },
+  {
+    "text": "point",
+    "start": 31.1864,
+    "end": 31.3852
+  },
+  {
+    "text": "nine",
+    "start": 31.3947,
+    "end": 31.6125
+  },
+  {
+    "text": "Thin",
+    "start": 31.8871,
+    "end": 32.1144
+  },
+  {
+    "text": "steel",
+    "start": 32.1239,
+    "end": 32.3985
+  },
+  {
+    "text": "Thinner",
+    "start": 32.6731,
+    "end": 32.9099
+  },
+  {
+    "text": "mattress",
+    "start": 32.9193,
+    "end": 33.3739
+  },
+  {
+    "text": "Zero",
+    "start": 33.6485,
+    "end": 33.9989
+  },
+  {
+    "text": "sympathy",
+    "start": 34.0083,
+    "end": 34.4629
+  },
+  {
+    "text": "Four",
+    "start": 34.7375,
+    "end": 35.0405
+  },
+  {
+    "text": "bunk",
+    "start": 35.3625,
+    "end": 35.5235
+  },
+  {
+    "text": "bed",
+    "start": 35.533,
+    "end": 35.7413
+  },
+  {
+    "text": "Five",
+    "start": 36.0159,
+    "end": 36.2716
+  },
+  {
+    "text": "point",
+    "start": 36.281,
+    "end": 36.5272
+  },
+  {
+    "text": "eight",
+    "start": 36.5367,
+    "end": 36.7072
+  },
+  {
+    "text": "It",
+    "start": 36.9818,
+    "end": 37.1239
+  },
+  {
+    "text": "squeaks",
+    "start": 37.1333,
+    "end": 37.5784
+  },
+  {
+    "text": "the",
+    "start": 37.6636,
+    "end": 37.7394
+  },
+  {
+    "text": "ceiling",
+    "start": 37.7489,
+    "end": 38.014
+  },
+  {
+    "text": "is",
+    "start": 38.0235,
+    "end": 38.1182
+  },
+  {
+    "text": "close",
+    "start": 38.1277,
+    "end": 38.478
+  },
+  {
+    "text": "and",
+    "start": 38.6295,
+    "end": 38.7147
+  },
+  {
+    "text": "someone",
+    "start": 38.7242,
+    "end": 38.9894
+  },
+  {
+    "text": "steals",
+    "start": 38.9989,
+    "end": 39.3019
+  },
+  {
+    "text": "the",
+    "start": 39.3114,
+    "end": 39.3777
+  },
+  {
+    "text": "bottom",
+    "start": 39.3871,
+    "end": 39.6333
+  },
+  {
+    "text": "bunk",
+    "start": 39.6428,
+    "end": 39.8795
+  },
+  {
+    "text": "Three",
+    "start": 40.1542,
+    "end": 40.533
+  },
+  {
+    "text": "air",
+    "start": 40.8076,
+    "end": 40.8833
+  },
+  {
+    "text": "mattress",
+    "start": 40.8928,
+    "end": 41.3473
+  },
+  {
+    "text": "Four",
+    "start": 41.622,
+    "end": 41.8019
+  },
+  {
+    "text": "point",
+    "start": 41.8114,
+    "end": 42.0387
+  },
+  {
+    "text": "five",
+    "start": 42.0481,
+    "end": 42.2754
+  },
+  {
+    "text": "at",
+    "start": 42.2848,
+    "end": 42.3322
+  },
+  {
+    "text": "midnight",
+    "start": 42.3417,
+    "end": 42.6826
+  },
+  {
+    "text": "By",
+    "start": 42.9572,
+    "end": 43.1087
+  },
+  {
+    "text": "two",
+    "start": 43.1182,
+    "end": 43.2792
+  },
+  {
+    "text": "a.m.",
+    "start": 43.2886,
+    "end": 43.5064
+  },
+  {
+    "text": "you",
+    "start": 43.7527,
+    "end": 43.819
+  },
+  {
+    "text": "are",
+    "start": 43.8284,
+    "end": 43.9042
+  },
+  {
+    "text": "on",
+    "start": 43.9136,
+    "end": 43.9799
+  },
+  {
+    "text": "the",
+    "start": 43.9894,
+    "end": 44.0367
+  },
+  {
+    "text": "floor",
+    "start": 44.0462,
+    "end": 44.3587
+  },
+  {
+    "text": "Two",
+    "start": 44.6333,
+    "end": 44.889
+  },
+  {
+    "text": "cheap",
+    "start": 45.1542,
+    "end": 45.3341
+  },
+  {
+    "text": "mattress",
+    "start": 45.3435,
+    "end": 45.8075
+  },
+  {
+    "text": "Three",
+    "start": 46.0822,
+    "end": 46.3
+  },
+  {
+    "text": "point",
+    "start": 46.3095,
+    "end": 46.5178
+  },
+  {
+    "text": "one",
+    "start": 46.5273,
+    "end": 46.6977
+  },
+  {
+    "text": "Springs",
+    "start": 46.9723,
+    "end": 47.3322
+  },
+  {
+    "text": "in",
+    "start": 47.3417,
+    "end": 47.3985
+  },
+  {
+    "text": "your",
+    "start": 47.408,
+    "end": 47.4932
+  },
+  {
+    "text": "back",
+    "start": 47.5027,
+    "end": 47.7773
+  },
+  {
+    "text": "A",
+    "start": 48.0519,
+    "end": 48.1939
+  },
+  {
+    "text": "crater",
+    "start": 48.2034,
+    "end": 48.478
+  },
+  {
+    "text": "in",
+    "start": 48.4875,
+    "end": 48.5632
+  },
+  {
+    "text": "the",
+    "start": 48.5727,
+    "end": 48.62
+  },
+  {
+    "text": "middle",
+    "start": 48.6295,
+    "end": 48.8663
+  },
+  {
+    "text": "Number",
+    "start": 49.1409,
+    "end": 49.444
+  },
+  {
+    "text": "one",
+    "start": 49.4534,
+    "end": 49.6049
+  },
+  {
+    "text": "the",
+    "start": 49.8701,
+    "end": 49.9364
+  },
+  {
+    "text": "luxury",
+    "start": 49.9458,
+    "end": 50.2394
+  },
+  {
+    "text": "king",
+    "start": 50.2489,
+    "end": 50.4382
+  },
+  {
+    "text": "bed",
+    "start": 50.4477,
+    "end": 50.7034
+  },
+  {
+    "text": "Zero",
+    "start": 50.978,
+    "end": 51.3095
+  },
+  {
+    "text": "point",
+    "start": 51.3189,
+    "end": 51.5557
+  },
+  {
+    "text": "five",
+    "start": 51.5652,
+    "end": 51.8303
+  },
+  {
+    "text": "on",
+    "start": 51.8398,
+    "end": 51.906
+  },
+  {
+    "text": "hardness",
+    "start": 51.9155,
+    "end": 52.3795
+  },
+  {
+    "text": "Ten",
+    "start": 52.6542,
+    "end": 52.853
+  },
+  {
+    "text": "out",
+    "start": 52.8625,
+    "end": 52.9382
+  },
+  {
+    "text": "of",
+    "start": 52.9477,
+    "end": 53.014
+  },
+  {
+    "text": "ten",
+    "start": 53.0235,
+    "end": 53.2224
+  },
+  {
+    "text": "on",
+    "start": 53.2318,
+    "end": 53.3076
+  },
+  {
+    "text": "comfort",
+    "start": 53.317,
+    "end": 53.639
+  },
+  {
+    "text": "Cloud",
+    "start": 53.9136,
+    "end": 54.1788
+  },
+  {
+    "text": "sheets",
+    "start": 54.1882,
+    "end": 54.5386
+  },
+  {
+    "text": "A",
+    "start": 54.8132,
+    "end": 54.9174
+  },
+  {
+    "text": "mountain",
+    "start": 54.9269,
+    "end": 55.192
+  },
+  {
+    "text": "of",
+    "start": 55.2015,
+    "end": 55.2678
+  },
+  {
+    "text": "pillows",
+    "start": 55.2773,
+    "end": 55.6655
+  },
+  {
+    "text": "Room",
+    "start": 55.9402,
+    "end": 56.139
+  },
+  {
+    "text": "to",
+    "start": 56.1485,
+    "end": 56.1864
+  },
+  {
+    "text": "sprawl",
+    "start": 56.1958,
+    "end": 56.5462
+  },
+  {
+    "text": "What",
+    "start": 56.8208,
+    "end": 56.9818
+  },
+  {
+    "text": "bed",
+    "start": 56.9913,
+    "end": 57.0955
+  },
+  {
+    "text": "are",
+    "start": 57.1049,
+    "end": 57.1617
+  },
+  {
+    "text": "you",
+    "start": 57.1712,
+    "end": 57.247
+  },
+  {
+    "text": "sleeping",
+    "start": 57.2564,
+    "end": 57.5879
+  },
+  {
+    "text": "in",
+    "start": 57.5973,
+    "end": 57.692
+  },
+  {
+    "text": "Drop",
+    "start": 57.9667,
+    "end": 58.2034
+  },
+  {
+    "text": "your",
+    "start": 58.2129,
+    "end": 58.2886
+  },
+  {
+    "text": "hardness",
+    "start": 58.2981,
+    "end": 58.6295
+  },
+  {
+    "text": "score",
+    "start": 58.639,
+    "end": 58.8379
+  },
+  {
+    "text": "in",
+    "start": 58.8473,
+    "end": 58.9042
+  },
+  {
+    "text": "the",
+    "start": 58.9136,
+    "end": 58.9705
+  },
+  {
+    "text": "comments",
+    "start": 58.9799,
+    "end": 59.4534
+  },
+  {
+    "text": "Follow",
+    "start": 59.728,
+    "end": 60.0784
+  },
+  {
+    "text": "for",
+    "start": 60.0879,
+    "end": 60.1826
+  },
+  {
+    "text": "more",
+    "start": 60.192,
+    "end": 60.3435
+  },
+  {
+    "text": "rankings",
+    "start": 60.353,
+    "end": 60.7792
+  }
+]
