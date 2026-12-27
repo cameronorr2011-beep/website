@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-27",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-27T23:25:10Z",
+  "picks": [
+    {
+      "pmid": "43228215",
+      "title": "Cellular remodeling associated with thermotolerance of Chlorella and its potential for outdoor application.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-12-22",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136535",
+      "topic": "Cultivation",
+      "hook": "Thermotolerant Chlorella remodels cells, enabling stable outdoor growth under high heat.",
+      "article": "A recent study set out to create a strain of the green micro‑alga Chlorella that can tolerate the high temperatures often encountered in outdoor ponds, where heat stress combines with strong, fluctuating sunlight.\n\nThe researchers used adaptive laboratory evolution, repeatedly exposing the original strain (CPP‑OS) to 43 °C and selecting the fastest‑growing cells. After many generations they isolated a thermotolerant strain called CPP‑TR43 and compared it with the parent strain.\n\nThey found that CPP‑TR43 maintained growth at 43 °C, whereas the original strain quickly lost viability under the same conditions. Detailed analyses showed changes in physiology, biochemistry, cell ultrastructure, gene expression and protein profiles that together underpin the enhanced heat resistance.\n\nThese results suggest that breeding heat‑tolerant algae could make outdoor cultivation more reliable, especially as climate variability increases.",
+      "why": "Heat‑resilient algae could keep biofuel and nutrient production stable under hotter, sunnier outdoor conditions."
+    },
+    {
+      "pmid": "43116754",
+      "title": "Engineering Expression of Functional [FeFe] Hydrogenases in Unicellular Cyanobacteria via HydEFG Pathway Overexpression: Challenges and Success.",
+      "journal": "ACS synthetic biology",
+      "year": "2026",
+      "pub_date": "",
+      "url": "https://doi.org/10.1021/acssynbio.6c00792",
+      "topic": "Engineering",
+      "hook": "Engineered cyanobacteria express functional [FeFe] hydrogenases, boosting photosynthetic H₂ production.",
+      "article": "A recent study set out to see whether the more engineering‑friendly [FeFe] hydrogenases could be made functional in single‑cell cyanobacteria, which normally rely on less efficient [NiFe] enzymes for light‑driven hydrogen production.\n\nThe researchers introduced extra copies of the HydEFG proteins, which are needed to assemble active [FeFe] hydrogenases, into a model unicellular cyanobacterium and examined hydrogen‑evolving activity under laboratory conditions.\n\nThey report that overexpressing the HydEFG pathway enabled detectable activity of the heterologously expressed [FeFe] hydrogenase, demonstrating that the enzyme can be functionally assembled in the cyanobacterial host despite previous challenges.\n\nThis finding is interesting because it opens a route to harness more tractable hydrogen‑producing enzymes in photosynthetic microbes, potentially improving bio‑hydrogen production strategies.",
+      "why": "Functional [FeFe] hydrogenases in cyanobacteria could boost sustainable bio‑hydrogen generation."
+    },
+    {
+      "pmid": "43233694",
+      "title": "Predictive modeling of harmful algal blooms and toxin risk in inland waters: from process-based and data-driven approaches to hybrid frameworks.",
+      "journal": "Aquatic toxicology (Amsterdam, Netherlands)",
+      "year": "2026",
+      "pub_date": "2026-12-18",
+      "url": "https://doi.org/10.1016/j.aquatox.2026.108136",
+      "topic": "Blooms",
+      "hook": "Hybrid models combine process‑based and AI data to forecast harmful algal blooms and toxin risk.",
+      "article": "A recent study set out to improve the ability to forecast harmful algal blooms (HABs) and the associated toxin risks in lakes, reservoirs, and rivers. The authors compared three types of predictive models: empirical approaches that rely on statistical or machine learning techniques, mechanistic process‑based models that simulate the underlying biology and chemistry, and hybrid frameworks that combine physics‑informed and data‑driven elements.\n\nThe review examined existing models that operate on both short‑term (lentic) and long‑term (lotic) inland water scales, evaluating how each handles the complex interactions that drive bloom formation and toxin production. By juxtaposing these approaches, the authors identified strengths and weaknesses of each method in capturing real‑world dynamics.\n\nThe analysis highlighted that hybrid models, which couple mechanistic understanding with machine‑learning calibration, often outperform purely statistical or purely process‑based models in predicting when and where HABs may occur. However, the study also noted that data availability and model complexity remain critical challenges.\n\nUnderstanding which modeling strategies work best can help water managers anticipate toxic algal events more reliably, supporting safer water supplies and ecosystem health.",
+      "why": "Better bloom forecasts enable proactive management of water quality and reduce toxin exposure for ecosystems and people."
+    },
+    {
+      "pmid": "43202900",
+      "title": "Cyanophage piggybacking on host metabolism during infection-induced growth suppression.",
+      "journal": "mSystems",
+      "year": "2026",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1128/msystems.00700-26",
+      "topic": "Ecology",
+      "hook": "Cyanophages hijack host metabolism, reshaping viral infection dynamics during algal growth suppression.",
+      "article": "A recent study set out to understand how a virus that infects a freshwater nitrogen‑fixing cyanobacterium reshapes the host’s metabolism during infection, especially when the host’s growth is slowed. The researchers used time‑resolved transcriptomic (gene‑expression), proteomic (protein‑level) and metabolomic (small‑molecule) measurements on bloom‑forming diatom‑like Aphanizomenon flos‑aquae that had been infected with a virulent cyanophage.\n\nBy sampling the infected cultures at multiple time points, they tracked how the host’s genes, proteins and metabolites changed over the course of infection. This approach let them capture the dynamic response of the host’s metabolic network as the virus took over.\n\nThe analysis revealed that the cyanophage hijacks host metabolic pathways even while the host’s overall growth is suppressed, indicating extensive metabolic reprogramming during infection.\n\nThese findings are interesting because they show how viral infection can influence the productivity of nitrogen‑fixing cyanobacteria, which are key players in freshwater ecosystems and algal biotechnology.",
+      "why": "Understanding viral control of cyanobacterial metabolism can help manage algal blooms and improve biotechnological use of nitrogen‑fixing microbes."
+    }
+  ]
+}
