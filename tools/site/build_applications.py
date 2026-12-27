@@ -52,6 +52,7 @@ def head(rel, title, desc, og_image, schema_type, crumbs):
             f'<meta name="twitter:title" content="{og_title}">\n'
             f'<meta name="twitter:description" content="{html.escape(desc)}">\n'
             f'<meta name="twitter:image" content="{SITE}{og_image}">\n'
+            f'<meta name="twitter:image:alt" content="{og_title}">\n'
             f'<script type="application/ld+json">\n{ld}\n</script>\n</head>')
 
 
@@ -90,7 +91,7 @@ BV_CRUMBS = [('Applications', APP), ('Phytoplankton for bivalves', '/application
 def build_bivalves():
     page(rel='applications/phytoplankton-for-bivalves/index.html',
          title='Live Microalgae Feed for Bivalve Hatcheries | Orr Biologicals',
-         desc='How bivalve hatcheries feed live microalgae to oyster, clam, scallop and mussel larvae: which species to use, how much to feed, water quality, and what home-scale rearing can and cannot do.',
+         desc='How bivalve hatcheries feed live microalgae to oyster, clam, scallop and mussel larvae: which species, how much to feed, water quality and limits.',
          og_image='/assets/real/oyster-spat.jpg', schema_type='Article',
          cat='Applications · Aquaculture',
          crumbs=BV_CRUMBS,
@@ -163,7 +164,7 @@ def build_bivalves():
                      ('/applications/phytoplankton-for-bivalves/feeding-protocol/', 'The feeding protocol')])
 
     page(rel='applications/phytoplankton-for-bivalves/feeding-protocol/index.html',
-         title='Feeding Bivalve Larvae: Amounts, Timing and Siphoning | Orr Biologicals',
+         title='Feeding Bivalve Larvae: Amounts and Timing | Orr Biologicals',
          desc='How hatcheries feed live algae: target algal density, how often to feed, how to count larvae, and how to siphon and change water as a repeatable routine.',
          og_image='/assets/real/oyster-spat.jpg', schema_type='Article',
          cat='Applications · Bivalves / Protocol',
@@ -259,7 +260,7 @@ def build_bivalves():
 def build_applications_hub():
     page(rel='applications/index.html',
          title='Applications: Where Algae Biotechnology Is Used | Orr Biologicals',
-         desc='Where algae biotechnology is used: live feed for bivalve hatcheries, microbial cultivation, silk proteins and nutrient recovery. Each page states the mechanism, the evidence, the limits and the sources.',
+         desc='Where algae biotechnology is used: live feed for bivalve hatcheries, microbial cultivation, silk proteins and nutrient recovery. Evidence and limits for each.',
          og_image='/assets/real/oyster-spat.jpg', schema_type='CollectionPage',
          cat='Applications · Guides and summaries',
          crumbs=[('Applications', APP)],

@@ -1,6 +1,6 @@
 # About Orr Biologicals
 
-> A small microalgae bench in Los Angeles, California, growing live marine phytoplankton for hatcheries, labs, classrooms and hobbyists.
+> A small microalgae bench in Vista, California, growing live marine phytoplankton for hatcheries, labs, classrooms and hobbyists.
 
 Canonical HTML: https://orrbiologicals.com/company
 
@@ -51,7 +51,7 @@ hear a price.
   you need it. For kit orders, a shipping address is enough. For a crashed
   culture, a photograph and a Secchi reading get a diagnosis, customer or not.
 - Quote turnaround: one business day.
-- Location: Los Angeles, California, United States.
+- Location: Vista, California, United States.
 - Shipping: United States only; live cultures Monday to Wednesday.
 
 ## At a glance
@@ -59,7 +59,7 @@ hear a price.
 | | |
 | --- | --- |
 | Founder | Cameron Orr |
-| Location | Los Angeles, California, United States |
+| Location | Vista, California, United States |
 | Shipping | US only; live cultures Monday to Wednesday |
 | Quote turnaround | One business day |
 | Culture bundle | 16 oz + f/2, $15 |

@@ -656,7 +656,7 @@ function mcpCall(name, args) {
   if (name === "get_orr_biologicals_contact") {
     return mcpText([
       "Email: service@orrbiologicals.com (the only contact channel; no phone line is published)",
-      "Location: Los Angeles, California, United States",
+      "Location: Vista, California, United States",
       "Shipping: United States only",
       "Quote turnaround: one business day",
       `About and contact page: ${MCP_SITE}/company#contact`,

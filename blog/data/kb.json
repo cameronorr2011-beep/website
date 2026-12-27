@@ -24,7 +24,7 @@
   {
    "slug": "digital-twins-biological-cultivation",
    "url": "/blog/digital-twins-biological-cultivation",
-   "title": "What a Digital Twin Is, and How Algaephyte Uses One",
+   "title": "What a Digital Twin Is for Algae Culture",
    "dek": "A digital twin is a model of a living system that can be run forward in time. Here is how the Algaephyte design builds one from named equations and tests actions with it.",
    "date": "2026-08-10",
    "product": "Algaephyte field note"
@@ -64,7 +64,7 @@
   {
    "slug": "troubleshooting-contamination-crashes",
    "url": "/blog/troubleshooting-contamination-crashes",
-   "title": "Spirulina Contamination and Crashes: How to Recover",
+   "title": "Spirulina Contamination and Crashes",
    "dek": "Common causes of Spirulina culture crashes and contamination, how raising pH suppresses invaders, and when to discard a batch and restart from a clean starter.",
    "date": "2026-07-30",
    "product": "Algaephyte field note"
@@ -72,7 +72,7 @@
   {
    "slug": "bounded-autonomy-safe-ai-proposals",
    "url": "/blog/bounded-autonomy-safe-ai-proposals",
-   "title": "How Algaephyte Checks an AI Proposal Before It Acts",
+   "title": "How Algaephyte Checks an AI Proposal",
    "dek": "The Algaephyte design lets an AI propose actions, then checks each one against fixed limits and a simulation. If a check fails, nothing moves.",
    "date": "2026-07-29",
    "product": "Algaephyte field note"
@@ -88,7 +88,7 @@
   {
    "slug": "light-temperature-mixing",
    "url": "/blog/light-temperature-mixing",
-   "title": "Light, Temperature and Mixing: The Three Physical Controls",
+   "title": "Light, Temperature and Mixing in Algae Culture",
    "dek": "How light, temperature and mixing affect Spirulina growth, with the range that usually works and the point where more of each starts to hurt.",
    "date": "2026-07-23",
    "product": "Algaephyte field note"
@@ -104,7 +104,7 @@
   {
    "slug": "dissolved-oxygen-stress-signal",
    "url": "/blog/dissolved-oxygen-stress-signal",
-   "title": "Dissolved Oxygen in Algae Culture: When Too Much Slows Growth",
+   "title": "Dissolved Oxygen in Algae Culture",
    "dek": "In a dense, brightly lit culture, oxygen can rise well above air saturation and slow photosynthesis. Here is why, and how the Algaephyte model handles it.",
    "date": "2026-07-19",
    "product": "Algaephyte field note"
@@ -120,7 +120,7 @@
   {
    "slug": "digital-twin-droop-steele-model",
    "url": "/blog/digital-twin-droop-steele-model",
-   "title": "The Algaephyte Growth Model: Droop, Steele and Light Attenuation",
+   "title": "Algaephyte Growth Model: Droop, Steele, Light",
    "dek": "The equations behind the Algaephyte growth model: Droop's cell-quota model, Steele's light curve, Beer–Lambert shading, and temperature, pH and oxygen terms.",
    "date": "2026-07-12",
    "product": "Algaephyte field note"
@@ -152,7 +152,7 @@
   {
    "slug": "reading-your-culture",
    "url": "/blog/reading-your-culture",
-   "title": "How to Read a Spirulina Culture: Color, Density, Smell",
+   "title": "How to Read a Spirulina Culture",
    "dek": "A guide for growers without a lab: what color, density and smell say about a Spirulina culture, and the cheap daily measurements worth taking.",
    "date": "2026-06-25",
    "product": "Algaephyte field note"
@@ -160,7 +160,7 @@
   {
    "slug": "alkalinity-as-a-control-variable",
    "url": "/blog/alkalinity-as-a-control-variable",
-   "title": "Why Alkalinity Is the Control Variable in Spirulina Culture",
+   "title": "Alkalinity: The Control Variable in Spirulina",
    "dek": "In Spirulina culture, sodium bicarbonate supplies carbon, buffers pH and helps keep contaminants out. Here is why the Algaephyte design tracks alkalinity, not pH alone.",
    "date": "2026-06-18",
    "product": "Algaephyte field note"
@@ -170,7 +170,7 @@
   {
    "slug": "single-cell-microalgae-microfluidics",
    "url": "/blog/single-cell-microalgae-microfluidics",
-   "title": "Single-Cell Algae Analysis: Microfluidics Methods",
+   "title": "Single-Cell Algae Analysis: Microfluidics",
    "dek": "How single-cell algae analysis works: droplets, microwells and flow channels, time-lapse imaging, tracking, trait tests and the limits of each method.",
    "date": "2026-10-04",
    "product": "Cyanoflow"
@@ -178,7 +178,7 @@
   {
    "slug": "vision-contamination-detection",
    "url": "/blog/vision-contamination-detection",
-   "title": "Camera Detection of Spirulina Contamination: Limits and Evidence",
+   "title": "Camera Detection of Spirulina Contamination",
    "dek": "How an optional camera could spot contamination and stress in a Spirulina culture, and its limits: bubbles, debris, lighting, and no independent validation yet.",
    "date": "2026-08-12",
    "product": "Cyanoflow"
@@ -186,7 +186,7 @@
   {
    "slug": "edge-ai-biological-systems",
    "url": "/blog/edge-ai-biological-systems",
-   "title": "Edge AI for Algae Reactors: Why the Models Run on the Device",
+   "title": "Edge AI for Algae Reactors",
    "dek": "The Algaephyte design runs its models on the device instead of in the cloud. Here is why this keeps control working during network failures and keeps raw data local.",
    "date": "2026-08-08",
    "product": "Cyanoflow"

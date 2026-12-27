@@ -1,6 +1,6 @@
 # Orr Biologicals — live microalgae for hatcheries and reef tanks
 
-> Live marine microalgae, f/2 nutrient concentrate and microalgae culture kits, cultured on a bench in Los Angeles, California and shipped live within the United States.
+> Live marine microalgae, f/2 nutrient concentrate and microalgae culture kits, cultured on a bench in Vista, California and shipped live within the United States.
 
 Orr Biologicals is a bench-scale microalgae producer. Every batch is counted with
 a haemocytometer before it ships, cultures leave Monday to Wednesday, and a
@@ -9,7 +9,7 @@ limits: no litre batches, no algal paste plant, no international shipping.
 
 - Canonical HTML: https://orrbiologicals.com/
 - Contact: service@orrbiologicals.com (email only — no public phone line)
-- Location: Los Angeles, California, United States
+- Location: Vista, California, United States
 - Shipping: United States only, Monday to Wednesday
 
 ## What is sold

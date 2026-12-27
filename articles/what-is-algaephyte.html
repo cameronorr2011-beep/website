@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/js/consent.js?v=20261211d"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is Algaephyte? Open-Source Monitoring | Orr Biologicals</title>
+<meta name="description" content="Algaephyte is Orr Biologicals’ open-source research concept for monitoring algae cultures with sensors and a growth model. What it is, and what it is not.">
+<link rel="canonical" href="https://orrbiologicals.com/articles/what-is-algaephyte">
+<meta name="robots" content="max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Questrial&amp;display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261120b">
+<link rel="stylesheet" href="/assets/cart.css?v=20261207a">
+<style>.shot{margin:2rem 0;border:1px solid var(--line);background:var(--paper-2)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-family:var(--font-mono);font-size:.68rem;line-height:1.7;letter-spacing:.01em;color:var(--ink-3);background:var(--paper);padding:.9rem 1rem;border-top:1px solid var(--line)}
+.shot figcaption b{display:inline-block;margin-right:.5rem;font-weight:500;color:var(--ink-2);letter-spacing:.08em;text-transform:uppercase;font-size:.6rem}
+.shot--inset{max-width:32rem}</style>
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Orr Biologicals">
+<meta property="og:title" content="What is Algaephyte, and why open-source algae monitoring matters">
+<meta property="og:description" content="Algaephyte is Orr Biologicals’ open-source research concept for monitoring algae cultures with sensors and a growth model. What it is, and what it is not.">
+<meta property="og:url" content="https://orrbiologicals.com/articles/what-is-algaephyte">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://orrbiologicals.com/assets/og-core.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What is Algaephyte, and why open-source algae monitoring matters — an Orr Biologicals guide.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What is Algaephyte, and why open-source algae monitoring matters">
+<meta name="twitter:description" content="Algaephyte is Orr Biologicals’ open-source research concept for monitoring algae cultures with sensors and a growth model. What it is, and what it is not.">
+<meta name="twitter:image" content="https://orrbiologicals.com/assets/og-core.jpg">
+<meta name="twitter:image:alt" content="What is Algaephyte, and why open-source algae monitoring matters — an Orr Biologicals guide.">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="article:modified_time" content="2026-12-27">
+<meta name="author" content="Cameron Orr">
+<meta property="article:author" content="Cameron Orr">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://orrbiologicals.com/articles/what-is-algaephyte#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://orrbiologicals.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Articles",
+          "item": "https://orrbiologicals.com/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What is Algaephyte",
+          "item": "https://orrbiologicals.com/articles/what-is-algaephyte"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://orrbiologicals.com/articles/what-is-algaephyte#article",
+      "headline": "What is Algaephyte, and why open-source algae monitoring matters",
+      "description": "Algaephyte is Orr Biologicals’ open-source research concept for monitoring algae cultures with sensors and a growth model. What it is, and what it is not.",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "author": {
+        "@type": "Person",
+        "name": "Cameron Orr"
+      },
+      "publisher": {
+        "@id": "https://orrbiologicals.com/#organization"
+      },
+      "mainEntityOfPage": "https://orrbiologicals.com/articles/what-is-algaephyte",
+      "image": "https://orrbiologicals.com/assets/og-core.jpg",
+      "about": [
+        "Algaephyte",
+        "open-source algae monitoring",
+        "algae cultivation",
+        "microalgae culture"
+      ],
+      "isPartOf": {
+        "@id": "https://orrbiologicals.com/#website"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://orrbiologicals.com/articles/what-is-algaephyte#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I buy an Algaephyte device?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Algaephyte is a research concept in development. No working device, validated reactor or finished product exists, and no hardware performance is claimed. The project page explains the proposed design and its open tests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Algaephyte and Cyanoflow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Algaephyte is a proposed monitor for a whole algae culture: sensors, a growth model and control with fixed limits. Cyanoflow is a separate proposed workflow for single cells, using small compartments and microscopy. Both are research concepts, not finished products."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Algaephyte open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The project is open source: the site code is MIT-licensed on GitHub, the design notes and limits are published on this site, and research updates are shared on Experiment.com. Open methods let anyone check the claims and repeat a test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the Algaephyte model on the website measure my culture?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The example model on the Algaephyte page uses synthetic values to show how a model responds to sliders. It is an educational illustration, not a measurement of a real culture and not an operating instruction."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://orrbiologicals.com/#organization",
+      "name": "Orr Biologicals",
+      "url": "https://orrbiologicals.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://orrbiologicals.com/assets/logo-core.png"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://orrbiologicals.com/#website",
+      "url": "https://orrbiologicals.com/",
+      "name": "Orr Biologicals"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="announce"><span>Live cultures ship Monday–Wednesday</span><span class="announce__sep">·</span><span>US only</span><span class="announce__sep">·</span><span>Live arrival guaranteed</span></div>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="14.4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <circle cx="12" cy="13" r="3.1" fill="currentColor"/>
+        <circle cx="20.4" cy="14.6" r="2.2" fill="currentColor" opacity=".72"/>
+        <circle cx="15.4" cy="20.6" r="2.6" fill="currentColor" opacity=".86"/>
+      </svg>
+      <span>Orr Biologicals<small>Live microalgae · 16 oz</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/store">Store</a>
+      <a href="/algaephyte/">Algaephyte</a>
+      <a href="/phycolens">PhycoLens</a>
+      <a href="/articles/">Articles</a>
+      <a href="/company">About</a>
+      <div class="cart" data-cart>
+        <button class="cart-btn" type="button" aria-expanded="false" aria-controls="cartPanel" data-cart-toggle>
+          <svg class="cart-btn__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.6 3h2.1l1.9 8.3a1.7 1.7 0 0 0 1.66 1.32h6.5a1.7 1.7 0 0 0 1.66-1.3l1.1-5.02H5.2"/><circle cx="8.3" cy="16.1" r="1.2"/><circle cx="14.5" cy="16.1" r="1.2"/></svg>
+          <span class="cart-btn__label">Cart</span>
+          <span class="cart-btn__count" data-cart-count hidden>0</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap page-head">
+    <p class="crumb"><a href="/">Home</a> / <a href="/articles/">Articles</a> / What is Algaephyte</p>
+    <h1>What is Algaephyte, and why open-source algae monitoring matters</h1>
+    <p class="lead">Algaephyte is an open-source research concept from Orr Biologicals: sensors, a camera and a growth model to help a grower see what is changing in an algae culture. It is in development, and no working device is for sale.</p>
+    <p class="post-meta"><span>27 December 2026</span><span>Cameron Orr</span><span>9 min read</span></p>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="article-body">
+
+        <figure class="shot">
+          <img src="/assets/images/algaephyte-concept.jpg" width="1248" height="832" loading="lazy" decoding="async" alt="Concept illustration of a proposed Algaephyte monitor: a glass culture panel of green algae on a benchtop stand with a sensor probe and tubing, beside a dark display.">
+          <figcaption><b>Fig. 1</b> Generated image — research concept. No device has been built. The illustration shows the proposed layout only; the numbers in the Algaephyte example model are synthetic, not measurements.</figcaption>
+        </figure>
+
+        <p>Most small algae growers judge a culture by colour, smell and a look through the side of the vessel. That works until it does not: a culture can be starving, overheating or contaminated for days before the change is obvious. Algaephyte asks a simple question. Can affordable sensors, a camera and a growth model give a small grower the numbers and the early warning that a commercial reactor room has?</p>
+
+        <p>It is a research concept, not a product. No working Algaephyte device exists, and this site claims no validated hardware performance, yield gain or contamination-detection accuracy. The design, code and open questions are published so other people can test them.</p>
+
+        <h2>What Algaephyte is</h2>
+
+        <p>Algaephyte is a proposed monitor for a whole algae culture. It would combine:</p>
+
+        <ul>
+          <li><strong>Sensors</strong> for light, temperature and water chemistry.</li>
+          <li><strong>A camera</strong> running a local model to look for changes that a probe cannot see.</li>
+          <li><strong>A growth model</strong> that relates readings to how the culture is likely to change.</li>
+          <li><strong>A control layer</strong> that can suggest a change, check it against fixed limits, and leave the final decision with a person.</li>
+        </ul>
+
+        <p>It is not the same as <a href="/cyanoflow">Cyanoflow</a>, our separate single-cell research concept. Cyanoflow looks at individual cells in small compartments. Algaephyte looks at the whole vessel: water chemistry, light, mixing and gas exchange. The <a href="/algaephyte/">Algaephyte project page</a> shows the proposed design and an interactive example model.</p>
+
+        <h2>Why monitoring matters for a small grower</h2>
+
+        <p>A 16 oz bottle of algae is cheap. A collapsed batch as a spawn approaches is not. The early signs of a crash are easy to miss with the naked eye: a small rise in temperature, a slow drop in density, a yellow tint at the surface. A written record helps, and a sensor that records the same thing every hour helps more, provided the sensor is calibrated and the readings are interpreted together. The <a href="/articles/culture-crash">crash checklist</a> and <a href="/articles/grow-live-phytoplankton-at-home">home growing routine</a> start with the same idea: measure, then act.</p>
+
+        <h2>What it would measure</h2>
+
+        <div class="table-scroll">
+          <table>
+            <caption>Proposed Algaephyte sensor channels</caption>
+            <thead><tr><th scope="col">Reading</th><th scope="col">What it can show</th><th scope="col">What it cannot prove</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Temperature</th><td>Heat stress or a cold room; how conditions change over a day</td><td>Whether a strain is healthy</td></tr>
+              <tr><th scope="row">pH</th><td>Carbon chemistry shifts from growth and gas exchange</td><td>How much carbon is available, or that a culture is safe</td></tr>
+              <tr><th scope="row">Light at the vessel wall</th><td>Whether the lamp is on, and how much light reaches the outside</td><td>How much light each cell receives inside a dense culture</td></tr>
+              <tr><th scope="row">Optical density</th><td>How much light the sample blocks; a trend in culture density</td><td>Exact biomass without a calibration</td></tr>
+              <tr><th scope="row">Dissolved oxygen</th><td>Photosynthesis, gas exchange and stress trends</td><td>A general stress threshold for every strain</td></tr>
+              <tr><th scope="row">Conductivity</th><td>Salinity and evaporation</td><td>Whether nutrients are in balance</td></tr>
+              <tr><th scope="row">Camera</th><td>Colour, bubbles, debris and some visible changes</td><td>Organism identity, toxins or food safety</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>The <a href="/blog/six-culture-signals-main-senses">six culture signals</a> note and the <a href="/glossary">glossary</a> explain why each reading is an estimate with limits. An optical-density reading, for example, depends on wavelength, path length, organism and conditions. It needs a calibration to mean biomass.</p>
+
+        <h2>The model, and why limits come first</h2>
+
+        <p>A growth model can link readings to a forecast. Algaephyte draws on nutrient-quota growth, light-response curves and light attenuation, the same ideas covered in <a href="/blog/digital-twin-droop-steele-model">Droop, Steele and light attenuation</a>. A digital twin has to be tested against runs it was not fitted to, and it has to say when it should not forecast. Agreement with a model never proves an action is safe.</p>
+
+        <p>That is why the proposed control design keeps measurement, prediction, suggestions and permission separate. The software checks a reading for staleness and plausibility. Any AI suggestion must pass fixed limits on rate and amount. An independent limit in the controller sits between a command and the pump. The <a href="/blog/control-loop-architecture">control-loop design</a> and <a href="/blog/bounded-autonomy-safe-ai-proposals">AI suggestions with fixed limits</a> describe the intended behaviour. They are design requirements, not safety certification.</p>
+
+        <h2>Why open source matters</h2>
+
+        <p>An algae monitor makes claims about a living culture. If the design, model and code are hidden, nobody can check those claims. Open source changes that. The site code is MIT-licensed and published on GitHub, the design notes and failures are written down, and the research work is public on Experiment.com. Anyone can read the method, repeat a test, or find the mistake we missed. For a small lab, that is also the most practical way to get help: publish what you built, state what it cannot do, and invite tests.</p>
+
+        <p>Follow the project through:</p>
+
+        <ul>
+          <li><a href="https://experiment.com/projects/can-ai-make-microalgae-cultivation-more-efficient-and-affordable" rel="noopener">The Algaephyte research project on Experiment.com</a> — the public project page and progress updates.</li>
+          <li><a href="https://github.com/cameronorr2011-beep/website" rel="noopener">The open-source site code on GitHub</a> — MIT-licensed.</li>
+          <li><a href="https://www.youtube.com/@OrrBiologicals" rel="noopener">YouTube: @OrrBiologicals</a> — build and culture videos.</li>
+          <li><a href="/algaephyte/pbr/">The PBR-1 dossier</a> — a 20 L photobioreactor concept, parts list and open questions.</li>
+        </ul>
+
+        <h2>What Algaephyte is not</h2>
+
+        <ul>
+          <li><strong>Not a finished product.</strong> No device or validated reactor is for sale. The <a href="/algaephyte/">project page</a> says so, and the example model uses synthetic values.</li>
+          <li><strong>Not a food-safety tool.</strong> A camera or a probe cannot certify that a culture is safe to eat. Read the <a href="/disclaimer">scientific disclaimer</a>.</li>
+          <li><strong>Not a replacement for clean technique.</strong> Sensors do not sterilise a vessel, mix salt water or split a culture. The basic routine still decides whether a culture lives.</li>
+          <li><strong>Not proven to improve yield.</strong> No cultivation gain has been validated. The next steps are calibration, model fitting, out-of-sample tests and fault injection.</li>
+        </ul>
+
+        <p>If you want to start measuring now, start with what works: a thermometer, a written log and a Secchi stick in the <a href="/culturekits">$35 kit</a>. The <a href="/research/">research methods page</a> explains how this site labels facts, concepts and simulations.</p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+
+        <h3>Can I buy an Algaephyte device?</h3>
+        <p>No. Algaephyte is a research concept in development. No working device, validated reactor or finished product exists, and no hardware performance is claimed. The project page explains the proposed design and its open tests.</p>
+        <h3>What is the difference between Algaephyte and Cyanoflow?</h3>
+        <p>Algaephyte is a proposed monitor for a whole algae culture: sensors, a growth model and control with fixed limits. Cyanoflow is a separate proposed workflow for single cells, using small compartments and microscopy. Both are research concepts, not finished products.</p>
+        <h3>Is Algaephyte open source?</h3>
+        <p>Yes. The project is open source: the site code is MIT-licensed on GitHub, the design notes and limits are published on this site, and research updates are shared on Experiment.com. Open methods let anyone check the claims and repeat a test.</p>
+        <h3>Does the Algaephyte model on the website measure my culture?</h3>
+        <p>No. The example model on the Algaephyte page uses synthetic values to show how a model responds to sliders. It is an educational illustration, not a measurement of a real culture and not an operating instruction.</p>
+
+        <div class="orderbox">
+          <h3>Start measuring a real culture</h3>
+          <p>You do not need a prototype to log temperature and density. The $35 one-gallon kit includes a thermometer-ready vessel, a Secchi stick and a protocol card. A 16 oz live culture with f/2 is $15, or $20 with marine salt. Ships Monday to Wednesday, US only.</p>
+          <div class="btn-row">
+            <a class="btn" href="/culturekits">See the $35 kit</a>
+            <a class="btn btn--ghost" href="/algaephyte/">Explore Algaephyte</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="more-h">Keep reading</h2>
+        <p class="lead">Read the design notes and the culture basics behind the concept.</p>
+      </div>
+      <div class="post-list">
+        <article>
+          <p class="note">Research note · 6 min</p>
+          <h2><a href="/blog/what-is-main-plain-language">What is Algaephyte? A plain-language guide</a></h2>
+          <p class="small">The project explained without jargon, including what it is not.</p>
+        </article>
+        <article>
+          <p class="note">Research note · 6 min</p>
+          <h2><a href="/blog/six-culture-signals-main-senses">Six readings an algae reactor can track</a></h2>
+          <p class="small">What the six proposed sensor channels can and cannot show.</p>
+        </article>
+        <article>
+          <p class="note">Concept dossier · 10 min</p>
+          <h2><a href="/algaephyte/pbr/">Algaephyte PBR-1: a 20 L photobioreactor concept</a></h2>
+          <p class="small">The design brief, parts list and open questions for a larger concept build.</p>
+        </article>
+        <article>
+          <p class="note">Build · 9 min</p>
+          <h2><a href="/articles/photobioreactor-on-a-budget">How to start a photobioreactor on a budget</a></h2>
+          <p class="small">What a small bench reactor needs and what to skip before adding sensors.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="16" r="14.4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="12" cy="13" r="3.1" fill="currentColor"/>
+            <circle cx="20.4" cy="14.6" r="2.2" fill="currentColor" opacity=".72"/>
+            <circle cx="15.4" cy="20.6" r="2.6" fill="currentColor" opacity=".86"/>
+          </svg>
+          <span>Orr Biologicals<small>Live microalgae · 16 oz</small></span>
+        </a>
+        <p>Marine microalgae, f/2 nutrient concentrate and culture kits, cultured in the United States. Shipping within the United States.</p>
+      </div>
+      <div>
+        <h2>Products</h2>
+        <ul>
+          <li><a href="/store">Store — algae, media and kits</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/company">About Orr Biologicals</a></li>
+          <li><a href="/company#quality">Culture quality</a></li>
+          <li><a href="/company#contact">Contact</a></li>
+          <li><a href="/articles/">Articles</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:service@orrbiologicals.com">service@orrbiologicals.com</a></li>
+          <li>United States</li>
+          <li>Ships Mon–Wed</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <p>© 2026 Orr Biologicals. Live cultures are sold for aquaculture, research and educational use. Not for human consumption.</p>
+      <p>Prices in USD. US shipping only.</p>
+    </div>
+  </div>
+</footer>
+<script defer src="/site.js?v=20261128a"></script>
+<script defer src="/assets/cart.js?v=20261207a"></script>
+</body>
+</html>
+
