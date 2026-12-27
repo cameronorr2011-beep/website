@@ -17,6 +17,7 @@ HUB = '''
 <p class="dek">Our research looks at two questions: what helps an algae culture grow, and what makes one cell different from another? The pages below cover the biology, the tools we propose and the tests those tools still need.</p>
 <h2>Start here</h2>
 <p><a href="/algae-biotechnology/">Algae biotechnology</a> links organisms to their uses. <a href="/microalgae-cultivation/">Microalgae cultivation</a> links growing conditions to measurements. <a href="/photobioreactors/">Photobioreactors</a> links vessel shape to light and transport. <a href="/algaephyte/">Algaephyte</a> is a proposed design for monitoring a culture and controlling it within fixed limits. <a href="/cyanoflow">Cyanoflow</a> is a proposed design for observing single cells and measuring their traits.</p>
+<p>For the earlier two-scale summary, read the <a href="/algae-research/">algae research overview</a>. For practical growing guides, see <a href="/articles/">the articles</a>.</p>
 <h2>Choose a question</h2>
 <table><thead><tr><th>Research question</th><th>Start here</th><th>Evidence it needs</th></tr></thead><tbody>
 <tr><td>How do light, carbon and nutrients affect a culture?</td><td><a href="/algaephyte/">Algaephyte cultivation concept</a></td><td>Calibrated sensors, repeated cultures and a tested model.</td></tr>
@@ -127,9 +128,9 @@ def build():
                                       '<a href="/algaephyte/" aria-current="page">Algaephyte</a>')
     shop_footer = re.search(r'<footer class="site-foot">.*?</footer>', home, re.S).group(0) + '\n'
     for rel, title, description, body, article in [
-        ('research/index.html', 'Algae Research Methods: Cultivation and Single Cells | Orr Biologicals', 'How we study algae: cultivation, sensors, growth models, single-cell methods and the labels we use for evidence. Research concepts are not validated results.', HUB, False),
-        ('glossary.html', 'Algae Biotechnology Glossary: Models, Sensors and Cells | Orr Biologicals', 'Plain definitions of microalgae, cyanobacteria, optical density, photobioreactors, digital twins, microfluidics and phenotyping, with limits and further reading.', glossary(), False),
-        ('blog/single-cell-microalgae-microfluidics.html', 'Single-Cell Algae Analysis: Microfluidics Methods | Orr Biologicals', 'How single-cell algae analysis works: droplets, microwells and flow channels, time-lapse imaging, tracking, trait tests and the limits of each method.', GUIDE, True),
+        ('research/index.html', 'Algae Research Methods: Cultivation and Cells | Orr Biologicals', 'How we study algae: cultivation, sensors, growth models, single-cell methods and the labels we use for evidence. Research concepts are not validated results.', HUB, False),
+        ('glossary.html', 'Algae Glossary: Microalgae, Sensors and Models | Orr Biologicals', 'Plain definitions of microalgae, cyanobacteria, optical density, photobioreactors, digital twins, microfluidics and phenotyping, with limits and further reading.', glossary(), False),
+        ('blog/single-cell-microalgae-microfluidics.html', 'Single-Cell Algae Analysis: Microfluidics | Orr Biologicals', 'How single-cell algae analysis works: droplets, microwells and flow channels, time-lapse imaging, tracking, trait tests and the limits of each method.', GUIDE, True),
     ] + TOPICS:
         algaephyte = rel == 'algaephyte/index.html'
         if algaephyte:
@@ -170,7 +171,7 @@ def build():
         og_image = SITE + ('/assets/real/spirulina-farm.jpg' if rel == 'microalgae-cultivation/index.html' else '/assets/og.jpg')
         for key, value in [('og:title', title), ('og:description', description), ('og:url', url), ('og:image', og_image), ('og:site_name', 'Orr Biologicals')]:
             page += '<meta property="' + key + '" content="' + e(value) + '">\n'
-        page += '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + e(title) + '">\n<meta name="twitter:description" content="' + e(description) + '">\n<meta name="twitter:image" content="' + og_image + '">\n'
+        page += '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + e(title) + '">\n<meta name="twitter:description" content="' + e(description) + '">\n<meta name="twitter:image" content="' + og_image + '">\n<meta name="twitter:image:alt" content="' + e(title) + '">\n'
         if article: page += '<meta property="article:published_time" content="2026-10-04">\n<meta property="article:modified_time" content="2026-12-09">\n'
         page += '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False) + '</script>\n'
         if algaephyte:

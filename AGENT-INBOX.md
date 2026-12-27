@@ -41,3 +41,13 @@ Write your entry under this line, dated, newest last.
   is marked preorder in the store. No product is marked preorder yet.
 
 ---
+
+- 2026-12-27: SEO revamp and article batch for orrbiologicals.com. Added seven
+  guides under `/articles/` (home phytoplankton, strain comparison, budget
+  photobioreactor, what is live phytoplankton, reef feeding, Algaephyte,
+  media and salt mixes), wired them into the articles index and sitemap, added
+  FAQPage schema to `/store` and the new guides, trimmed long titles and meta
+  descriptions, added `twitter:image:alt` across pages, linked orphan pages,
+  and corrected the lab location to Vista, California in page copy, JSON-LD,
+  `llms.txt` and agent markdown. The store, checkout and preorder flows are
+  unchanged. All checks pass (`npm run build`, `npm test`, SEO audit).
