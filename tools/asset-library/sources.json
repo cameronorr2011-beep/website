@@ -1,0 +1,152 @@
+{
+  "name": "Cameron's free asset library",
+  "version": 1,
+  "tiers": {
+    "1": { "name": "starter", "budgetGB": 5, "note": "2K HDRIs, 1K Poly Haven maps/models, 1K ambientCG, full video/music/sfx/images" },
+    "2": { "name": "standard", "budgetGB": 15, "note": "4K HDRIs, 2K Poly Haven maps/models, 2K ambientCG" },
+    "3": { "name": "full", "budgetGB": 25, "note": "8K HDRIs, 4K Poly Haven maps/models, 4K ambientCG" }
+  },
+  "polyhaven": {
+    "hdri": [
+      { "id": "belfast_sunset_puresky", "name": "Belfast Sunset (pure sky)", "tags": ["golden hour", "clouds"] },
+      { "id": "kloofendal_misty_morning_puresky", "name": "Kloofendal Misty Morning (pure sky)", "tags": ["golden hour", "mist"] },
+      { "id": "qwantani_dawn_puresky", "name": "Qwantani Dawn (pure sky)", "tags": ["golden hour"] },
+      { "id": "qwantani_dusk_2_puresky", "name": "Qwantani Dusk 2 (pure sky)", "tags": ["golden hour", "clouds"] },
+      { "id": "qwantani_sunset_puresky", "name": "Qwantani Sunset (pure sky)", "tags": ["golden hour"] },
+      { "id": "evening_road_01_puresky", "name": "Evening Road (pure sky)", "tags": ["golden hour", "clouds"] },
+      { "id": "kloofendal_48d_partly_cloudy_puresky", "name": "Kloofendal 48d Partly Cloudy (pure sky)", "tags": ["daylight", "clouds"] },
+      { "id": "kloppenheim_06_puresky", "name": "Kloppenheim 06 (pure sky)", "tags": ["daylight", "clouds"] },
+      { "id": "overcast_soil_puresky", "name": "Overcast Soil (pure sky)", "tags": ["overcast", "clouds"] },
+      { "id": "rogland_clear_night", "name": "Rogland Clear Night", "tags": ["night", "stars"] },
+      { "id": "studio_small_08", "name": "Studio Small 08", "tags": ["studio", "softbox"] },
+      { "id": "studio_small_09", "name": "Studio Small 09", "tags": ["studio", "softbox"] },
+      { "id": "photo_studio_01", "name": "Photo Studio 01", "tags": ["studio", "softbox"] },
+      { "id": "brown_photostudio_02", "name": "Brown Photostudio 02", "tags": ["studio", "softbox"] },
+      { "id": "cyclorama_hard_light", "name": "Cyclorama Hard Light", "tags": ["studio", "product"] }
+    ],
+    "texture": [
+      { "id": "dark_wood", "name": "Dark Wood", "tags": ["wood"] },
+      { "id": "brown_planks_03", "name": "Brown Planks 03", "tags": ["wood"] },
+      { "id": "metal_plate", "name": "Metal Plate", "tags": ["metal"] },
+      { "id": "rusty_metal_02", "name": "Rusty Metal 02", "tags": ["metal"] },
+      { "id": "corrugated_iron", "name": "Corrugated Iron", "tags": ["metal"] },
+      { "id": "concrete_floor", "name": "Concrete Floor", "tags": ["concrete"] },
+      { "id": "brushed_concrete", "name": "Brushed Concrete", "tags": ["concrete"] },
+      { "id": "concrete_block_wall", "name": "Concrete Block Wall", "tags": ["concrete"] },
+      { "id": "denim_fabric", "name": "Denim Fabric", "tags": ["fabric"] },
+      { "id": "fabric_leather_01", "name": "Fabric Leather 01", "tags": ["fabric", "leather"] },
+      { "id": "terry_cloth", "name": "Terry Cloth", "tags": ["fabric"] },
+      { "id": "aerial_beach_01", "name": "Aerial Beach 01", "tags": ["water", "beach"] },
+      { "id": "river_small_rocks", "name": "River Small Rocks", "tags": ["water", "rocks"] },
+      { "id": "damp_beach_sand", "name": "Damp Beach Sand", "tags": ["water", "sand"] },
+      { "id": "bark_brown_02", "name": "Bark Brown 02", "tags": ["organic", "bark"] },
+      { "id": "aerial_grass_rock", "name": "Aerial Grass Rock", "tags": ["organic", "grass"] },
+      { "id": "coast_sand_01", "name": "Coast Sand 01", "tags": ["organic", "sand"] },
+      { "id": "aerial_rocks_02", "name": "Aerial Rocks 02", "tags": ["organic", "rock"] }
+    ],
+    "model": [
+      { "id": "Sofa_01", "name": "Sofa 01", "tags": ["furniture"] },
+      { "id": "ArmChair_01", "name": "ArmChair 01", "tags": ["furniture"] },
+      { "id": "CoffeeTable_01", "name": "Coffee Table 01", "tags": ["furniture"] },
+      { "id": "WoodenTable_01", "name": "Wooden Table 01", "tags": ["furniture"] },
+      { "id": "WoodenChair_01", "name": "Wooden Chair 01", "tags": ["furniture"] },
+      { "id": "Shelf_01", "name": "Shelf 01", "tags": ["furniture"] },
+      { "id": "book_encyclopedia_set_01", "name": "Encyclopedia Book Set 01", "tags": ["props"] },
+      { "id": "Camera_01", "name": "Camera 01", "tags": ["props", "tech"] },
+      { "id": "Lantern_01", "name": "Lantern 01", "tags": ["props", "lighting"] },
+      { "id": "Television_01", "name": "Television 01", "tags": ["props", "tech"] },
+      { "id": "Barrel_01", "name": "Barrel 01", "tags": ["props"] },
+      { "id": "boulder_01", "name": "Boulder 01", "tags": ["nature", "rock"] },
+      { "id": "calathea_orbifolia_01", "name": "Calathea Orbifolia 01", "tags": ["nature", "plant"] },
+      { "id": "anthurium_botany_01", "name": "Anthurium Botany 01", "tags": ["nature", "plant"] }
+    ]
+  },
+  "ambientcg": {
+    "material": [
+      { "id": "Wood066", "name": "Wood 066", "tags": ["wood"] },
+      { "id": "Wood062", "name": "Wood 062", "tags": ["wood"] },
+      { "id": "Metal032", "name": "Metal 032", "tags": ["metal"] },
+      { "id": "Metal046B", "name": "Metal 046 B", "tags": ["metal"] },
+      { "id": "Concrete034", "name": "Concrete 034", "tags": ["concrete"] },
+      { "id": "Concrete042A", "name": "Concrete 042 A", "tags": ["concrete"] },
+      { "id": "Fabric030", "name": "Fabric 030", "tags": ["fabric"] },
+      { "id": "Fabric061", "name": "Fabric 061", "tags": ["fabric"] },
+      { "id": "Ground037", "name": "Ground 037", "tags": ["organic", "ground"] },
+      { "id": "Rock030", "name": "Rock 030", "tags": ["organic", "rock"] },
+      { "id": "Bark001", "name": "Bark 001", "tags": ["organic", "bark"] },
+      { "id": "Moss002", "name": "Moss 002", "tags": ["organic", "moss"] },
+      { "id": "PavingStones070", "name": "Paving Stones 070", "tags": ["urban", "ground"] }
+    ],
+    "model": [
+      { "id": "3DBread011", "name": "3D Bread 011", "tags": ["prop", "food"] },
+      { "id": "3DMelon001", "name": "3D Melon 001", "tags": ["prop", "food"] },
+      { "id": "3DApple002", "name": "3D Apple 002", "tags": ["prop", "food"] }
+    ]
+  },
+  "pexels": {
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "attribution": "No attribution required. Do not sell unaltered clips. Do not imply endorsement by people or brands in the clip.",
+    "clips": [
+      { "id": "856973", "slug": "forest-stream", "name": "Forest stream", "tags": ["nature"] },
+      { "id": "8083929", "slug": "cascade-mossy-logs", "name": "Cascade under mossy logs", "tags": ["nature"] },
+      { "id": "28291384", "slug": "forest-sunset", "name": "Forest trees and grass at sunset", "tags": ["nature", "golden hour"] },
+      { "id": "8895651", "slug": "forest-river", "name": "Tranquil forest river", "tags": ["nature"] },
+      { "id": "8856315", "slug": "forest-road", "name": "Road between trees in the forest", "tags": ["nature"] },
+      { "id": "15028198", "slug": "golden-beach-waves", "name": "Golden sunset waves on the beach", "tags": ["nature", "water"] },
+      { "id": "17439310", "slug": "pebble-beach-waves", "name": "Sea waves on a pebble beach", "tags": ["nature", "water"] },
+      { "id": "36328529", "slug": "developer-multiple-monitors", "name": "Developer typing code on multiple monitors", "tags": ["tech"] },
+      { "id": "6804117", "slug": "code-on-screen", "name": "Computer code running on screen", "tags": ["tech"] },
+      { "id": "9847377", "slug": "city-night-drone", "name": "City skyscrapers at night (drone)", "tags": ["tech", "city"] },
+      { "id": "39006644", "slug": "programmer-laptop", "name": "Programmer typing code on a laptop", "tags": ["tech"] }
+    ]
+  },
+  "freesound": {
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sounds": [
+      { "id": "222493", "user": "qubodup", "userId": "71257", "name": "Digital Data Whoosh", "tags": ["whoosh"] },
+      { "id": "830856", "user": "MeanRaccoon", "userId": "10956972", "name": "Whoosh Low", "tags": ["whoosh"] },
+      { "id": "393811", "user": "deleted_user_6479820", "userId": "6479820", "name": "Swish Single 4", "tags": ["whoosh"] },
+      { "id": "754422", "user": "zazz.sound.design", "userId": "726853", "name": "Deep Cinematic Impact 3", "tags": ["impact"] },
+      { "id": "685732", "user": "xkeril", "userId": "13504080", "name": "Long Hit Reverb", "tags": ["impact"] },
+      { "id": "523372", "user": "nickmaysoundmusic", "userId": "1287465", "name": "Woods Ambience Summer UK", "tags": ["ambient"] },
+      { "id": "584945", "user": "richwise", "userId": "1481531", "name": "Rain Loop 1", "tags": ["ambient"] },
+      { "id": "700637", "user": "xkeril", "userId": "13504080", "name": "Calm Lakeside Morning", "tags": ["ambient"] },
+      { "id": "553077", "user": "Nox_Sound", "userId": "9250976", "name": "Foley Camera Button", "tags": ["foley"] },
+      { "id": "432432", "user": "NickTHH", "userId": "8031495", "name": "Cherry MX Brown Mechanical Keyboard", "tags": ["foley"] }
+    ]
+  },
+  "incompetech": {
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "artist": "Kevin MacLeod",
+    "site": "https://incompetech.com",
+    "attributionRule": "Credit is required: \"Title\" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0.",
+    "tracks": [
+      { "file": "Meditation Impromptu 01.mp3", "slug": "meditation-impromptu-01", "name": "Meditation Impromptu 01", "tags": ["calm"] },
+      { "file": "Frozen Star.mp3", "slug": "frozen-star", "name": "Frozen Star", "tags": ["calm"] },
+      { "file": "Carefree.mp3", "slug": "carefree", "name": "Carefree", "tags": ["calm", "upbeat"] },
+      { "file": "Heroic Age.mp3", "slug": "heroic-age", "name": "Heroic Age", "tags": ["epic"] },
+      { "file": "Rynos Theme.mp3", "slug": "rynos-theme", "name": "Rynos Theme", "tags": ["epic"] },
+      { "file": "The Descent.mp3", "slug": "the-descent", "name": "The Descent", "tags": ["epic"] }
+    ]
+  },
+  "nasa": {
+    "license": "Public Domain (NASA)",
+    "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "attribution": "NASA does not require credit, but \"Credit: NASA\" is good practice. Do not use NASA logos or imply NASA endorsement.",
+    "images": [
+      { "id": "sl4-143-4707", "slug": "skylab-over-earth", "name": "Skylab space station over Earth", "tags": ["space", "earth"] },
+      { "id": "iss045e013851", "slug": "earth-from-iss", "name": "Earth observation from the ISS", "tags": ["space", "earth"] },
+      { "id": "PIA14417", "slug": "dumbbell-nebula", "name": "Dumbbell Nebula", "tags": ["space", "nebula"] },
+      { "id": "PIA04220", "slug": "trifid-nebula", "name": "Trifid Nebula", "tags": ["space", "nebula"] },
+      { "id": "PIA12235", "slug": "nearside-moon", "name": "Nearside of the Moon", "tags": ["space", "moon"] },
+      { "id": "PIA13517", "slug": "color-of-the-moon", "name": "Color of the Moon", "tags": ["space", "moon"] },
+      { "id": "hubble-captures-vivid-auroras-in-jupiters-atmosphere_28000029525_o", "slug": "jupiter-auroras", "name": "Hubble: Auroras in Jupiter's atmosphere", "tags": ["space", "planet"] },
+      { "id": "PIA06606", "slug": "serenity-of-saturn", "name": "Serenity of Saturn", "tags": ["space", "planet"] },
+      { "id": "PIA08206", "slug": "saturn-streamers", "name": "Saturn Streamers", "tags": ["space", "planet"] },
+      { "id": "PIA01637", "slug": "io-aurorae", "name": "Io Aurorae", "tags": ["space", "planet"] }
+    ]
+  }
+}
