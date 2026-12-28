@@ -60,3 +60,9 @@ Write your entry under this line, dated, newest last.
   `/algae-growth/`, added guide links to `llms.txt`, and retargeted the homepage
   title/description to "live phytoplankton". Store, checkout and product names
   unchanged. All checks pass (`npm run build`, `npm test`, `npm run qa`).
+
+- 2026-12-28: Added `tools/asset-library/` — a curated free asset library
+  for CameronPC: `manifest.json` (237 files per tier, 609 verified URLs),
+  `sources.json`, `build-manifest.mjs`, Windows `download.ps1` (resumable,
+  size/MD5 checked, 5/15/25 GB tiers) and `README.md` with Blender steps and
+  a license table. Starter tier is 1.10 GB. No site pages changed.
