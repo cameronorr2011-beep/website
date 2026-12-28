@@ -128,8 +128,8 @@ def build():
                                       '<a href="/algaephyte/" aria-current="page">Algaephyte</a>')
     shop_footer = re.search(r'<footer class="site-foot">.*?</footer>', home, re.S).group(0) + '\n'
     for rel, title, description, body, article in [
-        ('research/index.html', 'Algae Research Methods: Cultivation and Cells | Orr Biologicals', 'How we study algae: cultivation, sensors, growth models, single-cell methods and the labels we use for evidence. Research concepts are not validated results.', HUB, False),
-        ('glossary.html', 'Algae Glossary: Microalgae, Sensors and Models | Orr Biologicals', 'Plain definitions of microalgae, cyanobacteria, optical density, photobioreactors, digital twins, microfluidics and phenotyping, with limits and further reading.', glossary(), False),
+        ('research/index.html', 'Algae Research Methods and Topic Map | Orr Biologicals', 'How we study algae: cultivation, sensors, growth models, single-cell methods and the labels we use for evidence. Research concepts are not validated results.', HUB, False),
+        ('glossary.html', 'Algae Glossary: Microalgae and Sensors | Orr Biologicals', 'Plain definitions of microalgae, cyanobacteria, optical density, photobioreactors, digital twins, microfluidics and phenotyping, with limits.', glossary(), False),
         ('blog/single-cell-microalgae-microfluidics.html', 'Single-Cell Algae Analysis: Microfluidics | Orr Biologicals', 'How single-cell algae analysis works: droplets, microwells and flow channels, time-lapse imaging, tracking, trait tests and the limits of each method.', GUIDE, True),
     ] + TOPICS:
         algaephyte = rel == 'algaephyte/index.html'
@@ -154,7 +154,8 @@ def build():
             'isPartOf': {'@id': SITE + '/#site'}}]
         if article: graph[0].update({'headline': h1, 'datePublished': '2026-10-04', 'dateModified': '2026-12-09',
             'author': {'@type': 'Organization', 'name': 'Orr Biologicals', 'url': SITE + '/research/'},
-            'publisher': {'@type': 'Organization', 'name': 'Orr Biologicals', 'url': SITE + '/'}, 'mainEntityOfPage': url})
+            'publisher': {'@type': 'Organization', 'name': 'Orr Biologicals', 'url': SITE + '/'}, 'mainEntityOfPage': url,
+            'image': SITE + ('/assets/real/spirulina-farm.jpg' if rel == 'microalgae-cultivation/index.html' else '/assets/og.jpg')})
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Orr Biologicals', 'item': SITE + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': h1, 'item': url}]})
@@ -171,6 +172,7 @@ def build():
         og_image = SITE + ('/assets/real/spirulina-farm.jpg' if rel == 'microalgae-cultivation/index.html' else '/assets/og.jpg')
         for key, value in [('og:title', title), ('og:description', description), ('og:url', url), ('og:image', og_image), ('og:site_name', 'Orr Biologicals')]:
             page += '<meta property="' + key + '" content="' + e(value) + '">\n'
+        page += '<meta property="og:image:alt" content="' + e(title) + '">\n'
         page += '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + e(title) + '">\n<meta name="twitter:description" content="' + e(description) + '">\n<meta name="twitter:image" content="' + og_image + '">\n<meta name="twitter:image:alt" content="' + e(title) + '">\n'
         if article: page += '<meta property="article:published_time" content="2026-10-04">\n<meta property="article:modified_time" content="2026-12-09">\n'
         page += '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False) + '</script>\n'

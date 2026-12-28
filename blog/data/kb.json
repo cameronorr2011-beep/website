@@ -8,15 +8,15 @@
   {
    "slug": "federated-learning-network",
    "url": "/blog/federated-learning-network",
-   "title": "How Algaephyte Reactors Share What They Learn",
-   "dek": "Algaephyte reactors share six fitted model parameters, not raw data. A local MQTT aggregator averages them, and every incoming value is checked against limits before use.",
+   "title": "Algaephyte Reactors Sharing Model Weights",
+   "dek": "Algaephyte reactors share six fitted model parameters, not raw data. A local MQTT aggregator averages them, and each value is checked against limits.",
    "date": "2026-08-17",
    "product": "Algaephyte field note"
   },
   {
    "slug": "spirulina-is-a-cyanobacterium",
    "url": "/blog/spirulina-is-a-cyanobacterium",
-   "title": "Spirulina Is a Cyanobacterium: What That Means",
+   "title": "Spirulina Is a Cyanobacterium",
    "dek": "Spirulina (Arthrospira) is a cyanobacterium, not a plant-like alga. That changes its pigments, cell wall, preferred pH and how you feed it.",
    "date": "2026-08-14",
    "product": "Algaephyte field note"
@@ -25,7 +25,7 @@
    "slug": "digital-twins-biological-cultivation",
    "url": "/blog/digital-twins-biological-cultivation",
    "title": "What a Digital Twin Is for Algae Culture",
-   "dek": "A digital twin is a model of a living system that can be run forward in time. Here is how the Algaephyte design builds one from named equations and tests actions with it.",
+   "dek": "A digital twin is a model of a living system that can be run forward in time. Here is how the Algaephyte design builds one from named equations.",
    "date": "2026-08-10",
    "product": "Algaephyte field note"
   },
@@ -48,7 +48,7 @@
   {
    "slug": "troubleshooting-ph-and-carbon",
    "url": "/blog/troubleshooting-ph-and-carbon",
-   "title": "How to Read and Fix pH and Carbon in Spirulina",
+   "title": "Fix pH and Carbon in Spirulina Culture",
    "dek": "Why pH rises as Spirulina uses bicarbonate, what carbon limitation looks like, how to dose bicarbonate, and why acid makes the problem worse.",
    "date": "2026-08-02",
    "product": "Algaephyte field note"
@@ -56,8 +56,8 @@
   {
    "slug": "how-main-keeps-culture-safe",
    "url": "/blog/how-main-keeps-culture-safe",
-   "title": "How the Algaephyte Safety Checks Are Designed",
-   "dek": "The Algaephyte design lets an AI suggest changes but not make them. Each suggestion passes two independent checks, with firmware limits and a physical stop button behind them.",
+   "title": "How Algaephyte Safety Checks Are Designed",
+   "dek": "The Algaephyte design lets an AI suggest changes but not make them. Each suggestion passes two checks, with firmware limits and a physical stop button.",
    "date": "2026-08-01",
    "product": "Algaephyte field note"
   },
@@ -120,7 +120,7 @@
   {
    "slug": "digital-twin-droop-steele-model",
    "url": "/blog/digital-twin-droop-steele-model",
-   "title": "Algaephyte Growth Model: Droop, Steele, Light",
+   "title": "Growth Model: Droop, Steele and Light",
    "dek": "The equations behind the Algaephyte growth model: Droop's cell-quota model, Steele's light curve, Beer–Lambert shading, and temperature, pH and oxygen terms.",
    "date": "2026-07-12",
    "product": "Algaephyte field note"
@@ -136,7 +136,7 @@
   {
    "slug": "winter-home-growing-warmth",
    "url": "/blog/winter-home-growing-warmth",
-   "title": "How to Keep a Spirulina Culture Warm in Winter",
+   "title": "Keep a Spirulina Culture Warm in Winter",
    "dek": "How to hold a home Spirulina culture at 30–37°C in winter: an aquarium heater and thermostat, insulation, light on a timer, slower feeding and a backup starter.",
    "date": "2026-07-05",
    "product": "Algaephyte field note"
@@ -160,8 +160,8 @@
   {
    "slug": "alkalinity-as-a-control-variable",
    "url": "/blog/alkalinity-as-a-control-variable",
-   "title": "Alkalinity: The Control Variable in Spirulina",
-   "dek": "In Spirulina culture, sodium bicarbonate supplies carbon, buffers pH and helps keep contaminants out. Here is why the Algaephyte design tracks alkalinity, not pH alone.",
+   "title": "Alkalinity in Spirulina Culture",
+   "dek": "In Spirulina culture, sodium bicarbonate supplies carbon, buffers pH and helps keep contaminants out. Here is why Algaephyte tracks alkalinity, not pH alone.",
    "date": "2026-06-18",
    "product": "Algaephyte field note"
   }
@@ -178,7 +178,7 @@
   {
    "slug": "vision-contamination-detection",
    "url": "/blog/vision-contamination-detection",
-   "title": "Camera Detection of Spirulina Contamination",
+   "title": "Spirulina Contamination Detection by Camera",
    "dek": "How an optional camera could spot contamination and stress in a Spirulina culture, and its limits: bubbles, debris, lighting, and no independent validation yet.",
    "date": "2026-08-12",
    "product": "Cyanoflow"
@@ -187,7 +187,7 @@
    "slug": "edge-ai-biological-systems",
    "url": "/blog/edge-ai-biological-systems",
    "title": "Edge AI for Algae Reactors",
-   "dek": "The Algaephyte design runs its models on the device instead of in the cloud. Here is why this keeps control working during network failures and keeps raw data local.",
+   "dek": "The Algaephyte design runs its models on the device instead of the cloud. This keeps control working during network failures and keeps raw data local.",
    "date": "2026-08-08",
    "product": "Cyanoflow"
   }

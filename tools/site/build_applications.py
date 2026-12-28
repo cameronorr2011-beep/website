@@ -30,8 +30,10 @@ def head(rel, title, desc, og_image, schema_type, crumbs):
     graph = [
         {'@type': schema_type, '@id': f'{page_url}#page', 'url': page_url,
          'name': title.split(' | ')[0], 'description': desc,
-         'isPartOf': {'@id': f'{SITE}/#site'}},
+         'publisher': {'@id': f'{SITE}/#organization'},
+         'isPartOf': {'@id': f'{SITE}/#website'}},
         breadcrumb,
+        {'@type': 'Organization', '@id': f'{SITE}/#organization', 'name': 'Orr Biologicals', 'url': f'{SITE}/'},
     ]
     ld = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)
     return ('<head>\n<meta charset="utf-8">\n'
@@ -48,6 +50,7 @@ def head(rel, title, desc, og_image, schema_type, crumbs):
             f'<meta property="og:url" content="{page_url}">\n'
             f'<meta property="og:image" content="{SITE}{og_image}">\n'
             '<meta property="og:site_name" content="Orr Biologicals">\n'
+            f'<meta property="og:image:alt" content="{og_title}">\n'
             '<meta name="twitter:card" content="summary_large_image">\n'
             f'<meta name="twitter:title" content="{og_title}">\n'
             f'<meta name="twitter:description" content="{html.escape(desc)}">\n'
@@ -86,13 +89,13 @@ def rel(*parts):
     return '/'.join(('applications', *parts, 'index.html'))
 
 # --------------------------------------------- phytoplankton for bivalves --
-BV_CRUMBS = [('Applications', APP), ('Phytoplankton for bivalves', '/applications/phytoplankton-for-bivalves/')]
+BV_CRUMBS = [('Home', '/'), ('Applications', APP), ('Phytoplankton for bivalves', '/applications/phytoplankton-for-bivalves/')]
 
 def build_bivalves():
     page(rel='applications/phytoplankton-for-bivalves/index.html',
-         title='Live Microalgae Feed for Bivalve Hatcheries | Orr Biologicals',
+         title='Live Microalgae for Bivalve Hatcheries | Orr Biologicals',
          desc='How bivalve hatcheries feed live microalgae to oyster, clam, scallop and mussel larvae: which species, how much to feed, water quality and limits.',
-         og_image='/assets/real/oyster-spat.jpg', schema_type='Article',
+         og_image='/assets/real/oyster-spat.jpg', schema_type='WebPage',
          cat='Applications · Aquaculture',
          crumbs=BV_CRUMBS,
          body='''<h1>Live microalgae for bivalve hatcheries.</h1>
@@ -133,7 +136,7 @@ def build_bivalves():
     page(rel='applications/phytoplankton-for-bivalves/species-selection/index.html',
          title='Which Microalgae to Feed Bivalve Larvae | Orr Biologicals',
          desc='T-Iso, Pavlova, Chaetoceros and Tetraselmis: what each live feed is good for, typical cell sizes, and why hatcheries mix two or more species.',
-         og_image='/assets/real/oyster-spat.jpg', schema_type='Article',
+         og_image='/assets/real/oyster-spat.jpg', schema_type='WebPage',
          cat='Applications · Bivalves / Nutrition',
          crumbs=BV_CRUMBS + [('Species selection', '/applications/phytoplankton-for-bivalves/species-selection/')],
          body='''<h1>Species selection.</h1>
@@ -166,7 +169,7 @@ def build_bivalves():
     page(rel='applications/phytoplankton-for-bivalves/feeding-protocol/index.html',
          title='Feeding Bivalve Larvae: Amounts and Timing | Orr Biologicals',
          desc='How hatcheries feed live algae: target algal density, how often to feed, how to count larvae, and how to siphon and change water as a repeatable routine.',
-         og_image='/assets/real/oyster-spat.jpg', schema_type='Article',
+         og_image='/assets/real/oyster-spat.jpg', schema_type='WebPage',
          cat='Applications · Bivalves / Protocol',
          crumbs=BV_CRUMBS + [('Feeding protocol', '/applications/phytoplankton-for-bivalves/feeding-protocol/')],
          body='''<h1>The feeding protocol.</h1>
@@ -196,7 +199,7 @@ def build_bivalves():
     page(rel='applications/phytoplankton-for-bivalves/water-quality/index.html',
          title='Water Quality for Bivalve Larvae | Orr Biologicals',
          desc='Salinity, temperature, pH and filtration for bivalve larvae, and the most toxic mistake in a shellfish room: copper anywhere near the system.',
-         og_image='/assets/real/oyster-spat.jpg', schema_type='Article',
+         og_image='/assets/real/oyster-spat.jpg', schema_type='WebPage',
          cat='Applications · Bivalves / Water',
          crumbs=BV_CRUMBS + [('Water quality', '/applications/phytoplankton-for-bivalves/water-quality/')],
          body='''<h1>Water quality.</h1>
@@ -225,9 +228,9 @@ def build_bivalves():
                      ('/applications/phytoplankton-for-bivalves/troubleshooting/', 'Troubleshooting')])
 
     page(rel='applications/phytoplankton-for-bivalves/troubleshooting/index.html',
-         title='Troubleshooting Bivalve Larvae: Common Failures | Orr Biologicals',
+         title='Troubleshooting Bivalve Larvae Failures | Orr Biologicals',
          desc='Crashing algal cultures, larval deaths and failure to settle: common failures in small-scale bivalve rearing, and which ones you cannot fix at home.',
-         og_image='/assets/real/oyster-spat.jpg', schema_type='Article',
+         og_image='/assets/real/oyster-spat.jpg', schema_type='WebPage',
          cat='Applications · Bivalves / Failure modes',
          crumbs=BV_CRUMBS + [('Troubleshooting', '/applications/phytoplankton-for-bivalves/troubleshooting/')],
          body='''<h1>Troubleshooting.</h1>
@@ -259,7 +262,7 @@ def build_bivalves():
 # ------------------------------------------------------------ applications hub --
 def build_applications_hub():
     page(rel='applications/index.html',
-         title='Applications: Where Algae Biotechnology Is Used | Orr Biologicals',
+         title='Algae Applications: Biotechnology in Use | Orr Biologicals',
          desc='Where algae biotechnology is used: live feed for bivalve hatcheries, microbial cultivation, silk proteins and nutrient recovery. Evidence and limits for each.',
          og_image='/assets/real/oyster-spat.jpg', schema_type='CollectionPage',
          cat='Applications · Guides and summaries',
