@@ -1,20 +1,15 @@
 {
-  "pages": 53,
-  "indexable": 51,
-  "sitemap_urls": 52,
-  "noindex_in_sitemap": [
-    "https://orrbiologicals.com/game/"
-  ],
+  "pages": 78,
+  "indexable": 74,
+  "sitemap_urls": 71,
+  "noindex_in_sitemap": [],
   "missing_from_sitemap": [],
-  "missing_descriptions": [],
-  "orphans_in_html": [
-    "https://orrbiologicals.com/blog/edge-ai-biological-systems",
-    "https://orrbiologicals.com/blog/vision-contamination-detection",
-    "https://orrbiologicals.com/blog/what-is-main-plain-language"
+  "intentional_sitemap_exclusions": [
+    "https://orrbiologicals.com/disclaimer",
+    "https://orrbiologicals.com/privacy",
+    "https://orrbiologicals.com/terms"
   ],
-  "duplicate_titles": [],
-  "live_status_counts": {
-    "200": 63,
-    "404": 4
-  }
+  "missing_descriptions": [],
+  "orphans_in_html": [],
+  "duplicate_titles": []
 }

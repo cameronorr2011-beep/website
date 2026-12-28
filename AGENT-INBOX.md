@@ -51,3 +51,12 @@ Write your entry under this line, dated, newest last.
   and corrected the lab location to Vista, California in page copy, JSON-LD,
   `llms.txt` and agent markdown. The store, checkout and preorder flows are
   unchanged. All checks pass (`npm run build`, `npm test`, SEO audit).
+
+- 2026-12-27: Fresh SEO audit of orrbiologicals.com. Report in
+  `seo-audit-2026-12-27.md`. Removed deprecated HowTo schema, fixed
+  applications/browser schema, added Article images and `og:image:alt` across
+  pages, trimmed long titles and meta descriptions, fixed the stale $25 price on
+  `/kits`, noindexed the orphan `/demo/` prototype, added a WebPage node to
+  `/algae-growth/`, added guide links to `llms.txt`, and retargeted the homepage
+  title/description to "live phytoplankton". Store, checkout and product names
+  unchanged. All checks pass (`npm run build`, `npm test`, `npm run qa`).

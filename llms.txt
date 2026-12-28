@@ -33,6 +33,20 @@ Shipping: United States only
 - [Articles](https://orrbiologicals.com/articles/): referenced cultivation guides and research notes.
 - [YouTube](https://www.youtube.com/@OrrBiologicals) and the [site source code](https://github.com/cameronorr2011-beep/website).
 
+## Guides and articles
+
+- [What is live phytoplankton?](https://orrbiologicals.com/articles/what-is-live-phytoplankton)
+- [Nannochloropsis vs Tisochrysis vs Spirulina](https://orrbiologicals.com/articles/nannochloropsis-vs-tisochrysis-vs-spirulina)
+- [Nannochloropsis oculata: a hardy starter strain](https://orrbiologicals.com/articles/nannochloropsis-oculata)
+- [How to grow live phytoplankton at home](https://orrbiologicals.com/articles/grow-live-phytoplankton-at-home)
+- [f/2 medium: what it is and how much to dose](https://orrbiologicals.com/articles/f2-medium)
+- [Algae media and salt mixes explained](https://orrbiologicals.com/articles/algae-media-and-salt-mixes)
+- [How to set up the one-gallon culture kit](https://orrbiologicals.com/articles/culture-kit-setup)
+- [Feeding live phytoplankton to reef tanks](https://orrbiologicals.com/articles/feeding-live-phytoplankton-to-reef-tanks)
+- [Photobioreactor on a budget](https://orrbiologicals.com/articles/photobioreactor-on-a-budget)
+- [What is Algaephyte?](https://orrbiologicals.com/articles/what-is-algaephyte)
+- [All articles and research notes](https://orrbiologicals.com/articles/)
+
 ## Machine-readable
 
 - [MCP server card](https://orrbiologicals.com/.well-known/mcp/server-card.json): agent-discovery metadata (SEP-2127). No MCP endpoint is hosted on this domain; the page registers four WebMCP tools (product search, prices, shipping, contact) where the browser supports it.

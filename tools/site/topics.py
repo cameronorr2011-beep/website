@@ -123,10 +123,10 @@ ALGAEPHYTE = '''
 '''
 
 TOPICS = [
-('algae-biotechnology/index.html', 'Algae Biotechnology: Organisms, Uses and Limits | Orr Biologicals', 'What algae biotechnology covers: choosing an organism, growing it, measuring it and using it for feed, pigments or research. Includes limits and sources.', BIOTECH, False),
-('microalgae-cultivation/index.html', 'Microalgae Cultivation: Light and Monitoring | Orr Biologicals', 'How light, temperature, nutrients, carbon, mixing and monitoring interact when you grow microalgae. Includes measurement limits and species guides.', CULTIVATION, False),
+('algae-biotechnology/index.html', 'Algae Biotechnology: Uses and Limits | Orr Biologicals', 'What algae biotechnology covers: choosing an organism, growing it, measuring it and using it for feed, pigments or research. Includes limits and sources.', BIOTECH, False),
+('microalgae-cultivation/index.html', 'Microalgae Cultivation: Light & Monitoring | Orr Biologicals', 'How light, temperature, nutrients, carbon, mixing and monitoring interact when you grow microalgae. Includes measurement limits and species guides.', CULTIVATION, False),
 ('photobioreactors/index.html', 'Photobioreactors: Types, Light and Mixing | Orr Biologicals', 'How photobioreactors work: open ponds and closed vessels, common reactor types, light and self-shading, mixing, sensors and scale-up limits, with sources.', REACTORS, False),
-('algaephyte/index.html', 'Algaephyte: Proposed Algae Cultivation Monitor | Orr Biologicals', 'Algaephyte is a research concept for monitoring algae cultures with sensors, a growth model and cameras. Read the design, its limits and the tests it still needs.', ALGAEPHYTE, False),
+('algaephyte/index.html', 'Algaephyte: Proposed Algae Monitor | Orr Biologicals', 'Algaephyte is a research concept for monitoring algae cultures with sensors, a growth model and cameras. Read the design and its limits.', ALGAEPHYTE, False),
 ]
 H1 = {
 'algae-biotechnology/index.html': 'Algae biotechnology: organisms, cultivation and uses',

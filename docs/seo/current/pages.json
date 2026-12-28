@@ -47,7 +47,8 @@
       "viewport": "width=device-width, initial-scale=1",
       "description": "That page is not here. Live algae for hatcheries and hobbyists, f/2 media and culture kits are one click away.",
       "robots": "noindex",
-      "theme-color": "#000000"
+      "theme-color": "#000000",
+      "og:image:alt": "Page not found | Orr Biologicals"
     }
   },
   {
@@ -55,8 +56,8 @@
     "file": "Simulation/index.html",
     "current_title": "Algal Digital Lab: Algae Simulation | Orr Biologicals",
     "recommended_title": "Algal Digital Lab: Algae Simulation | Orr Biologicals",
-    "current_description": "Run reproducible, clearly labeled synthetic microalgae growth experiments in the Orr Biologicals Algal Digital Lab. Configure conditions, inspect a procedural 3D reactor, save runs locally, and export the model trace.",
-    "recommended_description": "Run reproducible, clearly labeled synthetic microalgae growth experiments in the Orr Biologicals Algal Digital Lab. Configure conditions, inspect a procedural 3D reactor, save runs locally, and export the model trace.",
+    "current_description": "Run synthetic microalgae growth experiments in the Algal Digital Lab. Set conditions, view a 3D reactor, save runs locally and export the model trace.",
+    "recommended_description": "Run synthetic microalgae growth experiments in the Algal Digital Lab. Set conditions, view a 3D reactor, save runs locally and export the model trace.",
     "h1": [
       "Algal Digital Lab"
     ],
@@ -131,7 +132,7 @@
       "": "",
       "viewport": "width=device-width, initial-scale=1",
       "referrer": "strict-origin-when-cross-origin",
-      "description": "Run reproducible, clearly labeled synthetic microalgae growth experiments in the Orr Biologicals Algal Digital Lab. Configure conditions, inspect a procedural 3D reactor, save runs locally, and export the model trace.",
+      "description": "Run synthetic microalgae growth experiments in the Algal Digital Lab. Set conditions, view a 3D reactor, save runs locally and export the model trace.",
       "theme-color": "#000000",
       "og:title": "Algal Digital Lab | Orr Biologicals",
       "og:description": "A browser-based synthetic microalgae simulation studio with reproducible runs, local experiment records, and a procedural 3D virtual reactor.",
@@ -143,14 +144,15 @@
       "twitter:title": "Algal Digital Lab | Orr Biologicals",
       "twitter:description": "Run reproducible synthetic microalgae growth experiments in a local-first browser research workspace.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Algal Digital Lab | Orr Biologicals"
+      "twitter:image:alt": "Algal Digital Lab | Orr Biologicals",
+      "og:image:alt": "Algal Digital Lab | Orr Biologicals"
     }
   },
   {
     "url": "https://orrbiologicals.com/algae-biotechnology/",
     "file": "algae-biotechnology/index.html",
-    "current_title": "Algae Biotechnology: Organisms, Uses and Limits | Orr Biologicals",
-    "recommended_title": "Algae Biotechnology: Organisms, Uses and Limits | Orr Biologicals",
+    "current_title": "Algae Biotechnology: Uses and Limits | Orr Biologicals",
+    "recommended_title": "Algae Biotechnology: Uses and Limits | Orr Biologicals",
     "current_description": "What algae biotechnology covers: choosing an organism, growing it, measuring it and using it for feed, pigments or research. Includes limits and sources.",
     "recommended_description": "What algae biotechnology covers: choosing an organism, growing it, measuring it and using it for feed, pigments or research. Includes limits and sources.",
     "h1": [
@@ -182,7 +184,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 779,
+    "content_words": 778,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/",
@@ -258,16 +260,17 @@
       "viewport": "width=device-width, initial-scale=1",
       "description": "What algae biotechnology covers: choosing an organism, growing it, measuring it and using it for feed, pigments or research. Includes limits and sources.",
       "og:type": "website",
-      "og:title": "Algae Biotechnology: Organisms, Uses and Limits | Orr Biologicals",
+      "og:title": "Algae Biotechnology: Uses and Limits | Orr Biologicals",
       "og:description": "What algae biotechnology covers: choosing an organism, growing it, measuring it and using it for feed, pigments or research. Includes limits and sources.",
       "og:url": "https://orrbiologicals.com/algae-biotechnology/",
       "og:image": "https://orrbiologicals.com/assets/og.jpg",
       "og:site_name": "Orr Biologicals",
+      "og:image:alt": "Algae Biotechnology: Uses and Limits | Orr Biologicals",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Algae Biotechnology: Organisms, Uses and Limits | Orr Biologicals",
+      "twitter:title": "Algae Biotechnology: Uses and Limits | Orr Biologicals",
       "twitter:description": "What algae biotechnology covers: choosing an organism, growing it, measuring it and using it for feed, pigments or research. Includes limits and sources.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Algae Biotechnology: Organisms, Uses and Limits | Orr Biologicals"
+      "twitter:image:alt": "Algae Biotechnology: Uses and Limits | Orr Biologicals"
     }
   },
   {
@@ -275,8 +278,8 @@
     "file": "algae-growth/index.html",
     "current_title": "Algae growth: an interactive lesson | Orr Biologicals",
     "recommended_title": "Algae growth: an interactive lesson | Orr Biologicals",
-    "current_description": "An interactive lesson on how microalgae use light, carbon dioxide, water and nutrients to grow and divide. The animation is an illustrative teaching model, not microscope footage.",
-    "recommended_description": "An interactive lesson on how microalgae use light, carbon dioxide, water and nutrients to grow and divide. The animation is an illustrative teaching model, not microscope footage.",
+    "current_description": "An interactive lesson on how microalgae use light, carbon dioxide, water and nutrients to grow and divide. An illustrative model, not microscope footage.",
+    "recommended_description": "An interactive lesson on how microalgae use light, carbon dioxide, water and nutrients to grow and divide. An illustrative model, not microscope footage.",
     "h1": [
       "How a microalgal culture grows"
     ],
@@ -304,7 +307,10 @@
     ],
     "external_sources": [],
     "canonical": "https://orrbiologicals.com/algae-growth/",
-    "schema_types": [],
+    "schema_types": [
+      "WebPage",
+      "BreadcrumbList"
+    ],
     "schema_errors": [],
     "images": [],
     "image_quality": "Illustrations vs measurements must be labeled; no pixel review implied",
@@ -320,26 +326,30 @@
     "meta": {
       "": "",
       "viewport": "width=device-width, initial-scale=1",
-      "description": "An interactive lesson on how microalgae use light, carbon dioxide, water and nutrients to grow and divide. The animation is an illustrative teaching model, not microscope footage.",
+      "description": "An interactive lesson on how microalgae use light, carbon dioxide, water and nutrients to grow and divide. An illustrative model, not microscope footage.",
       "theme-color": "#071410",
       "og:title": "Algae growth: an interactive lesson | Orr Biologicals",
-      "og:description": "An interactive lesson on how microalgae use light, carbon dioxide, water and nutrients to grow and divide. The animation is an illustrative teaching model, not microscope footage.",
+      "og:description": "An interactive lesson on how microalgae use light, carbon dioxide, water and nutrients to grow and divide. An illustrative model, not microscope footage.",
       "og:url": "https://orrbiologicals.com/algae-growth/",
       "og:type": "website",
+      "og:site_name": "Orr Biologicals",
+      "og:locale": "en_US",
       "og:image": "https://orrbiologicals.com/assets/og.jpg",
+      "og:image:alt": "Algae growth: an interactive lesson | Orr Biologicals",
       "twitter:card": "summary_large_image",
       "twitter:title": "Algae growth: an interactive lesson | Orr Biologicals",
-      "twitter:description": "An interactive lesson on how microalgae use light, carbon dioxide, water and nutrients to grow and divide. The animation is an illustrative teaching model, not microscope footage.",
-      "twitter:image": "https://orrbiologicals.com/assets/og.jpg"
+      "twitter:description": "An interactive lesson on how microalgae use light, carbon dioxide, water and nutrients to grow and divide. An illustrative model, not microscope footage.",
+      "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
+      "twitter:image:alt": "Algae growth: an interactive lesson | Orr Biologicals"
     }
   },
   {
     "url": "https://orrbiologicals.com/algae-research/",
     "file": "algae-research/index.html",
-    "current_title": "Algae Cultures & Cells: A Research Overview | Orr Biologicals",
-    "recommended_title": "Algae Cultures & Cells: A Research Overview | Orr Biologicals",
-    "current_description": "Orr Biologicals looks at algae at two scales: Algaephyte for culture-level cultivation and monitoring, Cyanoflow for single-cell microfluidics. Both are research concepts in development.",
-    "recommended_description": "Orr Biologicals looks at algae at two scales: Algaephyte for culture-level cultivation and monitoring, Cyanoflow for single-cell microfluidics. Both are research concepts in development.",
+    "current_title": "Algae Cultures & Cells: Research Overview | Orr Biologicals",
+    "recommended_title": "Algae Cultures & Cells: Research Overview | Orr Biologicals",
+    "current_description": "Orr Biologicals studies algae at two scales: Algaephyte for culture monitoring and Cyanoflow for single-cell microfluidics. Both are research concepts.",
+    "recommended_description": "Orr Biologicals studies algae at two scales: Algaephyte for culture monitoring and Cyanoflow for single-cell microfluidics. Both are research concepts.",
     "h1": [
       "Algae research at two scales:cultures and single cells."
     ],
@@ -361,7 +371,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 301,
+    "content_words": 300,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/inventions/",
@@ -430,8 +440,8 @@
     "meta": {
       "": "",
       "viewport": "width=device-width, initial-scale=1",
-      "description": "Orr Biologicals looks at algae at two scales: Algaephyte for culture-level cultivation and monitoring, Cyanoflow for single-cell microfluidics. Both are research concepts in development.",
-      "og:title": "Algae Cultures & Cells: A Research Overview",
+      "description": "Orr Biologicals studies algae at two scales: Algaephyte for culture monitoring and Cyanoflow for single-cell microfluidics. Both are research concepts.",
+      "og:title": "Algae Cultures & Cells: Research Overview",
       "og:description": "Algae research at two scales: cultures and single cells: culture-level cultivation and single-cell observation. Research concepts in development.",
       "og:type": "website",
       "og:url": "https://orrbiologicals.com/algae-research/",
@@ -441,7 +451,8 @@
       "twitter:title": "Algae Biotechnology — Orr Biologicals",
       "twitter:description": "Algaephyte cultivation research and Cyanoflow single-cell research. Concepts in development, not validated products.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Algae Cultures & Cells: A Research Overview"
+      "twitter:image:alt": "Algae Cultures & Cells: A Research Overview",
+      "og:image:alt": "Algae Cultures & Cells: A Research Overview"
     }
   },
   {
@@ -482,7 +493,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 1273,
+    "content_words": 1284,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/",
@@ -518,10 +529,14 @@
       "https://orrbiologicals.com/company",
       "https://orrbiologicals.com/company#contact",
       "https://orrbiologicals.com/company#quality",
+      "https://orrbiologicals.com/disclaimer",
       "https://orrbiologicals.com/phycolens",
+      "https://orrbiologicals.com/privacy",
+      "https://orrbiologicals.com/privacy#cookies",
       "https://orrbiologicals.com/sitemap.xml",
       "https://orrbiologicals.com/store",
-      "https://orrbiologicals.com/store#media"
+      "https://orrbiologicals.com/store#media",
+      "https://orrbiologicals.com/terms"
     ],
     "external_sources": [
       "https://commons.wikimedia.org/wiki/File:Microalgue_Tisochrysis_lutea_(Ifremer_00728-84015).jpg",
@@ -618,10 +633,10 @@
   {
     "url": "https://orrbiologicals.com/algaephyte/",
     "file": "algaephyte/index.html",
-    "current_title": "Algaephyte: Proposed Algae Cultivation Monitor | Orr Biologicals",
-    "recommended_title": "Algaephyte: Proposed Algae Cultivation Monitor | Orr Biologicals",
-    "current_description": "Algaephyte is a research concept for monitoring algae cultures with sensors, a growth model and cameras. Read the design, its limits and the tests it still needs.",
-    "recommended_description": "Algaephyte is a research concept for monitoring algae cultures with sensors, a growth model and cameras. Read the design, its limits and the tests it still needs.",
+    "current_title": "Algaephyte: Proposed Algae Monitor | Orr Biologicals",
+    "recommended_title": "Algaephyte: Proposed Algae Monitor | Orr Biologicals",
+    "current_description": "Algaephyte is a research concept for monitoring algae cultures with sensors, a growth model and cameras. Read the design and its limits.",
+    "recommended_description": "Algaephyte is a research concept for monitoring algae cultures with sensors, a growth model and cameras. Read the design and its limits.",
     "h1": [
       "Algaephyte:a proposed algae cultivation monitor."
     ],
@@ -661,7 +676,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 1152,
+    "content_words": 1151,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/",
@@ -808,28 +823,29 @@
     "meta": {
       "": "",
       "viewport": "width=device-width, initial-scale=1",
-      "description": "Algaephyte is a research concept for monitoring algae cultures with sensors, a growth model and cameras. Read the design, its limits and the tests it still needs.",
+      "description": "Algaephyte is a research concept for monitoring algae cultures with sensors, a growth model and cameras. Read the design and its limits.",
       "og:type": "website",
-      "og:title": "Algaephyte: Proposed Algae Cultivation Monitor | Orr Biologicals",
-      "og:description": "Algaephyte is a research concept for monitoring algae cultures with sensors, a growth model and cameras. Read the design, its limits and the tests it still needs.",
+      "og:title": "Algaephyte: Proposed Algae Monitor | Orr Biologicals",
+      "og:description": "Algaephyte is a research concept for monitoring algae cultures with sensors, a growth model and cameras. Read the design and its limits.",
       "og:url": "https://orrbiologicals.com/algaephyte/",
       "og:image": "https://orrbiologicals.com/assets/og.jpg",
       "og:site_name": "Orr Biologicals",
+      "og:image:alt": "Algaephyte: Proposed Algae Monitor | Orr Biologicals",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Algaephyte: Proposed Algae Cultivation Monitor | Orr Biologicals",
-      "twitter:description": "Algaephyte is a research concept for monitoring algae cultures with sensors, a growth model and cameras. Read the design, its limits and the tests it still needs.",
+      "twitter:title": "Algaephyte: Proposed Algae Monitor | Orr Biologicals",
+      "twitter:description": "Algaephyte is a research concept for monitoring algae cultures with sensors, a growth model and cameras. Read the design and its limits.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Algaephyte: Proposed Algae Cultivation Monitor | Orr Biologicals",
+      "twitter:image:alt": "Algaephyte: Proposed Algae Monitor | Orr Biologicals",
       "theme-color": "#000000"
     }
   },
   {
     "url": "https://orrbiologicals.com/algaephyte/pbr/",
     "file": "algaephyte/pbr/index.html",
-    "current_title": "Algaephyte PBR-1: 20 L Photobioreactor Concept | Orr Biologicals",
-    "recommended_title": "Algaephyte PBR-1: 20 L Photobioreactor Concept | Orr Biologicals",
-    "current_description": "Algaephyte PBR-1 is a research concept for a 20 L photobioreactor. See the 24-second film, 3D model, light plan, parts list, tests and fact sheet. Not built or tested.",
-    "recommended_description": "Algaephyte PBR-1 is a research concept for a 20 L photobioreactor. See the 24-second film, 3D model, light plan, parts list, tests and fact sheet. Not built or tested.",
+    "current_title": "Algaephyte PBR-1: 20 L Photobioreactor | Orr Biologicals",
+    "recommended_title": "Algaephyte PBR-1: 20 L Photobioreactor | Orr Biologicals",
+    "current_description": "Algaephyte PBR-1 is a research concept for a 20 L photobioreactor. See the 24-second film, 3D model, light plan, parts list and fact sheet. Not built or tested.",
+    "recommended_description": "Algaephyte PBR-1 is a research concept for a 20 L photobioreactor. See the 24-second film, 3D model, light plan, parts list and fact sheet. Not built or tested.",
     "h1": [
       "A 20-litre photobioreactor, drawn before it is built."
     ],
@@ -871,7 +887,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 9735,
+    "content_words": 9734,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/algaephyte/",
@@ -1054,7 +1070,7 @@
     "meta": {
       "": "",
       "viewport": "width=device-width, initial-scale=1",
-      "description": "Algaephyte PBR-1 is a research concept for a 20 L photobioreactor. See the 24-second film, 3D model, light plan, parts list, tests and fact sheet. Not built or tested.",
+      "description": "Algaephyte PBR-1 is a research concept for a 20 L photobioreactor. See the 24-second film, 3D model, light plan, parts list and fact sheet. Not built or tested.",
       "og:type": "article",
       "og:title": "Algaephyte PBR-1: 20 L Photobioreactor Concept, 3D Model and Fact Sheet",
       "og:description": "A research concept for a 20 L photobioreactor: 24-second film, 3D model, light plan, parts list, tests and fact sheet. Not built or tested.",
@@ -1065,7 +1081,7 @@
       "og:image:alt": "Algaephyte PBR-1 research concept: a rendered glass tube photobioreactor with a glowing centre light tube.",
       "og:site_name": "Orr Biologicals",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Algaephyte PBR-1: 20 L Photobioreactor Concept",
+      "twitter:title": "Algaephyte PBR-1: 20 L Photobioreactor",
       "twitter:description": "Research concept: 3D model, light plan, parts list, tests and fact sheet. Not built or tested.",
       "twitter:image": "https://orrbiologicals.com/assets/algaephyte-pbr/pbr-1-og.jpg",
       "twitter:image:alt": "Algaephyte PBR-1 research concept: a rendered glass tube photobioreactor with a glowing centre light tube.",
@@ -1075,8 +1091,8 @@
   {
     "url": "https://orrbiologicals.com/applications/",
     "file": "applications/index.html",
-    "current_title": "Applications: Where Algae Biotechnology Is Used | Orr Biologicals",
-    "recommended_title": "Applications: Where Algae Biotechnology Is Used | Orr Biologicals",
+    "current_title": "Algae Applications: Biotechnology in Use | Orr Biologicals",
+    "recommended_title": "Algae Applications: Biotechnology in Use | Orr Biologicals",
     "current_description": "Where algae biotechnology is used: live feed for bivalve hatcheries, microbial cultivation, silk proteins and nutrient recovery. Evidence and limits for each.",
     "recommended_description": "Where algae biotechnology is used: live feed for bivalve hatcheries, microbial cultivation, silk proteins and nutrient recovery. Evidence and limits for each.",
     "h1": [
@@ -1098,7 +1114,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Applications",
-    "content_words": 685,
+    "content_words": 684,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/Simulation/",
@@ -1200,16 +1216,17 @@
       "description": "Where algae biotechnology is used: live feed for bivalve hatcheries, microbial cultivation, silk proteins and nutrient recovery. Evidence and limits for each.",
       "theme-color": "#000000",
       "og:type": "article",
-      "og:title": "Applications: Where Algae Biotechnology Is Used",
+      "og:title": "Algae Applications: Biotechnology in Use",
       "og:description": "Where algae biotechnology is used: live feed for bivalve hatcheries, microbial cultivation, silk proteins and nutrient recovery. Evidence and limits for each.",
       "og:url": "https://orrbiologicals.com/applications/",
       "og:image": "https://orrbiologicals.com/assets/real/oyster-spat.jpg",
       "og:site_name": "Orr Biologicals",
+      "og:image:alt": "Algae Applications: Biotechnology in Use",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Applications: Where Algae Biotechnology Is Used",
+      "twitter:title": "Algae Applications: Biotechnology in Use",
       "twitter:description": "Where algae biotechnology is used: live feed for bivalve hatcheries, microbial cultivation, silk proteins and nutrient recovery. Evidence and limits for each.",
       "twitter:image": "https://orrbiologicals.com/assets/real/oyster-spat.jpg",
-      "twitter:image:alt": "Applications: Where Algae Biotechnology Is Used"
+      "twitter:image:alt": "Algae Applications: Biotechnology in Use"
     }
   },
   {
@@ -1246,7 +1263,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Applications",
-    "content_words": 532,
+    "content_words": 534,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/",
@@ -1287,7 +1304,7 @@
     ],
     "canonical": "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/feeding-protocol/",
     "schema_types": [
-      "Article",
+      "WebPage",
       "BreadcrumbList"
     ],
     "schema_errors": [],
@@ -1313,6 +1330,7 @@
       "og:url": "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/feeding-protocol/",
       "og:image": "https://orrbiologicals.com/assets/real/oyster-spat.jpg",
       "og:site_name": "Orr Biologicals",
+      "og:image:alt": "Feeding Bivalve Larvae: Amounts and Timing",
       "twitter:card": "summary_large_image",
       "twitter:title": "Feeding Bivalve Larvae: Amounts and Timing",
       "twitter:description": "How hatcheries feed live algae: target algal density, how often to feed, how to count larvae, and how to siphon and change water as a repeatable routine.",
@@ -1323,8 +1341,8 @@
   {
     "url": "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/",
     "file": "applications/phytoplankton-for-bivalves/index.html",
-    "current_title": "Live Microalgae Feed for Bivalve Hatcheries | Orr Biologicals",
-    "recommended_title": "Live Microalgae Feed for Bivalve Hatcheries | Orr Biologicals",
+    "current_title": "Live Microalgae for Bivalve Hatcheries | Orr Biologicals",
+    "recommended_title": "Live Microalgae for Bivalve Hatcheries | Orr Biologicals",
     "current_description": "How bivalve hatcheries feed live microalgae to oyster, clam, scallop and mussel larvae: which species, how much to feed, water quality and limits.",
     "recommended_description": "How bivalve hatcheries feed live microalgae to oyster, clam, scallop and mussel larvae: which species, how much to feed, water quality and limits.",
     "h1": [
@@ -1358,7 +1376,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Applications",
-    "content_words": 649,
+    "content_words": 650,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/Simulation/",
@@ -1445,7 +1463,7 @@
     ],
     "canonical": "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/",
     "schema_types": [
-      "Article",
+      "WebPage",
       "BreadcrumbList"
     ],
     "schema_errors": [],
@@ -1474,16 +1492,17 @@
       "description": "How bivalve hatcheries feed live microalgae to oyster, clam, scallop and mussel larvae: which species, how much to feed, water quality and limits.",
       "theme-color": "#000000",
       "og:type": "article",
-      "og:title": "Live Microalgae Feed for Bivalve Hatcheries",
+      "og:title": "Live Microalgae for Bivalve Hatcheries",
       "og:description": "How bivalve hatcheries feed live microalgae to oyster, clam, scallop and mussel larvae: which species, how much to feed, water quality and limits.",
       "og:url": "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/",
       "og:image": "https://orrbiologicals.com/assets/real/oyster-spat.jpg",
       "og:site_name": "Orr Biologicals",
+      "og:image:alt": "Live Microalgae for Bivalve Hatcheries",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Live Microalgae Feed for Bivalve Hatcheries",
+      "twitter:title": "Live Microalgae for Bivalve Hatcheries",
       "twitter:description": "How bivalve hatcheries feed live microalgae to oyster, clam, scallop and mussel larvae: which species, how much to feed, water quality and limits.",
       "twitter:image": "https://orrbiologicals.com/assets/real/oyster-spat.jpg",
-      "twitter:image:alt": "Live Microalgae Feed for Bivalve Hatcheries"
+      "twitter:image:alt": "Live Microalgae for Bivalve Hatcheries"
     }
   },
   {
@@ -1520,7 +1539,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Applications",
-    "content_words": 521,
+    "content_words": 523,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/",
@@ -1563,7 +1582,7 @@
     ],
     "canonical": "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/species-selection/",
     "schema_types": [
-      "Article",
+      "WebPage",
       "BreadcrumbList"
     ],
     "schema_errors": [],
@@ -1589,6 +1608,7 @@
       "og:url": "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/species-selection/",
       "og:image": "https://orrbiologicals.com/assets/real/oyster-spat.jpg",
       "og:site_name": "Orr Biologicals",
+      "og:image:alt": "Which Microalgae to Feed Bivalve Larvae",
       "twitter:card": "summary_large_image",
       "twitter:title": "Which Microalgae to Feed Bivalve Larvae",
       "twitter:description": "T-Iso, Pavlova, Chaetoceros and Tetraselmis: what each live feed is good for, typical cell sizes, and why hatcheries mix two or more species.",
@@ -1599,8 +1619,8 @@
   {
     "url": "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/troubleshooting/",
     "file": "applications/phytoplankton-for-bivalves/troubleshooting/index.html",
-    "current_title": "Troubleshooting Bivalve Larvae: Common Failures | Orr Biologicals",
-    "recommended_title": "Troubleshooting Bivalve Larvae: Common Failures | Orr Biologicals",
+    "current_title": "Troubleshooting Bivalve Larvae Failures | Orr Biologicals",
+    "recommended_title": "Troubleshooting Bivalve Larvae Failures | Orr Biologicals",
     "current_description": "Crashing algal cultures, larval deaths and failure to settle: common failures in small-scale bivalve rearing, and which ones you cannot fix at home.",
     "recommended_description": "Crashing algal cultures, larval deaths and failure to settle: common failures in small-scale bivalve rearing, and which ones you cannot fix at home.",
     "h1": [
@@ -1630,7 +1650,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Applications",
-    "content_words": 508,
+    "content_words": 509,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/",
@@ -1670,7 +1690,7 @@
     ],
     "canonical": "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/troubleshooting/",
     "schema_types": [
-      "Article",
+      "WebPage",
       "BreadcrumbList"
     ],
     "schema_errors": [],
@@ -1691,16 +1711,17 @@
       "description": "Crashing algal cultures, larval deaths and failure to settle: common failures in small-scale bivalve rearing, and which ones you cannot fix at home.",
       "theme-color": "#000000",
       "og:type": "article",
-      "og:title": "Troubleshooting Bivalve Larvae: Common Failures",
+      "og:title": "Troubleshooting Bivalve Larvae Failures",
       "og:description": "Crashing algal cultures, larval deaths and failure to settle: common failures in small-scale bivalve rearing, and which ones you cannot fix at home.",
       "og:url": "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/troubleshooting/",
       "og:image": "https://orrbiologicals.com/assets/real/oyster-spat.jpg",
       "og:site_name": "Orr Biologicals",
+      "og:image:alt": "Troubleshooting Bivalve Larvae Failures",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Troubleshooting Bivalve Larvae: Common Failures",
+      "twitter:title": "Troubleshooting Bivalve Larvae Failures",
       "twitter:description": "Crashing algal cultures, larval deaths and failure to settle: common failures in small-scale bivalve rearing, and which ones you cannot fix at home.",
       "twitter:image": "https://orrbiologicals.com/assets/real/oyster-spat.jpg",
-      "twitter:image:alt": "Troubleshooting Bivalve Larvae: Common Failures"
+      "twitter:image:alt": "Troubleshooting Bivalve Larvae Failures"
     }
   },
   {
@@ -1737,7 +1758,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Applications",
-    "content_words": 440,
+    "content_words": 442,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/",
@@ -1779,7 +1800,7 @@
     ],
     "canonical": "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/water-quality/",
     "schema_types": [
-      "Article",
+      "WebPage",
       "BreadcrumbList"
     ],
     "schema_errors": [],
@@ -1805,6 +1826,7 @@
       "og:url": "https://orrbiologicals.com/applications/phytoplankton-for-bivalves/water-quality/",
       "og:image": "https://orrbiologicals.com/assets/real/oyster-spat.jpg",
       "og:site_name": "Orr Biologicals",
+      "og:image:alt": "Water Quality for Bivalve Larvae",
       "twitter:card": "summary_large_image",
       "twitter:title": "Water Quality for Bivalve Larvae",
       "twitter:description": "Salinity, temperature, pH and filtration for bivalve larvae, and the most toxic mistake in a shellfish room: copper anywhere near the system.",
@@ -2250,10 +2272,10 @@
   {
     "url": "https://orrbiologicals.com/articles/culture-kit-setup",
     "file": "articles/culture-kit-setup.html",
-    "current_title": "Setting Up the One-Gallon Algae Culture Kit | Orr Biologicals",
-    "recommended_title": "Setting Up the One-Gallon Algae Culture Kit | Orr Biologicals",
-    "current_description": "A day-by-day setup for the one-gallon microalgae culture kit: mix 30 ppt saltwater, dose f/2, add the 16 oz culture, then read colour and Secchi depth for a week.",
-    "recommended_description": "A day-by-day setup for the one-gallon microalgae culture kit: mix 30 ppt saltwater, dose f/2, add the 16 oz culture, then read colour and Secchi depth for a week.",
+    "current_title": "One-Gallon Algae Culture Kit Setup | Orr Biologicals",
+    "recommended_title": "One-Gallon Algae Culture Kit Setup | Orr Biologicals",
+    "current_description": "A day-by-day setup for the one-gallon microalgae culture kit: mix 30 ppt saltwater, dose f/2, add the 16 oz culture, then read colour and Secchi depth.",
+    "recommended_description": "A day-by-day setup for the one-gallon microalgae culture kit: mix 30 ppt saltwater, dose f/2, add the 16 oz culture, then read colour and Secchi depth.",
     "h1": [
       "How to set up the one-gallon culture kit"
     ],
@@ -2291,7 +2313,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 1410,
+    "content_words": 1408,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/articles/",
@@ -2327,7 +2349,6 @@
     "canonical": "https://orrbiologicals.com/articles/culture-kit-setup",
     "schema_types": [
       "BreadcrumbList",
-      "HowTo",
       "Article",
       "Organization",
       "WebSite"
@@ -2356,7 +2377,7 @@
     "meta": {
       "": "",
       "viewport": "width=device-width, initial-scale=1",
-      "description": "A day-by-day setup for the one-gallon microalgae culture kit: mix 30 ppt saltwater, dose f/2, add the 16 oz culture, then read colour and Secchi depth for a week.",
+      "description": "A day-by-day setup for the one-gallon microalgae culture kit: mix 30 ppt saltwater, dose f/2, add the 16 oz culture, then read colour and Secchi depth.",
       "robots": "max-image-preview:large",
       "theme-color": "#000000",
       "og:type": "article",
@@ -2384,8 +2405,8 @@
   {
     "url": "https://orrbiologicals.com/articles/f2-medium",
     "file": "articles/f2-medium.html",
-    "current_title": "f/2 Medium: What It Is and How Much to Dose | Orr Biologicals",
-    "recommended_title": "f/2 Medium: What It Is and How Much to Dose | Orr Biologicals",
+    "current_title": "f/2 Medium: What It Is and How to Dose | Orr Biologicals",
+    "recommended_title": "f/2 Medium: What It Is and How to Dose | Orr Biologicals",
     "current_description": "f/2 medium explained: the 500× liquid concentrate at 2 mL per litre, why dry salts precipitate iron, when to ask for silicate, and how under-dosing shows up.",
     "recommended_description": "f/2 medium explained: the 500× liquid concentrate at 2 mL per litre, why dry salts precipitate iron, when to ask for silicate, and how under-dosing shows up.",
     "h1": [
@@ -2431,7 +2452,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 1561,
+    "content_words": 1560,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/algae",
@@ -2528,8 +2549,8 @@
     "file": "articles/feed-a-blend.html",
     "current_title": "Feeding an Algae Blend to Larvae | Orr Biologicals",
     "recommended_title": "Feeding an Algae Blend to Larvae | Orr Biologicals",
-    "current_description": "How to feed a blended live microalgae ration: which blend fits bivalve larvae, scallops or sensitive filter feeders, how much to pour, and how to read clearance.",
-    "recommended_description": "How to feed a blended live microalgae ration: which blend fits bivalve larvae, scallops or sensitive filter feeders, how much to pour, and how to read clearance.",
+    "current_description": "How to feed a blended live microalgae ration: which blend fits bivalve larvae, scallops or filter feeders, how much to pour and how to read clearance.",
+    "recommended_description": "How to feed a blended live microalgae ration: which blend fits bivalve larvae, scallops or filter feeders, how much to pour and how to read clearance.",
     "h1": [
       "How to feed a blend to larvae and filter feeders"
     ],
@@ -2604,7 +2625,6 @@
     "canonical": "https://orrbiologicals.com/articles/feed-a-blend",
     "schema_types": [
       "BreadcrumbList",
-      "HowTo",
       "Article",
       "Organization",
       "WebSite"
@@ -2633,7 +2653,7 @@
     "meta": {
       "": "",
       "viewport": "width=device-width, initial-scale=1",
-      "description": "How to feed a blended live microalgae ration: which blend fits bivalve larvae, scallops or sensitive filter feeders, how much to pour, and how to read clearance.",
+      "description": "How to feed a blended live microalgae ration: which blend fits bivalve larvae, scallops or filter feeders, how much to pour and how to read clearance.",
       "robots": "max-image-preview:large",
       "theme-color": "#000000",
       "og:type": "article",
@@ -3195,8 +3215,8 @@
   {
     "url": "https://orrbiologicals.com/articles/",
     "file": "articles/index.html",
-    "current_title": "Microalgae Guides: Grow, Split, Feed, Compare | Orr Biologicals",
-    "recommended_title": "Microalgae Guides: Grow, Split, Feed, Compare | Orr Biologicals",
+    "current_title": "Algae Guides: Grow, Split, Feed, Compare | Orr Biologicals",
+    "recommended_title": "Algae Guides: Grow, Split, Feed, Compare | Orr Biologicals",
     "current_description": "Practical guides to growing live marine microalgae for hatcheries, reef keepers and classrooms: setup, splitting, feeding, species, media and photobioreactors.",
     "recommended_description": "Practical guides to growing live marine microalgae for hatcheries, reef keepers and classrooms: setup, splitting, feeding, species, media and photobioreactors.",
     "h1": [
@@ -3256,7 +3276,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 1575,
+    "content_words": 1562,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/",
@@ -3477,8 +3497,8 @@
   {
     "url": "https://orrbiologicals.com/articles/nannochloropsis-oculata",
     "file": "articles/nannochloropsis-oculata.html",
-    "current_title": "Nannochloropsis oculata: A Hardy Starter Strain | Orr Biologicals",
-    "recommended_title": "Nannochloropsis oculata: A Hardy Starter Strain | Orr Biologicals",
+    "current_title": "Nannochloropsis oculata Starter Guide | Orr Biologicals",
+    "recommended_title": "Nannochloropsis oculata Starter Guide | Orr Biologicals",
     "current_description": "Why Nannochloropsis oculata is the hardy hatchery and classroom strain: 2–3 µm cells, its place in a feed mix, and how to keep a culture alive.",
     "recommended_description": "Why Nannochloropsis oculata is the hardy hatchery and classroom strain: 2–3 µm cells, its place in a feed mix, and how to keep a culture alive.",
     "h1": [
@@ -3514,7 +3534,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 1077,
+    "content_words": 1075,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/articles/",
@@ -3601,8 +3621,8 @@
   {
     "url": "https://orrbiologicals.com/articles/nannochloropsis-vs-tisochrysis-vs-spirulina",
     "file": "articles/nannochloropsis-vs-tisochrysis-vs-spirulina.html",
-    "current_title": "Nannochloropsis vs Tisochrysis vs Spirulina | Orr Biologicals",
-    "recommended_title": "Nannochloropsis vs Tisochrysis vs Spirulina | Orr Biologicals",
+    "current_title": "Nannochloropsis vs Tisochrysis vs Spirulina Guide",
+    "recommended_title": "Nannochloropsis vs Tisochrysis vs Spirulina Guide",
     "current_description": "How Nannochloropsis oculata, Tisochrysis lutea (T-Iso) and Spirulina compare: cell size, saltwater needs, feed use and how hard each is to grow.",
     "recommended_description": "How Nannochloropsis oculata, Tisochrysis lutea (T-Iso) and Spirulina compare: cell size, saltwater needs, feed use and how hard each is to grow.",
     "h1": [
@@ -3646,7 +3666,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 1355,
+    "content_words": 1353,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/algae",
@@ -3725,7 +3745,7 @@
       "theme-color": "#000000",
       "og:type": "article",
       "og:site_name": "Orr Biologicals",
-      "og:title": "Nannochloropsis vs Tisochrysis vs Spirulina",
+      "og:title": "Nannochloropsis vs Tisochrysis vs Spirulina Guide",
       "og:description": "How Nannochloropsis oculata, Tisochrysis lutea (T-Iso) and Spirulina compare: cell size, saltwater needs, feed use and how hard each is to grow.",
       "og:url": "https://orrbiologicals.com/articles/nannochloropsis-vs-tisochrysis-vs-spirulina",
       "og:locale": "en_US",
@@ -3735,7 +3755,7 @@
       "og:image:height": "630",
       "og:image:alt": "Nannochloropsis vs Tisochrysis vs Spirulina — an Orr Biologicals guide.",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Nannochloropsis vs Tisochrysis vs Spirulina",
+      "twitter:title": "Nannochloropsis vs Tisochrysis vs Spirulina Guide",
       "twitter:description": "How Nannochloropsis oculata, Tisochrysis lutea (T-Iso) and Spirulina compare: cell size, saltwater needs, feed use and how hard each is to grow.",
       "twitter:image": "https://orrbiologicals.com/assets/og-core.jpg",
       "twitter:image:alt": "Nannochloropsis vs Tisochrysis vs Spirulina — an Orr Biologicals guide.",
@@ -3960,7 +3980,6 @@
     "canonical": "https://orrbiologicals.com/articles/splitting-a-culture",
     "schema_types": [
       "BreadcrumbList",
-      "HowTo",
       "Article",
       "Organization",
       "WebSite"
@@ -4017,8 +4036,8 @@
   {
     "url": "https://orrbiologicals.com/articles/starter-cultures",
     "file": "articles/starter-cultures.html",
-    "current_title": "How to Use a 16 oz Microalgae Starter Culture | Orr Biologicals",
-    "recommended_title": "How to Use a 16 oz Microalgae Starter Culture | Orr Biologicals",
+    "current_title": "How to Use a 16 oz Starter Culture | Orr Biologicals",
+    "recommended_title": "How to Use a 16 oz Starter Culture | Orr Biologicals",
     "current_description": "What arrives in a 16 oz microalgae starter bottle, the dilution and f/2 dose for each batch size, how far one bottle goes, and what kills a starter in week one.",
     "recommended_description": "What arrives in a 16 oz microalgae starter bottle, the dilution and f/2 dose for each batch size, how far one bottle goes, and what kills a starter in week one.",
     "h1": [
@@ -4054,7 +4073,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 1411,
+    "content_words": 1410,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/articles/",
@@ -4142,8 +4161,8 @@
   {
     "url": "https://orrbiologicals.com/articles/unpacking-live-algae",
     "file": "articles/unpacking-live-algae.html",
-    "current_title": "When Your Live Algae Arrives: Unpacking Guide | Orr Biologicals",
-    "recommended_title": "When Your Live Algae Arrives: Unpacking Guide | Orr Biologicals",
+    "current_title": "When Live Algae Arrives: Unpacking Guide | Orr Biologicals",
+    "recommended_title": "When Live Algae Arrives: Unpacking Guide | Orr Biologicals",
     "current_description": "What to check in the first twenty minutes of a live microalgae delivery, how long to let the bottle settle, and what to photograph if a culture arrives dead.",
     "recommended_description": "What to check in the first twenty minutes of a live microalgae delivery, how long to let the bottle settle, and what to photograph if a culture arrives dead.",
     "h1": [
@@ -4185,7 +4204,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 1249,
+    "content_words": 1248,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/articles/",
@@ -4218,7 +4237,6 @@
     "canonical": "https://orrbiologicals.com/articles/unpacking-live-algae",
     "schema_types": [
       "BreadcrumbList",
-      "HowTo",
       "Article",
       "Organization",
       "WebSite"
@@ -4275,8 +4293,8 @@
   {
     "url": "https://orrbiologicals.com/articles/what-is-algaephyte",
     "file": "articles/what-is-algaephyte.html",
-    "current_title": "What Is Algaephyte? Open-Source Algae Monitoring | Orr Biologicals",
-    "recommended_title": "What Is Algaephyte? Open-Source Algae Monitoring | Orr Biologicals",
+    "current_title": "What Is Algaephyte? Open-Source Monitoring | Orr Biologicals",
+    "recommended_title": "What Is Algaephyte? Open-Source Monitoring | Orr Biologicals",
     "current_description": "Algaephyte is Orr Biologicals’ open-source research concept for monitoring algae cultures with sensors and a growth model. What it is, and what it is not.",
     "recommended_description": "Algaephyte is Orr Biologicals’ open-source research concept for monitoring algae cultures with sensors and a growth model. What it is, and what it is not.",
     "h1": [
@@ -4320,7 +4338,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 1467,
+    "content_words": 1466,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/algaephyte/",
@@ -4556,10 +4574,10 @@
   {
     "url": "https://orrbiologicals.com/blog/alkalinity-as-a-control-variable",
     "file": "blog/alkalinity-as-a-control-variable.html",
-    "current_title": "Alkalinity: The Control Variable in Spirulina | Orr Biologicals",
-    "recommended_title": "Alkalinity: The Control Variable in Spirulina | Orr Biologicals",
-    "current_description": "In Spirulina culture, sodium bicarbonate supplies carbon, buffers pH and helps keep contaminants out. Here is why the Algaephyte design tracks alkalinity, not pH alone.",
-    "recommended_description": "In Spirulina culture, sodium bicarbonate supplies carbon, buffers pH and helps keep contaminants out. Here is why the Algaephyte design tracks alkalinity, not pH alone.",
+    "current_title": "Alkalinity in Spirulina Culture | Orr Biologicals",
+    "recommended_title": "Alkalinity in Spirulina Culture | Orr Biologicals",
+    "current_description": "In Spirulina culture, sodium bicarbonate supplies carbon, buffers pH and helps keep contaminants out. Here is why Algaephyte tracks alkalinity, not pH alone.",
+    "recommended_description": "In Spirulina culture, sodium bicarbonate supplies carbon, buffers pH and helps keep contaminants out. Here is why Algaephyte tracks alkalinity, not pH alone.",
     "h1": [
       "Why alkalinity is the control variable in Spirulina culture"
     ],
@@ -4585,7 +4603,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Algaephyte",
-    "content_words": 702,
+    "content_words": 700,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/algaephyte/",
@@ -4654,9 +4672,9 @@
       "": "",
       "viewport": "width=device-width, initial-scale=1",
       "referrer": "strict-origin-when-cross-origin",
-      "description": "In Spirulina culture, sodium bicarbonate supplies carbon, buffers pH and helps keep contaminants out. Here is why the Algaephyte design tracks alkalinity, not pH alone.",
-      "og:title": "Alkalinity: The Control Variable in Spirulina | Orr Biologicals",
-      "og:description": "In Spirulina culture, sodium bicarbonate supplies carbon, buffers pH and helps keep contaminants out. Here is why the Algaephyte design tracks alkalinity, not pH alone.",
+      "description": "In Spirulina culture, sodium bicarbonate supplies carbon, buffers pH and helps keep contaminants out. Here is why Algaephyte tracks alkalinity, not pH alone.",
+      "og:title": "Alkalinity in Spirulina Culture | Orr Biologicals",
+      "og:description": "In Spirulina culture, sodium bicarbonate supplies carbon, buffers pH and helps keep contaminants out. Here is why Algaephyte tracks alkalinity, not pH alone.",
       "og:type": "article",
       "og:url": "https://orrbiologicals.com/blog/alkalinity-as-a-control-variable",
       "og:image": "https://orrbiologicals.com/assets/og.jpg",
@@ -4664,10 +4682,11 @@
       "twitter:card": "summary_large_image",
       "article:modified_time": "2026-10-04",
       "og:site_name": "Orr Biologicals",
-      "twitter:title": "Alkalinity: The Control Variable in Spirulina | Orr Biologicals",
-      "twitter:description": "In Spirulina culture, sodium bicarbonate supplies carbon, buffers pH and helps keep contaminants out. Here is why the Algaephyte design tracks alkalinity, not pH alone.",
+      "twitter:title": "Alkalinity in Spirulina Culture | Orr Biologicals",
+      "twitter:description": "In Spirulina culture, sodium bicarbonate supplies carbon, buffers pH and helps keep contaminants out. Here is why Algaephyte tracks alkalinity, not pH alone.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Alkalinity: The Control Variable in Spirulina | Orr Biologicals"
+      "twitter:image:alt": "Alkalinity: The Control Variable in Spirulina | Orr Biologicals",
+      "og:image:alt": "Alkalinity: The Control Variable in Spirulina | Orr Biologicals"
     }
   },
   {
@@ -4788,7 +4807,8 @@
       "twitter:title": "How Algaephyte Checks an AI Proposal | Orr Biologicals",
       "twitter:description": "The Algaephyte design lets an AI propose actions, then checks each one against fixed limits and a simulation. If a check fails, nothing moves.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "How Algaephyte Checks an AI Proposal | Orr Biologicals"
+      "twitter:image:alt": "How Algaephyte Checks an AI Proposal | Orr Biologicals",
+      "og:image:alt": "How Algaephyte Checks an AI Proposal | Orr Biologicals"
     }
   },
   {
@@ -4907,14 +4927,15 @@
       "twitter:title": "How the Algaephyte Control Loop Works | Orr Biologicals",
       "twitter:description": "The Algaephyte design reads six sensors, forecasts growth with a model, and checks every proposed action against limits and a simulation before it runs.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "How the Algaephyte Control Loop Works | Orr Biologicals"
+      "twitter:image:alt": "How the Algaephyte Control Loop Works | Orr Biologicals",
+      "og:image:alt": "How the Algaephyte Control Loop Works | Orr Biologicals"
     }
   },
   {
     "url": "https://orrbiologicals.com/blog/digital-twin-droop-steele-model",
     "file": "blog/digital-twin-droop-steele-model.html",
-    "current_title": "Algaephyte Growth Model: Droop, Steele, Light | Orr Biologicals",
-    "recommended_title": "Algaephyte Growth Model: Droop, Steele, Light | Orr Biologicals",
+    "current_title": "Growth Model: Droop, Steele and Light | Orr Biologicals",
+    "recommended_title": "Growth Model: Droop, Steele and Light | Orr Biologicals",
     "current_description": "The equations behind the Algaephyte growth model: Droop's cell-quota model, Steele's light curve, Beer–Lambert shading, and temperature, pH and oxygen terms.",
     "recommended_description": "The equations behind the Algaephyte growth model: Droop's cell-quota model, Steele's light curve, Beer–Lambert shading, and temperature, pH and oxygen terms.",
     "h1": [
@@ -5019,7 +5040,7 @@
       "viewport": "width=device-width, initial-scale=1",
       "referrer": "strict-origin-when-cross-origin",
       "description": "The equations behind the Algaephyte growth model: Droop's cell-quota model, Steele's light curve, Beer–Lambert shading, and temperature, pH and oxygen terms.",
-      "og:title": "Algaephyte Growth Model: Droop, Steele, Light | Orr Biologicals",
+      "og:title": "Growth Model: Droop, Steele and Light | Orr Biologicals",
       "og:description": "The equations behind the Algaephyte growth model: Droop's cell-quota model, Steele's light curve, Beer–Lambert shading, and temperature, pH and oxygen terms.",
       "og:type": "article",
       "og:url": "https://orrbiologicals.com/blog/digital-twin-droop-steele-model",
@@ -5028,10 +5049,11 @@
       "twitter:card": "summary_large_image",
       "article:modified_time": "2026-10-04",
       "og:site_name": "Orr Biologicals",
-      "twitter:title": "Algaephyte Growth Model: Droop, Steele, Light | Orr Biologicals",
+      "twitter:title": "Growth Model: Droop, Steele and Light | Orr Biologicals",
       "twitter:description": "The equations behind the Algaephyte growth model: Droop's cell-quota model, Steele's light curve, Beer–Lambert shading, and temperature, pH and oxygen terms.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Algaephyte Growth Model: Droop, Steele, Light | Orr Biologicals"
+      "twitter:image:alt": "Algaephyte Growth Model: Droop, Steele, Light | Orr Biologicals",
+      "og:image:alt": "Algaephyte Growth Model: Droop, Steele, Light | Orr Biologicals"
     }
   },
   {
@@ -5039,8 +5061,8 @@
     "file": "blog/digital-twins-biological-cultivation.html",
     "current_title": "What a Digital Twin Is for Algae Culture | Orr Biologicals",
     "recommended_title": "What a Digital Twin Is for Algae Culture | Orr Biologicals",
-    "current_description": "A digital twin is a model of a living system that can be run forward in time. Here is how the Algaephyte design builds one from named equations and tests actions with it.",
-    "recommended_description": "A digital twin is a model of a living system that can be run forward in time. Here is how the Algaephyte design builds one from named equations and tests actions with it.",
+    "current_description": "A digital twin is a model of a living system that can be run forward in time. Here is how the Algaephyte design builds one from named equations.",
+    "recommended_description": "A digital twin is a model of a living system that can be run forward in time. Here is how the Algaephyte design builds one from named equations.",
     "h1": [
       "What a digital twin is, and how Algaephyte uses one"
     ],
@@ -5131,9 +5153,9 @@
       "": "",
       "viewport": "width=device-width, initial-scale=1",
       "referrer": "strict-origin-when-cross-origin",
-      "description": "A digital twin is a model of a living system that can be run forward in time. Here is how the Algaephyte design builds one from named equations and tests actions with it.",
+      "description": "A digital twin is a model of a living system that can be run forward in time. Here is how the Algaephyte design builds one from named equations.",
       "og:title": "What a Digital Twin Is for Algae Culture | Orr Biologicals",
-      "og:description": "A digital twin is a model of a living system that can be run forward in time. Here is how the Algaephyte design builds one from named equations and tests actions with it.",
+      "og:description": "A digital twin is a model of a living system that can be run forward in time. Here is how the Algaephyte design builds one from named equations.",
       "og:type": "article",
       "og:url": "https://orrbiologicals.com/blog/digital-twins-biological-cultivation",
       "og:image": "https://orrbiologicals.com/assets/og.jpg",
@@ -5142,9 +5164,10 @@
       "article:modified_time": "2026-10-04",
       "og:site_name": "Orr Biologicals",
       "twitter:title": "What a Digital Twin Is for Algae Culture | Orr Biologicals",
-      "twitter:description": "A digital twin is a model of a living system that can be run forward in time. Here is how the Algaephyte design builds one from named equations and tests actions with it.",
+      "twitter:description": "A digital twin is a model of a living system that can be run forward in time. Here is how the Algaephyte design builds one from named equations.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "What a Digital Twin Is for Algae Culture | Orr Biologicals"
+      "twitter:image:alt": "What a Digital Twin Is for Algae Culture | Orr Biologicals",
+      "og:image:alt": "What a Digital Twin Is for Algae Culture | Orr Biologicals"
     }
   },
   {
@@ -5260,7 +5283,8 @@
       "twitter:title": "Dissolved Oxygen in Algae Culture | Orr Biologicals",
       "twitter:description": "In a dense, brightly lit culture, oxygen can rise well above air saturation and slow photosynthesis. Here is why, and how the Algaephyte model handles it.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Dissolved Oxygen in Algae Culture | Orr Biologicals"
+      "twitter:image:alt": "Dissolved Oxygen in Algae Culture | Orr Biologicals",
+      "og:image:alt": "Dissolved Oxygen in Algae Culture | Orr Biologicals"
     }
   },
   {
@@ -5268,8 +5292,8 @@
     "file": "blog/edge-ai-biological-systems.html",
     "current_title": "Edge AI for Algae Reactors | Orr Biologicals",
     "recommended_title": "Edge AI for Algae Reactors | Orr Biologicals",
-    "current_description": "The Algaephyte design runs its models on the device instead of in the cloud. Here is why this keeps control working during network failures and keeps raw data local.",
-    "recommended_description": "The Algaephyte design runs its models on the device instead of in the cloud. Here is why this keeps control working during network failures and keeps raw data local.",
+    "current_description": "The Algaephyte design runs its models on the device instead of the cloud. This keeps control working during network failures and keeps raw data local.",
+    "recommended_description": "The Algaephyte design runs its models on the device instead of the cloud. This keeps control working during network failures and keeps raw data local.",
     "h1": [
       "Edge AI for algae reactors: why the models run on the device"
     ],
@@ -5359,9 +5383,9 @@
       "": "",
       "viewport": "width=device-width, initial-scale=1",
       "referrer": "strict-origin-when-cross-origin",
-      "description": "The Algaephyte design runs its models on the device instead of in the cloud. Here is why this keeps control working during network failures and keeps raw data local.",
+      "description": "The Algaephyte design runs its models on the device instead of the cloud. This keeps control working during network failures and keeps raw data local.",
       "og:title": "Edge AI for Algae Reactors | Orr Biologicals",
-      "og:description": "The Algaephyte design runs its models on the device instead of in the cloud. Here is why this keeps control working during network failures and keeps raw data local.",
+      "og:description": "The Algaephyte design runs its models on the device instead of the cloud. This keeps control working during network failures and keeps raw data local.",
       "og:type": "article",
       "og:url": "https://orrbiologicals.com/blog/edge-ai-biological-systems",
       "og:image": "https://orrbiologicals.com/assets/og.jpg",
@@ -5370,18 +5394,19 @@
       "article:modified_time": "2026-10-04",
       "og:site_name": "Orr Biologicals",
       "twitter:title": "Edge AI for Algae Reactors | Orr Biologicals",
-      "twitter:description": "The Algaephyte design runs its models on the device instead of in the cloud. Here is why this keeps control working during network failures and keeps raw data local.",
+      "twitter:description": "The Algaephyte design runs its models on the device instead of the cloud. This keeps control working during network failures and keeps raw data local.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Edge AI for Algae Reactors | Orr Biologicals"
+      "twitter:image:alt": "Edge AI for Algae Reactors | Orr Biologicals",
+      "og:image:alt": "Edge AI for Algae Reactors | Orr Biologicals"
     }
   },
   {
     "url": "https://orrbiologicals.com/blog/federated-learning-network",
     "file": "blog/federated-learning-network.html",
-    "current_title": "How Algaephyte Reactors Share What They Learn | Orr Biologicals",
-    "recommended_title": "How Algaephyte Reactors Share What They Learn | Orr Biologicals",
-    "current_description": "Algaephyte reactors share six fitted model parameters, not raw data. A local MQTT aggregator averages them, and every incoming value is checked against limits before use.",
-    "recommended_description": "Algaephyte reactors share six fitted model parameters, not raw data. A local MQTT aggregator averages them, and every incoming value is checked against limits before use.",
+    "current_title": "Algaephyte Reactors Sharing Model Weights | Orr Biologicals",
+    "recommended_title": "Algaephyte Reactors Sharing Model Weights | Orr Biologicals",
+    "current_description": "Algaephyte reactors share six fitted model parameters, not raw data. A local MQTT aggregator averages them, and each value is checked against limits.",
+    "recommended_description": "Algaephyte reactors share six fitted model parameters, not raw data. A local MQTT aggregator averages them, and each value is checked against limits.",
     "h1": [
       "How Algaephyte reactors share what they learn"
     ],
@@ -5407,7 +5432,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Algaephyte",
-    "content_words": 1093,
+    "content_words": 1091,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/algaephyte/",
@@ -5470,9 +5495,9 @@
       "": "",
       "viewport": "width=device-width, initial-scale=1",
       "referrer": "strict-origin-when-cross-origin",
-      "description": "Algaephyte reactors share six fitted model parameters, not raw data. A local MQTT aggregator averages them, and every incoming value is checked against limits before use.",
-      "og:title": "How Algaephyte Reactors Share What They Learn | Orr Biologicals",
-      "og:description": "Algaephyte reactors share six fitted model parameters, not raw data. A local MQTT aggregator averages them, and every incoming value is checked against limits before use.",
+      "description": "Algaephyte reactors share six fitted model parameters, not raw data. A local MQTT aggregator averages them, and each value is checked against limits.",
+      "og:title": "Algaephyte Reactors Sharing Model Weights | Orr Biologicals",
+      "og:description": "Algaephyte reactors share six fitted model parameters, not raw data. A local MQTT aggregator averages them, and each value is checked against limits.",
       "og:type": "article",
       "og:url": "https://orrbiologicals.com/blog/federated-learning-network",
       "og:image": "https://orrbiologicals.com/assets/og.jpg",
@@ -5480,10 +5505,11 @@
       "twitter:card": "summary_large_image",
       "article:modified_time": "2026-10-04",
       "og:site_name": "Orr Biologicals",
-      "twitter:title": "How Algaephyte Reactors Share What They Learn | Orr Biologicals",
-      "twitter:description": "Algaephyte reactors share six fitted model parameters, not raw data. A local MQTT aggregator averages them, and every incoming value is checked against limits before use.",
+      "twitter:title": "Algaephyte Reactors Sharing Model Weights | Orr Biologicals",
+      "twitter:description": "Algaephyte reactors share six fitted model parameters, not raw data. A local MQTT aggregator averages them, and each value is checked against limits.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "How Algaephyte Reactors Share What They Learn | Orr Biologicals"
+      "twitter:image:alt": "How Algaephyte Reactors Share What They Learn | Orr Biologicals",
+      "og:image:alt": "How Algaephyte Reactors Share What They Learn | Orr Biologicals"
     }
   },
   {
@@ -5604,16 +5630,17 @@
       "twitter:title": "Spirulina Harvesting Cloth: How to Harvest at Home",
       "twitter:description": "Catch Spirulina on a 20–50 µm cloth or mesh, rinse the paste and keep the culture going. A guide to harvesting, draining and storing fresh Spirulina.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Spirulina Harvesting Cloth: How to Harvest at Home"
+      "twitter:image:alt": "Spirulina Harvesting Cloth: How to Harvest at Home",
+      "og:image:alt": "Spirulina Harvesting Cloth: How to Harvest at Home"
     }
   },
   {
     "url": "https://orrbiologicals.com/blog/how-main-keeps-culture-safe",
     "file": "blog/how-main-keeps-culture-safe.html",
-    "current_title": "How the Algaephyte Safety Checks Are Designed | Orr Biologicals",
-    "recommended_title": "How the Algaephyte Safety Checks Are Designed | Orr Biologicals",
-    "current_description": "The Algaephyte design lets an AI suggest changes but not make them. Each suggestion passes two independent checks, with firmware limits and a physical stop button behind them.",
-    "recommended_description": "The Algaephyte design lets an AI suggest changes but not make them. Each suggestion passes two independent checks, with firmware limits and a physical stop button behind them.",
+    "current_title": "How Algaephyte Safety Checks Are Designed | Orr Biologicals",
+    "recommended_title": "How Algaephyte Safety Checks Are Designed | Orr Biologicals",
+    "current_description": "The Algaephyte design lets an AI suggest changes but not make them. Each suggestion passes two checks, with firmware limits and a physical stop button.",
+    "recommended_description": "The Algaephyte design lets an AI suggest changes but not make them. Each suggestion passes two checks, with firmware limits and a physical stop button.",
     "h1": [
       "How the Algaephyte safety checks are designed"
     ],
@@ -5639,7 +5666,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Algaephyte",
-    "content_words": 941,
+    "content_words": 940,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/algaephyte/pbr/",
@@ -5705,9 +5732,9 @@
       "": "",
       "viewport": "width=device-width, initial-scale=1",
       "referrer": "strict-origin-when-cross-origin",
-      "description": "The Algaephyte design lets an AI suggest changes but not make them. Each suggestion passes two independent checks, with firmware limits and a physical stop button behind them.",
-      "og:title": "How the Algaephyte Safety Checks Are Designed | Orr Biologicals",
-      "og:description": "The Algaephyte design lets an AI suggest changes but not make them. Each suggestion passes two independent checks, with firmware limits and a physical stop button behind them.",
+      "description": "The Algaephyte design lets an AI suggest changes but not make them. Each suggestion passes two checks, with firmware limits and a physical stop button.",
+      "og:title": "How Algaephyte Safety Checks Are Designed | Orr Biologicals",
+      "og:description": "The Algaephyte design lets an AI suggest changes but not make them. Each suggestion passes two checks, with firmware limits and a physical stop button.",
       "og:type": "article",
       "og:url": "https://orrbiologicals.com/blog/how-main-keeps-culture-safe",
       "og:image": "https://orrbiologicals.com/assets/og.jpg",
@@ -5715,10 +5742,11 @@
       "twitter:card": "summary_large_image",
       "article:modified_time": "2026-10-04",
       "og:site_name": "Orr Biologicals",
-      "twitter:title": "How the Algaephyte Safety Checks Are Designed | Orr Biologicals",
-      "twitter:description": "The Algaephyte design lets an AI suggest changes but not make them. Each suggestion passes two independent checks, with firmware limits and a physical stop button behind them.",
+      "twitter:title": "How Algaephyte Safety Checks Are Designed | Orr Biologicals",
+      "twitter:description": "The Algaephyte design lets an AI suggest changes but not make them. Each suggestion passes two checks, with firmware limits and a physical stop button.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "How the Algaephyte Safety Checks Are Designed | Orr Biologicals"
+      "twitter:image:alt": "How the Algaephyte Safety Checks Are Designed | Orr Biologicals",
+      "og:image:alt": "How the Algaephyte Safety Checks Are Designed | Orr Biologicals"
     }
   },
   {
@@ -5844,14 +5872,15 @@
       "twitter:title": "Spirulina Starter Culture: How to Start at Home",
       "twitter:description": "Start with a live starter, not powder. What a good starter looks like, how much to inoculate, the warm alkaline medium, and the first signs of growth.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Spirulina Starter Culture: How to Start at Home"
+      "twitter:image:alt": "Spirulina Starter Culture: How to Start at Home",
+      "og:image:alt": "Spirulina Starter Culture: How to Start at Home"
     }
   },
   {
     "url": "https://orrbiologicals.com/blog/light-temperature-mixing",
     "file": "blog/light-temperature-mixing.html",
-    "current_title": "Light, Temperature and Mixing in Algae Culture | Orr Biologicals",
-    "recommended_title": "Light, Temperature and Mixing in Algae Culture | Orr Biologicals",
+    "current_title": "Light, Temperature and Mixing in Algae Culture",
+    "recommended_title": "Light, Temperature and Mixing in Algae Culture",
     "current_description": "How light, temperature and mixing affect Spirulina growth, with the range that usually works and the point where more of each starts to hurt.",
     "recommended_description": "How light, temperature and mixing affect Spirulina growth, with the range that usually works and the point where more of each starts to hurt.",
     "h1": [
@@ -5879,7 +5908,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Algaephyte",
-    "content_words": 668,
+    "content_words": 665,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/articles/",
@@ -5948,7 +5977,7 @@
       "viewport": "width=device-width, initial-scale=1",
       "referrer": "strict-origin-when-cross-origin",
       "description": "How light, temperature and mixing affect Spirulina growth, with the range that usually works and the point where more of each starts to hurt.",
-      "og:title": "Light, Temperature and Mixing in Algae Culture | Orr Biologicals",
+      "og:title": "Light, Temperature and Mixing in Algae Culture",
       "og:description": "How light, temperature and mixing affect Spirulina growth, with the range that usually works and the point where more of each starts to hurt.",
       "og:type": "article",
       "og:url": "https://orrbiologicals.com/blog/light-temperature-mixing",
@@ -5957,10 +5986,11 @@
       "twitter:card": "summary_large_image",
       "article:modified_time": "2026-10-04",
       "og:site_name": "Orr Biologicals",
-      "twitter:title": "Light, Temperature and Mixing in Algae Culture | Orr Biologicals",
+      "twitter:title": "Light, Temperature and Mixing in Algae Culture",
       "twitter:description": "How light, temperature and mixing affect Spirulina growth, with the range that usually works and the point where more of each starts to hurt.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Light, Temperature and Mixing in Algae Culture | Orr Biologicals"
+      "twitter:image:alt": "Light, Temperature and Mixing in Algae Culture | Orr Biologicals",
+      "og:image:alt": "Light, Temperature and Mixing in Algae Culture | Orr Biologicals"
     }
   },
   {
@@ -6071,7 +6101,8 @@
       "twitter:title": "How AI Can Help Control a Photobioreactor | Orr Biologicals",
       "twitter:description": "Where AI fits in an algae photobioreactor: it suggests changes, a model checks them, and hard limits block unsafe actions. It never controls pumps directly.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "How AI Can Help Control a Photobioreactor | Orr Biologicals"
+      "twitter:image:alt": "How AI Can Help Control a Photobioreactor | Orr Biologicals",
+      "og:image:alt": "How AI Can Help Control a Photobioreactor | Orr Biologicals"
     }
   },
   {
@@ -6185,7 +6216,8 @@
       "twitter:title": "How to Read a Spirulina Culture | Orr Biologicals",
       "twitter:description": "A guide for growers without a lab: what color, density and smell say about a Spirulina culture, and the cheap daily measurements worth taking.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "How to Read a Spirulina Culture | Orr Biologicals"
+      "twitter:image:alt": "How to Read a Spirulina Culture | Orr Biologicals",
+      "og:image:alt": "How to Read a Spirulina Culture | Orr Biologicals"
     }
   },
   {
@@ -6304,6 +6336,7 @@
       "og:url": "https://orrbiologicals.com/blog/single-cell-microalgae-microfluidics",
       "og:image": "https://orrbiologicals.com/assets/og.jpg",
       "og:site_name": "Orr Biologicals",
+      "og:image:alt": "Single-Cell Algae Analysis: Microfluidics | Orr Biologicals",
       "twitter:card": "summary_large_image",
       "twitter:title": "Single-Cell Algae Analysis: Microfluidics | Orr Biologicals",
       "twitter:description": "How single-cell algae analysis works: droplets, microwells and flow channels, time-lapse imaging, tracking, trait tests and the limits of each method.",
@@ -6428,14 +6461,15 @@
       "twitter:title": "Six Readings an Algae Reactor Can Track | Orr Biologicals",
       "twitter:description": "What pH, temperature, light, optical density, dissolved oxygen and TDS each show about a Spirulina culture, and why no single reading is enough.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Six Readings an Algae Reactor Can Track | Orr Biologicals"
+      "twitter:image:alt": "Six Readings an Algae Reactor Can Track | Orr Biologicals",
+      "og:image:alt": "Six Readings an Algae Reactor Can Track | Orr Biologicals"
     }
   },
   {
     "url": "https://orrbiologicals.com/blog/spirulina-is-a-cyanobacterium",
     "file": "blog/spirulina-is-a-cyanobacterium.html",
-    "current_title": "Spirulina Is a Cyanobacterium: What That Means | Orr Biologicals",
-    "recommended_title": "Spirulina Is a Cyanobacterium: What That Means | Orr Biologicals",
+    "current_title": "Spirulina Is a Cyanobacterium | Orr Biologicals",
+    "recommended_title": "Spirulina Is a Cyanobacterium | Orr Biologicals",
     "current_description": "Spirulina (Arthrospira) is a cyanobacterium, not a plant-like alga. That changes its pigments, cell wall, preferred pH and how you feed it.",
     "recommended_description": "Spirulina (Arthrospira) is a cyanobacterium, not a plant-like alga. That changes its pigments, cell wall, preferred pH and how you feed it.",
     "h1": [
@@ -6463,7 +6497,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Algaephyte",
-    "content_words": 695,
+    "content_words": 692,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/algae-biotechnology/",
@@ -6529,7 +6563,7 @@
       "viewport": "width=device-width, initial-scale=1",
       "referrer": "strict-origin-when-cross-origin",
       "description": "Spirulina (Arthrospira) is a cyanobacterium, not a plant-like alga. That changes its pigments, cell wall, preferred pH and how you feed it.",
-      "og:title": "Spirulina Is a Cyanobacterium: What That Means | Orr Biologicals",
+      "og:title": "Spirulina Is a Cyanobacterium | Orr Biologicals",
       "og:description": "Spirulina (Arthrospira) is a cyanobacterium, not a plant-like alga. That changes its pigments, cell wall, preferred pH and how you feed it.",
       "og:type": "article",
       "og:url": "https://orrbiologicals.com/blog/spirulina-is-a-cyanobacterium",
@@ -6538,10 +6572,11 @@
       "twitter:card": "summary_large_image",
       "article:modified_time": "2026-10-04",
       "og:site_name": "Orr Biologicals",
-      "twitter:title": "Spirulina Is a Cyanobacterium: What That Means | Orr Biologicals",
+      "twitter:title": "Spirulina Is a Cyanobacterium | Orr Biologicals",
       "twitter:description": "Spirulina (Arthrospira) is a cyanobacterium, not a plant-like alga. That changes its pigments, cell wall, preferred pH and how you feed it.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Spirulina Is a Cyanobacterium: What That Means | Orr Biologicals"
+      "twitter:image:alt": "Spirulina Is a Cyanobacterium: What That Means | Orr Biologicals",
+      "og:image:alt": "Spirulina Is a Cyanobacterium: What That Means | Orr Biologicals"
     }
   },
   {
@@ -6652,14 +6687,15 @@
       "twitter:title": "Spirulina Contamination and Crashes | Orr Biologicals",
       "twitter:description": "Common causes of Spirulina culture crashes and contamination, how raising pH suppresses invaders, and when to discard a batch and restart from a clean starter.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Spirulina Contamination and Crashes | Orr Biologicals"
+      "twitter:image:alt": "Spirulina Contamination and Crashes | Orr Biologicals",
+      "og:image:alt": "Spirulina Contamination and Crashes | Orr Biologicals"
     }
   },
   {
     "url": "https://orrbiologicals.com/blog/troubleshooting-ph-and-carbon",
     "file": "blog/troubleshooting-ph-and-carbon.html",
-    "current_title": "How to Read and Fix pH and Carbon in Spirulina | Orr Biologicals",
-    "recommended_title": "How to Read and Fix pH and Carbon in Spirulina | Orr Biologicals",
+    "current_title": "Fix pH and Carbon in Spirulina Culture | Orr Biologicals",
+    "recommended_title": "Fix pH and Carbon in Spirulina Culture | Orr Biologicals",
     "current_description": "Why pH rises as Spirulina uses bicarbonate, what carbon limitation looks like, how to dose bicarbonate, and why acid makes the problem worse.",
     "recommended_description": "Why pH rises as Spirulina uses bicarbonate, what carbon limitation looks like, how to dose bicarbonate, and why acid makes the problem worse.",
     "h1": [
@@ -6687,7 +6723,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Algaephyte",
-    "content_words": 1226,
+    "content_words": 1223,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/articles/",
@@ -6750,7 +6786,7 @@
       "viewport": "width=device-width, initial-scale=1",
       "referrer": "strict-origin-when-cross-origin",
       "description": "Why pH rises as Spirulina uses bicarbonate, what carbon limitation looks like, how to dose bicarbonate, and why acid makes the problem worse.",
-      "og:title": "How to Read and Fix pH and Carbon in Spirulina | Orr Biologicals",
+      "og:title": "Fix pH and Carbon in Spirulina Culture | Orr Biologicals",
       "og:description": "Why pH rises as Spirulina uses bicarbonate, what carbon limitation looks like, how to dose bicarbonate, and why acid makes the problem worse.",
       "og:type": "article",
       "og:url": "https://orrbiologicals.com/blog/troubleshooting-ph-and-carbon",
@@ -6759,17 +6795,18 @@
       "twitter:card": "summary_large_image",
       "article:modified_time": "2026-10-04",
       "og:site_name": "Orr Biologicals",
-      "twitter:title": "How to Read and Fix pH and Carbon in Spirulina | Orr Biologicals",
+      "twitter:title": "Fix pH and Carbon in Spirulina Culture | Orr Biologicals",
       "twitter:description": "Why pH rises as Spirulina uses bicarbonate, what carbon limitation looks like, how to dose bicarbonate, and why acid makes the problem worse.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "How to Read and Fix pH and Carbon in Spirulina | Orr Biologicals"
+      "twitter:image:alt": "How to Read and Fix pH and Carbon in Spirulina | Orr Biologicals",
+      "og:image:alt": "How to Read and Fix pH and Carbon in Spirulina | Orr Biologicals"
     }
   },
   {
     "url": "https://orrbiologicals.com/blog/vision-contamination-detection",
     "file": "blog/vision-contamination-detection.html",
-    "current_title": "Camera Detection of Spirulina Contamination | Orr Biologicals",
-    "recommended_title": "Camera Detection of Spirulina Contamination | Orr Biologicals",
+    "current_title": "Spirulina Contamination Detection by Camera",
+    "recommended_title": "Spirulina Contamination Detection by Camera",
     "current_description": "How an optional camera could spot contamination and stress in a Spirulina culture, and its limits: bubbles, debris, lighting, and no independent validation yet.",
     "recommended_description": "How an optional camera could spot contamination and stress in a Spirulina culture, and its limits: bubbles, debris, lighting, and no independent validation yet.",
     "h1": [
@@ -6797,7 +6834,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Algaephyte",
-    "content_words": 1417,
+    "content_words": 1414,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/algaephyte/",
@@ -6864,7 +6901,7 @@
       "viewport": "width=device-width, initial-scale=1",
       "referrer": "strict-origin-when-cross-origin",
       "description": "How an optional camera could spot contamination and stress in a Spirulina culture, and its limits: bubbles, debris, lighting, and no independent validation yet.",
-      "og:title": "Camera Detection of Spirulina Contamination | Orr Biologicals",
+      "og:title": "Spirulina Contamination Detection by Camera",
       "og:description": "How an optional camera could spot contamination and stress in a Spirulina culture, and its limits: bubbles, debris, lighting, and no independent validation yet.",
       "og:type": "article",
       "og:url": "https://orrbiologicals.com/blog/vision-contamination-detection",
@@ -6873,10 +6910,11 @@
       "twitter:card": "summary_large_image",
       "article:modified_time": "2026-10-04",
       "og:site_name": "Orr Biologicals",
-      "twitter:title": "Camera Detection of Spirulina Contamination | Orr Biologicals",
+      "twitter:title": "Spirulina Contamination Detection by Camera",
       "twitter:description": "How an optional camera could spot contamination and stress in a Spirulina culture, and its limits: bubbles, debris, lighting, and no independent validation yet.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Camera Detection of Spirulina Contamination | Orr Biologicals"
+      "twitter:image:alt": "Camera Detection of Spirulina Contamination | Orr Biologicals",
+      "og:image:alt": "Camera Detection of Spirulina Contamination | Orr Biologicals"
     }
   },
   {
@@ -6987,14 +7025,15 @@
       "twitter:title": "What Is Algaephyte? A Plain-Language Guide | Orr Biologicals",
       "twitter:description": "Algaephyte is a proposed small computer that tends a Spirulina culture: six sensors, a growth model and checked doses. It is a research concept, not a product.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "What Is Algaephyte? A Plain-Language Guide | Orr Biologicals"
+      "twitter:image:alt": "What Is Algaephyte? A Plain-Language Guide | Orr Biologicals",
+      "og:image:alt": "What Is Algaephyte? A Plain-Language Guide | Orr Biologicals"
     }
   },
   {
     "url": "https://orrbiologicals.com/blog/winter-home-growing-warmth",
     "file": "blog/winter-home-growing-warmth.html",
-    "current_title": "How to Keep a Spirulina Culture Warm in Winter | Orr Biologicals",
-    "recommended_title": "How to Keep a Spirulina Culture Warm in Winter | Orr Biologicals",
+    "current_title": "Keep a Spirulina Culture Warm in Winter | Orr Biologicals",
+    "recommended_title": "Keep a Spirulina Culture Warm in Winter | Orr Biologicals",
     "current_description": "How to hold a home Spirulina culture at 30–37°C in winter: an aquarium heater and thermostat, insulation, light on a timer, slower feeding and a backup starter.",
     "recommended_description": "How to hold a home Spirulina culture at 30–37°C in winter: an aquarium heater and thermostat, insulation, light on a timer, slower feeding and a backup starter.",
     "h1": [
@@ -7022,7 +7061,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Algaephyte",
-    "content_words": 1182,
+    "content_words": 1180,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/articles/",
@@ -7087,7 +7126,7 @@
       "viewport": "width=device-width, initial-scale=1",
       "referrer": "strict-origin-when-cross-origin",
       "description": "How to hold a home Spirulina culture at 30–37°C in winter: an aquarium heater and thermostat, insulation, light on a timer, slower feeding and a backup starter.",
-      "og:title": "How to Keep a Spirulina Culture Warm in Winter | Orr Biologicals",
+      "og:title": "Keep a Spirulina Culture Warm in Winter | Orr Biologicals",
       "og:description": "How to hold a home Spirulina culture at 30–37°C in winter: an aquarium heater and thermostat, insulation, light on a timer, slower feeding and a backup starter.",
       "og:type": "article",
       "og:url": "https://orrbiologicals.com/blog/winter-home-growing-warmth",
@@ -7096,10 +7135,11 @@
       "twitter:card": "summary_large_image",
       "article:modified_time": "2026-10-04",
       "og:site_name": "Orr Biologicals",
-      "twitter:title": "How to Keep a Spirulina Culture Warm in Winter | Orr Biologicals",
+      "twitter:title": "Keep a Spirulina Culture Warm in Winter | Orr Biologicals",
       "twitter:description": "How to hold a home Spirulina culture at 30–37°C in winter: an aquarium heater and thermostat, insulation, light on a timer, slower feeding and a backup starter.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "How to Keep a Spirulina Culture Warm in Winter | Orr Biologicals"
+      "twitter:image:alt": "How to Keep a Spirulina Culture Warm in Winter | Orr Biologicals",
+      "og:image:alt": "How to Keep a Spirulina Culture Warm in Winter | Orr Biologicals"
     }
   },
   {
@@ -7216,7 +7256,8 @@
       "twitter:title": "Zarrouk Medium and Nutrients for Spirulina | Orr Biologicals",
       "twitter:description": "What is in Zarrouk's medium for Spirulina: about 16.8 g/L sodium bicarbonate, nitrate, phosphate, iron with a chelator, and trace metals.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Zarrouk Medium and Nutrients for Spirulina | Orr Biologicals"
+      "twitter:image:alt": "Zarrouk Medium and Nutrients for Spirulina | Orr Biologicals",
+      "og:image:alt": "Zarrouk Medium and Nutrients for Spirulina | Orr Biologicals"
     }
   },
   {
@@ -7447,7 +7488,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 1181,
+    "content_words": 1192,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/",
@@ -7476,9 +7517,13 @@
       "https://orrbiologicals.com/company#contact",
       "https://orrbiologicals.com/company#quality",
       "https://orrbiologicals.com/culturekits#main",
+      "https://orrbiologicals.com/disclaimer",
       "https://orrbiologicals.com/phycolens",
+      "https://orrbiologicals.com/privacy",
+      "https://orrbiologicals.com/privacy#cookies",
       "https://orrbiologicals.com/sitemap.xml",
-      "https://orrbiologicals.com/store"
+      "https://orrbiologicals.com/store",
+      "https://orrbiologicals.com/terms"
     ],
     "external_sources": [
       "https://store.orrbiologicals.com/#kit"
@@ -7568,8 +7613,8 @@
   {
     "url": "https://orrbiologicals.com/cyanoflow",
     "file": "cyanoflow.html",
-    "current_title": "Cyanoflow: Single-Cell Microalgae Research with Microfluidics",
-    "recommended_title": "Cyanoflow: Single-Cell Microalgae Research with Microfluidics",
+    "current_title": "Cyanoflow: Single-Cell Microalgae Microfluidics",
+    "recommended_title": "Cyanoflow: Single-Cell Microalgae Microfluidics",
     "current_description": "Cyanoflow is a research concept for imaging single algae cells in tiny liquid channels. It is in development, not a validated product.",
     "recommended_description": "Cyanoflow is a research concept for imaging single algae cells in tiny liquid channels. It is in development, not a validated product.",
     "h1": [
@@ -7607,7 +7652,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Cyanoflow",
-    "content_words": 1698,
+    "content_words": 1696,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/Simulation/",
@@ -7787,7 +7832,7 @@
       "referrer": "strict-origin-when-cross-origin",
       "description": "Cyanoflow is a research concept for imaging single algae cells in tiny liquid channels. It is in development, not a validated product.",
       "og:type": "website",
-      "og:title": "Cyanoflow: Single-Cell Microalgae Research with Microfluidics",
+      "og:title": "Cyanoflow: Single-Cell Microalgae Microfluidics",
       "og:description": "Cyanoflow is a research concept for imaging single algae cells in tiny liquid channels. It is in development, not a validated product.",
       "og:url": "https://orrbiologicals.com/cyanoflow",
       "og:site_name": "Orr Biologicals",
@@ -7795,8 +7840,9 @@
       "twitter:card": "summary_large_image",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
       "twitter:image:alt": "Cyanoflow: Single-Cell Microalgae Research with Microfluidics",
+      "og:image:alt": "Cyanoflow: Single-Cell Microalgae Research with Microfluidics",
       "theme-color": "#000000",
-      "twitter:title": "Cyanoflow: Single-Cell Microalgae Research with Microfluidics",
+      "twitter:title": "Cyanoflow: Single-Cell Microalgae Microfluidics",
       "twitter:description": "Cyanoflow is a research concept for imaging single algae cells in tiny liquid channels. It is in development, not a validated product."
     }
   },
@@ -7871,9 +7917,9 @@
       "missing": 0,
       "empty": 0
     },
-    "indexability": "indexable",
+    "indexability": "noindex",
     "importance": "High",
-    "action": "KEEP",
+    "action": "NOINDEX",
     "h1_count": 1,
     "duplicate_ids": [],
     "meta": {
@@ -7881,6 +7927,7 @@
       "viewport": "width=device-width,initial-scale=1,viewport-fit=cover",
       "theme-color": "#000000",
       "description": "Explore a living fictional world, collect algae samples, and build a network of microfluidic research devices.",
+      "robots": "noindex",
       "og:title": "PHYCOFRONTIER — Algae Discovery Expedition",
       "og:description": "Explore a living fictional world, collect algae samples, and build a network of microfluidic research devices.",
       "og:type": "website",
@@ -7890,7 +7937,8 @@
       "twitter:title": "PHYCOFRONTIER — Algae Discovery Expedition",
       "twitter:description": "A fictional 2D algae discovery expedition by Orr Biologicals.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "PHYCOFRONTIER — Algae Discovery Expedition"
+      "twitter:image:alt": "PHYCOFRONTIER — Algae Discovery Expedition",
+      "og:image:alt": "PHYCOFRONTIER — Algae Discovery Expedition"
     }
   },
   {
@@ -8031,7 +8079,8 @@
       "twitter:title": "Developer notes",
       "twitter:description": "What runs today and the rules any future API must follow. No public API yet.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Developer notes"
+      "twitter:image:alt": "Developer notes",
+      "og:image:alt": "Developer notes"
     }
   },
   {
@@ -8085,6 +8134,7 @@
     "internal_links_in": [
       "https://orrbiologicals.com/",
       "https://orrbiologicals.com/Simulation/",
+      "https://orrbiologicals.com/algae",
       "https://orrbiologicals.com/algae-biotechnology/",
       "https://orrbiologicals.com/algae-research/",
       "https://orrbiologicals.com/algaephyte/",
@@ -8119,6 +8169,7 @@
       "https://orrbiologicals.com/blog/what-is-main-plain-language",
       "https://orrbiologicals.com/blog/winter-home-growing-warmth",
       "https://orrbiologicals.com/blog/zarrouk-medium-and-nutrients",
+      "https://orrbiologicals.com/culturekits",
       "https://orrbiologicals.com/cyanoflow",
       "https://orrbiologicals.com/demo/",
       "https://orrbiologicals.com/developers/",
@@ -8193,7 +8244,8 @@
       "twitter:title": "Scientific Disclaimer | Orr Biologicals",
       "twitter:description": "Orr Biologicals content is educational only. Read the limits on cultivation, food safety, health claims and experimental projects.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Scientific Disclaimer | Orr Biologicals"
+      "twitter:image:alt": "Scientific Disclaimer | Orr Biologicals",
+      "og:image:alt": "Scientific Disclaimer | Orr Biologicals"
     }
   },
   {
@@ -8344,7 +8396,8 @@
       "twitter:title": "Download Orr Biologicals Algaephyte App",
       "twitter:description": "Desktop downloads for Windows and Raspberry Pi OS ARM64. Monitoring works offline.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Download Orr Biologicals Algaephyte App"
+      "twitter:image:alt": "Download Orr Biologicals Algaephyte App",
+      "og:image:alt": "Download Orr Biologicals Algaephyte App"
     }
   },
   {
@@ -8425,10 +8478,10 @@
   {
     "url": "https://orrbiologicals.com/glossary",
     "file": "glossary.html",
-    "current_title": "Algae Glossary: Microalgae, Sensors and Models | Orr Biologicals",
-    "recommended_title": "Algae Glossary: Microalgae, Sensors and Models | Orr Biologicals",
-    "current_description": "Plain definitions of microalgae, cyanobacteria, optical density, photobioreactors, digital twins, microfluidics and phenotyping, with limits and further reading.",
-    "recommended_description": "Plain definitions of microalgae, cyanobacteria, optical density, photobioreactors, digital twins, microfluidics and phenotyping, with limits and further reading.",
+    "current_title": "Algae Glossary: Microalgae and Sensors | Orr Biologicals",
+    "recommended_title": "Algae Glossary: Microalgae and Sensors | Orr Biologicals",
+    "current_description": "Plain definitions of microalgae, cyanobacteria, optical density, photobioreactors, digital twins, microfluidics and phenotyping, with limits.",
+    "recommended_description": "Plain definitions of microalgae, cyanobacteria, optical density, photobioreactors, digital twins, microfluidics and phenotyping, with limits.",
     "h1": [
       "Algae biotechnology glossary"
     ],
@@ -8476,7 +8529,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 891,
+    "content_words": 890,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/Simulation/",
@@ -8601,18 +8654,19 @@
     "meta": {
       "": "",
       "viewport": "width=device-width, initial-scale=1",
-      "description": "Plain definitions of microalgae, cyanobacteria, optical density, photobioreactors, digital twins, microfluidics and phenotyping, with limits and further reading.",
+      "description": "Plain definitions of microalgae, cyanobacteria, optical density, photobioreactors, digital twins, microfluidics and phenotyping, with limits.",
       "og:type": "website",
-      "og:title": "Algae Glossary: Microalgae, Sensors and Models | Orr Biologicals",
-      "og:description": "Plain definitions of microalgae, cyanobacteria, optical density, photobioreactors, digital twins, microfluidics and phenotyping, with limits and further reading.",
+      "og:title": "Algae Glossary: Microalgae and Sensors | Orr Biologicals",
+      "og:description": "Plain definitions of microalgae, cyanobacteria, optical density, photobioreactors, digital twins, microfluidics and phenotyping, with limits.",
       "og:url": "https://orrbiologicals.com/glossary",
       "og:image": "https://orrbiologicals.com/assets/og.jpg",
       "og:site_name": "Orr Biologicals",
+      "og:image:alt": "Algae Glossary: Microalgae and Sensors | Orr Biologicals",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Algae Glossary: Microalgae, Sensors and Models | Orr Biologicals",
-      "twitter:description": "Plain definitions of microalgae, cyanobacteria, optical density, photobioreactors, digital twins, microfluidics and phenotyping, with limits and further reading.",
+      "twitter:title": "Algae Glossary: Microalgae and Sensors | Orr Biologicals",
+      "twitter:description": "Plain definitions of microalgae, cyanobacteria, optical density, photobioreactors, digital twins, microfluidics and phenotyping, with limits.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Algae Glossary: Microalgae, Sensors and Models | Orr Biologicals"
+      "twitter:image:alt": "Algae Glossary: Microalgae and Sensors | Orr Biologicals"
     }
   },
   {
@@ -8655,16 +8709,17 @@
     "meta": {
       "": "0; url=/algae",
       "robots": "noindex, follow",
-      "viewport": "width=device-width, initial-scale=1"
+      "viewport": "width=device-width, initial-scale=1",
+      "og:image:alt": "Moved to /algae | Orr Biologicals"
     }
   },
   {
     "url": "https://orrbiologicals.com/",
     "file": "index.html",
-    "current_title": "Live Microalgae for Hatcheries and Reef Tanks | Orr Biologicals",
-    "recommended_title": "Live Microalgae for Hatcheries and Reef Tanks | Orr Biologicals",
-    "current_description": "Live marine microalgae for hatcheries and reef keepers: 16 oz Nannochloropsis oculata and Tisochrysis lutea cultures with f/2, $15 or $20 with salt. $35 kit, US only.",
-    "recommended_description": "Live marine microalgae for hatcheries and reef keepers: 16 oz Nannochloropsis oculata and Tisochrysis lutea cultures with f/2, $15 or $20 with salt. $35 kit, US only.",
+    "current_title": "Live Phytoplankton for Hatcheries & Reefs | Orr Biologicals",
+    "recommended_title": "Live Phytoplankton for Hatcheries & Reefs | Orr Biologicals",
+    "current_description": "Live phytoplankton for hatcheries and reef tanks: 16 oz Nannochloropsis oculata and Tisochrysis lutea cultures with f/2, $15 or $20 with salt. $35 kit, US only.",
+    "recommended_description": "Live phytoplankton for hatcheries and reef tanks: 16 oz Nannochloropsis oculata and Tisochrysis lutea cultures with f/2, $15 or $20 with salt. $35 kit, US only.",
     "h1": [
       "Live microalgae, for hatcheries and reef tanks."
     ],
@@ -8700,7 +8755,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 1923,
+    "content_words": 1922,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/404",
@@ -8852,13 +8907,13 @@
     "meta": {
       "": "",
       "viewport": "width=device-width, initial-scale=1",
-      "description": "Live marine microalgae for hatcheries and reef keepers: 16 oz Nannochloropsis oculata and Tisochrysis lutea cultures with f/2, $15 or $20 with salt. $35 kit, US only.",
+      "description": "Live phytoplankton for hatcheries and reef tanks: 16 oz Nannochloropsis oculata and Tisochrysis lutea cultures with f/2, $15 or $20 with salt. $35 kit, US only.",
       "robots": "max-image-preview:large",
       "theme-color": "#000000",
       "og:type": "website",
       "og:site_name": "Orr Biologicals",
-      "og:title": "Live microalgae for hatcheries and reef tanks | Orr Biologicals",
-      "og:description": "Live marine microalgae for hatcheries and reef keepers: 16 oz Nannochloropsis oculata and Tisochrysis lutea cultures with f/2, $15 or $20 with salt. $35 kit, US only.",
+      "og:title": "Live Phytoplankton for Hatcheries & Reefs | Orr Biologicals",
+      "og:description": "Live phytoplankton for hatcheries and reef tanks: 16 oz Nannochloropsis oculata and Tisochrysis lutea cultures with f/2, $15 or $20 with salt. $35 kit, US only.",
       "og:url": "https://orrbiologicals.com/",
       "og:locale": "en_US",
       "og:image": "https://orrbiologicals.com/assets/og-core.jpg",
@@ -8867,8 +8922,8 @@
       "og:image:height": "630",
       "og:image:alt": "Orr Biologicals homepage: live microalgae for hatcheries and reef keepers, with a micrograph of Nannochloropsis oculata.",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Live microalgae for hatcheries and reef tanks | Orr Biologicals",
-      "twitter:description": "Live marine microalgae for hatcheries and reef keepers: 16 oz Nannochloropsis oculata and Tisochrysis lutea cultures with f/2, $15 or $20 with salt. $35 kit, US only.",
+      "twitter:title": "Live Phytoplankton for Hatcheries & Reefs | Orr Biologicals",
+      "twitter:description": "Live phytoplankton for hatcheries and reef tanks: 16 oz Nannochloropsis oculata and Tisochrysis lutea cultures with f/2, $15 or $20 with salt. $35 kit, US only.",
       "twitter:image": "https://orrbiologicals.com/assets/og-core.jpg",
       "twitter:image:alt": "Orr Biologicals homepage: live microalgae for hatcheries and reef keepers, with a micrograph of Nannochloropsis oculata."
     }
@@ -9019,7 +9074,8 @@
       "twitter:title": "Inventions: Algaephyte & Cyanoflow",
       "twitter:description": "Two research projects in development: Algaephyte monitors algae cultures and Cyanoflow images single algae cells. Both are concepts, not validated hardware.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Inventions: Algaephyte & Cyanoflow"
+      "twitter:image:alt": "Inventions: Algaephyte & Cyanoflow",
+      "og:image:alt": "Inventions: Algaephyte & Cyanoflow"
     }
   },
   {
@@ -9062,7 +9118,8 @@
     "meta": {
       "": "0; url=/culturekits",
       "robots": "noindex, follow",
-      "viewport": "width=device-width, initial-scale=1"
+      "viewport": "width=device-width, initial-scale=1",
+      "og:image:alt": "Moved to /culturekits | Orr Biologicals"
     }
   },
   {
@@ -9200,14 +9257,15 @@
       "twitter:title": "Scientific Literature Search & DOI Lookup",
       "twitter:description": "Resolve DOIs and find papers across Crossref and OpenAlex, with open-access status from OpenAlex.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Scientific Literature Search & DOI Lookup"
+      "twitter:image:alt": "Scientific Literature Search & DOI Lookup",
+      "og:image:alt": "Scientific Literature Search & DOI Lookup"
     }
   },
   {
     "url": "https://orrbiologicals.com/microalgae-cultivation/",
     "file": "microalgae-cultivation/index.html",
-    "current_title": "Microalgae Cultivation: Light and Monitoring | Orr Biologicals",
-    "recommended_title": "Microalgae Cultivation: Light and Monitoring | Orr Biologicals",
+    "current_title": "Microalgae Cultivation: Light & Monitoring | Orr Biologicals",
+    "recommended_title": "Microalgae Cultivation: Light & Monitoring | Orr Biologicals",
     "current_description": "How light, temperature, nutrients, carbon, mixing and monitoring interact when you grow microalgae. Includes measurement limits and species guides.",
     "recommended_description": "How light, temperature, nutrients, carbon, mixing and monitoring interact when you grow microalgae. Includes measurement limits and species guides.",
     "h1": [
@@ -9356,16 +9414,17 @@
       "viewport": "width=device-width, initial-scale=1",
       "description": "How light, temperature, nutrients, carbon, mixing and monitoring interact when you grow microalgae. Includes measurement limits and species guides.",
       "og:type": "website",
-      "og:title": "Microalgae Cultivation: Light and Monitoring | Orr Biologicals",
+      "og:title": "Microalgae Cultivation: Light & Monitoring | Orr Biologicals",
       "og:description": "How light, temperature, nutrients, carbon, mixing and monitoring interact when you grow microalgae. Includes measurement limits and species guides.",
       "og:url": "https://orrbiologicals.com/microalgae-cultivation/",
       "og:image": "https://orrbiologicals.com/assets/real/spirulina-farm.jpg",
       "og:site_name": "Orr Biologicals",
+      "og:image:alt": "Microalgae Cultivation: Light & Monitoring | Orr Biologicals",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Microalgae Cultivation: Light and Monitoring | Orr Biologicals",
+      "twitter:title": "Microalgae Cultivation: Light & Monitoring | Orr Biologicals",
       "twitter:description": "How light, temperature, nutrients, carbon, mixing and monitoring interact when you grow microalgae. Includes measurement limits and species guides.",
       "twitter:image": "https://orrbiologicals.com/assets/real/spirulina-farm.jpg",
-      "twitter:image:alt": "Microalgae Cultivation: Light and Monitoring | Orr Biologicals"
+      "twitter:image:alt": "Microalgae Cultivation: Light & Monitoring | Orr Biologicals"
     }
   },
   {
@@ -9514,6 +9573,7 @@
       "og:url": "https://orrbiologicals.com/photobioreactors/",
       "og:image": "https://orrbiologicals.com/assets/og.jpg",
       "og:site_name": "Orr Biologicals",
+      "og:image:alt": "Photobioreactors: Types, Light and Mixing | Orr Biologicals",
       "twitter:card": "summary_large_image",
       "twitter:title": "Photobioreactors: Types, Light and Mixing | Orr Biologicals",
       "twitter:description": "How photobioreactors work: open ponds and closed vessels, common reactor types, light and self-shading, mixing, sensors and scale-up limits, with sources.",
@@ -9526,8 +9586,8 @@
     "file": "phycolens.html",
     "current_title": "PhycoLens: Microalgae Habitat Map | Orr Biologicals",
     "recommended_title": "PhycoLens: Microalgae Habitat Map | Orr Biologicals",
-    "current_description": "PhycoLens is a free 3D globe for finding microalgae: click a coastal point and see a likelihood score out of 10, the water conditions and the satellite evidence behind it.",
-    "recommended_description": "PhycoLens is a free 3D globe for finding microalgae: click a coastal point and see a likelihood score out of 10, the water conditions and the satellite evidence behind it.",
+    "current_description": "PhyCoLens is a free 3D globe for finding microalgae: click a coastal point to see a likelihood score out of 10, the water conditions and the satellite evidence.",
+    "recommended_description": "PhyCoLens is a free 3D globe for finding microalgae: click a coastal point to see a likelihood score out of 10, the water conditions and the satellite evidence.",
     "h1": [
       "Click the world, see where microalgae may grow."
     ],
@@ -9665,13 +9725,13 @@
     "meta": {
       "": "",
       "viewport": "width=device-width, initial-scale=1",
-      "description": "PhycoLens is a free 3D globe for finding microalgae: click a coastal point and see a likelihood score out of 10, the water conditions and the satellite evidence behind it.",
+      "description": "PhyCoLens is a free 3D globe for finding microalgae: click a coastal point to see a likelihood score out of 10, the water conditions and the satellite evidence.",
       "robots": "max-image-preview:large",
       "theme-color": "#000000",
       "og:type": "website",
       "og:site_name": "Orr Biologicals",
       "og:title": "PhycoLens: a microalgae habitat map of the world",
-      "og:description": "PhycoLens is a free 3D globe for finding microalgae: click a coastal point and see a likelihood score out of 10, the water conditions and the satellite evidence behind it.",
+      "og:description": "PhyCoLens is a free 3D globe for finding microalgae: click a coastal point to see a likelihood score out of 10, the water conditions and the satellite evidence.",
       "og:url": "https://orrbiologicals.com/phycolens",
       "og:locale": "en_US",
       "og:image": "https://orrbiologicals.com/assets/og-core.jpg",
@@ -9681,7 +9741,7 @@
       "og:image:alt": "Orr Biologicals — live microalgae for hatcheries and reef keepers.",
       "twitter:card": "summary_large_image",
       "twitter:title": "PhycoLens: a microalgae habitat map of the world",
-      "twitter:description": "PhycoLens is a free 3D globe for finding microalgae: click a coastal point and see a likelihood score out of 10, the water conditions and the satellite evidence behind it.",
+      "twitter:description": "PhyCoLens is a free 3D globe for finding microalgae: click a coastal point to see a likelihood score out of 10, the water conditions and the satellite evidence.",
       "twitter:image": "https://orrbiologicals.com/assets/og-core.jpg",
       "twitter:image:alt": "Orr Biologicals — live microalgae for hatcheries and reef keepers."
     }
@@ -9729,6 +9789,7 @@
     "internal_links_in": [
       "https://orrbiologicals.com/",
       "https://orrbiologicals.com/Simulation/",
+      "https://orrbiologicals.com/algae",
       "https://orrbiologicals.com/algae-biotechnology/",
       "https://orrbiologicals.com/algae-research/",
       "https://orrbiologicals.com/algaephyte/",
@@ -9762,6 +9823,7 @@
       "https://orrbiologicals.com/blog/what-is-main-plain-language",
       "https://orrbiologicals.com/blog/winter-home-growing-warmth",
       "https://orrbiologicals.com/blog/zarrouk-medium-and-nutrients",
+      "https://orrbiologicals.com/culturekits",
       "https://orrbiologicals.com/cyanoflow",
       "https://orrbiologicals.com/demo/",
       "https://orrbiologicals.com/developers/",
@@ -9836,14 +9898,15 @@
       "twitter:title": "Privacy Policy | Orr Biologicals",
       "twitter:description": "How Orr Biologicals handles information on orrbiologicals.com — what we collect, the cookies and local storage we use, and the choices you have.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Privacy Policy | Orr Biologicals"
+      "twitter:image:alt": "Privacy Policy | Orr Biologicals",
+      "og:image:alt": "Privacy Policy | Orr Biologicals"
     }
   },
   {
     "url": "https://orrbiologicals.com/research/",
     "file": "research/index.html",
-    "current_title": "Algae Research Methods: Cultivation and Cells | Orr Biologicals",
-    "recommended_title": "Algae Research Methods: Cultivation and Cells | Orr Biologicals",
+    "current_title": "Algae Research Methods and Topic Map | Orr Biologicals",
+    "recommended_title": "Algae Research Methods and Topic Map | Orr Biologicals",
     "current_description": "How we study algae: cultivation, sensors, growth models, single-cell methods and the labels we use for evidence. Research concepts are not validated results.",
     "recommended_description": "How we study algae: cultivation, sensors, growth models, single-cell methods and the labels we use for evidence. Research concepts are not validated results.",
     "h1": [
@@ -10005,23 +10068,24 @@
       "viewport": "width=device-width, initial-scale=1",
       "description": "How we study algae: cultivation, sensors, growth models, single-cell methods and the labels we use for evidence. Research concepts are not validated results.",
       "og:type": "website",
-      "og:title": "Algae Research Methods: Cultivation and Cells | Orr Biologicals",
+      "og:title": "Algae Research Methods and Topic Map | Orr Biologicals",
       "og:description": "How we study algae: cultivation, sensors, growth models, single-cell methods and the labels we use for evidence. Research concepts are not validated results.",
       "og:url": "https://orrbiologicals.com/research/",
       "og:image": "https://orrbiologicals.com/assets/og.jpg",
       "og:site_name": "Orr Biologicals",
+      "og:image:alt": "Algae Research Methods and Topic Map | Orr Biologicals",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Algae Research Methods: Cultivation and Cells | Orr Biologicals",
+      "twitter:title": "Algae Research Methods and Topic Map | Orr Biologicals",
       "twitter:description": "How we study algae: cultivation, sensors, growth models, single-cell methods and the labels we use for evidence. Research concepts are not validated results.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Algae Research Methods: Cultivation and Cells | Orr Biologicals"
+      "twitter:image:alt": "Algae Research Methods and Topic Map | Orr Biologicals"
     }
   },
   {
     "url": "https://orrbiologicals.com/store",
     "file": "store.html",
-    "current_title": "Store — live algae, f/2 media and culture kits | Orr Biologicals",
-    "recommended_title": "Store — live algae, f/2 media and culture kits | Orr Biologicals",
+    "current_title": "Store: Live Algae, f/2 Media, Culture Kits | Orr Biologicals",
+    "recommended_title": "Store: Live Algae, f/2 Media, Culture Kits | Orr Biologicals",
     "current_description": "Live algae cultures, f/2 nutrient media and a one-gallon culture kit: 16 oz cultures $15 ($20 with salt), 1 L f/2 $24, kit $35. US shipping.",
     "recommended_description": "Live algae cultures, f/2 nutrient media and a one-gallon culture kit: 16 oz cultures $15 ($20 with salt), 1 L f/2 $24, kit $35. US shipping.",
     "h1": [
@@ -10053,7 +10117,7 @@
     ],
     "journey_stage": "Learn / evaluate research concepts",
     "cluster": "Site",
-    "content_words": 1217,
+    "content_words": 1215,
     "content_quality": "Editorial review required; word count is not a quality score",
     "internal_links_in": [
       "https://orrbiologicals.com/",
@@ -10213,7 +10277,7 @@
       "theme-color": "#000000",
       "og:type": "website",
       "og:site_name": "Orr Biologicals",
-      "og:title": "Store: live algae, f/2 nutrients and culture kits | Orr Biologicals",
+      "og:title": "Store: Live Algae, f/2 Media, Culture Kits | Orr Biologicals",
       "og:description": "Live algae cultures, f/2 nutrient media and a one-gallon culture kit: 16 oz cultures $15 ($20 with salt), 1 L f/2 $24, kit $35. US shipping.",
       "og:url": "https://orrbiologicals.com/store",
       "og:locale": "en_US",
@@ -10223,7 +10287,7 @@
       "og:image:height": "1024",
       "og:image:alt": "Cotton-plugged flasks of green microalgae cultures on a lit shelf.",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Store: live algae, f/2 nutrients and culture kits | Orr Biologicals",
+      "twitter:title": "Store: Live Algae, f/2 Media, Culture Kits | Orr Biologicals",
       "twitter:description": "Live algae cultures, f/2 nutrient media and a one-gallon culture kit: 16 oz cultures $15 ($20 with salt), 1 L f/2 $24, kit $35. US shipping.",
       "twitter:image": "https://orrbiologicals.com/assets/images/culturekit-hero.jpg",
       "twitter:image:alt": "Cotton-plugged flasks of green microalgae cultures on a lit shelf."
@@ -10363,7 +10427,8 @@
       "twitter:title": "Support Orr Biologicals Research",
       "twitter:description": "Voluntary Lightning contributions support Orr Biologicals research tools and free guides.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Support Orr Biologicals Research"
+      "twitter:image:alt": "Support Orr Biologicals Research",
+      "og:image:alt": "Support Orr Biologicals Research"
     }
   },
   {
@@ -10411,6 +10476,7 @@
     "internal_links_in": [
       "https://orrbiologicals.com/",
       "https://orrbiologicals.com/Simulation/",
+      "https://orrbiologicals.com/algae",
       "https://orrbiologicals.com/algae-biotechnology/",
       "https://orrbiologicals.com/algae-research/",
       "https://orrbiologicals.com/algaephyte/",
@@ -10444,6 +10510,7 @@
       "https://orrbiologicals.com/blog/what-is-main-plain-language",
       "https://orrbiologicals.com/blog/winter-home-growing-warmth",
       "https://orrbiologicals.com/blog/zarrouk-medium-and-nutrients",
+      "https://orrbiologicals.com/culturekits",
       "https://orrbiologicals.com/cyanoflow",
       "https://orrbiologicals.com/demo/",
       "https://orrbiologicals.com/developers/",
@@ -10519,7 +10586,8 @@
       "twitter:title": "Terms of Use | Orr Biologicals",
       "twitter:description": "Terms governing use of the Orr Biologicals website: informational content, open-source licensing, and limitation of liability.",
       "twitter:image": "https://orrbiologicals.com/assets/og.jpg",
-      "twitter:image:alt": "Terms of Use | Orr Biologicals"
+      "twitter:image:alt": "Terms of Use | Orr Biologicals",
+      "og:image:alt": "Terms of Use | Orr Biologicals"
     }
   }
 ]
