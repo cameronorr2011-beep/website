@@ -1,0 +1,48 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@4.9.20"]
+    },
+    "context-mode": {
+      "command": "npx",
+      "args": ["-y", "context-mode@2.2.25", "server"]
+    },
+    "biomcp": {
+      "command": "biomcp",
+      "args": ["serve"]
+    },
+    "mcp-for-blender": {
+      "command": "uvx",
+      "args": ["mcp-for-blender"]
+    },
+    "chrome-devtools-mcp": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@1.17.0"]
+    },
+    "codebase-memory-mcp": {
+      "command": "npx",
+      "args": ["-y", "codebase-memory-mcp@0.13.0"]
+    },
+    "github-mcp-server": {
+      "command": "github-mcp-server",
+      "args": ["stdio"]
+    },
+    "draw-io": {
+      "command": "npx",
+      "args": ["-y", "@next-ai-drawio/mcp-server@0.4.17"]
+    },
+    "sculta": {
+      "command": "npx",
+      "args": ["-y", "-p", "sculta-3d@0.5.1", "sculta-mcp", "--root", "."]
+    },
+    "TrendRadar": {
+      "command": "uv",
+      "args": ["run", "--directory", "C:\\Users\\YOURNAME\\voidbuilds-tools\\TrendRadar", "trendradar-mcp", "--transport", "stdio"]
+    },
+    "worldmonitor": {
+      "type": "http",
+      "url": "https://worldmonitor.app/mcp"
+    }
+  }
+}

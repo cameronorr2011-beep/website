@@ -1,0 +1,474 @@
+[
+  {
+    "repo": "0xShug0/audio.cpp",
+    "dir": "0xShug0__audio.cpp",
+    "commit": "363bebb",
+    "date": "2026-12-27",
+    "sizeMB": 373,
+    "skillCount": 0,
+    "sampleSkills": []
+  },
+  {
+    "repo": "ACE-Music/ACE-Step-1.5",
+    "dir": "ACE-Music__ACE-Step-1.5",
+    "commit": "2e59c9d",
+    "date": "2026-12-14",
+    "sizeMB": 31,
+    "skillCount": 6,
+    "sampleSkills": [
+      ".claude/skills/acestep-docs/SKILL.md",
+      ".claude/skills/acestep-songwriting/SKILL.md",
+      ".claude/skills/acestep-lyrics-transcription/SKILL.md",
+      ".claude/skills/acestep-thumbnail/SKILL.md"
+    ]
+  },
+  {
+    "repo": "AgriciDaniel/claude-blog",
+    "dir": "AgriciDaniel__claude-blog",
+    "commit": "c513e54",
+    "date": "2026-12-15",
+    "sizeMB": 18,
+    "skillCount": 33,
+    "sampleSkills": [
+      "skills/blog-google/SKILL.md",
+      "skills/blog-repurpose/SKILL.md",
+      "skills/blog/SKILL.md",
+      "skills/blog-discourse/SKILL.md"
+    ]
+  },
+  {
+    "repo": "AgriciDaniel/claude-seo",
+    "dir": "AgriciDaniel__claude-seo",
+    "commit": "63e1a59",
+    "date": "2026-12-24",
+    "sizeMB": 16,
+    "skillCount": 38,
+    "sampleSkills": [
+      "skills/seo-geo/SKILL.md",
+      "skills/seo-programmatic/SKILL.md",
+      "skills/seo-plan/SKILL.md",
+      "skills/seo-local/SKILL.md"
+    ]
+  },
+  {
+    "repo": "BioTender-max/awesome-bio-agent-skills",
+    "dir": "BioTender-max__awesome-bio-agent-skills",
+    "commit": "fff0682",
+    "date": "2026-12-19",
+    "sizeMB": 354,
+    "skillCount": 1706,
+    "sampleSkills": [
+      "skills/zamushwani/single-cell-atlas/SKILL.md",
+      "skills/zamushwani/immune-deconvolution/SKILL.md",
+      "skills/zamushwani/survival-analysis/SKILL.md",
+      "skills/zamushwani/cancer-multiomics/SKILL.md"
+    ]
+  },
+  {
+    "repo": "ComposioHQ/awesome-claude-skills",
+    "dir": "ComposioHQ__awesome-claude-skills",
+    "commit": "be2a406",
+    "date": "2026-07-24",
+    "sizeMB": 21,
+    "skillCount": 864,
+    "sampleSkills": [
+      "image-enhancer/SKILL.md",
+      "canvas-design/SKILL.md",
+      "content-research-writer/SKILL.md",
+      "webapp-testing/SKILL.md"
+    ]
+  },
+  {
+    "repo": "EL4CTEO/blender-skills",
+    "dir": "EL4CTEO__blender-skills",
+    "commit": "d26a132",
+    "date": "2026-12-26",
+    "sizeMB": 51,
+    "skillCount": 28,
+    "sampleSkills": [
+      "skills/blender-hair-grooming/SKILL.md",
+      "skills/blender-animation/SKILL.md",
+      "skills/blender-gaussian-splats/SKILL.md",
+      "skills/blender-export-pipelines/SKILL.md"
+    ]
+  },
+  {
+    "repo": "HeartMuLa/heartlib",
+    "dir": "HeartMuLa__heartlib",
+    "commit": "4406d1e",
+    "date": "2026-12-08",
+    "sizeMB": 20,
+    "skillCount": 0,
+    "sampleSkills": []
+  },
+  {
+    "repo": "JCodesMore/ai-website-cloner-template",
+    "dir": "JCodesMore__ai-website-cloner-template",
+    "commit": "d0aa509",
+    "date": "2026-12-12",
+    "sizeMB": 3,
+    "skillCount": 1,
+    "sampleSkills": [
+      ".agents/skills/clone-website/SKILL.md"
+    ]
+  },
+  {
+    "repo": "JuneYaooo/rea-video",
+    "dir": "JuneYaooo__rea-video",
+    "commit": "00bd886",
+    "date": "2026-12-27",
+    "sizeMB": 152,
+    "skillCount": 1,
+    "sampleSkills": [
+      "skills/rea-video/SKILL.md"
+    ]
+  },
+  {
+    "repo": "O0000-code/paper-search-pro",
+    "dir": "O0000-code__paper-search-pro",
+    "commit": "2b55e08",
+    "date": "2026-11-03",
+    "sizeMB": 40,
+    "skillCount": 1,
+    "sampleSkills": [
+      "SKILL.md"
+    ]
+  },
+  {
+    "repo": "OpenMontageInc/OpenMontage",
+    "dir": "OpenMontageInc__OpenMontage",
+    "commit": "cdf36a0",
+    "date": "2026-12-24",
+    "sizeMB": 165,
+    "skillCount": 141,
+    "sampleSkills": [
+      ".agents/skills/pika-h3-flex/SKILL.md",
+      ".agents/skills/seedance-2-5/SKILL.md",
+      ".agents/skills/character-rigging/SKILL.md",
+      ".agents/skills/create-video/SKILL.md"
+    ]
+  },
+  {
+    "repo": "Vincentwei1021/video-shotcraft",
+    "dir": "Vincentwei1021__video-shotcraft",
+    "commit": "ab34074",
+    "date": "2026-12-24",
+    "sizeMB": 96,
+    "skillCount": 1,
+    "sampleSkills": [
+      "SKILL.md"
+    ]
+  },
+  {
+    "repo": "WenyuChiou/ai-research-skills",
+    "dir": "WenyuChiou__ai-research-skills",
+    "commit": "aef8e4c",
+    "date": "2026-12-23",
+    "sizeMB": 20,
+    "skillCount": 0,
+    "sampleSkills": []
+  },
+  {
+    "repo": "affaan-m/ECC",
+    "dir": "affaan-m__ECC",
+    "commit": "88e768f",
+    "date": "2026-12-23",
+    "sizeMB": 120,
+    "skillCount": 1143,
+    "sampleSkills": [
+      "skills/content-hash-cache-pattern/SKILL.md",
+      "skills/kotlin-patterns/SKILL.md",
+      "skills/django-verification/SKILL.md",
+      "skills/logistics-exception-management/SKILL.md"
+    ]
+  },
+  {
+    "repo": "agent-sh/agnix",
+    "dir": "agent-sh__agnix",
+    "commit": "3a30b77",
+    "date": "2026-12-27",
+    "sizeMB": 253,
+    "skillCount": 89,
+    "sampleSkills": [
+      "skills/agnix/SKILL.md",
+      "plugin/skills/agnix/SKILL.md",
+      "tests/fixtures/skills/windows-path/SKILL.md",
+      "tests/fixtures/skills/deep-reference/SKILL.md"
+    ]
+  },
+  {
+    "repo": "agmmnn/awesome-blender",
+    "dir": "agmmnn__awesome-blender",
+    "commit": "6064882",
+    "date": "2026-12-27",
+    "sizeMB": 15,
+    "skillCount": 1,
+    "sampleSkills": [
+      "plugin/skills/awesome-blender/SKILL.md"
+    ]
+  },
+  {
+    "repo": "arjun988/blender-skills",
+    "dir": "arjun988__blender-skills",
+    "commit": "a681018",
+    "date": "2026-12-27",
+    "sizeMB": 7,
+    "skillCount": 190,
+    "sampleSkills": [
+      ".claude/skills/genre-rpg/SKILL.md",
+      ".claude/skills/chibi-style/SKILL.md",
+      ".claude/skills/archviz/SKILL.md",
+      ".claude/skills/historical-worlds/SKILL.md"
+    ]
+  },
+  {
+    "repo": "bitjaru/styleseed",
+    "dir": "bitjaru__styleseed",
+    "commit": "6f890b3",
+    "date": "2026-12-18",
+    "sizeMB": 182,
+    "skillCount": 3,
+    "sampleSkills": [
+      "skills/styleseed/SKILL.md",
+      "engine/.claude/skills/styleseed/SKILL.md",
+      "extensions/learning/skills/ss-learn/SKILL.md"
+    ]
+  },
+  {
+    "repo": "citrolabs/ego-lite",
+    "dir": "citrolabs__ego-lite",
+    "commit": "98d33c9",
+    "date": "2026-12-24",
+    "sizeMB": 10,
+    "skillCount": 3,
+    "sampleSkills": [
+      "skills/ego-browser/SKILL.md",
+      "plugins/ego/skills/ego-browser/SKILL.md",
+      "package/ego-browser/skill-body/SKILL.md"
+    ]
+  },
+  {
+    "repo": "coreyhaines31/marketingskills",
+    "dir": "coreyhaines31__marketingskills",
+    "commit": "52e78c7",
+    "date": "2026-12-21",
+    "sizeMB": 14,
+    "skillCount": 53,
+    "sampleSkills": [
+      "skills/cold-email/SKILL.md",
+      "skills/popups/SKILL.md",
+      "skills/competitors/SKILL.md",
+      "skills/cro/SKILL.md"
+    ]
+  },
+  {
+    "repo": "doorlessai/explainer-video",
+    "dir": "doorlessai__explainer-video",
+    "commit": "59c6782",
+    "date": "2026-12-26",
+    "sizeMB": 421,
+    "skillCount": 1,
+    "sampleSkills": [
+      "skills/explainer-video/SKILL.md"
+    ]
+  },
+  {
+    "repo": "everyinfra/seo-skills",
+    "dir": "everyinfra__seo-skills",
+    "commit": "15e9d8a",
+    "date": "2026-12-27",
+    "sizeMB": 24,
+    "skillCount": 1,
+    "sampleSkills": [
+      "skills/seo-suite/SKILL.md"
+    ]
+  },
+  {
+    "repo": "feichanggege/ecommerce-visual-copywriting-skill",
+    "dir": "feichanggege__ecommerce-visual-copywriting-skill",
+    "commit": "002b9f0",
+    "date": "2026-12-22",
+    "sizeMB": 4,
+    "skillCount": 1,
+    "sampleSkills": [
+      "SKILL.md"
+    ]
+  },
+  {
+    "repo": "itsthecsguy/ratchet",
+    "dir": "itsthecsguy__ratchet",
+    "commit": "c42776b",
+    "date": "2026-12-26",
+    "sizeMB": 11,
+    "skillCount": 2,
+    "sampleSkills": [
+      "examples/orders-service/.claude/skills/repo-conventions/SKILL.md",
+      "examples/ts-service/.claude/skills/ts-service/SKILL.md"
+    ]
+  },
+  {
+    "repo": "jackwener/OpenCLI",
+    "dir": "jackwener__OpenCLI",
+    "commit": "58cef04",
+    "date": "2026-12-23",
+    "sizeMB": 43,
+    "skillCount": 7,
+    "sampleSkills": [
+      "skills/review/SKILL.md",
+      "skills/opencli-browser/SKILL.md",
+      "skills/opencli-autofix/SKILL.md",
+      "skills/smart-search/SKILL.md"
+    ]
+  },
+  {
+    "repo": "mvanhorn/last30days-skill",
+    "dir": "mvanhorn__last30days-skill",
+    "commit": "d95277f",
+    "date": "2026-12-21",
+    "sizeMB": 77,
+    "skillCount": 1,
+    "sampleSkills": [
+      "skills/last30days/SKILL.md"
+    ]
+  },
+  {
+    "repo": "naodeng/awesome-qa-skills",
+    "dir": "naodeng__awesome-qa-skills",
+    "commit": "92467e80",
+    "date": "2026-12-27",
+    "sizeMB": 165,
+    "skillCount": 700,
+    "sampleSkills": [
+      "skills/en/testing-types/ai-test-scenario-generation/SKILL.md",
+      "skills/en/testing-types/rag-chunking-quality-evaluation/SKILL.md",
+      "skills/en/testing-types/agent-scope-drift-review/SKILL.md",
+      "skills/en/testing-types/ci-test-optimization/SKILL.md"
+    ]
+  },
+  {
+    "repo": "nexscope-ai/eCommerce-Skills",
+    "dir": "nexscope-ai__eCommerce-Skills",
+    "commit": "55c38c0",
+    "date": "2026-12-04",
+    "sizeMB": 5,
+    "skillCount": 162,
+    "sampleSkills": [
+      "shopify-facebook-instagram-shop/SKILL.md",
+      "public-status-page/SKILL.md",
+      "walmart-seller-guide/SKILL.md",
+      "walmart-price-tracker/SKILL.md"
+    ]
+  },
+  {
+    "repo": "nowork-studio/notfair-plugin",
+    "dir": "nowork-studio__notfair-plugin",
+    "commit": "9a489f5",
+    "date": "2026-12-14",
+    "sizeMB": 3,
+    "skillCount": 46,
+    "sampleSkills": [
+      "skills/competitor-pages/SKILL.md",
+      "skills/google-ads-landing/SKILL.md",
+      "skills/seo-analysis/SKILL.md",
+      "skills/geo-optimizer/SKILL.md"
+    ]
+  },
+  {
+    "repo": "petrkindlmann/qa-skills",
+    "dir": "petrkindlmann__qa-skills",
+    "commit": "8dc687d",
+    "date": "2026-12-24",
+    "sizeMB": 27,
+    "skillCount": 50,
+    "sampleSkills": [
+      "skills/ai-system-testing/SKILL.md",
+      "skills/testing-in-production/SKILL.md",
+      "skills/api-testing/SKILL.md",
+      "skills/test-planning/SKILL.md"
+    ]
+  },
+  {
+    "repo": "proffesor-for-testing/agentic-qe",
+    "dir": "proffesor-for-testing__agentic-qe",
+    "commit": "572e5db",
+    "date": "2026-12-26",
+    "sizeMB": 131,
+    "skillCount": 316,
+    "sampleSkills": [
+      ".agents/skills/aqe-research/SKILL.md",
+      ".agents/skills/aqe-plan-work/SKILL.md",
+      ".agents/skills/aqe-plan-quality/SKILL.md",
+      ".agents/skills/aqe-test-change/SKILL.md"
+    ]
+  },
+  {
+    "repo": "ruvnet/ruflo",
+    "dir": "ruvnet__ruflo",
+    "commit": "497369c",
+    "date": "2026-12-22",
+    "sizeMB": 269,
+    "skillCount": 403,
+    "sampleSkills": [
+      "SKILL.md",
+      "chatgpt-plugin/skills/federation-status/SKILL.md",
+      "chatgpt-plugin/skills/federation-audit/SKILL.md",
+      "chatgpt-plugin/skills/federation-init/SKILL.md"
+    ]
+  },
+  {
+    "repo": "sickn33/agentic-awesome-skills",
+    "dir": "sickn33__agentic-awesome-skills",
+    "commit": "ea59dc0e",
+    "date": "2026-12-27",
+    "sizeMB": 838,
+    "skillCount": 12646,
+    "sampleSkills": [
+      "skills/hubspot-automation/SKILL.md",
+      "skills/uxkin-research/SKILL.md",
+      "skills/aws-vpc/SKILL.md",
+      "skills/nap-consistency-checker/SKILL.md"
+    ]
+  },
+  {
+    "repo": "sno-ai/mda",
+    "dir": "sno-ai__mda",
+    "commit": "03a0f41",
+    "date": "2026-05-26",
+    "sizeMB": 11,
+    "skillCount": 8,
+    "sampleSkills": [
+      "conformance/compile/46-basic-targets/expected/SKILL.md",
+      "examples/skill-md/node-tools/SKILL.md",
+      "examples/skill-md/intro/SKILL.md",
+      "compat/codex-cli/build/SKILL.md"
+    ]
+  },
+  {
+    "repo": "vercel-labs/agent-browser",
+    "dir": "vercel-labs__agent-browser",
+    "commit": "e461e8e",
+    "date": "2026-12-25",
+    "sizeMB": 29,
+    "skillCount": 13,
+    "sampleSkills": [
+      "skills/agent-browser/SKILL.md",
+      ".agents/skills/technical-writer/SKILL.md",
+      "skill-data/modern-web-guidance/SKILL.md",
+      "skill-data/dogfood/SKILL.md"
+    ]
+  },
+  {
+    "repo": "xjli360/sealeap-ecommerce-skills",
+    "dir": "xjli360__sealeap-ecommerce-skills",
+    "commit": "fd89dce",
+    "date": "2026-12-06",
+    "sizeMB": 10,
+    "skillCount": 198,
+    "sampleSkills": [
+      "sealeap-amazon-skills/etsy/sealeap-etsy-shipping-promises/SKILL.md",
+      "sealeap-amazon-skills/etsy/sealeap-etsy-listing-visuals/SKILL.md",
+      "sealeap-amazon-skills/etsy/sealeap-etsy-custom-orders/SKILL.md",
+      "sealeap-amazon-skills/etsy/sealeap-etsy-brand-content/SKILL.md"
+    ]
+  }
+]

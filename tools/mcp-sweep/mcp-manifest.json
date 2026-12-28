@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-27",
+  "host": "cloud Linux x86_64, Node v24.22.1, Python 3.12.3, uv 0.14.0",
+  "source": "cameronorr2011-beep/voidbuilds AGENTS.md main sections 12 and 13 (local mirror path did not exist in sandbox)",
+  "mcpServers": [
+    { "name": "context7", "package": "@upstash/context7-mcp", "version": "4.9.20", "transport": "stdio", "install": "npm install -g @upstash/context7-mcp@4.9.20", "ok": true, "tools": 2, "probe": "initialize+tools/list pass; resolve-library-id live call returned /vercel/next.js", "env": ["CONTEXT7_API_KEY (optional)"] },
+    { "name": "context-mode", "package": "context-mode", "version": "2.2.25", "transport": "stdio", "install": "npm install -g context-mode@2.2.25", "args": ["server"], "ok": true, "tools": 9, "probe": "initialize+tools/list pass", "env": [] },
+    { "name": "biomcp", "package": "biomcp-cli", "version": "1.0.3", "transport": "stdio", "install": "uv tool install biomcp-cli", "args": ["serve"], "ok": true, "tools": 2, "probe": "initialize+tools/list pass; biomcp get gene KRAS returned HGNC:6407", "env": [] },
+    { "name": "mcp-for-blender", "package": "mcp-for-blender", "version": "1.30.0", "transport": "stdio", "install": "uv tool install mcp-for-blender", "ok": true, "tools": 14, "probe": "initialize+tools/list pass", "needs": ["Blender open + addon (mcp-for-blender setup)"], "env": [] },
+    { "name": "chrome-devtools-mcp", "package": "chrome-devtools-mcp", "version": "1.17.0", "transport": "stdio", "install": "npm install -g chrome-devtools-mcp@1.17.0", "ok": true, "tools": 38, "probe": "initialize+tools/list pass; browser calls not tested (no Chrome in cloud)", "needs": ["Google Chrome"] },
+    { "name": "codebase-memory-mcp", "package": "codebase-memory-mcp", "version": "0.13.0", "transport": "stdio", "install": "npm install -g codebase-memory-mcp@0.13.0", "ok": true, "tools": 17, "probe": "initialize+tools/list pass; --version pass", "needs": ["first run downloads ~350 MB native binary"] },
+    { "name": "github-mcp-server", "package": "github/github-mcp-server release", "version": "2.4.2", "transport": "stdio", "install": "download github-mcp-server_Windows_x86_64.zip v2.4.2", "args": ["stdio"], "ok": true, "tools": 48, "probe": "initialize+tools/list pass unauthenticated; authenticated calls not tested", "env": ["GITHUB_PERSONAL_ACCESS_TOKEN"] },
+    { "name": "draw-io", "package": "@next-ai-drawio/mcp-server", "version": "0.4.17", "transport": "stdio", "install": "npm install -g @next-ai-drawio/mcp-server@0.4.17", "ok": true, "tools": 16, "probe": "initialize+tools/list pass", "env": [] },
+    { "name": "sculta", "package": "sculta-3d", "version": "0.5.1", "transport": "stdio", "install": "npm install -g sculta-3d@0.5.1", "args": ["-p", "sculta-3d@0.5.1", "sculta-mcp", "--root", "."], "ok": true, "tools": 4, "probe": "initialize+tools/list pass; sculta eval wrote a 2,004-byte GLB", "env": [] },
+    { "name": "TrendRadar", "package": "sansan0/TrendRadar", "version": "6.13.0 / mcp 5.0.0", "transport": "stdio", "install": "git clone https://github.com/sansan0/TrendRadar.git && uv sync --locked", "args": ["run", "--directory", "<TrendRadar>", "trendradar-mcp", "--transport", "stdio"], "ok": true, "tools": 31, "probe": "initialize+tools/list pass", "env": ["DEEPSEEK_API_KEY (optional)", "WEB_SEARCH_API_KEY (optional)"] },
+    { "name": "worldmonitor", "package": "remote HTTP", "version": "n/a", "transport": "http", "url": "https://worldmonitor.app/mcp", "install": "none (remote)", "ok": false, "tools": "public tools/list pass", "probe": "initialize returned -32001 Sign-in required", "env": ["World Monitor free OAuth account OR X-WorldMonitor-Key (paid)"] }
+  ],
+  "skills": {
+    "reposCloned": 37,
+    "reposWithSkillMd": 34,
+    "skillFiles": 18857,
+    "skillFilesWithValidFrontMatter": 18597,
+    "skillFilesWithoutFrontMatter": 260,
+    "reposWithoutSkillMd": ["0xShug0/audio.cpp", "HeartMuLa/heartlib", "WenyuChiou/ai-research-skills"],
+    "manifest": "skills-manifest.json"
+  },
+  "kit": {
+    "source": "tools/mcp-sweep/kit/",
+    "zip": "tools/mcp-sweep/voidbuilds-mcp-kit.zip",
+    "windowsScriptsTestedOnWindows": false,
+    "verifyMjsTestedOnLinux": true
+  }
+}

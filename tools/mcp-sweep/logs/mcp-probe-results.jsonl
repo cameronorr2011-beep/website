@@ -1,0 +1,45 @@
+Traceback (most recent call last):
+  File "/workspace/chats/120aee60203dfb164fda9f88/tools/mcp-sweep/probe_mcp.py", line 101, in <module>
+    spec = json.loads(sys.argv[1])
+                      ~~~~~~~~^^^
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "/workspace/chats/120aee60203dfb164fda9f88/tools/mcp-sweep/probe_mcp.py", line 101, in <module>
+    spec = json.loads(sys.argv[1])
+                      ~~~~~~~~^^^
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "/workspace/chats/120aee60203dfb164fda9f88/tools/mcp-sweep/probe_mcp.py", line 101, in <module>
+    spec = json.loads(sys.argv[1])
+                      ~~~~~~~~^^^
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "/workspace/chats/120aee60203dfb164fda9f88/tools/mcp-sweep/probe_mcp.py", line 101, in <module>
+    spec = json.loads(sys.argv[1])
+                      ~~~~~~~~^^^
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "/workspace/chats/120aee60203dfb164fda9f88/tools/mcp-sweep/probe_mcp.py", line 101, in <module>
+    spec = json.loads(sys.argv[1])
+                      ~~~~~~~~^^^
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "/workspace/chats/120aee60203dfb164fda9f88/tools/mcp-sweep/probe_mcp.py", line 101, in <module>
+    spec = json.loads(sys.argv[1])
+                      ~~~~~~~~^^^
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "/workspace/chats/120aee60203dfb164fda9f88/tools/mcp-sweep/probe_mcp.py", line 101, in <module>
+    spec = json.loads(sys.argv[1])
+                      ~~~~~~~~^^^
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "/workspace/chats/120aee60203dfb164fda9f88/tools/mcp-sweep/probe_mcp.py", line 101, in <module>
+    spec = json.loads(sys.argv[1])
+                      ~~~~~~~~^^^
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "/workspace/chats/120aee60203dfb164fda9f88/tools/mcp-sweep/probe_mcp.py", line 101, in <module>
+    spec = json.loads(sys.argv[1])
+                      ~~~~~~~~^^^
+IndexError: list index out of range

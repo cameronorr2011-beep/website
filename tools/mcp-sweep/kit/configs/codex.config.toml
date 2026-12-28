@@ -1,0 +1,47 @@
+# Append to %USERPROFILE%\.codex\config.toml (or .codex\config.toml in a trusted project).
+# Restart Codex, then check with: codex mcp list   (or /mcp in the TUI)
+
+[mcp_servers.context7]
+command = "npx"
+args = ["-y", "@upstash/context7-mcp@4.9.20"]
+env_vars = ["CONTEXT7_API_KEY"]
+
+[mcp_servers.context-mode]
+command = "npx"
+args = ["-y", "context-mode@2.2.25", "server"]
+
+[mcp_servers.biomcp]
+command = "biomcp"
+args = ["serve"]
+
+[mcp_servers.mcp-for-blender]
+command = "uvx"
+args = ["mcp-for-blender"]
+
+[mcp_servers.chrome-devtools-mcp]
+command = "npx"
+args = ["-y", "chrome-devtools-mcp@1.17.0"]
+
+[mcp_servers.codebase-memory-mcp]
+command = "npx"
+args = ["-y", "codebase-memory-mcp@0.13.0"]
+
+[mcp_servers.github-mcp-server]
+command = "github-mcp-server"
+args = ["stdio"]
+env_vars = ["GITHUB_PERSONAL_ACCESS_TOKEN"]
+
+[mcp_servers.draw-io]
+command = "npx"
+args = ["-y", "@next-ai-drawio/mcp-server@0.4.17"]
+
+[mcp_servers.sculta]
+command = "npx"
+args = ["-y", "-p", "sculta-3d@0.5.1", "sculta-mcp", "--root", "."]
+
+[mcp_servers.TrendRadar]
+command = "uv"
+args = ["run", "--directory", "C:\\Users\\YOURNAME\\voidbuilds-tools\\TrendRadar", "trendradar-mcp", "--transport", "stdio"]
+
+[mcp_servers.worldmonitor]
+url = "https://worldmonitor.app/mcp"

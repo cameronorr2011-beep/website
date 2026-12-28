@@ -1,0 +1,7 @@
+# Large local test artifacts: not needed in the repo.
+# Rebuild with clone_skills.sh and install steps in kit/README.md.
+skills/
+readmes/
+mcp/node_modules/
+bin/
+logs/*.err

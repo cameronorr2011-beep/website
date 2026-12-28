@@ -1,0 +1,22 @@
+{
+  "name": "mcp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@next-ai-drawio/mcp-server": "^0.4.17",
+    "@upstash/context7-mcp": "^4.9.20",
+    "chrome-devtools-mcp": "^1.17.0",
+    "codebase-memory-mcp": "^0.13.0",
+    "context-mode": "^2.2.25",
+    "sculta-3d": "^0.5.1",
+    "worldmonitor": "^0.2.3"
+  }
+}

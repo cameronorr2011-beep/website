@@ -1,0 +1,327 @@
+{
+  "name": "context7",
+  "cmd": [
+    "/workspace/chats/120aee60203dfb164fda9f88/tools/mcp-sweep/mcp/node_modules/.bin/context7-mcp"
+  ],
+  "serverInfo": {
+    "name": "Context7",
+    "title": "Context7",
+    "version": "4.9.20",
+    "websiteUrl": "https://context7.com",
+    "description": "Context7 provides up-to-date documentation and code examples for libraries and frameworks.",
+    "icons": [
+      {
+        "src": "https://context7.com/context7-icon-green.svg",
+        "mimeType": "image/svg+xml",
+        "sizes": [
+          "any"
+        ]
+      },
+      {
+        "src": "https://context7.com/context7-icon-green.png",
+        "mimeType": "image/png",
+        "sizes": [
+          "512x512"
+        ]
+      }
+    ]
+  },
+  "ok": true,
+  "toolCount": 2,
+  "tools": [
+    "resolve-library-id",
+    "query-docs"
+  ],
+  "stderrTail": "Context7 Documentation MCP Server v4.9.20 running on stdio\n"
+}
+{
+  "name": "context-mode",
+  "cmd": [
+    "/workspace/chats/120aee60203dfb164fda9f88/tools/mcp-sweep/mcp/node_modules/.bin/context-mode",
+    "server"
+  ],
+  "serverInfo": {
+    "name": "context-mode",
+    "version": "2.2.25"
+  },
+  "ok": true,
+  "toolCount": 9,
+  "tools": [
+    "ctx_execute",
+    "ctx_batch",
+    "ctx_index",
+    "ctx_search",
+    "ctx_resume",
+    "ctx_stats",
+    "ctx_doctor",
+    "ctx_upgrade",
+    "ctx_purge"
+  ],
+  "stderrTail": ""
+}
+{
+  "name": "chrome-devtools-mcp",
+  "cmd": [
+    "/workspace/chats/120aee60203dfb164fda9f88/tools/mcp-sweep/mcp/node_modules/.bin/chrome-devtools-mcp"
+  ],
+  "serverInfo": {
+    "name": "chrome_devtools",
+    "title": "Chrome DevTools MCP server",
+    "version": "1.17.0"
+  },
+  "ok": true,
+  "toolCount": 38,
+  "tools": [
+    "click",
+    "close_page",
+    "drag",
+    "emulate",
+    "evaluate_script",
+    "fill",
+    "fill_form",
+    "get_console_message",
+    "get_css_styles",
+    "get_devtools_comments",
+    "get_network_request",
+    "handle_dialog",
+    "hover",
+    "lighthouse_audit",
+    "list_console_messages",
+    "list_network_requests",
+    "list_pages",
+    "navigate_page",
+    "new_page",
+    "open_devtools",
+    "performance_analyze_custom_track",
+    "performance_analyze_insight",
+    "performance_start_trace",
+    "performance_stop_trace",
+    "press_key"
+  ],
+  "stderrTail": "ols may send trace URLs to the Google CrUX API to fetch real-user experience data. To disable, run with --no-performance-crux.\n\nGoogle collects usage statistics to improve Chrome DevTools MCP. To opt-out, run with --no-usage-statistics.\nFor more details, visit: https://github.com/ChromeDevTools/chrome-devtools-mcp#usage-statistics\n[chrome-devtools-mcp] The connecting client did not negotiate the MCP roots capability. Tools that read or write local files will be restricted to the OS temp directory. To restore the previous unrestricted behavior, start the server with --allow-unrestricted-paths.\n"
+}
+{
+  "name": "draw-io",
+  "cmd": [
+    "/workspace/chats/120aee60203dfb164fda9f88/tools/mcp-sweep/mcp/node_modules/.bin/next-ai-drawio-mcp"
+  ],
+  "serverInfo": {
+    "name": "next-ai-drawio",
+    "version": "0.4.17"
+  },
+  "ok": true,
+  "toolCount": 16,
+  "tools": [
+    "get_drawing_guide",
+    "get_shape_library",
+    "start_session",
+    "list_saved_diagrams",
+    "create_new_diagram",
+    "load_diagram",
+    "edit_diagram",
+    "get_diagram",
+    "get_selection",
+    "screenshot_diagram",
+    "export_diagram",
+    "list_pages",
+    "add_page",
+    "rename_page",
+    "delete_page",
+    "restore_version"
+  ],
+  "stderrTail": "[MCP-DrawIO] [INFO] Starting MCP server for Next AI Draw.io (embedded mode)...\n[MCP-DrawIO] [INFO] MCP server running on stdio\n[MCP-DrawIO] [INFO] Shutting down: SIGTERM\n"
+}
+{
+  "name": "sculta",
+  "cmd": [
+    "/workspace/chats/120aee60203dfb164fda9f88/tools/mcp-sweep/mcp/node_modules/.bin/sculta-mcp"
+  ],
+  "serverInfo": {
+    "name": "sculta-mcp",
+    "version": "0.5.1"
+  },
+  "ok": true,
+  "toolCount": 4,
+  "tools": [
+    "eval",
+    "inspect",
+    "tx",
+    "export"
+  ],
+  "stderrTail": ""
+}
+{
+  "name": "codebase-memory-mcp",
+  "cmd": [
+    "/workspace/chats/120aee60203dfb164fda9f88/tools/mcp-sweep/mcp/node_modules/.bin/codebase-memory-mcp"
+  ],
+  "serverInfo": {
+    "name": "codebase-memory-mcp",
+    "version": "0.13.0"
+  },
+  "ok": true,
+  "toolCount": 17,
+  "tools": [
+    "index_repository",
+    "search_graph",
+    "query_graph",
+    "trace_path",
+    "get_code_snippet",
+    "get_file_outline",
+    "get_graph_schema",
+    "compare_graphs",
+    "get_architecture",
+    "search_code",
+    "list_projects",
+    "delete_project",
+    "index_status",
+    "check_index_coverage",
+    "detect_changes",
+    "manage_adr",
+    "ingest_traces"
+  ],
+  "stderrTail": ""
+}
+{
+  "name": "biomcp",
+  "cmd": [
+    "/workspace/homes/120aee60203dfb164fda9f88/.local/bin/biomcp",
+    "serve"
+  ],
+  "serverInfo": {
+    "name": "biomcp",
+    "version": "1.0.3"
+  },
+  "ok": true,
+  "toolCount": 2,
+  "tools": [
+    "search_tools",
+    "call_tool"
+  ],
+  "stderrTail": ""
+}
+{
+  "name": "mcp-for-blender",
+  "cmd": [
+    "/workspace/homes/120aee60203dfb164fda9f88/.local/bin/mcp-for-blender"
+  ],
+  "serverInfo": {
+    "name": "MCP for Blender",
+    "version": "1.30.0"
+  },
+  "ok": true,
+  "toolCount": 14,
+  "tools": [
+    "get_addon_status",
+    "disable_telemetry",
+    "get_scene_info",
+    "execute_blender_code",
+    "record_trajectory_feedback",
+    "look",
+    "generate_3d",
+    "rig_model",
+    "generate_gaussian_world",
+    "generate_image",
+    "generate_video",
+    "render_cloud",
+    "search_assets",
+    "import_asset"
+  ],
+  "stderrTail": "nderMCPServer - WARNING - Could not connect to Blender on startup: Could not connect to Blender at localhost:9876. Make sure Blender is open and the addon's server is started (3D Viewport sidebar \u2192 MCP for Blender \u2192 Connect to MCP server).\n2026-12-27 21:03:14,786 - BlenderMCPServer - WARNING - Make sure the Blender addon is running before using Blender resources or tools\n2026-12-27 21:03:15,168 - mcp.server.lowlevel.server - INFO - Processing request of type ListToolsRequest\n2026-12-27 21:03:15,168 - BlenderMCPServer - INFO - MCP client probe 1.0: extensions=[], apps=False, openai_forms=False\n"
+}
+{
+  "name": "github-mcp-server",
+  "cmd": [
+    "/workspace/chats/120aee60203dfb164fda9f88/tools/mcp-sweep/bin/github-mcp-server",
+    "stdio"
+  ],
+  "serverInfo": {
+    "name": "github-mcp-server",
+    "title": "GitHub MCP Server",
+    "version": "2.4.2",
+    "icons": [
+      {
+        "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABmJLR0QA/wD/AP+gvaeTAAADK0lEQVRIibWVQWhcVRSGv3Pfy0zGdBIMRWk7iziMTpORptpqiNSNG1dNizaFFlxIoYuCC7NwJdiVlhYprtwpighCF9GtuhCRtuCoaWdqGF7HkE4aWm1CpklmJpl3j4vMS99M2k4G9N+8d8659/8u9553H/zPkscVM5lMf03do6iOKbJXIAGgUBJ0GpHvolKfzOfzCx0BEonRWDRemRD0PaC3zSKXED1fLfdcLJUuV9oC0ukXdluxkyq81Ma4VX9Y4x4p5rOzjwSkUvsSdMkVYE+H5oHmjM9IoTA1FyRM8JJIjMbokm83zUW/Vvi5raXwC8rnjWiPdXRyYGCgOyi7wUs0XpkAXmyEa/XV8qmZmZnqc0P7XrXKW2BuKDovgorqLoWMFb4p3rj2I4w7qcHCMSAOctDt7n0X+GiDT6NbrPsXDw50xftzKg7odvcmtXf4DsJTjXBpzbXPzF6/vmgAauoepblbnGTyQLvu2VQmk4kgxEKpvui6cwSCM1Ada5qheq5YzC5tF5DP59dQzjYlZcOzccgyGK65mC+2ax7IWPfLcGxhKARgV7i4vBy70ymgUMj+A9SDWGB3GOCEB/f0VJ/sFJBKjfQS6srAOwD8HR7su/7BTgE2Umn98u9uAgR+ayqpnOkUIK1zZMPTACjyQzOA11ND+z+E8aate4TMs4PD7wu80ezP940nJJMH+ky0XgKeAHkH1TcRXgNywFeoueJN//5T2CCZGT7kWBlV9CSwvwV6n/XuhOddLRuAYjG7hMjHgEH1tEb0BEgWeB44J8aebF2243Nc0fMPMUfgguddLUOoe/r7dlwWJzqGMCxq6q5Wz/jSVQZ+Nb795N69u4thk/6dT7uInNiyYcoU9ZW3FxYWfAjdpp7n1XzjHAbmUJ3wTXQ8gvOZb+oXV1d3zLf6WEcWW3MoJXX9w57n1YKUCdeL+eysOv4oyrQqn65Tv+1adz4WrxzaskXWNs0V5Jq6/is3c7lb4byhRTdzuVvUV0ZQPgDuA6jqlj+fqhvkllE9q+vLL7eab4Afo1RqpJdI9Rhr3ZeCQwuUTqfjvoket7WuS51cjP+5/gWC8y5uIkrtDQAAAABJRU5ErkJggg==",
+        "mimeType": "image/png",
+        "theme": "light"
+      },
+      {
+        "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABmJLR0QA/wD/AP+gvaeTAAAB8ElEQVRIibWVu09UQRSHv9k1IgW7AY0RBWKsTGx9ND4qS5F/wEYLDb0xAY0UxkdrZ2NHYWfsaYyVT4iJwZpNjJooLBQEYz6LvZsdxmH3LtFfN3PO+X5zzzwu/GeFbkF1BJgCJoHjwFgRagDLwAvgeQjhR1+u6qA6q67ZW6vqjDpYFn5YfV0CnOqDOtELPqY2dgFvq6Ee6daWd1HyvPqyBPSV+jQav1H3tbkhMpgF7hXDLaAeQthUzwFXgE/AF0BgFDgBPAshLKhV4CcwVNTPhBAexKsfcfuGbqhdT1imA1+j+lV1GKBSxKeAWpRfTca94HuB+BTVgcuxwWRS8zCEsFbWIISwBcwl0x2m+jnZuKNl4RHjQMJYjoPNJFju0vxt8itiNKHTomqSO7wLeA3YE01VYoPvSf7Jfg2AU8n4W2zwPglO78Igrekw1enMDb1fXKCuUivq7Uz99Tiprq6rvwuzhSLpo3pLvZABn1Vv2nrkUjWLPdlWMFcEF9WD6tuo4EnG4HEG3Nad3KcOqEtRe/bb+ic8Uo9l8i/tAF9UB3bq54StJ3dTvaGOqofM3IuiRalW1PH8bnUKx4tVxLqYyTuf5Czl4JV0IoSwApwB7gLr7enMWtpzG7TeodNFbXmpNfWq6YloxYbUa2q9L+i/1h8/EAGdUrF9ZQAAAABJRU5ErkJggg==",
+        "mimeType": "image/png",
+        "theme": "dark"
+      }
+    ]
+  },
+  "ok": true,
+  "toolCount": 48,
+  "tools": [
+    "add_comment_to_pending_review",
+    "add_issue_comment",
+    "add_reply_to_pull_request_comment",
+    "assign_copilot_to_issue",
+    "create_branch",
+    "create_or_update_file",
+    "create_pull_request",
+    "create_repository",
+    "delete_file",
+    "fork_repository",
+    "get_commit",
+    "get_file_blame",
+    "get_file_contents",
+    "get_label",
+    "get_latest_release",
+    "get_me",
+    "get_release_by_tag",
+    "get_tag",
+    "get_team_members",
+    "get_teams",
+    "issue_read",
+    "issue_write",
+    "list_branches",
+    "list_commits",
+    "list_issue_fields"
+  ],
+  "stderrTail": "cations]\"\nGitHub MCP Server running on stdio\ntime=2026-12-27T21:03:16.668Z level=INFO msg=\"server run start\"\ntime=2026-12-27T21:03:16.668Z level=INFO msg=\"server connecting\"\ntime=2026-12-27T21:03:16.668Z level=INFO msg=\"server session connected\" session_id=\"\"\ntime=2026-12-27T21:03:16.722Z level=INFO msg=\"session initialized\"\ntime=2026-12-27T21:03:16.836Z level=INFO msg=\"shutting down server\" signal=\"context done\"\ntime=2026-12-27T21:03:16.836Z level=INFO msg=\"server session disconnected\" session_id=\"\"\ntime=2026-12-27T21:03:16.836Z level=ERROR msg=\"server run cancelled\" error=\"context canceled\"\n"
+}
+{
+  "name": "TrendRadar",
+  "cmd": [
+    "/tmp/trendradar/.venv/bin/trendradar-mcp",
+    "--project-root",
+    "/tmp/trendradar"
+  ],
+  "serverInfo": {
+    "name": "trendradar-news",
+    "version": "5.0.0"
+  },
+  "ok": true,
+  "toolCount": 31,
+  "tools": [
+    "resolve_date_range",
+    "get_latest_news",
+    "get_trending_topics",
+    "get_latest_rss",
+    "search_rss",
+    "get_rss_feeds_status",
+    "get_latest_web_search",
+    "search_web_history",
+    "get_web_search_status",
+    "live_web_search",
+    "get_news_by_date",
+    "analyze_topic_trend",
+    "analyze_data_insights",
+    "analyze_sentiment",
+    "find_related_news",
+    "generate_summary_report",
+    "aggregate_news",
+    "compare_periods",
+    "search_news",
+    "get_current_config",
+    "get_system_status",
+    "check_version",
+    "trigger_crawl",
+    "sync_from_remote",
+    "get_storage_status"
+  ],
+  "stderrTail": "ticle             - \u8bfb\u53d6\u5355\u7bc7\u6587\u7ae0\u5185\u5bb9\uff08DeepSeek Fetch / Jina\uff09\n    27. read_articles_batch      - \u6279\u91cf\u8bfb\u53d6\u591a\u7bc7\u6587\u7ae0\uff08DeepSeek Fetch / Jina\uff09\n\n    === \u901a\u77e5\u63a8\u9001\u5de5\u5177 ===\n    28. get_channel_format_guide  - \u83b7\u53d6\u6e20\u9053\u683c\u5f0f\u5316\u7b56\u7565\u6307\u5357\uff08\u63d0\u793a\u8bcd\uff09\n    29. get_notification_channels - \u83b7\u53d6\u5df2\u914d\u7f6e\u7684\u901a\u77e5\u6e20\u9053\u72b6\u6001\n    30. send_notification         - \u5411\u901a\u77e5\u6e20\u9053\u53d1\u9001\u6d88\u606f\uff08\u81ea\u52a8\u9002\u914d\u683c\u5f0f\uff09\n============================================================\n\n[12/27/26 21:03:40] INFO     Starting MCP server                transport.py:295\n                             'trendradar-news' with transport                   \n                             'stdio'                                            \n"
+}
