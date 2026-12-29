@@ -1,0 +1,568 @@
+{
+ "voice": "am_michael",
+ "lines": {
+  "hook1": {
+   "text": "This water is not for drinking.",
+   "wav": "audio/kokoro/am_michael/hook1.wav",
+   "dur": 2.24,
+   "words": [
+    {
+     "w": "This",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "w": "water",
+     "start": 0.16,
+     "end": 0.52
+    },
+    {
+     "w": "is",
+     "start": 0.52,
+     "end": 0.98
+    },
+    {
+     "w": "not",
+     "start": 0.98,
+     "end": 1.22
+    },
+    {
+     "w": "for",
+     "start": 1.22,
+     "end": 1.48
+    },
+    {
+     "w": "drinking.",
+     "start": 1.48,
+     "end": 1.8
+    }
+   ],
+   "heard": "This water is not for drinking."
+  },
+  "hook2": {
+   "text": "It's a farm.",
+   "wav": "audio/kokoro/am_michael/hook2.wav",
+   "dur": 1.28,
+   "words": [
+    {
+     "w": "It's",
+     "start": 0.0,
+     "end": 0.28
+    },
+    {
+     "w": "a",
+     "start": 0.28,
+     "end": 0.36000000000000004
+    },
+    {
+     "w": "farm.",
+     "start": 0.34,
+     "end": 0.64
+    }
+   ],
+   "heard": "It's a farm."
+  },
+  "meet": {
+   "text": "Meet Spirulina: a cyanobacterium that farms light.",
+   "wav": "audio/kokoro/am_michael/meet.wav",
+   "dur": 4.053,
+   "words": [
+    {
+     "w": "Meet",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "w": "Spirulina:",
+     "start": 0.22,
+     "end": 1.02
+    },
+    {
+     "w": "a",
+     "start": 1.54,
+     "end": 1.62
+    },
+    {
+     "w": "cyanobacterium",
+     "start": 1.62,
+     "end": 2.76
+    },
+    {
+     "w": "that",
+     "start": 2.76,
+     "end": 2.96
+    },
+    {
+     "w": "farms",
+     "start": 2.96,
+     "end": 3.26
+    },
+    {
+     "w": "light.",
+     "start": 3.26,
+     "end": 3.7
+    }
+   ],
+   "heard": "Meet Spirulina, a cyanobacterium that farms light."
+  },
+  "feed": {
+   "text": "Feed it light and bicarbonate, and it grows.",
+   "wav": "audio/kokoro/am_michael/feed.wav",
+   "dur": 3.029,
+   "words": [
+    {
+     "w": "Feed",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "w": "it",
+     "start": 0.22,
+     "end": 0.38
+    },
+    {
+     "w": "light",
+     "start": 0.38,
+     "end": 0.64
+    },
+    {
+     "w": "and",
+     "start": 0.64,
+     "end": 0.94
+    },
+    {
+     "w": "bicarbonate,",
+     "start": 0.94,
+     "end": 1.76
+    },
+    {
+     "w": "and",
+     "start": 1.76,
+     "end": 2.12
+    },
+    {
+     "w": "it",
+     "start": 2.12,
+     "end": 2.22
+    },
+    {
+     "w": "grows.",
+     "start": 2.22,
+     "end": 2.44
+    }
+   ],
+   "heard": "Feed it light and bicarbonate and it grows."
+  },
+  "care": {
+   "text": "A farm keeps the water warm, mixed, oxygenated, and rich in nutrients.",
+   "wav": "audio/kokoro/am_michael/care.wav",
+   "dur": 5.397,
+   "words": [
+    {
+     "w": "A",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "w": "farm",
+     "start": 0.16,
+     "end": 0.48
+    },
+    {
+     "w": "keeps",
+     "start": 0.48,
+     "end": 0.78
+    },
+    {
+     "w": "the",
+     "start": 0.78,
+     "end": 1.02
+    },
+    {
+     "w": "water",
+     "start": 1.02,
+     "end": 1.2
+    },
+    {
+     "w": "warm,",
+     "start": 1.2,
+     "end": 1.68
+    },
+    {
+     "w": "mixed,",
+     "start": 1.94,
+     "end": 2.32
+    },
+    {
+     "w": "oxygenated,",
+     "start": 3.3,
+     "end": 3.76
+    },
+    {
+     "w": "and",
+     "start": 3.76,
+     "end": 4.02
+    },
+    {
+     "w": "rich",
+     "start": 4.02,
+     "end": 4.26
+    },
+    {
+     "w": "in",
+     "start": 4.26,
+     "end": 4.52
+    },
+    {
+     "w": "nutrients.",
+     "start": 4.52,
+     "end": 4.78
+    }
+   ],
+   "heard": "A farm keeps the water warm, mixed, oxygenated, and rich in nutrients."
+  },
+  "suite": {
+   "text": "Open ponds. Closed tubes. Careful control.",
+   "wav": "audio/kokoro/am_michael/suite.wav",
+   "dur": 3.584,
+   "words": [
+    {
+     "w": "Open",
+     "start": 0.0,
+     "end": 0.42
+    },
+    {
+     "w": "ponds.",
+     "start": 0.42,
+     "end": 0.9
+    },
+    {
+     "w": "Closed",
+     "start": 1.62,
+     "end": 1.7000000000000002
+    },
+    {
+     "w": "tubes.",
+     "start": 1.6700000000000002,
+     "end": 2.22
+    },
+    {
+     "w": "Careful",
+     "start": 2.22,
+     "end": 2.76
+    },
+    {
+     "w": "control.",
+     "start": 2.76,
+     "end": 3.02
+    }
+   ],
+   "heard": "Open Ponds, Close Tubes Careful Control."
+  },
+  "sun": {
+   "text": "At sunrise, light reaches every channel.",
+   "wav": "audio/kokoro/am_michael/sun.wav",
+   "dur": 2.859,
+   "words": [
+    {
+     "w": "At",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "w": "sunrise,",
+     "start": 0.22,
+     "end": 0.42
+    },
+    {
+     "w": "light",
+     "start": 1.18,
+     "end": 1.4
+    },
+    {
+     "w": "reaches",
+     "start": 1.4,
+     "end": 1.8
+    },
+    {
+     "w": "every",
+     "start": 1.8,
+     "end": 2.06
+    },
+    {
+     "w": "channel.",
+     "start": 2.06,
+     "end": 2.56
+    }
+   ],
+   "heard": "At sunrise, light reaches every channel."
+  },
+  "mix": {
+   "text": "Paddle wheels keep the culture moving.",
+   "wav": "audio/kokoro/am_michael/mix.wav",
+   "dur": 2.347,
+   "words": [
+    {
+     "w": "Paddle",
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "w": "wheels",
+     "start": 0.3,
+     "end": 0.56
+    },
+    {
+     "w": "keep",
+     "start": 0.56,
+     "end": 1.0
+    },
+    {
+     "w": "the",
+     "start": 1.0,
+     "end": 1.16
+    },
+    {
+     "w": "culture",
+     "start": 1.16,
+     "end": 1.44
+    },
+    {
+     "w": "moving.",
+     "start": 1.44,
+     "end": 1.98
+    }
+   ],
+   "heard": "Paddle wheels keep the culture moving."
+  },
+  "grow": {
+   "text": "The culture keeps growing.",
+   "wav": "audio/kokoro/am_michael/grow.wav",
+   "dur": 1.621,
+   "words": [
+    {
+     "w": "The",
+     "start": 0.0,
+     "end": 0.12
+    },
+    {
+     "w": "culture",
+     "start": 0.12,
+     "end": 0.34
+    },
+    {
+     "w": "keeps",
+     "start": 0.34,
+     "end": 0.76
+    },
+    {
+     "w": "growing.",
+     "start": 0.76,
+     "end": 1.22
+    }
+   ],
+   "heard": "The culture keeps growing."
+  },
+  "list": {
+   "text": "Light. Carbon. Mixing. Warmth. Growth. Harvest. Spirulina.",
+   "wav": "audio/kokoro/am_michael/list.wav",
+   "dur": 3.989,
+   "words": [
+    {
+     "w": "Light.",
+     "start": 0.0,
+     "end": 0.26
+    },
+    {
+     "w": "Carbon.",
+     "start": 0.26,
+     "end": 0.56
+    },
+    {
+     "w": "Mixing.",
+     "start": 0.56,
+     "end": 1.0
+    },
+    {
+     "w": "Warmth.",
+     "start": 1.42,
+     "end": 1.66
+    },
+    {
+     "w": "Growth.",
+     "start": 1.88,
+     "end": 2.14
+    },
+    {
+     "w": "Harvest.",
+     "start": 2.5,
+     "end": 2.74
+    },
+    {
+     "w": "Spirulina.",
+     "start": 3.16,
+     "end": 3.74
+    }
+   ],
+   "heard": "Light carbon mixing, warmth, growth, harvest, spirulina."
+  },
+  "ask": {
+   "text": "So what does it become?",
+   "wav": "audio/kokoro/am_michael/ask.wav",
+   "dur": 1.685,
+   "words": [
+    {
+     "w": "So",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "w": "what",
+     "start": 0.22,
+     "end": 0.48
+    },
+    {
+     "w": "does",
+     "start": 0.48,
+     "end": 0.64
+    },
+    {
+     "w": "it",
+     "start": 0.64,
+     "end": 0.76
+    },
+    {
+     "w": "become?",
+     "start": 0.76,
+     "end": 1.12
+    }
+   ],
+   "heard": "So what does it become?"
+  },
+  "use": {
+   "text": "A protein-rich food, dried to a powder.",
+   "wav": "audio/kokoro/am_michael/use.wav",
+   "dur": 2.795,
+   "words": [
+    {
+     "w": "A",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "w": "protein-rich",
+     "start": 0.16,
+     "end": 0.82
+    },
+    {
+     "w": "food,",
+     "start": 0.82,
+     "end": 1.18
+    },
+    {
+     "w": "dried",
+     "start": 1.18,
+     "end": 1.76
+    },
+    {
+     "w": "to",
+     "start": 1.76,
+     "end": 2.08
+    },
+    {
+     "w": "a",
+     "start": 2.08,
+     "end": 2.16
+    },
+    {
+     "w": "powder.",
+     "start": 2.16,
+     "end": 2.38
+    }
+   ],
+   "heard": "A protein -rich food dried to a powder."
+  },
+  "harvest": {
+   "text": "Harvest is simple. Strain. Rinse. Dry.",
+   "wav": "audio/kokoro/am_michael/harvest.wav",
+   "dur": 2.816,
+   "words": [
+    {
+     "w": "Harvest",
+     "start": 0.0,
+     "end": 0.34
+    },
+    {
+     "w": "is",
+     "start": 0.34,
+     "end": 0.64
+    },
+    {
+     "w": "simple.",
+     "start": 0.64,
+     "end": 0.88
+    },
+    {
+     "w": "Strain.",
+     "start": 1.04,
+     "end": 1.44
+    },
+    {
+     "w": "Rinse.",
+     "start": 1.76,
+     "end": 1.88
+    },
+    {
+     "w": "Dry.",
+     "start": 2.22,
+     "end": 2.42
+    }
+   ],
+   "heard": "Harvest is simple, strain, rinse, dry."
+  },
+  "logo": {
+   "text": "Spirulina. Grown by light, tended by hand.",
+   "wav": "audio/kokoro/am_michael/logo.wav",
+   "dur": 3.392,
+   "words": [
+    {
+     "w": "Spirulina.",
+     "start": 0.0,
+     "end": 0.78
+    },
+    {
+     "w": "Grown",
+     "start": 1.06,
+     "end": 1.38
+    },
+    {
+     "w": "by",
+     "start": 1.38,
+     "end": 1.7
+    },
+    {
+     "w": "light,",
+     "start": 1.7,
+     "end": 1.96
+    },
+    {
+     "w": "tended",
+     "start": 1.96,
+     "end": 2.38
+    },
+    {
+     "w": "by",
+     "start": 2.38,
+     "end": 2.74
+    },
+    {
+     "w": "hand.",
+     "start": 2.74,
+     "end": 3.1
+    }
+   ],
+   "heard": "Spirulina, grown by light tended by hand."
+  }
+ },
+ "total": 41.088
+}

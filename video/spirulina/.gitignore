@@ -1,0 +1,4 @@
+# Local-only intermediates
+audio/stems/
+__pycache__/
+*.pyc
