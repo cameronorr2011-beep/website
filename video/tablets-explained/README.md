@@ -8,6 +8,15 @@ A 9:16 vertical explainer for Cameron Orr (@OrrBiologicals): the 10 best tablets
 - **Format:** 1080 × 1920, 30 fps, H.264 High + AAC stereo 48 kHz, about 2 min 53 s (under 3 minutes)
 - **Size and bitrate:** 20.6 MB, 0.95 Mbps (2 min 53.2 s = 173.20 s), 5196 frames, yuv420p
 - **Verified:** `ffprobe` OK; full decode with `ffmpeg -v error -i tablets-explained.mp4 -f null -` produced no errors; loudness measured on the final MP4 with `ebur128`
+- **SHA-256:** `a067cb99e64d6e522de4346a69314b68cd6727ca897c6779650106aa7984aa0d` (20,580,471 bytes)
+
+## How to download the video
+
+1. **Direct link (easiest):** [github.com/cameronorr2011-beep/website/raw/refs/heads/main/video/tablets-explained/tablets-explained.mp4](https://github.com/cameronorr2011-beep/website/raw/refs/heads/main/video/tablets-explained/tablets-explained.mp4). On a phone, press and hold the link and pick **Download linked file** or **Save link as**. The mirror `https://raw.githubusercontent.com/cameronorr2011-beep/website/main/video/tablets-explained/tablets-explained.mp4` serves the same bytes.
+2. **From the repo page:** open the file on GitHub and click the **download** icon (tooltip "Download raw file") at the top right of the file box.
+3. **In the Freebuff chat:** the film page in the Browser panel plays the MP4 and has a **Download MP4** button.
+
+GitHub shows "Sorry about that, but we can't show files that are this big right now" on the file page because the MP4 is 20.6 MB, over GitHub's 10 MB limit for inline preview. This is only the preview: the file is in the repo, and the download icon and the direct links above save the full 20.6 MB file. The earlier films (`what-bed-are-you-sleeping-in.mp4`, `gwarden-ai-workspace-9x16-review.mp4`) are 16–18 MB and show the same message on GitHub.
 - **Loudness:** −14.0 LUFS integrated, −1.0 dBFS true peak (FFmpeg `loudnorm`, same target as the laptop/bed film)
 - **Cover:** `cover.jpg` (title card frame from the final MP4)
 - **Contact sheet:** `contact-sheet.jpg` (16 frames from the final MP4)
