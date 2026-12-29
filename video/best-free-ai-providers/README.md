@@ -121,6 +121,6 @@ The word timings and all numbers live in the committed `audio/words-scaled.json`
 
 ## Delivery
 
-- Saved in `video/best-free-ai-providers/`, committed, and proposed in PR #28 for `main`.
+- Saved in `video/best-free-ai-providers/`, committed, and pushed to `main` (merge `df69964`, PR #28).
 - Nothing was uploaded to YouTube. The file is ready for Cameron to review and upload as a Short.
 - Not a medical, legal or financial claim; no paid promotions; no website or store code was touched.
