@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-28",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-29T02:43:57Z",
+  "picks": [
+    {
+      "pmid": "43142350",
+      "title": "Engineering a Photosynthetic Marine Microalga into a Living Biocatalyst for Continuous Polyethylene Terephthalate (PET) Degradation.",
+      "journal": "Environmental science &amp; technology",
+      "year": "2026",
+      "pub_date": "",
+      "url": "https://doi.org/10.1021/acs.est.6c11387",
+      "topic": "Engineering",
+      "hook": "Engineered marine microalga continuously breaks down PET plastic, turning waste into harmless by‑products.",
+      "article": "A recent study set out to see whether a marine microalga could be turned into a living catalyst that continuously breaks down the common plastic PET. The researchers engineered the marine microalga Nannochloropsis salina to secrete an enzyme called PETase, which can hydrolyze (break apart) polyethylene terephthalate.\n\nThey introduced the PETase gene into the alga and grew the modified cells under standard laboratory conditions, monitoring enzyme secretion and activity.\n\nThe engineered algae successfully secreted active PETase, establishing a photosynthetic living biocatalyst capable of degrading PET.\n\nThis work shows that photosynthetic microbes can be repurposed to turn sunlight into a tool for plastic degradation, offering a potential sustainable approach to managing plastic waste.",
+      "why": "It demonstrates a way to harness algae’s photosynthesis to help break down plastic waste sustainably."
+    },
+    {
+      "pmid": "43227205",
+      "title": "A Carotenoid-Rich Extract From the Cyanobacterium Desertifilum tharense Modulates Growth, Health Status, Intestinal Integrity, and Gene Expression in Grass Carp (Ctenopharyngodon Idella).",
+      "journal": "Journal of animal physiology and animal nutrition",
+      "year": "2026",
+      "pub_date": "2026-12-22",
+      "url": "https://doi.org/10.1111/jpn.70138",
+      "topic": "Health",
+      "hook": "Carotenoid‑rich extract from Desertifilum improves growth and gut health of farmed grass carp.",
+      "article": "A recent study set out to see whether a carotenoid‑rich extract from the cyanobacterium Desertifilum tharense could improve the growth and health of grass carp, a widely farmed fish.\n\nThe researchers prepared a dry extract (named NIOF 17/006) containing β‑carotene, lutein, zeaxanthin and fucoxanthin, and fed it to grass carp in a feeding trial. They used HPLC (high‑performance liquid chromatography) to confirm the presence of these pigments in the extract.\n\nThe study reported that the extract acted as a functional feed additive, influencing growth, health status, intestinal integrity and gene expression in the fish.\n\nThese findings are interesting because they suggest a natural, algae‑derived product could enhance aquaculture performance while reducing reliance on synthetic additives.",
+      "why": "A natural cyanobacterial extract may boost fish growth and gut health, offering a sustainable feed option for aquaculture."
+    },
+    {
+      "pmid": "43243830",
+      "title": "Construction of a novel microalgal-bacterial biofilm system based on a two-dimensional heterostructure and its synergistic mechanism for pollutant removal and carbon fixation.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-12-27",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136572",
+      "topic": "Cultivation",
+      "hook": "A 2‑D microalgal‑bacterial biofilm boosts carbon fixation while removing pollutants from water.",
+      "article": "A recent study set out to design a more stable microalgal‑bacterial biofilm system that could keep working over long periods for cleaning water and fixing carbon.\n\nThe researchers built a two‑dimensional heterostructure that creates a gentle gradient of substrate along the flow channel, allowing both algae and bacteria to grow together. The biofilm carriers were arranged so that light and oxygen also varied across the film, giving the microbes different micro‑environments.\n\nThe resulting biofilm showed improved stability and provided two directions of spatial variation – light and oxygen gradients – across the film, which supported the growth of both partners.\n\nSuch a design could help develop more reliable algae‑based treatment processes.",
+      "why": "Stable, gradient‑driven biofilms could make algae‑bacterial water cleaning and carbon capture more efficient."
+    },
+    {
+      "pmid": "43242969",
+      "title": "Biodegradation of low density and high density polyethylene by indigenous microalga Scenedesmus sp. PVV1 using metabolomics approach.",
+      "journal": "Journal of environmental management",
+      "year": "2026",
+      "pub_date": "2026-12-26",
+      "url": "https://doi.org/10.1016/j.jenvman.2026.131645",
+      "topic": "Biofuels",
+      "hook": "Scenedesmus sp. degrades low‑ and high‑density polyethylene, revealed by metabolomics profiling.",
+      "article": "A recent study examined whether a locally sourced microalga, Scenedesmus sp. PVV1, could break down common plastic materials. The researchers grew the algae in laboratory cultures and exposed them to low‑density polyethylene (LDPE) and high‑density polyethylene (HDPE) films, then used metabolomics—a technique that profiles small molecules produced by the cells—to track biochemical changes.\n\nThe metabolomics analysis revealed that the algae altered several metabolic pathways when in contact with the plastics, indicating active biochemical processing of the polymer material. Specific metabolites associated with polymer degradation were detected, suggesting that Scenedesmus sp. PVV1 can initiate breakdown of both LDPE and HDPE.\n\nThese findings show that this indigenous microalga has the biochemical capacity to degrade widely used polyethylene plastics, offering a potential biological tool for tackling plastic pollution.",
+      "why": "Algal breakdown of polyethylene could become a natural, low‑cost method to help clean plastic‑laden environments."
+    }
+  ]
+}
