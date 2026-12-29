@@ -1,0 +1,588 @@
+{
+ "voice": "am_michael",
+ "lines": {
+  "hook1": {
+   "text": "Your computer sleeps.",
+   "wav": "audio/kokoro/am_michael/hook1.wav",
+   "dur": 1.536,
+   "words": [
+    {
+     "w": "Your",
+     "start": 0.0,
+     "end": 0.18
+    },
+    {
+     "w": "computer",
+     "start": 0.18,
+     "end": 0.5
+    },
+    {
+     "w": "sleeps.",
+     "start": 0.5,
+     "end": 0.98
+    }
+   ],
+   "heard": "Your computer sleeps."
+  },
+  "hook2": {
+   "text": "Buffy doesn't.",
+   "wav": "audio/kokoro/am_michael/hook2.wav",
+   "dur": 1.109,
+   "words": [
+    {
+     "w": "Buffy",
+     "start": 0.0,
+     "end": 0.34
+    },
+    {
+     "w": "doesn't.",
+     "start": 0.34,
+     "end": 0.94
+    }
+   ],
+   "heard": "Buffy doesn't."
+  },
+  "meet": {
+   "text": "Meet Buffy, the personal assistant inside Freebuff.",
+   "wav": "audio/kokoro/am_michael/meet.wav",
+   "dur": 3.349,
+   "words": [
+    {
+     "w": "Meet",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "w": "Buffy,",
+     "start": 0.24,
+     "end": 0.54
+    },
+    {
+     "w": "the",
+     "start": 0.98,
+     "end": 1.06
+    },
+    {
+     "w": "personal",
+     "start": 1.06,
+     "end": 1.36
+    },
+    {
+     "w": "assistant",
+     "start": 1.36,
+     "end": 1.8
+    },
+    {
+     "w": "inside",
+     "start": 1.8,
+     "end": 2.22
+    },
+    {
+     "w": "Freebuff.",
+     "start": 2.22,
+     "end": 3.1
+    }
+   ],
+   "heard": "Meet Buffy, the personal assistant inside free buff."
+  },
+  "free": {
+   "text": "Chatting with Buffy is free, and unlimited.",
+   "wav": "audio/kokoro/am_michael/free.wav",
+   "dur": 2.901,
+   "words": [
+    {
+     "w": "Chatting",
+     "start": 0.0,
+     "end": 0.36
+    },
+    {
+     "w": "with",
+     "start": 0.36,
+     "end": 0.48
+    },
+    {
+     "w": "Buffy",
+     "start": 0.48,
+     "end": 0.68
+    },
+    {
+     "w": "is",
+     "start": 0.68,
+     "end": 1.02
+    },
+    {
+     "w": "free,",
+     "start": 1.02,
+     "end": 1.3
+    },
+    {
+     "w": "and",
+     "start": 1.3,
+     "end": 1.9
+    },
+    {
+     "w": "unlimited.",
+     "start": 1.9,
+     "end": 2.38
+    }
+   ],
+   "heard": "Chatting with Buffy is free and unlimited."
+  },
+  "tasks": {
+   "text": "Buffy sets reminders, flags alerts from your connected apps, and can shop and book for you.",
+   "wav": "audio/kokoro/am_michael/tasks.wav",
+   "dur": 5.888,
+   "words": [
+    {
+     "w": "Buffy",
+     "start": 0.0,
+     "end": 0.26
+    },
+    {
+     "w": "sets",
+     "start": 0.26,
+     "end": 0.6
+    },
+    {
+     "w": "reminders,",
+     "start": 0.6,
+     "end": 1.0
+    },
+    {
+     "w": "flags",
+     "start": 1.98,
+     "end": 2.12
+    },
+    {
+     "w": "alerts",
+     "start": 2.12,
+     "end": 2.54
+    },
+    {
+     "w": "from",
+     "start": 2.54,
+     "end": 2.98
+    },
+    {
+     "w": "your",
+     "start": 2.98,
+     "end": 3.06
+    },
+    {
+     "w": "connected",
+     "start": 3.04,
+     "end": 3.34
+    },
+    {
+     "w": "apps,",
+     "start": 3.34,
+     "end": 3.76
+    },
+    {
+     "w": "and",
+     "start": 4.3,
+     "end": 4.38
+    },
+    {
+     "w": "can",
+     "start": 4.35,
+     "end": 4.46
+    },
+    {
+     "w": "shop",
+     "start": 4.46,
+     "end": 4.8
+    },
+    {
+     "w": "and",
+     "start": 4.8,
+     "end": 5.1
+    },
+    {
+     "w": "book",
+     "start": 5.1,
+     "end": 5.24
+    },
+    {
+     "w": "for",
+     "start": 5.24,
+     "end": 5.5
+    },
+    {
+     "w": "you.",
+     "start": 5.5,
+     "end": 5.72
+    }
+   ],
+   "heard": "Buffy sets reminders, flags alerts from your connected apps, and can shop and book for you."
+  },
+  "suite": {
+   "text": "Freebuff gives you Code. Chat. And Buffy.",
+   "wav": "audio/kokoro/am_michael/suite.wav",
+   "dur": 2.88,
+   "words": [
+    {
+     "w": "Freebuff",
+     "start": 0.0,
+     "end": 0.36
+    },
+    {
+     "w": "gives",
+     "start": 0.36,
+     "end": 0.62
+    },
+    {
+     "w": "you",
+     "start": 0.62,
+     "end": 0.78
+    },
+    {
+     "w": "Code.",
+     "start": 0.78,
+     "end": 1.06
+    },
+    {
+     "w": "Chat.",
+     "start": 1.62,
+     "end": 1.72
+    },
+    {
+     "w": "And",
+     "start": 2.04,
+     "end": 2.12
+    },
+    {
+     "w": "Buffy.",
+     "start": 2.1,
+     "end": 2.32
+    }
+   ],
+   "heard": "Free Buff gives you cold, chat, and Buffy."
+  },
+  "cloud": {
+   "text": "And Freebuff runs in the cloud.",
+   "wav": "audio/kokoro/am_michael/cloud.wav",
+   "dur": 2.219,
+   "words": [
+    {
+     "w": "And",
+     "start": 0.0,
+     "end": 0.2
+    },
+    {
+     "w": "Freebuff",
+     "start": 0.2,
+     "end": 0.6
+    },
+    {
+     "w": "runs",
+     "start": 0.6,
+     "end": 0.94
+    },
+    {
+     "w": "in",
+     "start": 0.94,
+     "end": 1.24
+    },
+    {
+     "w": "the",
+     "start": 1.24,
+     "end": 1.36
+    },
+    {
+     "w": "cloud.",
+     "start": 1.36,
+     "end": 1.64
+    }
+   ],
+   "heard": "and free buff runs in the cloud."
+  },
+  "life": {
+   "text": "So close your laptop, and go live your life.",
+   "wav": "audio/kokoro/am_michael/life.wav",
+   "dur": 3.008,
+   "words": [
+    {
+     "w": "So",
+     "start": 0.0,
+     "end": 0.18
+    },
+    {
+     "w": "close",
+     "start": 0.18,
+     "end": 0.4
+    },
+    {
+     "w": "your",
+     "start": 0.4,
+     "end": 0.64
+    },
+    {
+     "w": "laptop,",
+     "start": 0.64,
+     "end": 0.92
+    },
+    {
+     "w": "and",
+     "start": 0.92,
+     "end": 1.7
+    },
+    {
+     "w": "go",
+     "start": 1.7,
+     "end": 1.86
+    },
+    {
+     "w": "live",
+     "start": 1.86,
+     "end": 2.1
+    },
+    {
+     "w": "your",
+     "start": 2.1,
+     "end": 2.38
+    },
+    {
+     "w": "life.",
+     "start": 2.38,
+     "end": 2.68
+    }
+   ],
+   "heard": "So close your laptop and go live your life."
+  },
+  "work": {
+   "text": "The work keeps going.",
+   "wav": "audio/kokoro/am_michael/work.wav",
+   "dur": 1.493,
+   "words": [
+    {
+     "w": "The",
+     "start": 0.0,
+     "end": 0.14
+    },
+    {
+     "w": "work",
+     "start": 0.14,
+     "end": 0.34
+    },
+    {
+     "w": "keeps",
+     "start": 0.34,
+     "end": 0.62
+    },
+    {
+     "w": "going.",
+     "start": 0.62,
+     "end": 1.12
+    }
+   ],
+   "heard": "The work keeps going."
+  },
+  "list": {
+   "text": "Projects. Chats. Reminders. Alerts. Shopping. Bookings. Handled.",
+   "wav": "audio/kokoro/am_michael/list.wav",
+   "dur": 4.352,
+   "words": [
+    {
+     "w": "Projects.",
+     "start": 0.0,
+     "end": 0.42
+    },
+    {
+     "w": "Chats.",
+     "start": 0.42,
+     "end": 0.74
+    },
+    {
+     "w": "Reminders.",
+     "start": 1.2,
+     "end": 1.52
+    },
+    {
+     "w": "Alerts.",
+     "start": 1.74,
+     "end": 2.22
+    },
+    {
+     "w": "Shopping.",
+     "start": 2.44,
+     "end": 2.9
+    },
+    {
+     "w": "Bookings.",
+     "start": 2.9,
+     "end": 3.58
+    },
+    {
+     "w": "Handled.",
+     "start": 3.58,
+     "end": 3.98
+    }
+   ],
+   "heard": "Projects chats, reminders, alerts, shopping bookings handled."
+  },
+  "howfree": {
+   "text": "So how is it free?",
+   "wav": "audio/kokoro/am_michael/howfree.wav",
+   "dur": 1.557,
+   "words": [
+    {
+     "w": "So",
+     "start": 0.0,
+     "end": 0.18
+    },
+    {
+     "w": "how",
+     "start": 0.18,
+     "end": 0.42
+    },
+    {
+     "w": "is",
+     "start": 0.42,
+     "end": 0.64
+    },
+    {
+     "w": "it",
+     "start": 0.64,
+     "end": 0.76
+    },
+    {
+     "w": "free?",
+     "start": 0.76,
+     "end": 1.02
+    }
+   ],
+   "heard": "So how is it free?"
+  },
+  "ads": {
+   "text": "Non-intrusive ads pay for it.",
+   "wav": "audio/kokoro/am_michael/ads.wav",
+   "dur": 2.091,
+   "words": [
+    {
+     "w": "Non-intrusive",
+     "start": 0.0,
+     "end": 0.7
+    },
+    {
+     "w": "ads",
+     "start": 0.7,
+     "end": 1.0
+    },
+    {
+     "w": "pay",
+     "start": 1.0,
+     "end": 1.32
+    },
+    {
+     "w": "for",
+     "start": 1.32,
+     "end": 1.64
+    },
+    {
+     "w": "it.",
+     "start": 1.64,
+     "end": 1.82
+    }
+   ],
+   "heard": "non -intrusive ads pay for it."
+  },
+  "whyfree": {
+   "text": "That is why chatting with Buffy is free, and unlimited.",
+   "wav": "audio/kokoro/am_michael/whyfree.wav",
+   "dur": 3.541,
+   "words": [
+    {
+     "w": "That",
+     "start": 0.0,
+     "end": 0.18
+    },
+    {
+     "w": "is",
+     "start": 0.18,
+     "end": 0.28
+    },
+    {
+     "w": "why",
+     "start": 0.28,
+     "end": 0.48
+    },
+    {
+     "w": "chatting",
+     "start": 0.48,
+     "end": 0.76
+    },
+    {
+     "w": "with",
+     "start": 0.76,
+     "end": 1.1
+    },
+    {
+     "w": "Buffy",
+     "start": 1.1,
+     "end": 1.3
+    },
+    {
+     "w": "is",
+     "start": 1.3,
+     "end": 1.66
+    },
+    {
+     "w": "free,",
+     "start": 1.66,
+     "end": 1.92
+    },
+    {
+     "w": "and",
+     "start": 1.92,
+     "end": 2.6
+    },
+    {
+     "w": "unlimited.",
+     "start": 2.6,
+     "end": 3.08
+    }
+   ],
+   "heard": "That is why chatting with Buffy is free and unlimited."
+  },
+  "logo": {
+   "text": "Freebuff. One free AI, for everything.",
+   "wav": "audio/kokoro/am_michael/logo.wav",
+   "dur": 2.837,
+   "words": [
+    {
+     "w": "Freebuff.",
+     "start": 0.0,
+     "end": 0.42
+    },
+    {
+     "w": "One",
+     "start": 0.76,
+     "end": 0.84
+    },
+    {
+     "w": "free",
+     "start": 0.84,
+     "end": 1.12
+    },
+    {
+     "w": "AI,",
+     "start": 1.12,
+     "end": 1.44
+    },
+    {
+     "w": "for",
+     "start": 1.44,
+     "end": 1.92
+    },
+    {
+     "w": "everything.",
+     "start": 1.92,
+     "end": 2.28
+    }
+   ],
+   "heard": "free buff, one free AI for everything."
+  }
+ },
+ "total": 38.763
+}

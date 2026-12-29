@@ -1,0 +1,59 @@
+{
+  "file": "freebuff-9x16.mp4",
+  "bytes": 68494962,
+  "duration": 63.4,
+  "bit_rate": 8642897,
+  "streams": [
+    {
+      "type": "video",
+      "codec": "h264",
+      "profile": "High",
+      "w": 1080,
+      "h": 1920,
+      "fps": "30/1",
+      "pix_fmt": "yuv420p",
+      "frames": 1902,
+      "sar": "1:1",
+      "dar": "9:16"
+    },
+    {
+      "type": "audio",
+      "codec": "aac",
+      "sr": "48000",
+      "ch": 2,
+      "kb": 322
+    }
+  ],
+  "crf": 24,
+  "review": {
+    "file": "freebuff-9x16-review.mp4",
+    "bytes": 9751455,
+    "duration": 63.4,
+    "bit_rate": 1230467,
+    "streams": [
+      {
+        "type": "video",
+        "codec": "h264",
+        "profile": "High",
+        "w": 720,
+        "h": 1280,
+        "fps": "30/1",
+        "pix_fmt": "yuv420p",
+        "frames": 1902,
+        "sar": "1:1",
+        "dar": "9:16"
+      },
+      {
+        "type": "audio",
+        "codec": "aac",
+        "sr": "48000",
+        "ch": 2,
+        "kb": 166
+      }
+    ]
+  },
+  "cover": {
+    "source_frame": 1230,
+    "time": 41.0
+  }
+}
