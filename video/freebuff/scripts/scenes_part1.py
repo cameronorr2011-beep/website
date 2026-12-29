@@ -51,7 +51,7 @@ def scene_hook(t, f):
     if t < 1.75:
         die = eo3(prog(t, 1.12, 1.30))
         outq = eio(prog(t, 1.50, 1.72))
-        a = (1 - outq) * (1 - 0.66 * die)
+        a = (1 - outq) * (1 - 0.30 * die)   # never dims below ~70 %: "sleeps." is still being spoken
         s1 = fit_size("YOUR COMPUTER", "anton", 940, 174, tracking=2)
         y1 = 300 - 26 * outq + 12 * die
         y2 = y1 + int(s1 * 1.05)
@@ -353,7 +353,7 @@ def scene_suite(t, f):
     # eyebrow pill (not the VO words: those are in the bottom caption, so the two lines never repeat)
     if t >= t_fb - 0.06:
         eyebrow = "WHAT YOU GET"
-        pw_eb = int(text_w(eyebrow, "bar_b", 40, 5)) + 2 * 30
+        pw_eb = pill_width(eyebrow, "bar_b", 40, 5, 30)
         pill_tag(im, eyebrow, "bar_b", 40, INK, LIME, 540 - pw_eb / 2, 152, t, t_fb - 0.06, tracking=5, pad_x=30, pad_y=12, shadow_opacity=0.0)
 
     push = 1 + 0.04 * prog(t, 21.3, 24.0)

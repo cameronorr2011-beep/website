@@ -11,7 +11,7 @@
 
 **Logline.** A premium night-to-sunrise spot: your computer sleeps — Buffy doesn't. In 63 seconds the film moves from a dark living room with one dying laptop screen, through real Freebuff product UI, into a sunrise hero shot of 3D Buffy and a 96 BPM piano-and-strings build that drops exactly when the word "PROJECTS" hits.
 
-**Look and feel.** Cinematic 3D (Cycles, full global illumination, depth of field, haze, dust, film grain, halation), real Freebuff screenshots composited as floating glass-clean cards, Anton + Google Sans Flex typography that slams in word by word on the voice, a brand palette of cream `#F8FAF6`, Freebuff green `#5FA052`, deep green `#204F00` and lime `#7CFF3F` with warm gold accents. No static shot lasts longer than two seconds; every cut is on a voice word or a music beat.
+**Look and feel.** Cinematic 3D (Cycles, full global illumination, depth of field, haze, dust, film grain, halation), real Freebuff screenshots composited as floating glass-clean cards, Anton + Google Sans Flex typography that slams in word by word on the voice, a brand palette of cream `#F8FAF6`, Freebuff green `#5FA052`, deep green `#204F00` and lime `#7CFF3F` with warm gold accents. In the 2D sections no shot lasts longer than 2.5 s and every cut is on a voice word or a music beat; in the four 3D shots the hero plate holds while the typography re-sets every 1–2 s (the camera moves are 2D, see §6).
 
 ---
 
@@ -24,10 +24,12 @@
 | C | What Buffy does (reminders, alerts, shop, book) | 11.75 | 18.60 | 6.85 s | — | Pulse, strings build |
 | D | Code · Chat · Buffy | 18.60 | 24.00 | 5.4 s | — | Strings soar, drums in |
 | E | Cloud, life, work keeps going | 24.00 | 32.00 | 8.0 s | `dawn` (225 f) | Full band, A-minor lift |
-| F | Build — rapid-fire montage | 32.00 | 36.60 | 4.6 s | — | Snare roll + riser, beat cuts 32.85 / 33.475 / 34.10 / 34.725 / 35.35 / 35.975, six word flashes, blackout 36.44 |
+| F | Build — rapid-fire montage | 32.00 | 36.60 | 4.6 s | — | Snare roll + riser, beat cuts 32.85 / 33.475 / 34.10 / 34.725 / 35.35 / 35.90, six word flashes, blackout 36.44 |
 | G | DROP — Projects… Handled. + feature montage | 36.60 | 45.40 | 8.8 s | `buffy` (156 f, 36.60–41.60) | **Drop at 36.60** (bar 15), cuts on beats 41.60 / 42.225 / 42.85 / 43.475 / 44.10 / 44.725 |
 | H | How is it free? → ads → why → pre-logo | 45.40 | 56.00 | 10.6 s | — | Sparse Am–F–C, rebuild 54.1 |
 | I | End card — One free AI, for everything. | 56.00 | 63.40 | 7.4 s | `logo` (108 f, 56.60–60.20) + hold | **Final resolve at 56.60** (bar 23, C major), cadence, fade 62.95–63.40 |
+
+The frame counts in the 3D plate column (126 f, 225 f, 156 f, 108 f) are the full 3D sequences staged for the optional GPU run; the delivered cut uses one hero plate per shot with 2D camera moves (§6).
 
 Music grid: 96 BPM, beat 0.625 s, bar 2.5 s, origin 1.60 s. Chords: Am–F–C–G (rising to F–C–G–Am in section E; build F–G; drop Am–F–C–G; question Am–F–C; final C).
 
@@ -54,7 +56,7 @@ Voice: Kokoro-82M `am_michael`, speed 0.95, US English. Times are absolute in th
 | 50.50 | **That is why chatting with Buffy is free, and unlimited.** | "Chatting with Buffy is / FREE, / AND / UNLIMITED." + real Buffy window and phone. |
 | 57.10 | **Freebuff. One free AI, for everything.** | 3D logo plate; "ONE FREE AI." + "FOR EVERYTHING."; CTA "Start free at freebuff.com" and "Chatting with Buffy is free and unlimited." |
 
-Spoken length: 38.8 s of speech across 63.4 s. Voice is ducked-friendly: music drops about 6 dB under every line, and Whisper transcribes all 14 lines correctly from the final mix.
+Spoken length: 38.8 s of speech across 63.4 s. Voice is ducked-friendly: music drops about 6 dB under every line. Whisper recognises all 14 lines in order from the final mix, with two homophone slips ("Code → cold", "Handled → handling") that are clear in context on screen (§5).
 
 ---
 
@@ -71,10 +73,10 @@ Night living room, cold moonlight through a six-pane window, snow-like dust in t
 "WHAT BUFFY DOES" pill, "Buffy gets it done." headline, four tag chips that light up green as each card lands, real `buffy_phone.png` (482 px) swaying slightly toward each arrival (spring reaction). Four white notification cards with vector icons: *Reminder set · Call the plumber · 6:00 pm* (clock, 12.66 s), *Alert flagged · Client email · Urgent* (bell, 14.18 s), *Order placed · Arrives tomorrow* (bag, 16.52 s), *Booking confirmed · Table for 2 · Fri 7:30 pm* (calendar, 17.16 s). Each lands on the word with an overshoot, ring pulse, swish and ascending ding. Karaoke captions at the bottom. Out: darkening zoom to ink (18.36–18.60).
 
 ### D. Code · Chat · Buffy (18.60–24.00) — dark ink 2D, real UI
-Deep green-black set, watermark wordmark, two orbit rings with travelling glints, "FREEBUFF GIVES YOU" lime pill. Real `code_app.png` (770 px, −3.4°) lands first with a "CODE" chip, then real `chat_window.png` (+2.6°) with a gold "CHAT" chip, then real `buffy_phone.png` (302 px, +5°) with a lime "BUFFY" chip. The group pushes in 4 % through the end. "ALL IN FREEBUFF" pill. Out: warm flare sweep + cream flash into the sunrise.
+Deep green-black set, watermark wordmark, two orbit rings with travelling glints, "WHAT YOU GET" lime pill. Real `code_app.png` (770 px, −3.4°) lands first with a "CODE" chip, then real `chat_window.png` (+2.6°) with a gold "CHAT" chip, then real `buffy_phone.png` (302 px, +5°) with a lime "BUFFY" chip. The group pushes in 4 % through the end. "ALL IN FREEBUFF" pill. Out: warm flare sweep + cream flash into the sunrise.
 
 ### E. Cloud / life / work (24.00–32.00) — 3D `dawn` plate
-Warm sunrise through the same window, golden haze and dust, 3D Buffy standing on the coffee table beside the lit phone (real UI mock tracked onto its screen), closed laptop on the left. Camera pushes in and arcs toward Buffy. Typography (Anton, white with warm shadows): RUNS IN / THE CLOUD. (LIME), CLOSE YOUR / LAPTOP. (GOLD), GO LIVE / YOUR LIFE. (GOLD), THE WORK / KEEPS GOING. (LIME) — each block slams in on its words, gets a highlight wipe, exits up before the next. Rising sync arcs pulse from the phone during the cloud line; "Task done — While you were away" card pops at 30.78. Out: white flash (31.84–32.00).
+Warm sunrise through the same window, golden haze and dust, 3D Buffy standing on the coffee table beside the lit phone (real UI mock tracked onto its screen), closed laptop on the left. Camera pushes in slowly (2D zoom 1.03 → 1.09) and pans up the frame on the `dawn` hero plate; `plate_xf()` keeps the tracked phone screen locked. Typography (Anton, white with warm shadows): RUNS IN / THE CLOUD. (LIME), CLOSE YOUR / LAPTOP. (GOLD), GO LIVE / YOUR LIFE. (GOLD), THE WORK / KEEPS GOING. (LIME) — each block slams in on its words, gets a highlight wipe, exits up before the next. Rising sync arcs pulse from the phone during the cloud line; "Task done — While you were away" card pops at 30.78. Out: white flash (31.84–32.00).
 
 ### F. Build (32.00–36.60) — beat-cut 2D montage, growing shake
 Seven rhythm-locked cuts, each with a white flash on the cut, radial speed lines and a shake that grows from 4 px to 18 px:
@@ -87,7 +89,7 @@ Seven rhythm-locked cuts, each with a white flash on the cut, radial speed lines
 7. 35.90–36.44: six slices of 0.09 s — PROJECTS (ink) · CHATS (cream) · REMINDERS (green) · ALERTS (ink) · SHOPPING (gold) · BOOKINGS (forest) — with progress dots and accelerating swishes. Blackout 36.44–36.60 with a pulsing lime dot.
 
 ### G. Drop (36.60–45.40) — 3D `buffy` hero + 2D feature montage
-- **36.60–41.60, 3D `buffy` plate:** hero shot of 3D Buffy waving on the sunlit coffee table at frame left, the phone standing fully in frame at right with its tracked chat screen (Buffy UI, lime glow). Camera pushes in and drifts right across the beat. On the drop: 10 % punch-in, 20 px shake, white flash, lime + gold shock rings, 24 sparkles. Seven kinetic words (Anton, fit to 984 px, 1.6× slam, shrink-out, underline bar in the accent colour, icon badge, chapter chip "01 / 07"):
+- **36.60–41.60, 3D `buffy` plate:** hero shot of 3D Buffy waving on the sunlit coffee table at frame left, the phone standing fully in frame at right with its tracked chat screen (Buffy UI, lime glow). Camera punches in 10 % with a 20 px shake on the drop, then pushes in slowly (2D zoom to 1.055) with a slight upward pan on the `buffy` hero plate; `plate_xf()` keeps the tracked phone screen locked. On the drop: 10 % punch-in, 20 px shake, white flash, lime + gold shock rings, 24 sparkles. Seven kinetic words (Anton, fit to 984 px, 1.6× slam, shrink-out, underline bar in the accent colour, icon badge, chapter chip "01 / 07"):
   **PROJECTS** (36.95, white, lime underline) · **CHATS** (37.37, gold) · **REMINDERS** (38.15, white) · **ALERTS** (38.69, lime) · **SHOPPING** (39.39, white, gold underline) · **BOOKINGS** (39.85, gold) · **HANDLED.** (40.53–41.60, lime, check badge, pulsing rings, "BY BUFFY" pill).
 - **41.60–45.40, feature montage** — six 0.625 s cuts on the beat, each with a word, index dots and a real UI card:
   PROJECTS (`code_app.png`, dark) · CHATS (`chat_doc0.png`, cream, ink word on a gold highlight) · REMINDERS (`free_phone.png` with white border, brand green) · ALERTS (`free_ad.png`, dark + gold) · SHOPPING (`buffy_phone.png`, cream, ink word on a lime highlight) · BOOKINGS (`buffy_app.png` with gold border, dark + gold). Out: fade to black 45.30–45.40.
@@ -102,7 +104,7 @@ Seven rhythm-locked cuts, each with a white flash on the cut, radial speed lines
 
 ### I. End card (56.00–63.40) — 3D `logo` plate
 - **56.00–56.60:** lime-white burst resolving into the deep-green 2D wordmark with speed lines.
-- **56.60–60.20, 3D `logo` plate:** the real Freebuff wordmark, imported from its SVG, extruded and bevelled into a glossy lime-green solid that hovers 4.5 cm over a dark mirror floor in a deep-green studio. A focused green halo glows on the matte backdrop behind it, a warm gold rim sits on the left edge and a lime rim on the right, a strip light runs along the top bevels and a soft key spot picks out the wordmark and its reflection. The camera drifts in and slightly right (58 mm, f/4). Top: cream wordmark eyebrow (pops on "Freebuff", underline sweep at 57.10) and "ONE FREE AI." (Google Sans Flex Bold; "free" in lime) at 57.86–58.22. Bottom: "FOR EVERYTHING." (Anton, "EVERYTHING." in lime with highlight wipe) at 58.54 / 59.02.
+- **56.60–60.20, 3D `logo` plate:** the real Freebuff wordmark, imported from its SVG, extruded and bevelled into a glossy lime-green solid that hovers 4.5 cm over a dark mirror floor in a deep-green studio. A focused green halo glows on the matte backdrop behind it, a warm gold rim sits on the left edge and a lime rim on the right, a strip light runs along the top bevels and a soft key spot picks out the wordmark and its reflection. In the full 3D sequence the camera drifts in and slightly right (58 mm, f/4); in this cut the frame-54 hero plate gets a slow 2D push-in (zoom 1.02 → 1.04, then to 1.085 during the hold). Top: cream wordmark eyebrow (pops on "Freebuff", underline sweep at 57.10) and "ONE FREE AI." (Google Sans Flex Bold; "free" in lime) at 57.86–58.22. Bottom: "FOR EVERYTHING." (Anton, "EVERYTHING." in lime with highlight wipe) at 58.54 / 59.02.
 - **60.20–63.40, hold:** slow push-in on the plate with a reflection sweep; green CTA pill "Start free at freebuff.com" with arrow (pops 60.26, gentle pulse), "Chatting with Buffy is free and unlimited." beneath (60.78). Global fade to black 62.95–63.40.
 
 ---
@@ -141,7 +143,7 @@ Full camera-move sequences for all four shots (615 frames: night 126, dawn 225, 
 ## 7. What needs Cameron's OK before publishing
 
 1. **Voice** — Kokoro `am_michael` (synthetic US male). Happy to switch voice or speed.
-2. **Wording** — all product claims come from freebuff.com copy, quoted in `sources.md`; the supporting micro-copy ("Buffy gets it done.", "No limits. No upgrade.", "One quiet ad", "Free for you") and all notification card content (plumber, client email, table for two) are illustrative examples written for the edit.
+2. **Wording** — all product claims come from freebuff.com copy, quoted in `sources.md`; the supporting micro-copy and section labels ("Buffy gets it done.", "No limits. No upgrade.", "One quiet ad", "Free for you", "WHAT YOU GET", "WHAT BUFFY DOES", "THE ANSWER") and all notification card content (plumber, client email, table for two) are illustrative examples written for the edit.
 3. **Ad screenshot** — the ads section shows real freebuff.com/free screenshots that include the placeholder advertiser "Northwind Hosting" and "Lumen Notes". If those should be swapped or blurred for publishing, say so.
 4. **Brand font licence** — Freebuff Sans Soft and Google Sans Flex were taken from freebuff.com; confirm the advert is covered for paid media use.
 5. **Logo** — the 3D wordmark is extruded from the real SVG and rendered as a glossy lime-green solid over a mirror floor on a dark set (not the flat brand green). Confirm the treatment is fine for the brand.

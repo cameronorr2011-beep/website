@@ -48,11 +48,27 @@ def _load_plate(path: str) -> Image.Image:
     return Image.open(path).convert("RGB")
 
 
+def _crop_window(shot: str, t: float, zoom: float, cx: float, cy: float, dx: float, dy: float, size):
+    """Single source of truth for which plate frame is used and which crop window it gets.
+
+    Returns (idx, x0, y0, cw, ch) in raw plate pixels. plate() crops with it; plate_xf() moves track quads
+    with it, so UI overlays can never drift from the device screens on the rendered plate.
+    """
+    files, _ = plate_list(shot)
+    a, b = PLATES[shot]
+    n = len(files)
+    idx = 0 if n <= 1 else int(round(clamp((t - a) / (b - a)) * (n - 1)))
+    w, h = size
+    cw, ch = w / zoom, h / zoom
+    x0 = clamp(cx * w - cw / 2 - dx / zoom, 0, w - cw)
+    y0 = clamp(cy * h - ch / 2 - dy / zoom, 0, h - ch)
+    return idx, x0, y0, cw, ch
+
+
 def plate(shot: str, t: float, zoom: float = 1.0, cx: float = 0.5, cy: float = 0.5, dx: float = 0.0, dy: float = 0.0,
           rot: float = 0.0, size=(W, H)) -> Image.Image:
     """3D plate for timeline time t, with zoom/pan. Returns RGBA WxH."""
     files, _ = plate_list(shot)
-    a, b = PLATES[shot]
     n = len(files)
     if n == 0:
         out = radial_bg(size, (26, 34, 44), (6, 9, 14), 0.5, 0.5).convert("RGBA")
@@ -61,11 +77,7 @@ def plate(shot: str, t: float, zoom: float = 1.0, cx: float = 0.5, cy: float = 0
         if shot == "logo":
             add_glow(out, 540, 1150, 520, GREEN, 0.6, 2.2)
         return out
-    if n == 1:
-        idx = 0
-    else:
-        u = clamp((t - a) / (b - a))
-        idx = int(round(u * (n - 1)))
+    idx, x0, y0, cw, ch = _crop_window(shot, t, zoom, cx, cy, dx, dy, size)
     src = _load_plate(files[idx])
     # normalise to 1080x1920
     if src.size != (W, H):
@@ -79,11 +91,7 @@ def plate(shot: str, t: float, zoom: float = 1.0, cx: float = 0.5, cy: float = 0
             l, t0 = int(l * size[0] / W), int(t0 * size[1] / H)
         src = src.crop((l, t0, l + size[0], t0 + size[1]))
     if zoom != 1.0 or dx or dy or cx != 0.5 or cy != 0.5:
-        w, h = size
-        cw, ch = w / zoom, h / zoom
-        x0 = clamp(cx * w - cw / 2 - dx / zoom, 0, w - cw)
-        y0 = clamp(cy * h - ch / 2 - dy / zoom, 0, h - ch)
-        src = src.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((w, h), Image.Resampling.BILINEAR)
+        src = src.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize(size, Image.Resampling.BILINEAR)
     out = src.convert("RGBA")
     if rot:
         out = out.rotate(rot, resample=Image.Resampling.BILINEAR)
@@ -97,14 +105,8 @@ def plate_xf(shot: str, t: float, zoom: float = 1.0, cx: float = 0.5, cy: float 
     Returns (x0, y0, sx, sy, idx). Pass the result to xf_quad() so tracked screen quads stay locked to the
     device screens when the plate is zoomed, panned or shaken.
     """
-    files, _ = plate_list(shot)
-    a, b = PLATES[shot]
-    n = len(files)
-    idx = 0 if n <= 1 else int(round(clamp((t - a) / (b - a)) * (n - 1)))
+    idx, x0, y0, cw, ch = _crop_window(shot, t, zoom, cx, cy, dx, dy, size)
     w, h = size
-    cw, ch = w / zoom, h / zoom
-    x0 = clamp(cx * w - cw / 2 - dx / zoom, 0, w - cw)
-    y0 = clamp(cy * h - ch / 2 - dy / zoom, 0, h - ch)
     ix0, iy0 = int(x0), int(y0)
     ix1, iy1 = int(x0 + cw), int(y0 + ch)
     sx = w / max(1, ix1 - ix0)
@@ -478,13 +480,17 @@ def pop_line(im, words, times, fname, size, fill, x0, y, tracking=0, align="left
     return total, pos
 
 
+def pill_width(text, fname, size, tracking=2, pad_x=28):
+    """Pixel width of a pill that put_pill_text / pill_tag draws for the same text and padding."""
+    return int(text_w(text, fname, size, tracking)) + pad_x * 2
+
+
 def pill_tag(im, text, fname, size, fg, bg, x_left, cy, t=0.0, t_in=0.0, tracking=2, pad_x=28, pad_y=12, alpha=1.0,
              shadow_opacity=0.2, outline=0, outline_color=(255, 255, 255), scale=1.0, rot=0.0):
     if t < t_in:
         return 0
     p = clamp(pop(t, t_in, 0.3, 1.8))
-    tw = int(text_w(text, fname, size, tracking))
-    pw = tw + pad_x * 2
+    pw = pill_width(text, fname, size, tracking, pad_x)
     put_pill_text(im, text, fname, size, fg, bg, x_left + pw / 2, cy, alpha=clamp(p * 1.6) * alpha, scale=lerp(0.72, 1.0, p) * scale,
                   tracking=tracking, pad_x=pad_x, pad_y=pad_y, shadow_opacity=shadow_opacity, rot=rot, outline=outline, outline_color=outline_color)
     return pw

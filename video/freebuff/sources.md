@@ -72,7 +72,7 @@ The asset library (`cameronorrx/freebuff-3d-assets` on Kaggle) is a private, dow
 | Product screenshots | Captured from the live freebuff.com pages (`/`, `/free`, `/buffy`, `/chat`, Code) with Playwright at 3× pixel density | `shots/ui/*.png` (buffy_app, buffy_phone, code_app, chat_window, chat_phone, free_ad, free_phone …). These are real screens, not mock-ups. |
 | Tiny UI drawn inside tracked 3D screens | `scripts/film_common.py → screen_mock()` | Simplified illustrations for the 180–900 px device screens in the 3D plates (a code editor, the Buffy chat, the phone wake screen). The large, readable UI shots are the real captures. |
 | Notification cards | `scripts/film_common.py → feature_card()` / `bubble_sprite()` | Illustrative examples of what Buffy can do (plumber reminder, client-email alert, order, table booking, "Done. While you slept."). Example content only — not real customer data. |
-| Brand fonts | `freebuff-sans-soft-latin…woff2` and `google-sans-flex-latin…woff2` downloaded from freebuff.com, converted to TTF and instanced | Freebuff / Google brand fonts. Used only for this Freebuff advert. |
+| Brand fonts | `freebuff_sans_soft_latin.p.*.woff2` and `google_sans_flex_latin_normal.p.*.woff2` downloaded from freebuff.com, converted to TTF and instanced to the weights in `fonts/FreebuffSansSoft-{Bold,SemiBold}.ttf` and `fonts/GoogleSansFlex-{Bold,SemiBold,Medium}.ttf` with fontTools | Freebuff / Google brand fonts. Used only for this Freebuff advert. Not committed; see README for the file list. |
 | Display fonts | Anton, Barlow Condensed (Google Fonts) | **SIL Open Font License 1.1** |
 
 ## Claims used in the film
@@ -91,7 +91,7 @@ All product statements come from Freebuff's own public copy captured on 2026-12-
 | "Freebuff. One free AI, for everything." | freebuff.com — tagline |
 | "Start free at freebuff.com" | Call to action (the site is free to start) |
 
-Supporting micro-copy written for the edit: "Buffy gets it done." (echoes the site's "gets it done" wording), "No limits. No upgrade.", "Free, always.", "Unlimited chats.", "One quiet ad", "Free for you", "By Buffy". Example notification content is fictional. No numbers, prices, user counts, model names or vendor names are claimed anywhere in the film.
+Supporting micro-copy written for the edit: "Buffy gets it done." (echoes the site's "gets it done" wording), "No limits. No upgrade.", "Free, always.", "Unlimited chats.", "One quiet ad", "Free for you", "By Buffy". Section labels and eyebrows set in the edit, built from those same claims: "WHAT YOU GET", "WHAT BUFFY DOES", "THE ANSWER", "ALL IN FREEBUFF", "INSIDE FREEBUFF", "TO CHAT WITH BUFFY", "CHATTING WITH BUFFY IS", "ONE FREE AI." / "FOR EVERYTHING." (the site tagline, split across lines), the chapter chips "01 / 07" … "07 / 07" and the cover line "HANDLED. / BY BUFFY". Example notification content and chat lines ("Book a table for Friday." → "Done — 7:30 pm, window table.") are fictional. No numbers, prices, user counts, model names or vendor names are claimed anywhere in the film.
 
 ## Software and services
 

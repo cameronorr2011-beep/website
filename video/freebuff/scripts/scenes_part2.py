@@ -111,7 +111,7 @@ def scene_build(t, f):
                  shadow=dict(blur=18, off=(0, 9), opacity=0.8), from_scale=1.45)
         return im, 4.6, 0.62
 
-    if t < 35.90:
+    if t < BURST_START:
         # ---- c6: BUFFY DOESN'T. (callback)
         tt = t - 35.35
         p = clamp(tt / 0.625)
@@ -131,8 +131,8 @@ def scene_build(t, f):
     # ---- c7: six rapid words, then blackout before the drop
     words = [("PROJECTS", (248, 250, 246), (10, 16, 12)), ("CHATS", GREEN, (248, 250, 246)), ("REMINDERS", (248, 250, 246), (64, 140, 70)),
              ("ALERTS", LIME, (7, 12, 9)), ("SHOPPING", INK, GOLD), ("BOOKINGS", (248, 250, 246), (28, 72, 34))]
-    k = int(clamp((t - 35.90) / 0.09, 0, 5.999))   # six 0.09 s slices end at 36.44, where the blackout starts
-    tt = (t - 35.90) - k * 0.09
+    k = int(clamp((t - BURST_START) / BURST_SLICE, 0, 5.999))   # slices from timeline.py
+    tt = (t - BURST_START) - k * BURST_SLICE
     word, fg, bg = words[k]
     if isinstance(bg, tuple) and bg in (GREEN,):
         im = radial_bg((W, H), (104, 172, 92), (54, 116, 58), 0.5, 0.5, 1.2).convert("RGBA")
@@ -150,7 +150,7 @@ def scene_build(t, f):
     s = fit_size(word, "anton", 850, 250, 2)
     ang = [-2.0, 1.6, -1.2, 2.0, -1.6, 1.4][k]
     shd = dict(blur=20, off=(0, 12), opacity=0.45 if bg != INK else 0.85, color=(0, 0, 0))
-    slam(im, word, "anton", s, fg, 540, 905 + [0, -30, 20, -10, 30, 0][k], t, 35.90 + k * 0.09, tracking=2, rot=ang,
+    slam(im, word, "anton", s, fg, 540, 905 + [0, -30, 20, -10, 30, 0][k], t, BURST_START + k * BURST_SLICE, tracking=2, rot=ang,
          shadow=shd, from_scale=1.26, in_dur=0.12, fade=16.0)
     overlay(im, (255, 255, 255), 0.32 * (1 - eo3(clamp(tt / 0.035))))
     # count ticks (dots) bottom
@@ -160,11 +160,11 @@ def scene_build(t, f):
         put_pill(im, 540 + (i - 2.5) * 44, 1740, 28 if on else 24, 12,
                  INK if light_tick else fg, alpha=(1.0 if on else 0.32) if light_tick else (0.95 if on else 0.42))
     n = im
-    if t > 36.44:
-        bk = eio(prog(t, 36.44, 36.585))
+    if t > BLACKOUT_START:
+        bk = eio(prog(t, BLACKOUT_START, BLACKOUT_END))
         overlay(n, (0, 0, 0), bk)
         if bk > 0.45:
-            pulse_a = 0.55 + 0.45 * math.sin((t - 36.44) * 60)
+            pulse_a = 0.55 + 0.45 * math.sin((t - BLACKOUT_START) * 60)
             add_glow(n, 540, 960, 170, LIME, 0.7 * pulse_a * bk, 2.2)
             add_glow(n, 540, 960, 54, (255, 255, 255), 0.9 * bk, 1.6)
     return roll(n, shake * 14 * math.sin(t * 80), shake * 14 * math.cos(t * 67)), 4.8, 0.62
@@ -452,7 +452,7 @@ def scene_ask(t, f):
         exitq = ei3(prog(t, 54.02, 54.10))
         # heading line
         tcw = word_time("whyfree", "chatting"); twi = word_time("whyfree", "with"); tbu = word_time("whyfree", "Buffy"); tis = word_time("whyfree", "is", 1)
-        pill_tag(im, "THAT IS WHY", "bar_b", 36, (248, 250, 246), COLOR_DUMMY if False else INK, 64 + off, 160, t, 50.52, tracking=5, pad_x=26, pad_y=11)
+        pill_tag(im, "THAT IS WHY", "bar_b", 36, (248, 250, 246), INK, 64 + off, 160, t, 50.52, tracking=5, pad_x=26, pad_y=11)
         s_h = fit_size("Chatting with Buffy is", "gsf", 946, 86, tracking=-2)
         pop_line(im, ["Chatting", "with", "Buffy", "is"], [tcw, twi, tbu, tis], "gsf", s_h, INK, 64 + off, 224, tracking=-2, t=t, from_scale=1.2, popdur=0.2,
                  shadow=dict(blur=10, off=(0, 5), opacity=0.10))

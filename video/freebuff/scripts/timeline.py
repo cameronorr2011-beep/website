@@ -45,14 +45,19 @@ PLATES = {
     "buffy": (36.60, 41.80),
     "logo":  (56.60, 60.20),
 }
-PLATE_FRAMES = {"night": 126, "dawn": 225, "buffy": 156, "logo": 108}
-
 BPM = 96.0
 BEAT = 60.0 / BPM
 BAR = 4 * BEAT
 GRID_T0 = 1.60
 DROP_T = 36.60
 FINAL_T = 56.60
+
+# Build burst before the drop: six flash words of 0.09 s (35.90-36.44), then blackout to 36.60.
+# Freebuff_scene.SHOT_FRAMES holds the frame counts of the optional 3D sequences (night 126, dawn 225, buffy 156, logo 108).
+BURST_START = 35.90
+BURST_SLICE = 0.09
+BLACKOUT_START = BURST_START + 6 * BURST_SLICE   # 36.44
+BLACKOUT_END = 36.585
 
 _vo = json.loads((AUDIO / "vo_timing.json").read_text(encoding="utf-8"))
 

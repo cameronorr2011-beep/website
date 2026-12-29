@@ -112,7 +112,7 @@ def build(name: str, shots: str, samples: int, frames: str, mode: str, gpu0: str
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("name", choices=["probe", "frames", "probe2", "frames2", "frames3"])
+    ap.add_argument("name", choices=["probe", "frames"])
     ap.add_argument("--shots", default="night,dawn,buffy,logo")
     ap.add_argument("--samples", type=int, default=48)
     ap.add_argument("--frames", default="")

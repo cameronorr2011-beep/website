@@ -1,8 +1,8 @@
 {
   "file": "freebuff-9x16.mp4",
-  "bytes": 68494962,
+  "bytes": 68479337,
   "duration": 63.4,
-  "bit_rate": 8642897,
+  "bit_rate": 8640925,
   "streams": [
     {
       "type": "video",
@@ -27,9 +27,9 @@
   "crf": 24,
   "review": {
     "file": "freebuff-9x16-review.mp4",
-    "bytes": 9751455,
+    "bytes": 9747937,
     "duration": 63.4,
-    "bit_rate": 1230467,
+    "bit_rate": 1230023,
     "streams": [
       {
         "type": "video",

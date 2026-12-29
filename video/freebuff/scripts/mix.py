@@ -15,7 +15,7 @@ import soundfile as sf
 from scipy.signal import butter, lfilter, resample_poly, sosfilt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from timeline import AUDIO, DUR, VO_START, line_end
+from timeline import AUDIO, DUR, VO_START, line_end, BURST_START, BURST_SLICE
 
 REPO = AUDIO.parents[2]
 SR = 48000
@@ -168,7 +168,8 @@ def build_sfx():
         add(bus, wl, t - 0.10, g, 0.2 if int(t * 7) % 2 else -0.2)
     # swishes
     sw = sfx_raw("393811_swish-single-4.mp3")
-    for t, g in [(35.90, 0.26), (35.99, 0.26), (36.08, 0.26), (36.17, 0.28), (36.26, 0.30), (36.35, 0.32),
+    burst_gains = [0.26, 0.26, 0.26, 0.28, 0.30, 0.32]   # six flash words before the drop (timeline.py)
+    for t, g in [(BURST_START + i * BURST_SLICE, burst_gains[i]) for i in range(6)] + [
                  (4.52, 0.12), (12.66, 0.12), (14.18, 0.12), (16.52, 0.12), (17.16, 0.12), (21.08, 0.14), (30.76, 0.12),
                  (36.93, 0.22), (41.60, 0.28), (48.42, 0.14), (49.50, 0.22), (60.24, 0.16), (46.49, 0.22), (2.04, 0.18)]:
         add(bus, sw, t - 0.02, g, 0.25 if int(t * 3) % 2 else -0.25)

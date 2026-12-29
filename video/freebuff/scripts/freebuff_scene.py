@@ -780,26 +780,6 @@ def build_dawn(scene, A: Path, shot="dawn"):
         scene.frame_start, scene.frame_end = 1, SHOT_FRAMES["buffy"]
 
 
-def add_cyc(scene, mat):
-    prof = [(-12.0, 0.0), (2.4, 0.0)]
-    R = 2.0
-    for i in range(1, 15):
-        a = (math.pi / 2) * i / 14
-        prof.append((2.4 + R * math.sin(a), R * (1 - math.cos(a))))
-    prof.append((2.4 + R, 9.0))
-    verts = []; faces = []
-    for (y, z) in prof:
-        verts.append((-16, y, z)); verts.append((16, y, z))
-    for i in range(len(prof) - 1):
-        a = 2 * i
-        faces.append((a, a + 1, a + 3, a + 2))
-    me = bpy.data.meshes.new("Cyc"); me.from_pydata(verts, [], faces); me.update()
-    ob = bpy.data.objects.new("Cyc", me); bpy.context.collection.objects.link(ob)
-    ob.data.materials.append(mat)
-    for p in me.polygons: p.use_smooth = True
-    return ob
-
-
 def build_logo(scene, A: Path):
     """End-card studio: the Freebuff wordmark, extruded and hovering over a dark mirror floor."""
     setup_cycles(scene, W, H, SAMPLES, DEVICE)

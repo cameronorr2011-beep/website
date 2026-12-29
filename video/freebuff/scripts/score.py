@@ -64,18 +64,6 @@ def add(bus: np.ndarray, sig: np.ndarray, t: float, gain: float = 1.0, pan: floa
         bus[i0:i0 + n] += sig[:n] * gain
 
 
-def adsr(n: int, a: float, d: float, s: float, r: float, hold: float) -> np.ndarray:
-    """Simple envelope: attack a, decay d to sustain s, hold, release r (seconds)."""
-    t = np.arange(n) / SR
-    env = np.zeros(n, dtype=np.float32)
-    env = np.where(t < a, t / max(a, 1e-4), env)
-    env = np.where((t >= a) & (t < a + d), 1.0 - (1.0 - s) * (t - a) / max(d, 1e-4), env)
-    env = np.where((t >= a + d) & (t < hold), s, env)
-    rel_t = np.clip((t - hold) / max(r, 1e-4), 0, 1)
-    env = np.where(t >= hold, s * (1 - rel_t) ** 2, env)
-    return env.astype(np.float32)
-
-
 # --------------------------------------------------------------------------- piano
 def piano_note(m: float, dur: float, vel: float = 0.8) -> np.ndarray:
     f0 = hz(m)
@@ -107,15 +95,6 @@ def piano_note(m: float, dur: float, vel: float = 0.8) -> np.ndarray:
         sig *= env
     sig *= vel * 0.17
     return sig.astype(np.float32)
-
-
-def pedaled_piano_phrase(bus, notes, t_start, vel_map=None, gain=1.0, pan_span=0.35):
-    """notes: list of (time_offset, note_name, dur, vel)"""
-    for (dt, nm, dur, vel) in notes:
-        m = midi(nm) if isinstance(nm, str) else nm
-        pan = np.clip((m - 66) / 40.0, -1, 1) * pan_span
-        v = vel * (vel_map.get(round(dt, 2), 1.0) if vel_map else 1.0)
-        add(bus, piano_note(m, dur, v), t_start + dt, gain, pan)
 
 
 # --------------------------------------------------------------------------- strings

@@ -9,7 +9,7 @@ A 63-second premium vertical advert for Freebuff, with an original piano-and-str
 | File | What it is |
 | --- | --- |
 | [`freebuff-9x16.mp4`](freebuff-9x16.mp4) | **Final film.** 1080×1920 (9:16), 30 fps, 63.40 s, H.264 High yuv420p CRF 24 (8.6 Mbps), 68.5 MB, AAC 320 kbps 48 kHz, −14.0 LUFS, true peak −0.8 dBTP, +faststart |
-| [`freebuff-9x16-review.mp4`](freebuff-9x16-review.mp4) | Lighter review copy, 720×1280 CRF 25 (1.2 Mbps), 9.8 MB, AAC 160 kbps |
+| [`freebuff-9x16-review.mp4`](freebuff-9x16-review.mp4) | Lighter review copy, 720×1280 CRF 25 (1.2 Mbps), 9.7 MB, AAC 166 kbps |
 | [`cover.jpg`](cover.jpg) | 1080×1920 cover frame (41.0 s, "HANDLED. / BY BUFFY") |
 | [`captions.srt`](captions.srt) | 38 word-timed caption cues (also burnt in as kinetic captions) |
 | [`script.md`](script.md) | Full script, timeline, shot list, 3D render notes, approvals list |
@@ -20,7 +20,7 @@ A 63-second premium vertical advert for Freebuff, with an original piano-and-str
 | `assets/` | Freebuff wordmark PNGs (white/ink/green/deep/lime/cream/gold) |
 | `scripts/` | All source: 3D scene, score, mix, 2D compositor, timing, assembly, Kaggle staging |
 
-Kept local, not committed (regenerate with the commands below): `audio/stems/`, `fonts/` (re-downloaded from freebuff.com and Google Fonts), `shots/raw/`, `shots/probe/`, `shots/plates_dev/`, debug stills.
+Kept local, not committed (regenerate with the commands below): `audio/stems/`, `fonts/` (file list and sources under Reproduce), `shots/raw/`, `shots/probe/`, `shots/plates_dev/`, debug stills.
 
 ## Specs
 
@@ -52,12 +52,23 @@ scripts/score.py ──► audio/music.wav ──► mix.py ──► audio/mix.
 | `score.py` | ~65 s |
 | `mix.py` | ~8 s |
 | 2D render (1902 frames, 4 workers) | ~2.7 min |
-| 3D hero plates (4 frames, 48 samples, CPU) | ~28 min (13.2 + 13.7 + 6.8 + 2.4 min, single frames; two ran in parallel) |
+| 3D hero plates (4 frames, 48 samples, CPU) | ~23 min wall / 36.1 CPU-min (night 13.2 + dawn 13.7 ran in parallel, then buffy 6.8, logo 2.4) |
 | Encode full (CRF 24) + review + cover | ~4.5 min |
 
 ### Reproduce
 
 Local tools live outside the repo (they are not committed): Python venv at `/tmp/fbvenv` (pillow, numpy, scipy, soundfile, pyloudnorm, faster-whisper, kokoro-onnx, kaggle, nbformat, playwright), Blender 4.5.3 at `/tmp/blender`, FFmpeg 7.0.2 at `/opt/freebuff/ffmpeg/bin`, the CC0 asset library at `.assets/` (git-ignored), and the voice model at `/tmp/kokoro`.
+
+Fonts are not committed either: put them in `video/freebuff/fonts/` with the file names in `gfx.FONT_FILES`:
+
+| File(s) | Font | Where to get it |
+| --- | --- | --- |
+| `Anton-Regular.ttf` | Anton | [Google Fonts](https://fonts.google.com/specimen/Anton), SIL OFL 1.1 |
+| `BarlowCondensed-Bold.ttf`, `-Black.ttf`, `-Medium.ttf` | Barlow Condensed | [Google Fonts](https://fonts.google.com/specimen/Barlow+Condensed), SIL OFL 1.1 |
+| `GoogleSansFlex-Bold.ttf`, `-SemiBold.ttf`, `-Medium.ttf` | Google Sans Flex | `google_sans_flex_latin_normal` woff2 from freebuff.com, converted to TTF and instanced with fontTools; needs a licence for paid media (see `script.md` §7) |
+| `FreebuffSansSoft-Bold.ttf`, `-SemiBold.ttf` | Freebuff Sans Soft | `freebuff_sans_soft_latin` woff2 from freebuff.com, converted to TTF and instanced with fontTools; needs a licence for paid media (see `script.md` §7) |
+
+`render.py` fails on a missing font file; everything else (voice, score, mix, 3D plates) works with the tools listed above.
 
 ```bash
 # 1. voice + timings + captions
@@ -92,13 +103,14 @@ FB_PLATES=/tmp/fbfilm/gpu_frames /tmp/fbvenv/bin/python video/freebuff/scripts/r
 # 4. 2D composite, encode, cover
 FB_PLATES=/tmp/fbfilm/out/frames /tmp/fbvenv/bin/python video/freebuff/scripts/render.py frames --workers 4 --out /tmp/fbfilm/final_frames
 /tmp/fbvenv/bin/python video/freebuff/scripts/assemble.py --frames /tmp/fbfilm/final_frames --crf 24
+/tmp/fbvenv/bin/python video/freebuff/scripts/make_contact_sheets.py /tmp/fbfilm/final_frames 'video/freebuff/shots/qa/contact_sheet_%d.jpg' 1.0 0.5   # QA sheets
 ```
 
-`FB_PLATES=/path/to/frames` sets the 3D plate directory (default `/tmp/fbfilm/out/frames`); each `<shot>` folder holds `0001.jpg` (hero plate) or the full `####.jpg` sequence. If a plate is missing, `render.py` falls back to the probe stills in `shots/plates_dev/` so the 2D edit still renders end to end.
+`FB_PLATES=/path/to/frames` sets the 3D plate directory (default `/tmp/fbfilm/out/frames`); each `<shot>` folder holds `0001.jpg` (hero plate) or the full `####.jpg` sequence. If a plate folder is missing, `plate_list()` in `film_common.py` falls back to `shots/plates_dev/<shot>/` and then to `shots/probe/probe_<shot>_*.jpg` (local working stills, not committed; any 1080×1920 JPEG sequence works), so the 2D edit still renders end to end.
 
 ### Editing
 
-- All timings are in `scripts/timeline.py`: section boundaries, `VO_START`, word times from `audio/vo_timing.json`, `caption_cues()` → SRT.
+- All timings are in `scripts/timeline.py`: section boundaries, `VO_START`, word times from `audio/vo_timing.json`, the build-burst beat grid (`BURST_START`, `BURST_SLICE`, `BLACKOUT_START`, `BLACKOUT_END`, used by both the scenes and `mix.py`), `caption_cues()` → SRT.
 - Scenes are plain functions of absolute time in `scripts/scenes_part1.py` (hook, meet, tasks, suite, dawn) and `scripts/scenes_part2.py` (build, drop, ask, logo). Every word slam reads its time from `word_time(line, word)`.
 - `scripts/gfx.py` holds the PIL/numpy toolkit (fonts, word sprites with shadows, glows, pills, rings, icons, speed lines, flares, cards, grain, vignette). `scripts/film_common.py` holds plates, perspective screen tracking, captions, backgrounds and shared widgets.
 - Fast preview: `render.py stills --times 0.5,9.6,40.7 --out /tmp/stills --sheet /tmp/sheet.jpg --cols 4 --scale 0.34`.
