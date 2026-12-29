@@ -9,7 +9,7 @@ Every asset in this film is made for it, taken from this website under its own o
 | Engine | **Kokoro-82M** (v1.0 ONNX build via `kokoro-onnx`), running locally on CPU |
 | Licence | **Apache-2.0** (model weights and inference code) — commercial use allowed |
 | Voice | `am_michael` (US English, male), speed 0.95 |
-| Files | `audio/kokoro/am_michael/*.wav` — 14 lines generated from `scripts/lines.py` with `scripts/tts_kokoro.py` |
+| Files | `audio/kokoro/am_michael/*.wav` — 14 lines generated from `scripts/lines.py` with `scripts/tts_kokoro.py` (unchanged in this cut) |
 | QA | Word timings aligned with `faster-whisper` (MIT) in `scripts/voice_timing.py` → `audio/vo_timing.json`. The finished mix was transcribed back by Whisper to check all 14 lines stay intelligible over the music and effects |
 
 The voice is synthetic. It is not Cameron's voice, and the film says so in the end-card micro-copy ("Real facts. Illustrative 3D. Synthetic voice.").
@@ -22,12 +22,12 @@ The voice is synthetic. It is not Cameron's voice, and the film says so in the e
 | Composer | Synthesised note by note in `scripts/score.py` (numpy additive piano, detuned saw strings, sub bass, synthesised kick/clap/snare/hats, risers, impacts, convolution reverb) |
 | Licence | Original work made for this project — **no licence or attribution needed** |
 | Tempo / key | 96 BPM, A minor resolving to C major; bar = 2.5 s, grid origin 1.60 s; drop on bar 15 at **36.60 s**; final resolve on bar 23 at **56.60 s** |
-| Output | `audio/music.wav` (48 kHz stereo, −14 LUFS) |
+| Output | `audio/music.wav` (48 kHz stereo, −14 LUFS) — unchanged in this cut |
 | Note | Same skeleton and instrumentation as the Freebuff film, with a different random seed (`916`) so every note is new. Music in `.assets/music` was **not** used. |
 
 ## Sound effects
 
-Freesound items from the project asset library (`.assets/sfx/freesound`, not committed). All **CC0 1.0** (public domain, attribution optional — credited here).
+Freesound items from the project asset library (`.assets/sfx/freesound`, not committed). All **CC0 1.0** (public domain, attribution optional — credited here). The mix was not changed for the animated-3D cut.
 
 | ID | Title | Author | Licence | Used for |
 | --- | --- | --- | --- | --- |
@@ -42,31 +42,38 @@ Synthesised in `scripts/mix.py`: notification dings (sine bells), kinetic-word t
 
 ## Photographs (real, unmodified apart from crop/rounding in the 2D cards)
 
-All from the repository's `assets/real/` folder; credits as listed in `assets/real/CREDITS.md`. Photos are shown in the film and credited on screen and in the end-card line.
+All from the repository's `assets/real/` folder; credits as listed in `assets/real/CREDITS.md`. In this cut the photos appear only in the two 2D sections (Systems and Build), credited on screen in Systems and on the end-card line, and here.
 
 | File | Photo | Creator / credit | Licence | Source page | Where it appears |
 | --- | --- | --- | --- | --- | --- |
-| `spirulina-farm.jpg` | *Argagnon – Ferme de spiruline – 2* (open raceway ponds under a hoop house) | © Peter Potrowl | **CC BY-SA 4.0** | https://commons.wikimedia.org/wiki/File:Argagnon_-_Ferme_de_spiruline_-_2.jpg | meet (4.9–8.5), care card, build c1, systems "OPEN PONDS", montage LIGHT |
-| `tubular-pbr.jpg` | *Tubular Photobioreactors* (rows of glass tubes) | AlgaEnergy | **CC BY-SA 4.0** | https://commons.wikimedia.org/wiki/File:Tubular_Photobioreactors.jpg | systems "CLOSED TUBES", montage GROWTH |
-| `pbr-4000-igv.jpg` | *Photobioreactor PBR 4000 G IGV Biotech* | IGV Biotech | **CC BY-SA 3.0** | https://commons.wikimedia.org/wiki/File:Photobioreactor_PBR_4000_G_IGV_Biotech.jpg | build c5 ("HARVEST.") |
+| `spirulina-farm.jpg` | *Argagnon – Ferme de spiruline – 2* (open raceway pond under a hoop house) | © Peter Potrowl | **CC BY-SA 4.0** | https://commons.wikimedia.org/wiki/File:Argagnon_-_Ferme_de_spiruline_-_2.jpg | Systems "OPEN PONDS" card; Build cut 1 ("A LIVING CROP.") |
+| `tubular-pbr.jpg` | *Tubular Photobioreactors* (rows of glass tubes) | AlgaEnergy | **CC BY-SA 4.0** | https://commons.wikimedia.org/wiki/File:Tubular_Photobioreactors.jpg | Systems "CLOSED TUBES" card |
+| `pbr-4000-igv.jpg` | *Photobioreactor PBR 4000 G IGV Biotech* | IGV Biotech | **CC BY-SA 3.0** | https://commons.wikimedia.org/wiki/File:Photobioreactor_PBR_4000_G_IGV_Biotech.jpg | Build cut 5 ("HARVEST.") |
 
 License texts: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
 
 Attribution: "spirulina-farm.jpg" by Peter Potrowl, CC BY-SA 4.0; "tubular-pbr.jpg" by AlgaEnergy, CC BY-SA 4.0; "pbr-4000-igv.jpg" by IGV Biotech, CC BY-SA 3.0. Each photo is shown as a rounded card inside this film; no other alteration was made.
 
-## 3D plates and generated imagery
+## Animated 3D sequences and generated imagery
 
-All 3D plates were built and rendered for this film (Blender 4.5.3, Cycles, 48 samples, OpenImageDenoise, AgX, 1080×1920). They are **illustrations**, not photographs of a real farm.
+All 3D imagery is **animated** and was built and rendered for this film (Blender 4.5.3, Cycles, 4 samples + OpenImageDenoise, AgX, 432×768 per frame on CPU, upscaled to 1080×1920 in the composite). Nothing in the film is a still 3D plate. All 3D sequences are **illustrations**, not photographs of a real farm, lab, reactor, dryer or product.
 
-| Plate | What it shows | Sources / assets | Notes |
-| --- | --- | --- | --- |
-| `micro` | Macro helix filaments and bubbles in deep emerald water (hook, 0.00–4.20 s; also inset in meet/care) | `scripts/shot_micro.py` — original procedural scene | Stylised cyanobacterium filaments (helical Arthrospira form). |
-| `pond` | Sunrise raceway farm with paddle wheel, hoop house, tanks, cabin and hills (24.00–32.00 s) | `scripts/shot_pond.py` — original scene; sky from Poly Haven **Belfast Sunset (pure sky) 8K HDRI**, CC0 1.0 (https://polyhaven.com/a/belfast_sunset_puresky); `.assets/hdri/polyhaven/belfast_sunset_puresky_8k.hdr` | An idealised farm, not a real site. |
-| `reactor` | Glossy closed photobioreactor with glowing green culture (36.60–41.80 s; also montage card) | `scripts/shot_reactor.py` — opens `assets/algaephyte-pbr/algaephyte-pbr-1.blend` (the project's own PBR-1 model) and adds halo, rim lights, bubbles and camera | **Algaephyte PBR-1 is a 20 L research concept** (see `algaephyte/pbr/index.html`: "Research concept"), not a validated product for sale. Labelled as a freestanding illustration of "careful control", not as a commercial product. |
-| `powder` | Spoon resting in a dish of deep green spirulina powder (47.62–50.70 s; build flash) | `scripts/shot_powder.py` — original procedural scene | Styled illustration; on-screen tag reads "ILLUSTRATIVE 3D RENDER". Not a product photo. |
-| `logo` | Extruded deep-green "SPIRULINA" wordmark on a dark mirror floor with a glowing helix above (56.60–60.20 s + hold) | `scripts/shot_logo.py`; wordmark curve set in Anton and converted to a bevelled mesh | Anton is SIL OFL 1.1, so the 3D wordmark can be used commercially. |
+| Sequence | Frames | What it shows | Script | Notes |
+| --- | --- | --- | --- | --- |
+| `helix` | 129 | Jade helix tunnel with bubbles, twin thin strands, motes and bokeh (hook 0.00–4.30 s) | `scripts/a3d_helix.py` — original procedural scene | Stylised Arthrospira helix form; illustrative 3D. |
+| `lab` | 224 | Cream gallery with three glass culture columns, rotating helices, rising bubbles (meet, 4.30–11.75 s) | `scripts/a3d_lab.py` — original procedural scene | Illustrative 3D; on-screen tag "ILLUSTRATIVE 3D RENDER". |
+| `pond` | 240 | Sunrise raceway farm: nine ponds with vertex-animated water, four spoked paddle wheels with foam, hoop house, cabin, tanks, solar panels, hills (24.00–32.00 s) | `scripts/a3d_pond.py` — original procedural scene; sky from Blender's built-in Nishita physical sky | An idealised farm, not a real site. No HDRI file used. |
+| `tubes` | 150 | Glass photobioreactor rack with flowing culture, bubbles, rotating helices and sliding light bands (drop, 36.60–41.60 s; Systems card; Build card) | `scripts/a3d_tubes.py` — original procedural scene | Stylised closed-tube illustration; not the Algaephyte PBR-1 model. |
+| `dry` | 194 | Glass cyclone spray dryer with swirling powder grains, vortex ribbons, powder stream and stone dish with green mound (47.62–54.10 s; Build card) | `scripts/a3d_dry.py` — original procedural scene | Illustrative 3D of drying and powder; on-screen tag "ILLUSTRATIVE 3D RENDER". |
+| `product` | 279 | Illustrative glass jar of green powder with gold lid, cream stone pedestal, twin helix, extruded "SPIRULINA" wordmark and 3D "DIETARY SUPPLEMENT" subtitle (54.10–63.40 s; dark teaser to 56.60, lit end card after) | `scripts/a3d_product.py`; label `assets/jar_label.png` built by `scripts/a3d_label.py` | **Not a real product, kit or packaging.** Label reads "SPIRULINA / ARTHROSPIRA PLATENSIS / SINGLE-INGREDIENT / DIETARY SUPPLEMENT / ILLUSTRATIVE 3D RENDER — NOT ACTUAL PACKAGING / NOT FOR RESALE". The "DIETARY SUPPLEMENT" category, label layout and packaging microcopy are invented for the illustration and flagged for approval (`script.md` §7). |
+| `montage` | 114 (re-used) | Six beat clips: `tubes` 50–68, `pond` 60–78, `lab` 60–78, `helix` 25–43, `pond` 120–138, `dry` 40–58 | Symlinked frames from the sequences above | Animated 3D re-used in the drop montage (41.60–45.40 s). |
+| `helix_q` | 67 (re-used) | `helix` frames 25–91 behind the question (45.40–47.62 s) | Symlinked frames | Animated 3D re-used. |
 
-The `SPIRULINA` 2D wordmarks in `assets/wordmark_*.png` were generated for this film with `scripts/make_wordmark.py` (Anton, OFL).
+**Not used in this cut:** the earlier single-frame plates (`micro`, `pond`, `reactor`, `powder`, `logo`), the Algaephyte PBR-1 research-concept model, the Poly Haven HDRI and the old `shots/plates/` images. They remain in the repository and `shots/plates/` only as history; they are not part of the film. The PBR-1 model is the project's own 20 L research concept (`algaephyte/pbr/index.html`); it is no longer shown in the film, so no product-status caveat applies to it in this cut.
+
+**Fonts inside renders:** the 3D wordmark, subtitle and jar label use Anton and Barlow Condensed (SIL OFL 1.1, see table below). The 2D `SPIRULINA` wordmark PNGs in `assets/wordmark_*.png` were generated with `scripts/make_wordmark.py`.
+
+**Render method:** each sequence builds its geometry once, then a Python `update(frame, t)` changes camera, object transforms, materials, particles, light energies and emission per frame. Cycles renders each frame with OIDN denoising. 1216 unique frames were rendered at 432×768, 4 samples on 4 vCPU (1300 renders including a camera-timing re-render of the product pull-back) (no GPU; a Kaggle T4 kernel stayed queued and never ran). The 2D composite upscales 3D frames to 1080×1920 and adds native-1080p typography, veils, flashes and small 2D hit-shakes. QA: `qa/3d_contact_sheet.jpg`, `qa/3d_motion_report.json` (produced by `scripts/a3d_qa.py`).
 
 ## Fonts
 
@@ -82,7 +89,7 @@ All fonts in `video/spirulina/fonts/` are **SIL Open Font License 1.1** and are 
 
 ## Claims used in the film
 
-All factual statements and numbers come from the Orr Biologicals articles in this repository; nothing is invented. Sources were checked on 2026-12-29.
+All factual statements and numbers come from the Orr Biologicals articles in this repository; nothing is invented. Sources were checked on 2026-12-29. Voice lines, numbers and claims are unchanged from the first cut.
 
 | Line / on-screen fact | Source text | Where |
 | --- | --- | --- |
@@ -100,18 +107,19 @@ All factual statements and numbers come from the Orr Biologicals articles in thi
 | "Fresh spirulina is perishable. Drying helps it keep." | "Treat fresh paste as perishable: refrigerate it, use it within 1–2 days… or dry it at low temperature (heat damages some phycocyanin) or freeze it for longer storage." | `blog/harvesting-and-using-fresh-spirulina.html` |
 | "Warm water. Alkaline pH. Soft, steady light." | "It grows best near pH 9.5–10.5." Light about 100–250 µmol/m²/s at the surface; more than that can cause photoinhibition. | `blog/spirulina-is-a-cyanobacterium.html`, `blog/light-temperature-mixing.html` |
 
-Supporting copy written for this edit (not factual claims): "A SPIRULINA FARM", "Warm. Alkaline. Alive.", "ALKALINE WATER", "THE ONLY FOOD IT NEEDS", "Balance is everything.", "WHAT A FARM DOES", "WHAT A FARM USES", "GROWN BY LIGHT", "OUTDOORS OR INDOORS", "THE QUESTION", "A MICROALGAE FARM", "Explore the farm at orrbiologicals.com", "Real facts. Illustrative 3D. Synthetic voice." "The only food it needs" is a simplification for pacing: light is its energy source, while bicarbonate supplies carbon and nutrients supply nitrogen and trace metals.
+Supporting copy written for this edit (not factual claims): "A SPIRULINA FARM", "Warm. Alkaline. Alive.", "ALKALINE WATER", "THE ONLY FOOD IT NEEDS", "Balance is everything.", "WHAT A FARM DOES", "WHAT A FARM USES", "GROWN BY LIGHT", "OUTDOORS OR INDOORS", "THE QUESTION", "A MICROALGAE FARM", "Explore the farm at orrbiologicals.com", "Real facts. Illustrative 3D. Synthetic voice.", the 3D-montage chips ("SUNRISE LIGHT", "BICARBONATE", "PADDLE WHEELS", "WARM WATER · 30–37 °C", "CLOSED PHOTOBIOREACTORS", "STRAIN · RINSE · DRY") and the illustrative jar label ("SPIRULINA", "ARTHROSPIRA PLATENSIS", "SINGLE-INGREDIENT", "DIETARY SUPPLEMENT", "ILLUSTRATIVE 3D RENDER — NOT ACTUAL PACKAGING", "NOT FOR RESALE"). "The only food it needs" is a simplification for pacing: light is its energy source, while bicarbonate supplies carbon and nutrients supply nitrogen and trace metals.
 
-The film makes **no medical or health claims** and gives no dosage, cure or treatment statement. "Protein-rich food" and the protein/phycocyanin percentages describe composition only.
+The film makes **no medical or health claims** and gives no dosage, cure or treatment statement. "Protein-rich food" and the protein/phycocyanin percentages describe composition only. The jar is an illustration, not a product for sale; its "DIETARY SUPPLEMENT" label is design copy, not a regulatory label.
 
 ## Software and services
 
-- **Blender 4.5.3 LTS** (GPL-3.0) — 3D scenes, rendered with Cycles on CPU, 48 samples + OpenImageDenoise, AgX view transform.
+- **Blender 4.5.3 LTS** (GPL-3.0) — animated 3D scenes, rendered with Cycles on CPU at 432×768, 4 samples + OpenImageDenoise, AgX view transform, compositor bloom.
 - **FFmpeg 7.0.2** (LGPL/GPL build with libx264 and AAC) — H.264/AAC encode.
 - **Python**: Pillow, numpy, scipy, soundfile, pyloudnorm, faster-whisper, kokoro-onnx, fontTools (open source).
+- **Kaggle Notebooks (T4)** — GPU slot requested for rendering; kernels stayed queued and never ran, so no GPU compute was consumed and the CPU fallback was used.
 - **Google Drive** — review copies of the finished film only.
 
 ## Note on the earlier films and pages
 
-- The film is a companion to the Freebuff advert in `video/freebuff/` and reuses its editing system, palette and score structure, but every scene, line, 3D plate, voice file, music seed and encoded frame here was made for Spirulina.
+- The film is a companion to the Freebuff advert in `video/freebuff/` and reuses its editing system, palette and score structure, but every scene, line, 3D sequence, voice file, music seed and encoded frame here was made for Spirulina. The first static-plate cut of this advert is superseded by this animated-3D cut; the old plates remain in `shots/plates/` only for reference.
 - No third-party trademarks, brand names or logos appear in the film apart from the open-licensed fonts listed above.

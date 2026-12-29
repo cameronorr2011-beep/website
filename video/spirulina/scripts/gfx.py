@@ -594,7 +594,17 @@ def _card(name: str, width: int, radius: int, shadow: int, shadow_blur: int, sha
     if src == "real":
         im = Image.open(REAL / name).convert("RGB")
     elif src == "plate":
-        im = Image.open(PLATES / name / "0001.jpg").convert("RGB")
+        import os as _os
+        cand = [Path(_os.environ.get("SP_PLATES", "/tmp/spirulina/out/frames")) / name, Path(PLATES) / name]
+        fp = None
+        for d in cand:
+            if d.exists():
+                fs = sorted(p for p in d.iterdir() if p.suffix.lower() in (".jpg", ".jpeg", ".png"))
+                if fs:
+                    fp = fs[0]; break
+        if fp is None:
+            fp = Path(PLATES) / name / "0001.jpg"
+        im = Image.open(fp).convert("RGB")
     else:
         im = Image.open(ASSETS / name).convert("RGB")
     if crop:
