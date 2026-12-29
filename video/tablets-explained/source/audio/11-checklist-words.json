@@ -1,0 +1,397 @@
+[
+ {
+  "text": "Run",
+  "start": 0.1,
+  "end": 0.2827
+ },
+ {
+  "text": "this",
+  "start": 0.2923,
+  "end": 0.4173
+ },
+ {
+  "text": "five-point",
+  "start": 0.4269,
+  "end": 0.8692
+ },
+ {
+  "text": "check",
+  "start": 0.8788,
+  "end": 1.1769
+ },
+ {
+  "text": "One",
+  "start": 1.4443,
+  "end": 1.6943
+ },
+ {
+  "text": "set",
+  "start": 2.0212,
+  "end": 2.1462
+ },
+ {
+  "text": "your",
+  "start": 2.1557,
+  "end": 2.2423
+ },
+ {
+  "text": "budget",
+  "start": 2.2519,
+  "end": 2.5404
+ },
+ {
+  "text": "Under",
+  "start": 2.8192,
+  "end": 3.0596
+ },
+ {
+  "text": "three",
+  "start": 3.0692,
+  "end": 3.2327
+ },
+ {
+  "text": "hundred",
+  "start": 3.2423,
+  "end": 3.5115
+ },
+ {
+  "text": "is",
+  "start": 3.55,
+  "end": 3.6269
+ },
+ {
+  "text": "for",
+  "start": 3.6365,
+  "end": 3.7519
+ },
+ {
+  "text": "streaming",
+  "start": 3.7615,
+  "end": 4.1654
+ },
+ {
+  "text": "three",
+  "start": 4.4443,
+  "end": 4.5981
+ },
+ {
+  "text": "to",
+  "start": 4.6077,
+  "end": 4.6558
+ },
+ {
+  "text": "eight",
+  "start": 4.6654,
+  "end": 4.7711
+ },
+ {
+  "text": "hundred",
+  "start": 4.7808,
+  "end": 5.0692
+ },
+ {
+  "text": "is",
+  "start": 5.0788,
+  "end": 5.1557
+ },
+ {
+  "text": "school",
+  "start": 5.1654,
+  "end": 5.4827
+ },
+ {
+  "text": "and",
+  "start": 5.4923,
+  "end": 5.5885
+ },
+ {
+  "text": "work",
+  "start": 5.5981,
+  "end": 5.8673
+ },
+ {
+  "text": "eight",
+  "start": 6.1846,
+  "end": 6.2327
+ },
+ {
+  "text": "hundred",
+  "start": 6.2423,
+  "end": 6.5019
+ },
+ {
+  "text": "and",
+  "start": 6.5693,
+  "end": 6.6462
+ },
+ {
+  "text": "up",
+  "start": 6.6558,
+  "end": 6.7711
+ },
+ {
+  "text": "is",
+  "start": 6.8,
+  "end": 6.8865
+ },
+ {
+  "text": "pro",
+  "start": 6.8962,
+  "end": 7.175
+ },
+ {
+  "text": "Two",
+  "start": 7.4538,
+  "end": 7.7038
+ },
+ {
+  "text": "check",
+  "start": 8.0019,
+  "end": 8.175
+ },
+ {
+  "text": "the",
+  "start": 8.1846,
+  "end": 8.2423
+ },
+ {
+  "text": "screen",
+  "start": 8.2519,
+  "end": 8.5596
+ },
+ {
+  "text": "size",
+  "start": 8.8769,
+  "end": 9.2615
+ },
+ {
+  "text": "panel",
+  "start": 9.4443,
+  "end": 9.7231
+ },
+ {
+  "text": "refresh",
+  "start": 9.9731,
+  "end": 10.2423
+ },
+ {
+  "text": "rate",
+  "start": 10.2519,
+  "end": 10.4731
+ },
+ {
+  "text": "In",
+  "start": 10.7519,
+  "end": 10.8865
+ },
+ {
+  "text": "a",
+  "start": 10.8962,
+  "end": 10.9442
+ },
+ {
+  "text": "Kaggle",
+  "start": 10.9538,
+  "end": 11.2327
+ },
+ {
+  "text": "dataset",
+  "start": 11.2423,
+  "end": 11.6654
+ },
+ {
+  "text": "three",
+  "start": 11.925,
+  "end": 12.0788
+ },
+ {
+  "text": "in",
+  "start": 12.0885,
+  "end": 12.1654
+ },
+ {
+  "text": "four",
+  "start": 12.175,
+  "end": 12.4057
+ },
+ {
+  "text": "listed",
+  "start": 12.4154,
+  "end": 12.6654
+ },
+ {
+  "text": "screens",
+  "start": 12.675,
+  "end": 12.9731
+ },
+ {
+  "text": "reach",
+  "start": 12.9827,
+  "end": 13.1654
+ },
+ {
+  "text": "one",
+  "start": 13.175,
+  "end": 13.2712
+ },
+ {
+  "text": "hundred",
+  "start": 13.2807,
+  "end": 13.5404
+ },
+ {
+  "text": "twenty",
+  "start": 13.55,
+  "end": 13.7807
+ },
+ {
+  "text": "hertz",
+  "start": 13.7904,
+  "end": 14.175
+ },
+ {
+  "text": "Three",
+  "start": 14.4538,
+  "end": 14.7904
+ },
+ {
+  "text": "match",
+  "start": 15.1462,
+  "end": 15.3096
+ },
+ {
+  "text": "the",
+  "start": 15.3193,
+  "end": 15.3865
+ },
+ {
+  "text": "chip",
+  "start": 15.3962,
+  "end": 15.5789
+ },
+ {
+  "text": "to",
+  "start": 15.5885,
+  "end": 15.6365
+ },
+ {
+  "text": "your",
+  "start": 15.6462,
+  "end": 15.7519
+ },
+ {
+  "text": "apps",
+  "start": 15.7615,
+  "end": 16.05
+ },
+ {
+  "text": "Four",
+  "start": 16.3288,
+  "end": 16.6365
+ },
+ {
+  "text": "check",
+  "start": 16.8962,
+  "end": 17.1077
+ },
+ {
+  "text": "battery",
+  "start": 17.1173,
+  "end": 17.3961
+ },
+ {
+  "text": "hours",
+  "start": 17.4058,
+  "end": 17.6942
+ },
+ {
+  "text": "and",
+  "start": 17.7038,
+  "end": 17.7904
+ },
+ {
+  "text": "weight",
+  "start": 17.8,
+  "end": 18.0596
+ },
+ {
+  "text": "Five",
+  "start": 18.3385,
+  "end": 18.6846
+ },
+ {
+  "text": "count",
+  "start": 18.8385,
+  "end": 19.0019
+ },
+ {
+  "text": "the",
+  "start": 19.0115,
+  "end": 19.0692
+ },
+ {
+  "text": "extras",
+  "start": 19.0788,
+  "end": 19.5115
+ },
+ {
+  "text": "a",
+  "start": 19.7231,
+  "end": 19.7519
+ },
+ {
+  "text": "pen",
+  "start": 19.7615,
+  "end": 20.0212
+ },
+ {
+  "text": "a",
+  "start": 20.2904,
+  "end": 20.3192
+ },
+ {
+  "text": "keyboard",
+  "start": 20.3288,
+  "end": 20.6942
+ },
+ {
+  "text": "long",
+  "start": 20.9827,
+  "end": 21.2135
+ },
+ {
+  "text": "updates",
+  "start": 21.2231,
+  "end": 21.6173
+ },
+ {
+  "text": "Pick",
+  "start": 21.8962,
+  "end": 22.0692
+ },
+ {
+  "text": "the",
+  "start": 22.0788,
+  "end": 22.1269
+ },
+ {
+  "text": "cheapest",
+  "start": 22.1365,
+  "end": 22.4731
+ },
+ {
+  "text": "one",
+  "start": 22.4827,
+  "end": 22.5981
+ },
+ {
+  "text": "that",
+  "start": 22.6077,
+  "end": 22.6942
+ },
+ {
+  "text": "fits",
+  "start": 22.7038,
+  "end": 23.0885
+ }
+]

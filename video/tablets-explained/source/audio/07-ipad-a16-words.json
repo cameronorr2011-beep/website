@@ -1,0 +1,147 @@
+[
+ {
+  "text": "Number",
+  "start": 0.1,
+  "end": 0.3693
+ },
+ {
+  "text": "seven",
+  "start": 0.3788,
+  "end": 0.6769
+ },
+ {
+  "text": "Apple",
+  "start": 0.9654,
+  "end": 1.1673
+ },
+ {
+  "text": "iPad",
+  "start": 1.1769,
+  "end": 1.5519
+ },
+ {
+  "text": "eleven-inch",
+  "start": 1.7538,
+  "end": 2.1769
+ },
+ {
+  "text": "A16",
+  "start": 2.3596,
+  "end": 2.85
+ },
+ {
+  "text": "Four",
+  "start": 3.1173,
+  "end": 3.2904
+ },
+ {
+  "text": "hundred",
+  "start": 3.3,
+  "end": 3.5212
+ },
+ {
+  "text": "forty-nine",
+  "start": 3.5307,
+  "end": 3.9538
+ },
+ {
+  "text": "dollars",
+  "start": 3.9635,
+  "end": 4.3673
+ },
+ {
+  "text": "A",
+  "start": 4.6462,
+  "end": 4.7519
+ },
+ {
+  "text": "Liquid",
+  "start": 4.7615,
+  "end": 4.9923
+ },
+ {
+  "text": "Retina",
+  "start": 5.0019,
+  "end": 5.2423
+ },
+ {
+  "text": "screen",
+  "start": 5.2519,
+  "end": 5.5596
+ },
+ {
+  "text": "the",
+  "start": 5.7712,
+  "end": 5.8481
+ },
+ {
+  "text": "A16",
+  "start": 5.8577,
+  "end": 6.4058
+ },
+ {
+  "text": "chip",
+  "start": 6.4154,
+  "end": 6.6846
+ },
+ {
+  "text": "ten",
+  "start": 6.9538,
+  "end": 7.1557
+ },
+ {
+  "text": "hours",
+  "start": 7.1654,
+  "end": 7.3673
+ },
+ {
+  "text": "of",
+  "start": 7.3769,
+  "end": 7.4442
+ },
+ {
+  "text": "battery",
+  "start": 7.4538,
+  "end": 7.8288
+ },
+ {
+  "text": "and",
+  "start": 8.0212,
+  "end": 8.1173
+ },
+ {
+  "text": "four",
+  "start": 8.1269,
+  "end": 8.3769
+ },
+ {
+  "text": "hundred",
+  "start": 8.3865,
+  "end": 8.6173
+ },
+ {
+  "text": "seventy-seven",
+  "start": 8.6269,
+  "end": 9.1654
+ },
+ {
+  "text": "grams",
+  "start": 9.175,
+  "end": 9.55
+ },
+ {
+  "text": "The",
+  "start": 9.8288,
+  "end": 9.9635
+ },
+ {
+  "text": "best-value",
+  "start": 10.0019,
+  "end": 10.5212
+ },
+ {
+  "text": "iPad",
+  "start": 10.5307,
+  "end": 10.973
+ }
+]

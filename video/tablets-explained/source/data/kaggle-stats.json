@@ -1,0 +1,25 @@
+{
+ "dataset": "siddiquifaiznaeem/tablet-dataset-2024",
+ "rows": 390,
+ "with_refresh": 104,
+ "at_least_120hz": 78,
+ "with_battery": 359,
+ "battery_8000_plus": 128,
+ "price_inr_min": 3199.0,
+ "price_inr_max": 230740.0,
+ "price_inr_median": 19990.0,
+ "brands": {
+  "Lenovo": 64,
+  "Samsung": 60,
+  "Apple": 53,
+  "iKall": 22,
+  "Xiaomi": 17,
+  "Honor": 14,
+  "Realme": 14,
+  "Doogee": 13,
+  "Huawei": 11,
+  "Teclast": 11,
+  "Nokia": 9,
+  "DOMO": 9
+ }
+}
