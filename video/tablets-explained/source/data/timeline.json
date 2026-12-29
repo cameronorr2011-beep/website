@@ -1,0 +1,2605 @@
+{
+ "total": 173.213,
+ "fps": 30,
+ "sections": [
+  {
+   "name": "00-intro",
+   "start": 0.35,
+   "end": 17.212,
+   "dur": 16.862,
+   "words": [
+    {
+     "text": "Ten",
+     "start": 0.45,
+     "end": 0.671
+    },
+    {
+     "text": "tablets",
+     "start": 0.681,
+     "end": 1.133
+    },
+    {
+     "text": "One",
+     "start": 1.4,
+     "end": 1.573
+    },
+    {
+     "text": "question",
+     "start": 1.583,
+     "end": 1.919
+    },
+    {
+     "text": "which",
+     "start": 2.208,
+     "end": 2.294
+    },
+    {
+     "text": "should",
+     "start": 2.304,
+     "end": 2.41
+    },
+    {
+     "text": "you",
+     "start": 2.419,
+     "end": 2.458
+    },
+    {
+     "text": "buy",
+     "start": 2.467,
+     "end": 2.573
+    },
+    {
+     "text": "right",
+     "start": 2.583,
+     "end": 2.785
+    },
+    {
+     "text": "now",
+     "start": 2.794,
+     "end": 3.006
+    },
+    {
+     "text": "Every",
+     "start": 3.285,
+     "end": 3.525
+    },
+    {
+     "text": "price",
+     "start": 3.535,
+     "end": 3.813
+    },
+    {
+     "text": "was",
+     "start": 3.823,
+     "end": 3.938
+    },
+    {
+     "text": "checked",
+     "start": 3.948,
+     "end": 4.169
+    },
+    {
+     "text": "on",
+     "start": 4.179,
+     "end": 4.236
+    },
+    {
+     "text": "December",
+     "start": 4.246,
+     "end": 4.563
+    },
+    {
+     "text": "twenty-ninth",
+     "start": 4.573,
+     "end": 5.131
+    },
+    {
+     "text": "twenty",
+     "start": 5.217,
+     "end": 5.4
+    },
+    {
+     "text": "twenty-six",
+     "start": 5.41,
+     "end": 5.881
+    },
+    {
+     "text": "at",
+     "start": 6.006,
+     "end": 6.073
+    },
+    {
+     "text": "official",
+     "start": 6.083,
+     "end": 6.361
+    },
+    {
+     "text": "US",
+     "start": 6.371,
+     "end": 6.602
+    },
+    {
+     "text": "stores",
+     "start": 6.611,
+     "end": 6.967
+    },
+    {
+     "text": "Ten",
+     "start": 7.246,
+     "end": 7.458
+    },
+    {
+     "text": "tablets",
+     "start": 7.467,
+     "end": 7.794
+    },
+    {
+     "text": "you",
+     "start": 7.804,
+     "end": 7.852
+    },
+    {
+     "text": "can",
+     "start": 7.861,
+     "end": 7.948
+    },
+    {
+     "text": "buy",
+     "start": 7.958,
+     "end": 8.083
+    },
+    {
+     "text": "today",
+     "start": 8.092,
+     "end": 8.458
+    },
+    {
+     "text": "from",
+     "start": 8.621,
+     "end": 8.756
+    },
+    {
+     "text": "one",
+     "start": 8.775,
+     "end": 8.871
+    },
+    {
+     "text": "hundred",
+     "start": 8.881,
+     "end": 9.14
+    },
+    {
+     "text": "fifty-five",
+     "start": 9.15,
+     "end": 9.688
+    },
+    {
+     "text": "to",
+     "start": 9.698,
+     "end": 9.785
+    },
+    {
+     "text": "thirteen",
+     "start": 9.794,
+     "end": 10.198
+    },
+    {
+     "text": "ninety-nine",
+     "start": 10.208,
+     "end": 10.592
+    },
+    {
+     "text": "dollars",
+     "start": 10.602,
+     "end": 10.977
+    },
+    {
+     "text": "Budget",
+     "start": 11.256,
+     "end": 11.583
+    },
+    {
+     "text": "mid-range",
+     "start": 11.833,
+     "end": 12.246
+    },
+    {
+     "text": "premium",
+     "start": 12.304,
+     "end": 12.65
+    },
+    {
+     "text": "iPads",
+     "start": 12.929,
+     "end": 13.448
+    },
+    {
+     "text": "Android",
+     "start": 13.688,
+     "end": 14.083
+    },
+    {
+     "text": "gaming",
+     "start": 14.352,
+     "end": 14.669
+    },
+    {
+     "text": "and",
+     "start": 14.765,
+     "end": 14.813
+    },
+    {
+     "text": "a",
+     "start": 14.823,
+     "end": 14.871
+    },
+    {
+     "text": "two-in-one",
+     "start": 14.881,
+     "end": 15.285
+    },
+    {
+     "text": "This",
+     "start": 15.563,
+     "end": 15.756
+    },
+    {
+     "text": "is",
+     "start": 15.765,
+     "end": 15.861
+    },
+    {
+     "text": "Tablets",
+     "start": 15.871,
+     "end": 16.352
+    },
+    {
+     "text": "Explained",
+     "start": 16.429,
+     "end": 16.862
+    }
+   ]
+  },
+  {
+   "name": "10-fire-hd-10",
+   "start": 17.532,
+   "end": 27.46,
+   "dur": 9.929,
+   "words": [
+    {
+     "text": "Number",
+     "start": 17.632,
+     "end": 17.882
+    },
+    {
+     "text": "ten",
+     "start": 17.892,
+     "end": 18.113
+    },
+    {
+     "text": "Amazon",
+     "start": 18.401,
+     "end": 18.69
+    },
+    {
+     "text": "Fire",
+     "start": 18.699,
+     "end": 18.997
+    },
+    {
+     "text": "HD",
+     "start": 19.007,
+     "end": 19.276
+    },
+    {
+     "text": "10",
+     "start": 19.286,
+     "end": 19.536
+    },
+    {
+     "text": "One",
+     "start": 19.803,
+     "end": 19.986
+    },
+    {
+     "text": "hundred",
+     "start": 19.995,
+     "end": 20.236
+    },
+    {
+     "text": "fifty-five",
+     "start": 20.245,
+     "end": 20.717
+    },
+    {
+     "text": "dollars",
+     "start": 20.726,
+     "end": 21.12
+    },
+    {
+     "text": "A",
+     "start": 21.399,
+     "end": 21.534
+    },
+    {
+     "text": "ten-inch",
+     "start": 21.544,
+     "end": 21.813
+    },
+    {
+     "text": "full-HD",
+     "start": 21.822,
+     "end": 22.226
+    },
+    {
+     "text": "screen",
+     "start": 22.236,
+     "end": 22.582
+    },
+    {
+     "text": "thirteen",
+     "start": 22.832,
+     "end": 23.188
+    },
+    {
+     "text": "hours",
+     "start": 23.197,
+     "end": 23.399
+    },
+    {
+     "text": "of",
+     "start": 23.409,
+     "end": 23.467
+    },
+    {
+     "text": "battery",
+     "start": 23.476,
+     "end": 23.87
+    },
+    {
+     "text": "and",
+     "start": 24.053,
+     "end": 24.149
+    },
+    {
+     "text": "four",
+     "start": 24.159,
+     "end": 24.39
+    },
+    {
+     "text": "hundred",
+     "start": 24.399,
+     "end": 24.649
+    },
+    {
+     "text": "thirty-four",
+     "start": 24.659,
+     "end": 25.034
+    },
+    {
+     "text": "grams",
+     "start": 25.044,
+     "end": 25.428
+    },
+    {
+     "text": "The",
+     "start": 25.707,
+     "end": 25.832
+    },
+    {
+     "text": "cheapest",
+     "start": 25.842,
+     "end": 26.169
+    },
+    {
+     "text": "way",
+     "start": 26.178,
+     "end": 26.265
+    },
+    {
+     "text": "to",
+     "start": 26.274,
+     "end": 26.332
+    },
+    {
+     "text": "stream",
+     "start": 26.342,
+     "end": 26.669
+    },
+    {
+     "text": "and",
+     "start": 26.678,
+     "end": 26.794
+    },
+    {
+     "text": "read",
+     "start": 26.803,
+     "end": 27.111
+    }
+   ]
+  },
+  {
+   "name": "09-galaxy-tab-a11-plus",
+   "start": 27.78,
+   "end": 40.084,
+   "dur": 12.304,
+   "words": [
+    {
+     "text": "Number",
+     "start": 27.88,
+     "end": 28.159
+    },
+    {
+     "text": "nine",
+     "start": 28.169,
+     "end": 28.409
+    },
+    {
+     "text": "Samsung",
+     "start": 28.64,
+     "end": 28.995
+    },
+    {
+     "text": "Galaxy",
+     "start": 29.005,
+     "end": 29.38
+    },
+    {
+     "text": "Tab",
+     "start": 29.39,
+     "end": 29.611
+    },
+    {
+     "text": "A11",
+     "start": 29.63,
+     "end": 29.976
+    },
+    {
+     "text": "plus",
+     "start": 29.986,
+     "end": 30.341
+    },
+    {
+     "text": "Two",
+     "start": 30.609,
+     "end": 30.772
+    },
+    {
+     "text": "hundred",
+     "start": 30.782,
+     "end": 30.974
+    },
+    {
+     "text": "dollars",
+     "start": 30.984,
+     "end": 31.369
+    },
+    {
+     "text": "An",
+     "start": 31.647,
+     "end": 31.791
+    },
+    {
+     "text": "eleven-inch",
+     "start": 31.801,
+     "end": 32.186
+    },
+    {
+     "text": "ninety-hertz",
+     "start": 32.195,
+     "end": 32.628
+    },
+    {
+     "text": "screen",
+     "start": 32.638,
+     "end": 32.888
+    },
+    {
+     "text": "MediaTek's",
+     "start": 33.157,
+     "end": 33.676
+    },
+    {
+     "text": "MT8775",
+     "start": 33.715,
+     "end": 35.09
+    },
+    {
+     "text": "chip",
+     "start": 35.099,
+     "end": 35.349
+    },
+    {
+     "text": "fifteen",
+     "start": 35.628,
+     "end": 35.965
+    },
+    {
+     "text": "hours",
+     "start": 35.974,
+     "end": 36.186
+    },
+    {
+     "text": "of",
+     "start": 36.195,
+     "end": 36.253
+    },
+    {
+     "text": "video",
+     "start": 36.263,
+     "end": 36.57
+    },
+    {
+     "text": "and",
+     "start": 36.811,
+     "end": 36.907
+    },
+    {
+     "text": "four",
+     "start": 36.916,
+     "end": 37.147
+    },
+    {
+     "text": "hundred",
+     "start": 37.157,
+     "end": 37.368
+    },
+    {
+     "text": "seventy-seven",
+     "start": 37.378,
+     "end": 37.897
+    },
+    {
+     "text": "grams",
+     "start": 37.907,
+     "end": 38.282
+    },
+    {
+     "text": "Big-screen",
+     "start": 38.561,
+     "end": 38.965
+    },
+    {
+     "text": "Android",
+     "start": 38.974,
+     "end": 39.301
+    },
+    {
+     "text": "for",
+     "start": 39.311,
+     "end": 39.407
+    },
+    {
+     "text": "less",
+     "start": 39.416,
+     "end": 39.734
+    }
+   ]
+  },
+  {
+   "name": "08-galaxy-tab-s10-fe",
+   "start": 40.404,
+   "end": 51.862,
+   "dur": 11.458,
+   "words": [
+    {
+     "text": "Number",
+     "start": 40.504,
+     "end": 40.802
+    },
+    {
+     "text": "eight",
+     "start": 40.812,
+     "end": 40.937
+    },
+    {
+     "text": "Galaxy",
+     "start": 41.244,
+     "end": 41.619
+    },
+    {
+     "text": "Tab",
+     "start": 41.629,
+     "end": 41.889
+    },
+    {
+     "text": "S10",
+     "start": 41.898,
+     "end": 42.235
+    },
+    {
+     "text": "FE",
+     "start": 42.244,
+     "end": 42.552
+    },
+    {
+     "text": "Three",
+     "start": 42.819,
+     "end": 43.021
+    },
+    {
+     "text": "hundred",
+     "start": 43.031,
+     "end": 43.252
+    },
+    {
+     "text": "fifty",
+     "start": 43.262,
+     "end": 43.483
+    },
+    {
+     "text": "dollars",
+     "start": 43.493,
+     "end": 43.896
+    },
+    {
+     "text": "A",
+     "start": 44.175,
+     "end": 44.31
+    },
+    {
+     "text": "ten",
+     "start": 44.319,
+     "end": 44.483
+    },
+    {
+     "text": "point",
+     "start": 44.493,
+     "end": 44.685
+    },
+    {
+     "text": "nine",
+     "start": 44.694,
+     "end": 44.906
+    },
+    {
+     "text": "inch",
+     "start": 44.916,
+     "end": 45.05
+    },
+    {
+     "text": "screen",
+     "start": 45.06,
+     "end": 45.396
+    },
+    {
+     "text": "Exynos",
+     "start": 45.646,
+     "end": 45.964
+    },
+    {
+     "text": "1580",
+     "start": 45.973,
+     "end": 46.685
+    },
+    {
+     "text": "eight",
+     "start": 46.916,
+     "end": 47.021
+    },
+    {
+     "text": "thousand",
+     "start": 47.031,
+     "end": 47.339
+    },
+    {
+     "text": "milliamp-hours",
+     "start": 47.348,
+     "end": 48.002
+    },
+    {
+     "text": "four",
+     "start": 48.194,
+     "end": 48.3
+    },
+    {
+     "text": "hundred",
+     "start": 48.31,
+     "end": 48.56
+    },
+    {
+     "text": "ninety-seven",
+     "start": 48.569,
+     "end": 49.002
+    },
+    {
+     "text": "grams",
+     "start": 49.012,
+     "end": 49.396
+    },
+    {
+     "text": "and",
+     "start": 49.579,
+     "end": 49.675
+    },
+    {
+     "text": "an",
+     "start": 49.685,
+     "end": 49.752
+    },
+    {
+     "text": "S",
+     "start": 49.762,
+     "end": 49.896
+    },
+    {
+     "text": "Pen",
+     "start": 49.906,
+     "end": 50.06
+    },
+    {
+     "text": "in",
+     "start": 50.069,
+     "end": 50.118
+    },
+    {
+     "text": "the",
+     "start": 50.127,
+     "end": 50.185
+    },
+    {
+     "text": "box",
+     "start": 50.194,
+     "end": 50.589
+    },
+    {
+     "text": "Great",
+     "start": 50.868,
+     "end": 51.079
+    },
+    {
+     "text": "for",
+     "start": 51.089,
+     "end": 51.175
+    },
+    {
+     "text": "notes",
+     "start": 51.185,
+     "end": 51.512
+    }
+   ]
+  },
+  {
+   "name": "07-ipad-a16",
+   "start": 52.182,
+   "end": 63.505,
+   "dur": 11.323,
+   "words": [
+    {
+     "text": "Number",
+     "start": 52.282,
+     "end": 52.551
+    },
+    {
+     "text": "seven",
+     "start": 52.561,
+     "end": 52.859
+    },
+    {
+     "text": "Apple",
+     "start": 53.147,
+     "end": 53.349
+    },
+    {
+     "text": "iPad",
+     "start": 53.359,
+     "end": 53.734
+    },
+    {
+     "text": "eleven-inch",
+     "start": 53.936,
+     "end": 54.359
+    },
+    {
+     "text": "A16",
+     "start": 54.542,
+     "end": 55.032
+    },
+    {
+     "text": "Four",
+     "start": 55.299,
+     "end": 55.472
+    },
+    {
+     "text": "hundred",
+     "start": 55.482,
+     "end": 55.703
+    },
+    {
+     "text": "forty-nine",
+     "start": 55.713,
+     "end": 56.136
+    },
+    {
+     "text": "dollars",
+     "start": 56.145,
+     "end": 56.549
+    },
+    {
+     "text": "A",
+     "start": 56.828,
+     "end": 56.934
+    },
+    {
+     "text": "Liquid",
+     "start": 56.944,
+     "end": 57.174
+    },
+    {
+     "text": "Retina",
+     "start": 57.184,
+     "end": 57.424
+    },
+    {
+     "text": "screen",
+     "start": 57.434,
+     "end": 57.742
+    },
+    {
+     "text": "the",
+     "start": 57.953,
+     "end": 58.03
+    },
+    {
+     "text": "A16",
+     "start": 58.04,
+     "end": 58.588
+    },
+    {
+     "text": "chip",
+     "start": 58.597,
+     "end": 58.867
+    },
+    {
+     "text": "ten",
+     "start": 59.136,
+     "end": 59.338
+    },
+    {
+     "text": "hours",
+     "start": 59.347,
+     "end": 59.549
+    },
+    {
+     "text": "of",
+     "start": 59.559,
+     "end": 59.626
+    },
+    {
+     "text": "battery",
+     "start": 59.636,
+     "end": 60.011
+    },
+    {
+     "text": "and",
+     "start": 60.203,
+     "end": 60.299
+    },
+    {
+     "text": "four",
+     "start": 60.309,
+     "end": 60.559
+    },
+    {
+     "text": "hundred",
+     "start": 60.569,
+     "end": 60.799
+    },
+    {
+     "text": "seventy-seven",
+     "start": 60.809,
+     "end": 61.347
+    },
+    {
+     "text": "grams",
+     "start": 61.357,
+     "end": 61.732
+    },
+    {
+     "text": "The",
+     "start": 62.011,
+     "end": 62.145
+    },
+    {
+     "text": "best-value",
+     "start": 62.184,
+     "end": 62.703
+    },
+    {
+     "text": "iPad",
+     "start": 62.713,
+     "end": 63.155
+    }
+   ]
+  },
+  {
+   "name": "06-legion-tab-gen-5",
+   "start": 63.825,
+   "end": 75.004,
+   "dur": 11.179,
+   "words": [
+    {
+     "text": "Number",
+     "start": 63.925,
+     "end": 64.194
+    },
+    {
+     "text": "six",
+     "start": 64.204,
+     "end": 64.56
+    },
+    {
+     "text": "Lenovo",
+     "start": 64.761,
+     "end": 65.031
+    },
+    {
+     "text": "Legion",
+     "start": 65.04,
+     "end": 65.3
+    },
+    {
+     "text": "Tab",
+     "start": 65.31,
+     "end": 65.511
+    },
+    {
+     "text": "Gen",
+     "start": 65.521,
+     "end": 65.685
+    },
+    {
+     "text": "5",
+     "start": 65.694,
+     "end": 66.031
+    },
+    {
+     "text": "Seven",
+     "start": 66.298,
+     "end": 66.567
+    },
+    {
+     "text": "hundred",
+     "start": 66.577,
+     "end": 66.779
+    },
+    {
+     "text": "dollars",
+     "start": 66.788,
+     "end": 67.173
+    },
+    {
+     "text": "An",
+     "start": 67.452,
+     "end": 67.615
+    },
+    {
+     "text": "eight",
+     "start": 67.635,
+     "end": 67.75
+    },
+    {
+     "text": "point",
+     "start": 67.76,
+     "end": 68.01
+    },
+    {
+     "text": "eight",
+     "start": 68.019,
+     "end": 68.125
+    },
+    {
+     "text": "inch",
+     "start": 68.135,
+     "end": 68.298
+    },
+    {
+     "text": "three-K",
+     "start": 68.308,
+     "end": 68.702
+    },
+    {
+     "text": "screen",
+     "start": 68.712,
+     "end": 69.029
+    },
+    {
+     "text": "at",
+     "start": 69.038,
+     "end": 69.125
+    },
+    {
+     "text": "one",
+     "start": 69.135,
+     "end": 69.24
+    },
+    {
+     "text": "hundred",
+     "start": 69.25,
+     "end": 69.519
+    },
+    {
+     "text": "sixty-five",
+     "start": 69.529,
+     "end": 70.096
+    },
+    {
+     "text": "hertz",
+     "start": 70.106,
+     "end": 70.452
+    },
+    {
+     "text": "Snapdragon",
+     "start": 70.683,
+     "end": 71.183
+    },
+    {
+     "text": "8",
+     "start": 71.202,
+     "end": 71.327
+    },
+    {
+     "text": "Elite",
+     "start": 71.337,
+     "end": 71.529
+    },
+    {
+     "text": "Gen",
+     "start": 71.538,
+     "end": 71.731
+    },
+    {
+     "text": "5",
+     "start": 71.74,
+     "end": 72.029
+    },
+    {
+     "text": "and",
+     "start": 72.327,
+     "end": 72.394
+    },
+    {
+     "text": "only",
+     "start": 72.404,
+     "end": 72.577
+    },
+    {
+     "text": "three",
+     "start": 72.587,
+     "end": 72.788
+    },
+    {
+     "text": "hundred",
+     "start": 72.798,
+     "end": 73.029
+    },
+    {
+     "text": "sixty",
+     "start": 73.038,
+     "end": 73.337
+    },
+    {
+     "text": "grams",
+     "start": 73.346,
+     "end": 73.76
+    },
+    {
+     "text": "Built",
+     "start": 74.038,
+     "end": 74.24
+    },
+    {
+     "text": "for",
+     "start": 74.25,
+     "end": 74.346
+    },
+    {
+     "text": "gaming",
+     "start": 74.356,
+     "end": 74.654
+    }
+   ]
+  },
+  {
+   "name": "05-ipad-mini",
+   "start": 75.324,
+   "end": 86.493,
+   "dur": 11.169,
+   "words": [
+    {
+     "text": "Number",
+     "start": 75.424,
+     "end": 75.703
+    },
+    {
+     "text": "five",
+     "start": 75.712,
+     "end": 76.001
+    },
+    {
+     "text": "iPad",
+     "start": 76.366,
+     "end": 76.655
+    },
+    {
+     "text": "mini",
+     "start": 76.664,
+     "end": 76.847
+    },
+    {
+     "text": "with",
+     "start": 76.857,
+     "end": 76.991
+    },
+    {
+     "text": "A20",
+     "start": 77.039,
+     "end": 77.395
+    },
+    {
+     "text": "Pro",
+     "start": 77.405,
+     "end": 77.684
+    },
+    {
+     "text": "Six",
+     "start": 77.951,
+     "end": 78.22
+    },
+    {
+     "text": "hundred",
+     "start": 78.23,
+     "end": 78.451
+    },
+    {
+     "text": "ninety-nine",
+     "start": 78.46,
+     "end": 78.864
+    },
+    {
+     "text": "dollars",
+     "start": 78.874,
+     "end": 79.268
+    },
+    {
+     "text": "An",
+     "start": 79.547,
+     "end": 79.71
+    },
+    {
+     "text": "eight",
+     "start": 79.73,
+     "end": 79.855
+    },
+    {
+     "text": "point",
+     "start": 79.864,
+     "end": 80.047
+    },
+    {
+     "text": "five",
+     "start": 80.057,
+     "end": 80.335
+    },
+    {
+     "text": "inch",
+     "start": 80.345,
+     "end": 80.47
+    },
+    {
+     "text": "OLED",
+     "start": 80.518,
+     "end": 80.778
+    },
+    {
+     "text": "screen",
+     "start": 80.787,
+     "end": 81.085
+    },
+    {
+     "text": "the",
+     "start": 81.259,
+     "end": 81.345
+    },
+    {
+     "text": "A20",
+     "start": 81.374,
+     "end": 81.739
+    },
+    {
+     "text": "Pro",
+     "start": 81.749,
+     "end": 81.941
+    },
+    {
+     "text": "chip",
+     "start": 81.951,
+     "end": 82.191
+    },
+    {
+     "text": "ten",
+     "start": 82.46,
+     "end": 82.662
+    },
+    {
+     "text": "hours",
+     "start": 82.672,
+     "end": 82.884
+    },
+    {
+     "text": "of",
+     "start": 82.893,
+     "end": 82.951
+    },
+    {
+     "text": "battery",
+     "start": 82.96,
+     "end": 83.345
+    },
+    {
+     "text": "and",
+     "start": 83.547,
+     "end": 83.643
+    },
+    {
+     "text": "only",
+     "start": 83.653,
+     "end": 83.845
+    },
+    {
+     "text": "two",
+     "start": 83.855,
+     "end": 84.037
+    },
+    {
+     "text": "hundred",
+     "start": 84.047,
+     "end": 84.307
+    },
+    {
+     "text": "fifty-five",
+     "start": 84.316,
+     "end": 84.816
+    },
+    {
+     "text": "grams",
+     "start": 84.826,
+     "end": 85.23
+    },
+    {
+     "text": "Best",
+     "start": 85.509,
+     "end": 85.72
+    },
+    {
+     "text": "for",
+     "start": 85.73,
+     "end": 85.807
+    },
+    {
+     "text": "travel",
+     "start": 85.816,
+     "end": 86.143
+    }
+   ]
+  },
+  {
+   "name": "04-galaxy-tab-s11",
+   "start": 86.813,
+   "end": 98.78,
+   "dur": 11.967,
+   "words": [
+    {
+     "text": "Number",
+     "start": 86.913,
+     "end": 87.201
+    },
+    {
+     "text": "four",
+     "start": 87.211,
+     "end": 87.461
+    },
+    {
+     "text": "Samsung",
+     "start": 87.759,
+     "end": 88.096
+    },
+    {
+     "text": "Galaxy",
+     "start": 88.105,
+     "end": 88.48
+    },
+    {
+     "text": "Tab",
+     "start": 88.49,
+     "end": 88.711
+    },
+    {
+     "text": "S11",
+     "start": 88.721,
+     "end": 89.144
+    },
+    {
+     "text": "Seven",
+     "start": 89.411,
+     "end": 89.68
+    },
+    {
+     "text": "hundred",
+     "start": 89.69,
+     "end": 89.892
+    },
+    {
+     "text": "dollars",
+     "start": 89.901,
+     "end": 90.286
+    },
+    {
+     "text": "An",
+     "start": 90.565,
+     "end": 90.709
+    },
+    {
+     "text": "eleven-inch",
+     "start": 90.719,
+     "end": 91.094
+    },
+    {
+     "text": "AMOLED",
+     "start": 91.103,
+     "end": 91.421
+    },
+    {
+     "text": "screen",
+     "start": 91.43,
+     "end": 91.719
+    },
+    {
+     "text": "at",
+     "start": 91.728,
+     "end": 91.805
+    },
+    {
+     "text": "one",
+     "start": 91.815,
+     "end": 91.93
+    },
+    {
+     "text": "hundred",
+     "start": 91.94,
+     "end": 92.219
+    },
+    {
+     "text": "twenty",
+     "start": 92.228,
+     "end": 92.469
+    },
+    {
+     "text": "hertz",
+     "start": 92.478,
+     "end": 92.863
+    },
+    {
+     "text": "Dimensity",
+     "start": 93.075,
+     "end": 93.421
+    },
+    {
+     "text": "9400",
+     "start": 93.43,
+     "end": 94.103
+    },
+    {
+     "text": "plus",
+     "start": 94.113,
+     "end": 94.45
+    },
+    {
+     "text": "eight",
+     "start": 94.651,
+     "end": 94.757
+    },
+    {
+     "text": "thousand",
+     "start": 94.767,
+     "end": 95.103
+    },
+    {
+     "text": "four",
+     "start": 95.113,
+     "end": 95.325
+    },
+    {
+     "text": "hundred",
+     "start": 95.334,
+     "end": 95.546
+    },
+    {
+     "text": "milliamp-hours",
+     "start": 95.555,
+     "end": 96.248
+    },
+    {
+     "text": "and",
+     "start": 96.421,
+     "end": 96.536
+    },
+    {
+     "text": "S",
+     "start": 96.546,
+     "end": 96.671
+    },
+    {
+     "text": "Pen",
+     "start": 96.68,
+     "end": 96.834
+    },
+    {
+     "text": "included",
+     "start": 96.844,
+     "end": 97.219
+    },
+    {
+     "text": "The",
+     "start": 97.498,
+     "end": 97.651
+    },
+    {
+     "text": "Android",
+     "start": 97.661,
+     "end": 98.017
+    },
+    {
+     "text": "flagship",
+     "start": 98.026,
+     "end": 98.43
+    }
+   ]
+  },
+  {
+   "name": "03-ipad-air-m4",
+   "start": 99.1,
+   "end": 110.058,
+   "dur": 10.958,
+   "words": [
+    {
+     "text": "Number",
+     "start": 99.2,
+     "end": 99.479
+    },
+    {
+     "text": "three",
+     "start": 99.488,
+     "end": 99.786
+    },
+    {
+     "text": "iPad",
+     "start": 100.123,
+     "end": 100.421
+    },
+    {
+     "text": "Air",
+     "start": 100.431,
+     "end": 100.633
+    },
+    {
+     "text": "eleven-inch",
+     "start": 100.863,
+     "end": 101.286
+    },
+    {
+     "text": "M4",
+     "start": 101.479,
+     "end": 101.863
+    },
+    {
+     "text": "Seven",
+     "start": 102.131,
+     "end": 102.419
+    },
+    {
+     "text": "hundred",
+     "start": 102.429,
+     "end": 102.669
+    },
+    {
+     "text": "forty-nine",
+     "start": 102.679,
+     "end": 103.121
+    },
+    {
+     "text": "dollars",
+     "start": 103.131,
+     "end": 103.544
+    },
+    {
+     "text": "A",
+     "start": 103.823,
+     "end": 103.929
+    },
+    {
+     "text": "Liquid",
+     "start": 103.938,
+     "end": 104.16
+    },
+    {
+     "text": "Retina",
+     "start": 104.169,
+     "end": 104.419
+    },
+    {
+     "text": "screen",
+     "start": 104.429,
+     "end": 104.746
+    },
+    {
+     "text": "Apple's",
+     "start": 105.035,
+     "end": 105.275
+    },
+    {
+     "text": "M4",
+     "start": 105.285,
+     "end": 105.611
+    },
+    {
+     "text": "chip",
+     "start": 105.621,
+     "end": 105.881
+    },
+    {
+     "text": "ten",
+     "start": 106.16,
+     "end": 106.361
+    },
+    {
+     "text": "hours",
+     "start": 106.371,
+     "end": 106.573
+    },
+    {
+     "text": "of",
+     "start": 106.583,
+     "end": 106.65
+    },
+    {
+     "text": "battery",
+     "start": 106.66,
+     "end": 107.054
+    },
+    {
+     "text": "and",
+     "start": 107.236,
+     "end": 107.323
+    },
+    {
+     "text": "four",
+     "start": 107.333,
+     "end": 107.573
+    },
+    {
+     "text": "hundred",
+     "start": 107.583,
+     "end": 107.804
+    },
+    {
+     "text": "sixty-four",
+     "start": 107.813,
+     "end": 108.265
+    },
+    {
+     "text": "grams",
+     "start": 108.275,
+     "end": 108.64
+    },
+    {
+     "text": "Best",
+     "start": 108.919,
+     "end": 109.111
+    },
+    {
+     "text": "for",
+     "start": 109.121,
+     "end": 109.198
+    },
+    {
+     "text": "most",
+     "start": 109.208,
+     "end": 109.419
+    },
+    {
+     "text": "people",
+     "start": 109.429,
+     "end": 109.708
+    }
+   ]
+  },
+  {
+   "name": "02-surface-pro-13",
+   "start": 110.378,
+   "end": 124.162,
+   "dur": 13.785,
+   "words": [
+    {
+     "text": "Number",
+     "start": 110.478,
+     "end": 110.747
+    },
+    {
+     "text": "two",
+     "start": 110.757,
+     "end": 110.949
+    },
+    {
+     "text": "Surface",
+     "start": 111.305,
+     "end": 111.584
+    },
+    {
+     "text": "Pro",
+     "start": 111.593,
+     "end": 111.834
+    },
+    {
+     "text": "thirteen-inch",
+     "start": 112.055,
+     "end": 112.632
+    },
+    {
+     "text": "twelfth",
+     "start": 112.814,
+     "end": 113.045
+    },
+    {
+     "text": "edition",
+     "start": 113.055,
+     "end": 113.372
+    },
+    {
+     "text": "Eleven",
+     "start": 113.639,
+     "end": 113.928
+    },
+    {
+     "text": "hundred",
+     "start": 113.938,
+     "end": 114.178
+    },
+    {
+     "text": "ninety-nine",
+     "start": 114.188,
+     "end": 114.63
+    },
+    {
+     "text": "dollars",
+     "start": 114.639,
+     "end": 115.024
+    },
+    {
+     "text": "and",
+     "start": 115.034,
+     "end": 115.12
+    },
+    {
+     "text": "ninety-nine",
+     "start": 115.13,
+     "end": 115.524
+    },
+    {
+     "text": "cents",
+     "start": 115.534,
+     "end": 115.928
+    },
+    {
+     "text": "A",
+     "start": 116.207,
+     "end": 116.332
+    },
+    {
+     "text": "thirteen-inch",
+     "start": 116.341,
+     "end": 116.861
+    },
+    {
+     "text": "one-twenty-hertz",
+     "start": 116.87,
+     "end": 117.389
+    },
+    {
+     "text": "screen",
+     "start": 117.399,
+     "end": 117.678
+    },
+    {
+     "text": "Snapdragon",
+     "start": 117.957,
+     "end": 118.447
+    },
+    {
+     "text": "X2",
+     "start": 118.457,
+     "end": 118.774
+    },
+    {
+     "text": "Plus",
+     "start": 118.784,
+     "end": 119.149
+    },
+    {
+     "text": "fifteen",
+     "start": 119.322,
+     "end": 119.764
+    },
+    {
+     "text": "and",
+     "start": 119.813,
+     "end": 119.899
+    },
+    {
+     "text": "a",
+     "start": 119.909,
+     "end": 119.928
+    },
+    {
+     "text": "half",
+     "start": 119.938,
+     "end": 120.188
+    },
+    {
+     "text": "hours",
+     "start": 120.197,
+     "end": 120.428
+    },
+    {
+     "text": "of",
+     "start": 120.438,
+     "end": 120.495
+    },
+    {
+     "text": "video",
+     "start": 120.505,
+     "end": 120.822
+    },
+    {
+     "text": "and",
+     "start": 121.053,
+     "end": 121.178
+    },
+    {
+     "text": "eight",
+     "start": 121.216,
+     "end": 121.313
+    },
+    {
+     "text": "hundred",
+     "start": 121.322,
+     "end": 121.582
+    },
+    {
+     "text": "ninety-five",
+     "start": 121.591,
+     "end": 122.082
+    },
+    {
+     "text": "grams",
+     "start": 122.091,
+     "end": 122.505
+    },
+    {
+     "text": "A",
+     "start": 122.784,
+     "end": 122.909
+    },
+    {
+     "text": "real",
+     "start": 122.918,
+     "end": 123.13
+    },
+    {
+     "text": "Windows",
+     "start": 123.139,
+     "end": 123.399
+    },
+    {
+     "text": "two-in-one",
+     "start": 123.409,
+     "end": 123.813
+    }
+   ]
+  },
+  {
+   "name": "01-ipad-pro-m5",
+   "start": 124.483,
+   "end": 137.748,
+   "dur": 13.265,
+   "words": [
+    {
+     "text": "Number",
+     "start": 124.583,
+     "end": 124.9
+    },
+    {
+     "text": "one",
+     "start": 124.91,
+     "end": 125.073
+    },
+    {
+     "text": "iPad",
+     "start": 125.448,
+     "end": 125.718
+    },
+    {
+     "text": "Pro",
+     "start": 125.727,
+     "end": 125.958
+    },
+    {
+     "text": "thirteen-inch",
+     "start": 126.169,
+     "end": 126.698
+    },
+    {
+     "text": "M5",
+     "start": 126.977,
+     "end": 127.419
+    },
+    {
+     "text": "Thirteen",
+     "start": 127.687,
+     "end": 128.091
+    },
+    {
+     "text": "hundred",
+     "start": 128.1,
+     "end": 128.341
+    },
+    {
+     "text": "ninety-nine",
+     "start": 128.35,
+     "end": 128.831
+    },
+    {
+     "text": "dollars",
+     "start": 128.841,
+     "end": 129.245
+    },
+    {
+     "text": "A",
+     "start": 129.523,
+     "end": 129.648
+    },
+    {
+     "text": "thirteen-inch",
+     "start": 129.658,
+     "end": 130.197
+    },
+    {
+     "text": "Ultra",
+     "start": 130.206,
+     "end": 130.475
+    },
+    {
+     "text": "Retina",
+     "start": 130.485,
+     "end": 130.735
+    },
+    {
+     "text": "XDR",
+     "start": 130.745,
+     "end": 131.206
+    },
+    {
+     "text": "tandem",
+     "start": 131.37,
+     "end": 131.648
+    },
+    {
+     "text": "OLED",
+     "start": 131.677,
+     "end": 131.947
+    },
+    {
+     "text": "screen",
+     "start": 131.956,
+     "end": 132.254
+    },
+    {
+     "text": "the",
+     "start": 132.466,
+     "end": 132.523
+    },
+    {
+     "text": "M5",
+     "start": 132.533,
+     "end": 132.956
+    },
+    {
+     "text": "chip",
+     "start": 132.966,
+     "end": 133.206
+    },
+    {
+     "text": "ten",
+     "start": 133.485,
+     "end": 133.697
+    },
+    {
+     "text": "hours",
+     "start": 133.706,
+     "end": 133.908
+    },
+    {
+     "text": "of",
+     "start": 133.918,
+     "end": 133.985
+    },
+    {
+     "text": "battery",
+     "start": 133.995,
+     "end": 134.379
+    },
+    {
+     "text": "and",
+     "start": 134.572,
+     "end": 134.668
+    },
+    {
+     "text": "five",
+     "start": 134.677,
+     "end": 134.947
+    },
+    {
+     "text": "hundred",
+     "start": 134.956,
+     "end": 135.168
+    },
+    {
+     "text": "seventy-nine",
+     "start": 135.177,
+     "end": 135.677
+    },
+    {
+     "text": "grams",
+     "start": 135.687,
+     "end": 136.081
+    },
+    {
+     "text": "The",
+     "start": 136.36,
+     "end": 136.495
+    },
+    {
+     "text": "best",
+     "start": 136.514,
+     "end": 136.735
+    },
+    {
+     "text": "tablet",
+     "start": 136.745,
+     "end": 137.033
+    },
+    {
+     "text": "you",
+     "start": 137.043,
+     "end": 137.1
+    },
+    {
+     "text": "can",
+     "start": 137.11,
+     "end": 137.187
+    },
+    {
+     "text": "buy",
+     "start": 137.197,
+     "end": 137.398
+    }
+   ]
+  },
+  {
+   "name": "11-checklist",
+   "start": 138.068,
+   "end": 161.506,
+   "dur": 23.439,
+   "words": [
+    {
+     "text": "Run",
+     "start": 138.168,
+     "end": 138.351
+    },
+    {
+     "text": "this",
+     "start": 138.36,
+     "end": 138.485
+    },
+    {
+     "text": "five-point",
+     "start": 138.495,
+     "end": 138.937
+    },
+    {
+     "text": "check",
+     "start": 138.947,
+     "end": 139.245
+    },
+    {
+     "text": "One",
+     "start": 139.512,
+     "end": 139.762
+    },
+    {
+     "text": "set",
+     "start": 140.089,
+     "end": 140.214
+    },
+    {
+     "text": "your",
+     "start": 140.224,
+     "end": 140.31
+    },
+    {
+     "text": "budget",
+     "start": 140.32,
+     "end": 140.608
+    },
+    {
+     "text": "Under",
+     "start": 140.887,
+     "end": 141.128
+    },
+    {
+     "text": "three",
+     "start": 141.137,
+     "end": 141.301
+    },
+    {
+     "text": "hundred",
+     "start": 141.31,
+     "end": 141.58
+    },
+    {
+     "text": "is",
+     "start": 141.618,
+     "end": 141.695
+    },
+    {
+     "text": "for",
+     "start": 141.705,
+     "end": 141.82
+    },
+    {
+     "text": "streaming",
+     "start": 141.83,
+     "end": 142.233
+    },
+    {
+     "text": "three",
+     "start": 142.512,
+     "end": 142.666
+    },
+    {
+     "text": "to",
+     "start": 142.676,
+     "end": 142.724
+    },
+    {
+     "text": "eight",
+     "start": 142.733,
+     "end": 142.839
+    },
+    {
+     "text": "hundred",
+     "start": 142.849,
+     "end": 143.137
+    },
+    {
+     "text": "is",
+     "start": 143.147,
+     "end": 143.224
+    },
+    {
+     "text": "school",
+     "start": 143.233,
+     "end": 143.551
+    },
+    {
+     "text": "and",
+     "start": 143.56,
+     "end": 143.657
+    },
+    {
+     "text": "work",
+     "start": 143.666,
+     "end": 143.935
+    },
+    {
+     "text": "eight",
+     "start": 144.253,
+     "end": 144.301
+    },
+    {
+     "text": "hundred",
+     "start": 144.31,
+     "end": 144.57
+    },
+    {
+     "text": "and",
+     "start": 144.637,
+     "end": 144.714
+    },
+    {
+     "text": "up",
+     "start": 144.724,
+     "end": 144.839
+    },
+    {
+     "text": "is",
+     "start": 144.868,
+     "end": 144.955
+    },
+    {
+     "text": "pro",
+     "start": 144.964,
+     "end": 145.243
+    },
+    {
+     "text": "Two",
+     "start": 145.522,
+     "end": 145.772
+    },
+    {
+     "text": "check",
+     "start": 146.07,
+     "end": 146.243
+    },
+    {
+     "text": "the",
+     "start": 146.253,
+     "end": 146.31
+    },
+    {
+     "text": "screen",
+     "start": 146.32,
+     "end": 146.628
+    },
+    {
+     "text": "size",
+     "start": 146.945,
+     "end": 147.33
+    },
+    {
+     "text": "panel",
+     "start": 147.512,
+     "end": 147.791
+    },
+    {
+     "text": "refresh",
+     "start": 148.041,
+     "end": 148.31
+    },
+    {
+     "text": "rate",
+     "start": 148.32,
+     "end": 148.541
+    },
+    {
+     "text": "In",
+     "start": 148.82,
+     "end": 148.955
+    },
+    {
+     "text": "a",
+     "start": 148.964,
+     "end": 149.012
+    },
+    {
+     "text": "Kaggle",
+     "start": 149.022,
+     "end": 149.301
+    },
+    {
+     "text": "dataset",
+     "start": 149.31,
+     "end": 149.733
+    },
+    {
+     "text": "three",
+     "start": 149.993,
+     "end": 150.147
+    },
+    {
+     "text": "in",
+     "start": 150.157,
+     "end": 150.233
+    },
+    {
+     "text": "four",
+     "start": 150.243,
+     "end": 150.474
+    },
+    {
+     "text": "listed",
+     "start": 150.483,
+     "end": 150.733
+    },
+    {
+     "text": "screens",
+     "start": 150.743,
+     "end": 151.041
+    },
+    {
+     "text": "reach",
+     "start": 151.051,
+     "end": 151.233
+    },
+    {
+     "text": "one",
+     "start": 151.243,
+     "end": 151.339
+    },
+    {
+     "text": "hundred",
+     "start": 151.349,
+     "end": 151.608
+    },
+    {
+     "text": "twenty",
+     "start": 151.618,
+     "end": 151.849
+    },
+    {
+     "text": "hertz",
+     "start": 151.858,
+     "end": 152.243
+    },
+    {
+     "text": "Three",
+     "start": 152.522,
+     "end": 152.858
+    },
+    {
+     "text": "match",
+     "start": 153.214,
+     "end": 153.378
+    },
+    {
+     "text": "the",
+     "start": 153.387,
+     "end": 153.455
+    },
+    {
+     "text": "chip",
+     "start": 153.464,
+     "end": 153.647
+    },
+    {
+     "text": "to",
+     "start": 153.657,
+     "end": 153.705
+    },
+    {
+     "text": "your",
+     "start": 153.714,
+     "end": 153.82
+    },
+    {
+     "text": "apps",
+     "start": 153.83,
+     "end": 154.118
+    },
+    {
+     "text": "Four",
+     "start": 154.397,
+     "end": 154.705
+    },
+    {
+     "text": "check",
+     "start": 154.964,
+     "end": 155.176
+    },
+    {
+     "text": "battery",
+     "start": 155.185,
+     "end": 155.464
+    },
+    {
+     "text": "hours",
+     "start": 155.474,
+     "end": 155.762
+    },
+    {
+     "text": "and",
+     "start": 155.772,
+     "end": 155.858
+    },
+    {
+     "text": "weight",
+     "start": 155.868,
+     "end": 156.128
+    },
+    {
+     "text": "Five",
+     "start": 156.407,
+     "end": 156.753
+    },
+    {
+     "text": "count",
+     "start": 156.907,
+     "end": 157.07
+    },
+    {
+     "text": "the",
+     "start": 157.08,
+     "end": 157.137
+    },
+    {
+     "text": "extras",
+     "start": 157.147,
+     "end": 157.58
+    },
+    {
+     "text": "a",
+     "start": 157.791,
+     "end": 157.82
+    },
+    {
+     "text": "pen",
+     "start": 157.83,
+     "end": 158.089
+    },
+    {
+     "text": "a",
+     "start": 158.358,
+     "end": 158.387
+    },
+    {
+     "text": "keyboard",
+     "start": 158.397,
+     "end": 158.762
+    },
+    {
+     "text": "long",
+     "start": 159.051,
+     "end": 159.282
+    },
+    {
+     "text": "updates",
+     "start": 159.291,
+     "end": 159.685
+    },
+    {
+     "text": "Pick",
+     "start": 159.964,
+     "end": 160.137
+    },
+    {
+     "text": "the",
+     "start": 160.147,
+     "end": 160.195
+    },
+    {
+     "text": "cheapest",
+     "start": 160.205,
+     "end": 160.541
+    },
+    {
+     "text": "one",
+     "start": 160.551,
+     "end": 160.666
+    },
+    {
+     "text": "that",
+     "start": 160.676,
+     "end": 160.762
+    },
+    {
+     "text": "fits",
+     "start": 160.772,
+     "end": 161.157
+    }
+   ]
+  },
+  {
+   "name": "12-outro",
+   "start": 162.056,
+   "end": 171.293,
+   "dur": 9.236,
+   "words": [
+    {
+     "text": "Prices",
+     "start": 162.156,
+     "end": 162.531
+    },
+    {
+     "text": "checked",
+     "start": 162.541,
+     "end": 162.733
+    },
+    {
+     "text": "December",
+     "start": 162.743,
+     "end": 163.05
+    },
+    {
+     "text": "twenty-ninth",
+     "start": 163.06,
+     "end": 163.57
+    },
+    {
+     "text": "twenty",
+     "start": 163.656,
+     "end": 163.839
+    },
+    {
+     "text": "twenty-six",
+     "start": 163.848,
+     "end": 164.329
+    },
+    {
+     "text": "at",
+     "start": 164.454,
+     "end": 164.521
+    },
+    {
+     "text": "official",
+     "start": 164.531,
+     "end": 164.81
+    },
+    {
+     "text": "US",
+     "start": 164.82,
+     "end": 165.05
+    },
+    {
+     "text": "stores",
+     "start": 165.06,
+     "end": 165.406
+    },
+    {
+     "text": "Prices",
+     "start": 165.673,
+     "end": 166.02
+    },
+    {
+     "text": "change",
+     "start": 166.029,
+     "end": 166.385
+    },
+    {
+     "text": "so",
+     "start": 166.606,
+     "end": 166.721
+    },
+    {
+     "text": "check",
+     "start": 166.731,
+     "end": 166.914
+    },
+    {
+     "text": "before",
+     "start": 166.923,
+     "end": 167.173
+    },
+    {
+     "text": "you",
+     "start": 167.183,
+     "end": 167.25
+    },
+    {
+     "text": "buy",
+     "start": 167.26,
+     "end": 167.471
+    },
+    {
+     "text": "Which",
+     "start": 167.75,
+     "end": 167.943
+    },
+    {
+     "text": "tablet",
+     "start": 167.952,
+     "end": 168.212
+    },
+    {
+     "text": "would",
+     "start": 168.221,
+     "end": 168.308
+    },
+    {
+     "text": "you",
+     "start": 168.318,
+     "end": 168.366
+    },
+    {
+     "text": "pick",
+     "start": 168.375,
+     "end": 168.664
+    },
+    {
+     "text": "Comment",
+     "start": 168.943,
+     "end": 169.27
+    },
+    {
+     "text": "below",
+     "start": 169.279,
+     "end": 169.548
+    },
+    {
+     "text": "and",
+     "start": 169.721,
+     "end": 169.808
+    },
+    {
+     "text": "follow",
+     "start": 169.818,
+     "end": 170.164
+    },
+    {
+     "text": "for",
+     "start": 170.173,
+     "end": 170.26
+    },
+    {
+     "text": "more",
+     "start": 170.27,
+     "end": 170.414
+    },
+    {
+     "text": "explainers",
+     "start": 170.423,
+     "end": 170.943
+    }
+   ]
+  }
+ ],
+ "cues": {
+  "hook": 0.35,
+  "question": 1.9580000000000002,
+  "date": 2.9850000000000003,
+  "range": 6.996,
+  "tiers": 11.156,
+  "title": 14.012,
+  "checklist": 138.068,
+  "check": [
+   139.392,
+   145.402,
+   152.402,
+   154.277,
+   156.287
+  ],
+  "kaggle": 148.922,
+  "pick": 159.864,
+  "slides": [
+   {
+    "start": 17.532
+   },
+   {
+    "start": 27.78
+   },
+   {
+    "start": 40.404
+   },
+   {
+    "start": 52.182
+   },
+   {
+    "start": 63.825
+   },
+   {
+    "start": 75.324
+   },
+   {
+    "start": 86.813
+   },
+   {
+    "start": 99.1
+   },
+   {
+    "start": 110.378
+   },
+   {
+    "start": 124.483
+   }
+  ]
+ }
+}

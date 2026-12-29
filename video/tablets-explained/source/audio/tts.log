@@ -1,0 +1,21 @@
+00-intro attempt 1 failed: ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+00-intro: en-US-GuyNeural, 50 words, 50 timings, last end 19.23s
+01-ipad-pro-m5: en-US-AndrewNeural, 36 words, 36 timings, last end 12.92s
+02-surface-pro-13 attempt 1 failed: ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+02-surface-pro-13: en-US-GuyNeural, 37 words, 37 timings, last end 13.58s
+03-ipad-air-m4: en-US-AndrewNeural, 30 words, 30 timings, last end 10.61s
+04-galaxy-tab-s11 attempt 1 failed: ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+04-galaxy-tab-s11: en-US-GuyNeural, 33 words, 33 timings, last end 12.48s
+05-ipad-mini attempt 1 failed: ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+05-ipad-mini: en-US-GuyNeural, 35 words, 35 timings, last end 11.22s
+06-legion-tab-gen-5 attempt 1 failed: ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+06-legion-tab-gen-5: en-US-GuyNeural, 36 words, 36 timings, last end 11.66s
+07-ipad-a16: en-US-AndrewNeural, 29 words, 29 timings, last end 10.97s
+08-galaxy-tab-s10-fe: en-US-AndrewNeural, 35 words, 35 timings, last end 11.11s
+09-galaxy-tab-a11-plus attempt 1 failed: ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+09-galaxy-tab-a11-plus: en-US-GuyNeural, 30 words, 30 timings, last end 12.61s
+10-fire-hd-10 attempt 1 failed: ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+10-fire-hd-10: en-US-GuyNeural, 30 words, 30 timings, last end 10.39s
+11-checklist attempt 1 failed: ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+11-checklist: en-US-GuyNeural, 79 words, 79 timings, last end 24.93s
+12-outro: en-US-AndrewNeural, 29 words, 29 timings, last end 8.89s
