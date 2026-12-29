@@ -40,11 +40,14 @@ VO_START = {
 
 # 3D plate placement: shot -> (start, end) on the final timeline
 PLATES = {
-    "micro":   (0.00, 4.20),
+    "helix":   (0.00, 4.30),
+    "lab":     (4.30, 11.75),
     "pond":    (24.00, 32.00),
-    "reactor": (36.60, 41.80),
-    "powder":  (47.62, 50.70),
-    "logo":    (56.60, 60.20),
+    "tubes":   (36.60, 41.60),
+    "montage": (41.60, 45.40),
+    "helix_q": (45.40, 47.62),
+    "dry":     (47.62, 54.10),
+    "product": (54.10, 63.40),
 }
 BPM = 96.0
 BEAT = 60.0 / BPM

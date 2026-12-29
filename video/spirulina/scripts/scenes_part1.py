@@ -12,7 +12,7 @@ def scene_hook(t, f):
     sh = 14 * math.exp(-t * 8.5) if t < 0.6 else 0.0
     dx = sh * math.sin(t * 92)
     dy = sh * math.cos(t * 77)
-    im = plate("micro", min(t, 4.19), zoom=z, cy=0.47, dx=dx, dy=dy)
+    im = plate("helix", min(t, 4.29), zoom=z, cy=0.47, dx=dx, dy=dy)
 
     # veils for type legibility
     veil(im, (2, 8, 7, 185), (2, 8, 7, 0), 0, 950, 1.25)
@@ -85,10 +85,17 @@ def scene_hook(t, f):
 
 # =========================================================================== B. MEET SPIRULINA (4.30-11.75)
 def scene_meet(t, f):
-    im = bg_light(t, 0)
-    if t < 4.60:
-        overlay(im, (248, 251, 245), 1 - eo3(prog(t, 4.30, 4.58)))
+    # animated 3D gallery sequence (lab) with cream veils under the type
+    z = 1.015 + 0.050 * prog(t, 4.3, 11.75)
+    cyz = lerp(0.50, 0.465, eio(prog(t, 4.3, 11.75)))
+    im = plate("lab", t, zoom=z, cy=cyz)
+    if t < 4.62:
+        overlay(im, (250, 252, 246), 1 - eo3(prog(t, 4.30, 4.60)))
     brand_bug(im, t, "light", since=4.38)
+    veil(im, (250, 252, 246, 228), (250, 252, 246, 0), 0, 880, 1.15)
+    veil(im, (250, 252, 246, 0), (250, 252, 246, 128), 1470, H, 1.0)
+    if t >= 4.75:
+        text_with_shadow(im, "ILLUSTRATIVE 3D RENDER", "mono", 20, (74, 100, 80), 1008, 1846, "rm", alpha=0.72 * clamp(prog(t, 4.75, 5.05)), blur=4, off=(0, 2), opacity=0.25, tracking=2)
 
     t_meet = word_time("meet", "Meet"); t_spi = word_time("meet", "Spirulina")
     t_a = word_time("meet", "a"); t_cya = word_time("meet", "cyanobacterium")
@@ -129,34 +136,12 @@ def scene_meet(t, f):
             wp = prog(t, t_light + 0.02, t_light + 0.32)
             highlight_bar(im, xl - 4, 662, int(text_w("light.", "arch", s_2, 0)) + 8, 9, LIME, wp, alpha=(1 - exitq) * 0.95, radius=4)
 
-        # decorative rings + drifting motes
-        put_ring(im, 560, 1100, 840, 3, GREEN, alpha=0.20 * (1 - exitq) * ent)
+        # thin helix ring drifting around the lower 3D columns
+        put_ring(im, 560, 1240, 560, 3, GREEN, alpha=0.16 * (1 - exitq) * ent)
         ang = t * 0.65
-        add_flare(im, 560 + 420 * math.cos(ang), 1100 + 420 * math.sin(ang), 44, GOLD, 0.85 * (1 - exitq) * ent, ang * 30)
-        add_glow(im, 230, 1340, 320, GOLD, 0.20 * (1 - exitq), 2.3)
-
-        # real photo card: spirulina farm (Peter Potrowl, CC BY-SA 4.0)
-        ph = photo_card("spirulina-farm.jpg", 870, 42, 112, 48, 28)
-        px_ = 540 - 820 * exitq
-        py_ = lerp(1390, 1130, ent) + 6 * math.sin(t * 1.5) - 40 * exitq
-        pr = lerp(-8.0, -2.4, eback(prog(t, 4.30, 5.04), 1.1)) + 0.42 * math.sin(t * 0.85) - 12 * exitq
-        psc = lerp(1.14, 1.0, ent) * push * (1 + 0.02 * math.exp(-max(0.0, t - (t_spi + 0.02)) * 5) if t > t_spi else 1.0)
-        put(im, ph, px_, py_, "mm", alpha=clamp(prog(t, 4.30, 4.54)) * (1 - exitq), scale=psc, angle=pr)
-
-        # circular macro inset from the 3D micro plate
-        if t >= 4.70:
-            p2 = prog(t, 4.70, 5.28)
-            e2 = eback(p2, 1.5)
-            mc = plate_card("micro", 236, 118, 95, 42, 24, border=6, border_color=(246, 249, 242), crop=(170, 690, 910, 1430))
-            mx_ = lerp(950, 846, eo5(p2)) + 620 * exitq
-            my_ = lerp(820, 780, eo5(p2)) + 7 * math.sin(t * 1.7 + 1.0) - 30 * exitq
-            put(im, mc, mx_, my_, "mm", alpha=clamp(prog(t, 4.70, 4.86)) * (1 - exitq), scale=lerp(0.72, 1.0, e2) * push, angle=lerp(15, 6, e2) + 1.4 * math.sin(t * 1.1 + 0.5))
-            add_glow(im, mx_, my_, 210, LIME, 0.22 * (1 - exitq) * ent, 2.4)
-
-        # photo credit (small, required for CC BY-SA)
-        if t >= 4.9:
-            a_c = clamp(prog(t, 4.9, 5.2)) * (1 - exitq)
-            text_with_shadow(im, "Photo: Peter Potrowl · CC BY-SA 4.0", "mono", 22, (70, 92, 76), 66, 1538, "lm", alpha=0.80 * a_c, blur=4, off=(0, 2), opacity=0.05, tracking=0)
+        add_flare(im, 560 + 300 * math.cos(ang), 1240 + 300 * math.sin(ang), 38, GOLD, 0.75 * (1 - exitq) * ent, ang * 30)
+        if exitq > 0:
+            overlay(im, (250, 252, 246), 0.55 * exitq)
 
     # ------------------------------------------------------------ B2: feed it light and bicarbonate
     if t >= 8.28:
@@ -205,8 +190,8 @@ def scene_meet(t, f):
         # floating 3D farm card lower right
         if t >= 9.35:
             pp = clamp(pop(t, 9.35, 0.44, 2.0))
-            pc = plate_card("pond", 300, 38, 96, 42, 24, border=5, border_color=(246, 249, 242))
-            put(im, pc, 896 + (1 - clamp(pp)) * 90, 1585 + 6 * math.sin(t * 1.6 + 1), "mm", alpha=clamp(pp * 2.4), scale=lerp(0.68, 1.0, clamp(pp)) * 0.94, angle=5.0 + 0.6 * math.sin(t * 1.1))
+            pc = plate_card("pond", 280, 38, 96, 42, 24, border=5, border_color=(246, 249, 242))
+            put(im, pc, 890 + (1 - clamp(pp)) * 90, 1575 + 6 * math.sin(t * 1.6 + 1), "mm", alpha=clamp(pp * 2.4), scale=lerp(0.68, 1.0, clamp(pp)) * 0.94, angle=5.0 + 0.6 * math.sin(t * 1.1))
             add_glow(im, 896, 1580, 260, LIME, 0.22, 2.4)
 
         # exit green wipe to next section
@@ -248,7 +233,7 @@ def scene_care(t, f):
     # central macro card reacts to each arrival
     arrivals = [(13.34, -1), (14.08, 1), (15.44, -1), (16.66, 1)]
     react = sum(d * 9 * math.exp(-max(0, t - a) * 3.0) * math.sin(max(0, t - a) * 13) for a, d in arrivals if t >= a)
-    hero = plate_card("micro", 372, 46, 108, 48, 28, border=5, border_color=(248, 251, 245), crop=(150, 420, 930, 1520))
+    hero = plate_card("helix", 372, 46, 108, 48, 28, border=5, border_color=(248, 251, 245), crop=(24, 64, 408, 704))
     pe = eo5(prog(t, 11.78, 12.40))
     px_ = 540 + 0.5 * react
     py_ = lerp(1390, 1010, pe) + 6 * math.sin(t * 1.4) - 10 * react
@@ -328,12 +313,12 @@ def scene_systems(t, f):
         rr = lerp(9.0, 2.6, p) + 0.45 * math.sin(t * 1.05 + 1.0)
         put(im, ch, 528, cy, "mm", alpha=clamp(p * 2.6), scale=lerp(1.24, 1.0, p) * push, angle=rr)
         add_flare(im, 800, 700, 240, (255, 225, 170), 0.38 * (1 - prog(t, t_tu + 0.1, t_tu + 0.7)))
-        pill_tag(im, "CLOSED TUBES", "bar_k", 56, INK, GOLD, 706, 668, t, t_tu + 0.12, tracking=4, pad_x=30, pad_y=10, shadow_opacity=0.35, rot=2.6)
+        pill_tag(im, "CLOSED TUBES", "bar_k", 56, INK, GOLD, 612, 668, t, t_tu + 0.12, tracking=4, pad_x=30, pad_y=10, shadow_opacity=0.35, rot=2.6)
 
     # --- Careful control (3D photobioreactor)
     if t >= t_ca - 0.04:
         p = clamp(pop(t, t_ca - 0.04, 0.45, 1.7))
-        rc = plate_card("reactor", 310, 38, 108, 46, 28, border=4, border_color=(248, 251, 245), crop=(0, 120, 1080, 1800))
+        rc = plate_card("tubes", 310, 38, 108, 46, 28, border=4, border_color=(248, 251, 245), crop=(20, 40, 412, 728))
         cx = 834
         cy = lerp(1250, 1130, eo5(clamp(p))) + up + 6 * math.sin(t * 1.3 + 2.0)
         rr = 5.0 + 0.6 * math.sin(t * 1.0 + 0.3) + (1 - clamp(p)) * 10

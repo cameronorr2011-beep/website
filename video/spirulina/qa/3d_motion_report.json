@@ -1,0 +1,178 @@
+{
+  "helix": {
+    "expected_frames": 129,
+    "frames": 129,
+    "ok": true,
+    "sample_frames": [
+      "0001.jpg",
+      "0027.jpg",
+      "0052.jpg",
+      "0078.jpg",
+      "0103.jpg",
+      "0129.jpg"
+    ],
+    "mean_abs_diff_between_samples": [
+      32.63,
+      36.75,
+      53.18,
+      56.8,
+      17.49
+    ],
+    "min_diff": 17.49,
+    "moving": true
+  },
+  "lab": {
+    "expected_frames": 224,
+    "frames": 224,
+    "ok": true,
+    "sample_frames": [
+      "0001.jpg",
+      "0046.jpg",
+      "0090.jpg",
+      "0135.jpg",
+      "0179.jpg",
+      "0224.jpg"
+    ],
+    "mean_abs_diff_between_samples": [
+      29.42,
+      49.36,
+      13.22,
+      16.53,
+      16.51
+    ],
+    "min_diff": 13.22,
+    "moving": true
+  },
+  "pond": {
+    "expected_frames": 240,
+    "frames": 240,
+    "ok": true,
+    "sample_frames": [
+      "0001.jpg",
+      "0049.jpg",
+      "0097.jpg",
+      "0144.jpg",
+      "0192.jpg",
+      "0240.jpg"
+    ],
+    "mean_abs_diff_between_samples": [
+      16.91,
+      26.13,
+      32.87,
+      33.74,
+      22.77
+    ],
+    "min_diff": 16.91,
+    "moving": true
+  },
+  "tubes": {
+    "expected_frames": 150,
+    "frames": 150,
+    "ok": true,
+    "sample_frames": [
+      "0001.jpg",
+      "0031.jpg",
+      "0061.jpg",
+      "0090.jpg",
+      "0120.jpg",
+      "0150.jpg"
+    ],
+    "mean_abs_diff_between_samples": [
+      51.35,
+      61.02,
+      54.86,
+      45.14,
+      28.55
+    ],
+    "min_diff": 28.55,
+    "moving": true
+  },
+  "montage": {
+    "expected_frames": 114,
+    "frames": 114,
+    "ok": true,
+    "sample_frames": [
+      "0001.jpg",
+      "0024.jpg",
+      "0046.jpg",
+      "0069.jpg",
+      "0091.jpg",
+      "0114.jpg"
+    ],
+    "mean_abs_diff_between_samples": [
+      77.44,
+      101.29,
+      148.78,
+      87.33,
+      84.13
+    ],
+    "min_diff": 77.44,
+    "moving": true
+  },
+  "helix_q": {
+    "expected_frames": 67,
+    "frames": 67,
+    "ok": true,
+    "sample_frames": [
+      "0001.jpg",
+      "0014.jpg",
+      "0027.jpg",
+      "0041.jpg",
+      "0054.jpg",
+      "0067.jpg"
+    ],
+    "mean_abs_diff_between_samples": [
+      30.64,
+      30.44,
+      34.51,
+      52.65,
+      56.46
+    ],
+    "min_diff": 30.44,
+    "moving": true
+  },
+  "dry": {
+    "expected_frames": 194,
+    "frames": 194,
+    "ok": true,
+    "sample_frames": [
+      "0001.jpg",
+      "0040.jpg",
+      "0078.jpg",
+      "0117.jpg",
+      "0155.jpg",
+      "0194.jpg"
+    ],
+    "mean_abs_diff_between_samples": [
+      23.0,
+      40.32,
+      44.35,
+      36.24,
+      22.88
+    ],
+    "min_diff": 22.88,
+    "moving": true
+  },
+  "product": {
+    "expected_frames": 279,
+    "frames": 279,
+    "ok": true,
+    "sample_frames": [
+      "0001.jpg",
+      "0057.jpg",
+      "0112.jpg",
+      "0168.jpg",
+      "0223.jpg",
+      "0279.jpg"
+    ],
+    "mean_abs_diff_between_samples": [
+      14.97,
+      90.03,
+      29.47,
+      42.61,
+      22.44
+    ],
+    "min_diff": 14.97,
+    "moving": true
+  }
+}
