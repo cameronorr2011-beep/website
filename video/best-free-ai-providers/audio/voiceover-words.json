@@ -1,0 +1,2122 @@
+[
+  {
+    "text": "Strong",
+    "start": 0.0862,
+    "end": 0.4667
+  },
+  {
+    "text": "AI",
+    "start": 0.4757,
+    "end": 0.6659
+  },
+  {
+    "text": "models",
+    "start": 0.675,
+    "end": 1.0735
+  },
+  {
+    "text": "Free",
+    "start": 1.7029,
+    "end": 2.1649
+  },
+  {
+    "text": "Right",
+    "start": 2.7808,
+    "end": 3.0435
+  },
+  {
+    "text": "now",
+    "start": 3.0525,
+    "end": 3.3605
+  },
+  {
+    "text": "Ten",
+    "start": 3.9946,
+    "end": 4.2029
+  },
+  {
+    "text": "providers",
+    "start": 4.221,
+    "end": 4.7735
+  },
+  {
+    "text": "Zero",
+    "start": 5.4076,
+    "end": 5.7247
+  },
+  {
+    "text": "dollars",
+    "start": 5.7337,
+    "end": 6.1594
+  },
+  {
+    "text": "Let's",
+    "start": 6.7935,
+    "end": 6.9927
+  },
+  {
+    "text": "count",
+    "start": 7.0109,
+    "end": 7.183
+  },
+  {
+    "text": "them",
+    "start": 7.2011,
+    "end": 7.3188
+  },
+  {
+    "text": "down",
+    "start": 7.337,
+    "end": 7.6449
+  },
+  {
+    "text": "Number",
+    "start": 8.288,
+    "end": 8.5779
+  },
+  {
+    "text": "ten",
+    "start": 8.587,
+    "end": 8.8587
+  },
+  {
+    "text": "Kaggle",
+    "start": 9.0127,
+    "end": 9.4022
+  },
+  {
+    "text": "Thirty",
+    "start": 10.0363,
+    "end": 10.2718
+  },
+  {
+    "text": "GPU",
+    "start": 10.2899,
+    "end": 10.6884
+  },
+  {
+    "text": "hours",
+    "start": 10.6975,
+    "end": 10.9692
+  },
+  {
+    "text": "every",
+    "start": 10.9873,
+    "end": 11.1504
+  },
+  {
+    "text": "week",
+    "start": 11.1685,
+    "end": 11.3768
+  },
+  {
+    "text": "free",
+    "start": 11.4946,
+    "end": 11.8297
+  },
+  {
+    "text": "Notebooks",
+    "start": 12.4728,
+    "end": 12.8895
+  },
+  {
+    "text": "datasets",
+    "start": 12.9801,
+    "end": 13.3967
+  },
+  {
+    "text": "and",
+    "start": 13.5054,
+    "end": 13.6141
+  },
+  {
+    "text": "fifty-six",
+    "start": 13.6323,
+    "end": 14.0852
+  },
+  {
+    "text": "thousand",
+    "start": 14.0942,
+    "end": 14.3569
+  },
+  {
+    "text": "models",
+    "start": 14.366,
+    "end": 14.7192
+  },
+  {
+    "text": "Not",
+    "start": 15.3623,
+    "end": 15.5797
+  },
+  {
+    "text": "a",
+    "start": 15.5978,
+    "end": 15.6341
+  },
+  {
+    "text": "chat",
+    "start": 15.6522,
+    "end": 15.8695
+  },
+  {
+    "text": "app.",
+    "start": 15.8877,
+    "end": 16.096
+  },
+  {
+    "text": "A",
+    "start": 16.721,
+    "end": 16.8116
+  },
+  {
+    "text": "free",
+    "start": 16.8297,
+    "end": 16.9837
+  },
+  {
+    "text": "GPU",
+    "start": 17.0018,
+    "end": 17.4728
+  },
+  {
+    "text": "to",
+    "start": 17.491,
+    "end": 17.5725
+  },
+  {
+    "text": "run",
+    "start": 17.5815,
+    "end": 17.7355
+  },
+  {
+    "text": "open",
+    "start": 17.7536,
+    "end": 17.962
+  },
+  {
+    "text": "models",
+    "start": 17.9801,
+    "end": 18.3515
+  },
+  {
+    "text": "Catch",
+    "start": 18.9855,
+    "end": 19.2482
+  },
+  {
+    "text": "it's",
+    "start": 19.375,
+    "end": 19.4656
+  },
+  {
+    "text": "an",
+    "start": 19.4746,
+    "end": 19.5562
+  },
+  {
+    "text": "older",
+    "start": 19.5743,
+    "end": 19.7826
+  },
+  {
+    "text": "P100",
+    "start": 19.8007,
+    "end": 20.2989
+  },
+  {
+    "text": "and",
+    "start": 20.4167,
+    "end": 20.5072
+  },
+  {
+    "text": "it",
+    "start": 20.5254,
+    "end": 20.5978
+  },
+  {
+    "text": "idles",
+    "start": 20.616,
+    "end": 20.8786
+  },
+  {
+    "text": "out",
+    "start": 20.8968,
+    "end": 21.0417
+  },
+  {
+    "text": "after",
+    "start": 21.0598,
+    "end": 21.241
+  },
+  {
+    "text": "sixty",
+    "start": 21.25,
+    "end": 21.4946
+  },
+  {
+    "text": "minutes",
+    "start": 21.5036,
+    "end": 21.8478
+  },
+  {
+    "text": "Nine",
+    "start": 22.4819,
+    "end": 22.7989
+  },
+  {
+    "text": "Mistral",
+    "start": 22.971,
+    "end": 23.4692
+  },
+  {
+    "text": "The",
+    "start": 24.0942,
+    "end": 24.1938
+  },
+  {
+    "text": "free",
+    "start": 24.212,
+    "end": 24.4022
+  },
+  {
+    "text": "Vibe",
+    "start": 24.4203,
+    "end": 24.6377
+  },
+  {
+    "text": "plan",
+    "start": 24.6468,
+    "end": 24.9366
+  },
+  {
+    "text": "Latest",
+    "start": 25.5707,
+    "end": 25.8786
+  },
+  {
+    "text": "models",
+    "start": 25.8968,
+    "end": 26.2047
+  },
+  {
+    "text": "one",
+    "start": 26.3587,
+    "end": 26.5127
+  },
+  {
+    "text": "hundred",
+    "start": 26.5308,
+    "end": 26.7754
+  },
+  {
+    "text": "plus",
+    "start": 26.7935,
+    "end": 26.9746
+  },
+  {
+    "text": "connectors",
+    "start": 26.9837,
+    "end": 27.4457
+  },
+  {
+    "text": "Limited",
+    "start": 28.0888,
+    "end": 28.442
+  },
+  {
+    "text": "messages",
+    "start": 28.4601,
+    "end": 28.8587
+  },
+  {
+    "text": "limited",
+    "start": 29.0036,
+    "end": 29.3116
+  },
+  {
+    "text": "searches",
+    "start": 29.3297,
+    "end": 29.6648
+  },
+  {
+    "text": "limited",
+    "start": 29.8007,
+    "end": 30.1087
+  },
+  {
+    "text": "coding",
+    "start": 30.1268,
+    "end": 30.4529
+  },
+  {
+    "text": "Catch",
+    "start": 31.096,
+    "end": 31.3949
+  },
+  {
+    "text": "no",
+    "start": 31.4855,
+    "end": 31.6576
+  },
+  {
+    "text": "free",
+    "start": 31.6757,
+    "end": 31.884
+  },
+  {
+    "text": "API",
+    "start": 31.9022,
+    "end": 32.346
+  },
+  {
+    "text": "Eight",
+    "start": 32.9801,
+    "end": 33.2247
+  },
+  {
+    "text": "Cloudflare",
+    "start": 33.3515,
+    "end": 33.7862
+  },
+  {
+    "text": "Workers",
+    "start": 33.8043,
+    "end": 34.1214
+  },
+  {
+    "text": "AI",
+    "start": 34.1304,
+    "end": 34.4927
+  },
+  {
+    "text": "Ten",
+    "start": 35.1268,
+    "end": 35.2898
+  },
+  {
+    "text": "thousand",
+    "start": 35.308,
+    "end": 35.5978
+  },
+  {
+    "text": "neurons",
+    "start": 35.6069,
+    "end": 35.8877
+  },
+  {
+    "text": "a",
+    "start": 35.8967,
+    "end": 35.942
+  },
+  {
+    "text": "day",
+    "start": 35.9511,
+    "end": 36.1322
+  },
+  {
+    "text": "free",
+    "start": 36.2319,
+    "end": 36.5761
+  },
+  {
+    "text": "That",
+    "start": 37.2192,
+    "end": 37.4004
+  },
+  {
+    "text": "runs",
+    "start": 37.4094,
+    "end": 37.5906
+  },
+  {
+    "text": "GPT",
+    "start": 37.6087,
+    "end": 38.0435
+  },
+  {
+    "text": "O",
+    "start": 38.0616,
+    "end": 38.1884
+  },
+  {
+    "text": "S",
+    "start": 38.2065,
+    "end": 38.3061
+  },
+  {
+    "text": "S",
+    "start": 38.3243,
+    "end": 38.433
+  },
+  {
+    "text": "one",
+    "start": 38.4511,
+    "end": 38.587
+  },
+  {
+    "text": "twenty",
+    "start": 38.6051,
+    "end": 38.8134
+  },
+  {
+    "text": "B",
+    "start": 38.8315,
+    "end": 39.0036
+  },
+  {
+    "text": "Llama",
+    "start": 39.1395,
+    "end": 39.3478
+  },
+  {
+    "text": "4",
+    "start": 39.3569,
+    "end": 39.5018
+  },
+  {
+    "text": "Scout",
+    "start": 39.5199,
+    "end": 39.7826
+  },
+  {
+    "text": "and",
+    "start": 39.9094,
+    "end": 39.9819
+  },
+  {
+    "text": "Gemma",
+    "start": 39.991,
+    "end": 40.1812
+  },
+  {
+    "text": "4",
+    "start": 40.1993,
+    "end": 40.5072
+  },
+  {
+    "text": "Catch",
+    "start": 41.1504,
+    "end": 41.4312
+  },
+  {
+    "text": "DeepSeek",
+    "start": 41.5398,
+    "end": 41.9384
+  },
+  {
+    "text": "G",
+    "start": 42.0833,
+    "end": 42.2554
+  },
+  {
+    "text": "L",
+    "start": 42.2735,
+    "end": 42.4003
+  },
+  {
+    "text": "M",
+    "start": 42.4185,
+    "end": 42.509
+  },
+  {
+    "text": "and",
+    "start": 42.5272,
+    "end": 42.5996
+  },
+  {
+    "text": "Kimi",
+    "start": 42.6178,
+    "end": 42.8261
+  },
+  {
+    "text": "need",
+    "start": 42.8442,
+    "end": 42.971
+  },
+  {
+    "text": "a",
+    "start": 42.9891,
+    "end": 43.0344
+  },
+  {
+    "text": "paid",
+    "start": 43.0435,
+    "end": 43.2608
+  },
+  {
+    "text": "billing",
+    "start": 43.2699,
+    "end": 43.4782
+  },
+  {
+    "text": "method",
+    "start": 43.4873,
+    "end": 43.8134
+  },
+  {
+    "text": "Seven",
+    "start": 44.4475,
+    "end": 44.7917
+  },
+  {
+    "text": "DeepSeek",
+    "start": 44.9275,
+    "end": 45.3805
+  },
+  {
+    "text": "The",
+    "start": 46.0145,
+    "end": 46.1141
+  },
+  {
+    "text": "web",
+    "start": 46.1322,
+    "end": 46.2772
+  },
+  {
+    "text": "chat",
+    "start": 46.2953,
+    "end": 46.4674
+  },
+  {
+    "text": "and",
+    "start": 46.4855,
+    "end": 46.5308
+  },
+  {
+    "text": "the",
+    "start": 46.5489,
+    "end": 46.6123
+  },
+  {
+    "text": "app",
+    "start": 46.6304,
+    "end": 46.7663
+  },
+  {
+    "text": "are",
+    "start": 46.7754,
+    "end": 46.8478
+  },
+  {
+    "text": "free",
+    "start": 46.866,
+    "end": 47.0833
+  },
+  {
+    "text": "running",
+    "start": 47.2373,
+    "end": 47.4366
+  },
+  {
+    "text": "DeepSeek",
+    "start": 47.4547,
+    "end": 47.808
+  },
+  {
+    "text": "V",
+    "start": 47.8261,
+    "end": 47.962
+  },
+  {
+    "text": "four",
+    "start": 47.9801,
+    "end": 48.1612
+  },
+  {
+    "text": "point",
+    "start": 48.1703,
+    "end": 48.3424
+  },
+  {
+    "text": "one",
+    "start": 48.3605,
+    "end": 48.4964
+  },
+  {
+    "text": "Flash",
+    "start": 48.5145,
+    "end": 48.7953
+  },
+  {
+    "text": "updated",
+    "start": 48.9583,
+    "end": 49.2663
+  },
+  {
+    "text": "December",
+    "start": 49.2754,
+    "end": 49.5743
+  },
+  {
+    "text": "fourteenth",
+    "start": 49.5833,
+    "end": 50.0362
+  },
+  {
+    "text": "One",
+    "start": 50.6793,
+    "end": 50.8967
+  },
+  {
+    "text": "million",
+    "start": 50.9148,
+    "end": 51.1685
+  },
+  {
+    "text": "token",
+    "start": 51.1866,
+    "end": 51.4583
+  },
+  {
+    "text": "context",
+    "start": 51.4765,
+    "end": 51.8931
+  },
+  {
+    "text": "DeepThink",
+    "start": 52.029,
+    "end": 52.3732
+  },
+  {
+    "text": "and",
+    "start": 52.4457,
+    "end": 52.5181
+  },
+  {
+    "text": "Search",
+    "start": 52.5362,
+    "end": 52.8804
+  },
+  {
+    "text": "Catch",
+    "start": 53.5054,
+    "end": 53.7681
+  },
+  {
+    "text": "the",
+    "start": 53.8678,
+    "end": 53.9493
+  },
+  {
+    "text": "API",
+    "start": 53.9674,
+    "end": 54.3206
+  },
+  {
+    "text": "is",
+    "start": 54.3387,
+    "end": 54.4293
+  },
+  {
+    "text": "paid",
+    "start": 54.4475,
+    "end": 54.6648
+  },
+  {
+    "text": "from",
+    "start": 54.7826,
+    "end": 54.9275
+  },
+  {
+    "text": "fifteen",
+    "start": 54.9457,
+    "end": 55.2536
+  },
+  {
+    "text": "cents",
+    "start": 55.2717,
+    "end": 55.471
+  },
+  {
+    "text": "per",
+    "start": 55.4801,
+    "end": 55.5888
+  },
+  {
+    "text": "million",
+    "start": 55.5978,
+    "end": 55.8424
+  },
+  {
+    "text": "input",
+    "start": 55.8605,
+    "end": 56.087
+  },
+  {
+    "text": "tokens",
+    "start": 56.1051,
+    "end": 56.3768
+  },
+  {
+    "text": "off-peak",
+    "start": 56.3949,
+    "end": 56.7391
+  },
+  {
+    "text": "Six",
+    "start": 57.3732,
+    "end": 57.7355
+  },
+  {
+    "text": "Qwen",
+    "start": 57.8442,
+    "end": 58.0344
+  },
+  {
+    "text": "Chat",
+    "start": 58.0525,
+    "end": 58.3877
+  },
+  {
+    "text": "Free",
+    "start": 59.0308,
+    "end": 59.2844
+  },
+  {
+    "text": "with",
+    "start": 59.3931,
+    "end": 59.5018
+  },
+  {
+    "text": "Qwen",
+    "start": 59.5199,
+    "end": 59.692
+  },
+  {
+    "text": "three",
+    "start": 59.7101,
+    "end": 59.855
+  },
+  {
+    "text": "point",
+    "start": 59.8732,
+    "end": 60.0452
+  },
+  {
+    "text": "seven",
+    "start": 60.0543,
+    "end": 60.2898
+  },
+  {
+    "text": "Plus",
+    "start": 60.308,
+    "end": 60.5978
+  },
+  {
+    "text": "Qwen",
+    "start": 60.6975,
+    "end": 60.8424
+  },
+  {
+    "text": "three",
+    "start": 60.8605,
+    "end": 61.0054
+  },
+  {
+    "text": "point",
+    "start": 61.0235,
+    "end": 61.1956
+  },
+  {
+    "text": "eight",
+    "start": 61.2137,
+    "end": 61.3225
+  },
+  {
+    "text": "Max",
+    "start": 61.3315,
+    "end": 61.5942
+  },
+  {
+    "text": "and",
+    "start": 61.6938,
+    "end": 61.8116
+  },
+  {
+    "text": "Qwen",
+    "start": 61.8297,
+    "end": 62.0018
+  },
+  {
+    "text": "four",
+    "start": 62.0199,
+    "end": 62.183
+  },
+  {
+    "text": "Max.",
+    "start": 62.192,
+    "end": 62.5181
+  },
+  {
+    "text": "One",
+    "start": 63.1522,
+    "end": 63.3605
+  },
+  {
+    "text": "million",
+    "start": 63.3786,
+    "end": 63.6504
+  },
+  {
+    "text": "token",
+    "start": 63.6685,
+    "end": 63.9492
+  },
+  {
+    "text": "context",
+    "start": 63.9674,
+    "end": 64.4656
+  },
+  {
+    "text": "Catch",
+    "start": 65.1087,
+    "end": 65.4167
+  },
+  {
+    "text": "daily",
+    "start": 65.5616,
+    "end": 65.779
+  },
+  {
+    "text": "limits",
+    "start": 65.788,
+    "end": 66.0688
+  },
+  {
+    "text": "aren't",
+    "start": 66.0779,
+    "end": 66.25
+  },
+  {
+    "text": "published",
+    "start": 66.259,
+    "end": 66.6757
+  },
+  {
+    "text": "Five",
+    "start": 67.3188,
+    "end": 67.6721
+  },
+  {
+    "text": "Groq",
+    "start": 67.808,
+    "end": 68.1522
+  },
+  {
+    "text": "Free",
+    "start": 68.7862,
+    "end": 68.9674
+  },
+  {
+    "text": "plan",
+    "start": 68.9765,
+    "end": 69.221
+  },
+  {
+    "text": "GPT",
+    "start": 69.3388,
+    "end": 69.6739
+  },
+  {
+    "text": "O",
+    "start": 69.692,
+    "end": 69.8098
+  },
+  {
+    "text": "S",
+    "start": 69.8279,
+    "end": 69.9275
+  },
+  {
+    "text": "S",
+    "start": 69.9457,
+    "end": 70.0453
+  },
+  {
+    "text": "one",
+    "start": 70.0634,
+    "end": 70.1993
+  },
+  {
+    "text": "twenty",
+    "start": 70.2083,
+    "end": 70.4076
+  },
+  {
+    "text": "B",
+    "start": 70.4257,
+    "end": 70.6069
+  },
+  {
+    "text": "GPT",
+    "start": 70.6884,
+    "end": 71.0779
+  },
+  {
+    "text": "O",
+    "start": 71.096,
+    "end": 71.2047
+  },
+  {
+    "text": "S",
+    "start": 71.2228,
+    "end": 71.3225
+  },
+  {
+    "text": "S",
+    "start": 71.3406,
+    "end": 71.4402
+  },
+  {
+    "text": "twenty",
+    "start": 71.4493,
+    "end": 71.6576
+  },
+  {
+    "text": "B",
+    "start": 71.6757,
+    "end": 71.8478
+  },
+  {
+    "text": "Qwen",
+    "start": 72.0199,
+    "end": 72.183
+  },
+  {
+    "text": "three",
+    "start": 72.2011,
+    "end": 72.346
+  },
+  {
+    "text": "point",
+    "start": 72.3551,
+    "end": 72.5272
+  },
+  {
+    "text": "eight",
+    "start": 72.5453,
+    "end": 72.6359
+  },
+  {
+    "text": "twenty-seven",
+    "start": 72.654,
+    "end": 73.0888
+  },
+  {
+    "text": "B",
+    "start": 73.1069,
+    "end": 73.2609
+  },
+  {
+    "text": "and",
+    "start": 73.4058,
+    "end": 73.5054
+  },
+  {
+    "text": "Whisper",
+    "start": 73.5235,
+    "end": 73.8496
+  },
+  {
+    "text": "Ten",
+    "start": 74.4928,
+    "end": 74.6648
+  },
+  {
+    "text": "requests",
+    "start": 74.683,
+    "end": 75.0
+  },
+  {
+    "text": "a",
+    "start": 75.0181,
+    "end": 75.0634
+  },
+  {
+    "text": "minute",
+    "start": 75.0725,
+    "end": 75.2808
+  },
+  {
+    "text": "one",
+    "start": 75.4529,
+    "end": 75.5797
+  },
+  {
+    "text": "hundred",
+    "start": 75.5978,
+    "end": 75.8062
+  },
+  {
+    "text": "a",
+    "start": 75.8243,
+    "end": 75.8695
+  },
+  {
+    "text": "day",
+    "start": 75.8877,
+    "end": 76.087
+  },
+  {
+    "text": "two",
+    "start": 76.2138,
+    "end": 76.3496
+  },
+  {
+    "text": "hundred",
+    "start": 76.3678,
+    "end": 76.5851
+  },
+  {
+    "text": "thousand",
+    "start": 76.6033,
+    "end": 76.9022
+  },
+  {
+    "text": "tokens",
+    "start": 76.9203,
+    "end": 77.192
+  },
+  {
+    "text": "a",
+    "start": 77.2011,
+    "end": 77.2373
+  },
+  {
+    "text": "day",
+    "start": 77.2464,
+    "end": 77.5
+  },
+  {
+    "text": "Catch",
+    "start": 78.1431,
+    "end": 78.433
+  },
+  {
+    "text": "that",
+    "start": 78.5326,
+    "end": 78.6594
+  },
+  {
+    "text": "daily",
+    "start": 78.6775,
+    "end": 78.8949
+  },
+  {
+    "text": "token",
+    "start": 78.913,
+    "end": 79.1848
+  },
+  {
+    "text": "cap",
+    "start": 79.2029,
+    "end": 79.384
+  },
+  {
+    "text": "is",
+    "start": 79.4022,
+    "end": 79.4837
+  },
+  {
+    "text": "small",
+    "start": 79.5018,
+    "end": 79.8369
+  },
+  {
+    "text": "Four",
+    "start": 80.4801,
+    "end": 80.8424
+  },
+  {
+    "text": "Gwarden",
+    "start": 80.9601,
+    "end": 81.3496
+  },
+  {
+    "text": "A",
+    "start": 81.9837,
+    "end": 82.0743
+  },
+  {
+    "text": "limited-time",
+    "start": 82.0924,
+    "end": 82.5362
+  },
+  {
+    "text": "promo",
+    "start": 82.5543,
+    "end": 82.808
+  },
+  {
+    "text": "makes",
+    "start": 82.817,
+    "end": 82.9891
+  },
+  {
+    "text": "DeepSeek",
+    "start": 83.0072,
+    "end": 83.3424
+  },
+  {
+    "text": "V",
+    "start": 83.3605,
+    "end": 83.4964
+  },
+  {
+    "text": "four",
+    "start": 83.5145,
+    "end": 83.6957
+  },
+  {
+    "text": "point",
+    "start": 83.7047,
+    "end": 83.8768
+  },
+  {
+    "text": "one",
+    "start": 83.8949,
+    "end": 84.0398
+  },
+  {
+    "text": "Flash",
+    "start": 84.058,
+    "end": 84.3206
+  },
+  {
+    "text": "and",
+    "start": 84.3388,
+    "end": 84.4112
+  },
+  {
+    "text": "Gemini",
+    "start": 84.4293,
+    "end": 84.7101
+  },
+  {
+    "text": "four",
+    "start": 84.7283,
+    "end": 84.9094
+  },
+  {
+    "text": "Argon",
+    "start": 84.9275,
+    "end": 85.1812
+  },
+  {
+    "text": "zero",
+    "start": 85.1993,
+    "end": 85.3895
+  },
+  {
+    "text": "dollars",
+    "start": 85.4076,
+    "end": 85.6793
+  },
+  {
+    "text": "per",
+    "start": 85.6975,
+    "end": 85.8062
+  },
+  {
+    "text": "million",
+    "start": 85.8152,
+    "end": 86.0417
+  },
+  {
+    "text": "tokens",
+    "start": 86.0598,
+    "end": 86.4493
+  },
+  {
+    "text": "Plus",
+    "start": 87.0924,
+    "end": 87.2826
+  },
+  {
+    "text": "a",
+    "start": 87.3007,
+    "end": 87.355
+  },
+  {
+    "text": "seven-day",
+    "start": 87.3732,
+    "end": 87.7808
+  },
+  {
+    "text": "free",
+    "start": 87.7989,
+    "end": 87.9801
+  },
+  {
+    "text": "trial",
+    "start": 87.9982,
+    "end": 88.3333
+  },
+  {
+    "text": "Catch",
+    "start": 88.9765,
+    "end": 89.2572
+  },
+  {
+    "text": "the",
+    "start": 89.3569,
+    "end": 89.4384
+  },
+  {
+    "text": "promo",
+    "start": 89.4565,
+    "end": 89.7101
+  },
+  {
+    "text": "can",
+    "start": 89.7283,
+    "end": 89.846
+  },
+  {
+    "text": "end",
+    "start": 89.8641,
+    "end": 90.0453
+  },
+  {
+    "text": "and",
+    "start": 90.163,
+    "end": 90.2808
+  },
+  {
+    "text": "keys",
+    "start": 90.2989,
+    "end": 90.4982
+  },
+  {
+    "text": "come",
+    "start": 90.5163,
+    "end": 90.6522
+  },
+  {
+    "text": "through",
+    "start": 90.6703,
+    "end": 90.8062
+  },
+  {
+    "text": "Telegram",
+    "start": 90.8243,
+    "end": 91.2681
+  },
+  {
+    "text": "Three",
+    "start": 91.9112,
+    "end": 92.3007
+  },
+  {
+    "text": "OpenRouter",
+    "start": 92.4275,
+    "end": 93.0254
+  },
+  {
+    "text": "Thirty",
+    "start": 93.6594,
+    "end": 93.8677
+  },
+  {
+    "text": "free",
+    "start": 93.8768,
+    "end": 94.0127
+  },
+  {
+    "text": "models",
+    "start": 94.0308,
+    "end": 94.3025
+  },
+  {
+    "text": "with",
+    "start": 94.3206,
+    "end": 94.4474
+  },
+  {
+    "text": "one",
+    "start": 94.4656,
+    "end": 94.6105
+  },
+  {
+    "text": "key",
+    "start": 94.6286,
+    "end": 94.8279
+  },
+  {
+    "text": "including",
+    "start": 94.9728,
+    "end": 95.2808
+  },
+  {
+    "text": "Nemotron",
+    "start": 95.2989,
+    "end": 95.6612
+  },
+  {
+    "text": "three",
+    "start": 95.6793,
+    "end": 95.8424
+  },
+  {
+    "text": "Ultra",
+    "start": 95.8605,
+    "end": 96.1232
+  },
+  {
+    "text": "G",
+    "start": 96.259,
+    "end": 96.413
+  },
+  {
+    "text": "L",
+    "start": 96.4312,
+    "end": 96.567
+  },
+  {
+    "text": "M",
+    "start": 96.5851,
+    "end": 96.6667
+  },
+  {
+    "text": "five",
+    "start": 96.6848,
+    "end": 96.8841
+  },
+  {
+    "text": "point",
+    "start": 96.9022,
+    "end": 97.0652
+  },
+  {
+    "text": "three",
+    "start": 97.0833,
+    "end": 97.3279
+  },
+  {
+    "text": "and",
+    "start": 97.4456,
+    "end": 97.5362
+  },
+  {
+    "text": "Gemma",
+    "start": 97.5543,
+    "end": 97.7445
+  },
+  {
+    "text": "four",
+    "start": 97.7627,
+    "end": 98.0706
+  },
+  {
+    "text": "Fifty",
+    "start": 98.7138,
+    "end": 99.0127
+  },
+  {
+    "text": "requests",
+    "start": 99.0308,
+    "end": 99.3478
+  },
+  {
+    "text": "a",
+    "start": 99.3659,
+    "end": 99.4112
+  },
+  {
+    "text": "day",
+    "start": 99.4203,
+    "end": 99.6286
+  },
+  {
+    "text": "or",
+    "start": 99.8007,
+    "end": 99.9094
+  },
+  {
+    "text": "one",
+    "start": 99.9275,
+    "end": 100.0634
+  },
+  {
+    "text": "thousand",
+    "start": 100.0815,
+    "end": 100.3985
+  },
+  {
+    "text": "after",
+    "start": 100.4167,
+    "end": 100.5797
+  },
+  {
+    "text": "ten",
+    "start": 100.5978,
+    "end": 100.7427
+  },
+  {
+    "text": "dollars",
+    "start": 100.7609,
+    "end": 101.0417
+  },
+  {
+    "text": "in",
+    "start": 101.0598,
+    "end": 101.1322
+  },
+  {
+    "text": "credits",
+    "start": 101.1503,
+    "end": 101.5217
+  },
+  {
+    "text": "Catch",
+    "start": 102.1467,
+    "end": 102.4638
+  },
+  {
+    "text": "that",
+    "start": 102.5815,
+    "end": 102.7174
+  },
+  {
+    "text": "cap",
+    "start": 102.7355,
+    "end": 102.9348
+  },
+  {
+    "text": "is",
+    "start": 102.9438,
+    "end": 103.0344
+  },
+  {
+    "text": "tight",
+    "start": 103.0525,
+    "end": 103.2518
+  },
+  {
+    "text": "until",
+    "start": 103.2609,
+    "end": 103.4692
+  },
+  {
+    "text": "you",
+    "start": 103.4783,
+    "end": 103.5598
+  },
+  {
+    "text": "top",
+    "start": 103.5779,
+    "end": 103.759
+  },
+  {
+    "text": "up",
+    "start": 103.7681,
+    "end": 103.9674
+  },
+  {
+    "text": "Two",
+    "start": 104.6015,
+    "end": 104.8913
+  },
+  {
+    "text": "Freebuff",
+    "start": 104.9819,
+    "end": 105.5616
+  },
+  {
+    "text": "Ads",
+    "start": 106.1956,
+    "end": 106.413
+  },
+  {
+    "text": "pay",
+    "start": 106.4312,
+    "end": 106.558
+  },
+  {
+    "text": "for",
+    "start": 106.5761,
+    "end": 106.7391
+  },
+  {
+    "text": "it",
+    "start": 106.7482,
+    "end": 106.8297
+  },
+  {
+    "text": "so",
+    "start": 106.9837,
+    "end": 107.0924
+  },
+  {
+    "text": "zero",
+    "start": 107.1105,
+    "end": 107.3188
+  },
+  {
+    "text": "dollars",
+    "start": 107.337,
+    "end": 107.6449
+  },
+  {
+    "text": "no",
+    "start": 107.7536,
+    "end": 107.8895
+  },
+  {
+    "text": "card",
+    "start": 107.8985,
+    "end": 108.1884
+  },
+  {
+    "text": "Thirty",
+    "start": 108.8225,
+    "end": 109.067
+  },
+  {
+    "text": "hours",
+    "start": 109.0851,
+    "end": 109.2663
+  },
+  {
+    "text": "a",
+    "start": 109.2844,
+    "end": 109.3297
+  },
+  {
+    "text": "day",
+    "start": 109.3388,
+    "end": 109.4384
+  },
+  {
+    "text": "in",
+    "start": 109.4565,
+    "end": 109.5108
+  },
+  {
+    "text": "the",
+    "start": 109.5199,
+    "end": 109.5652
+  },
+  {
+    "text": "US",
+    "start": 109.5743,
+    "end": 109.9456
+  },
+  {
+    "text": "fifteen",
+    "start": 110.1359,
+    "end": 110.4438
+  },
+  {
+    "text": "on",
+    "start": 110.462,
+    "end": 110.5435
+  },
+  {
+    "text": "DeepSeek",
+    "start": 110.5616,
+    "end": 110.8877
+  },
+  {
+    "text": "V",
+    "start": 110.9058,
+    "end": 111.0326
+  },
+  {
+    "text": "four",
+    "start": 111.0507,
+    "end": 111.2319
+  },
+  {
+    "text": "point",
+    "start": 111.2409,
+    "end": 111.413
+  },
+  {
+    "text": "one",
+    "start": 111.4312,
+    "end": 111.5761
+  },
+  {
+    "text": "Flash",
+    "start": 111.5942,
+    "end": 111.8569
+  },
+  {
+    "text": "unlimited",
+    "start": 112.0109,
+    "end": 112.3732
+  },
+  {
+    "text": "messages",
+    "start": 112.3913,
+    "end": 112.7174
+  },
+  {
+    "text": "per",
+    "start": 112.7265,
+    "end": 112.8261
+  },
+  {
+    "text": "session",
+    "start": 112.8442,
+    "end": 113.1522
+  },
+  {
+    "text": "Beam",
+    "start": 113.7953,
+    "end": 114.067
+  },
+  {
+    "text": "Nemotron",
+    "start": 114.1757,
+    "end": 114.529
+  },
+  {
+    "text": "Lightning",
+    "start": 114.5471,
+    "end": 114.8279
+  },
+  {
+    "text": "and",
+    "start": 114.9638,
+    "end": 115.0362
+  },
+  {
+    "text": "Glyph",
+    "start": 115.0543,
+    "end": 115.2536
+  },
+  {
+    "text": "Cluster",
+    "start": 115.2627,
+    "end": 115.5797
+  },
+  {
+    "text": "are",
+    "start": 115.5978,
+    "end": 115.6975
+  },
+  {
+    "text": "unmetered",
+    "start": 115.7156,
+    "end": 116.1141
+  },
+  {
+    "text": "Catch",
+    "start": 116.7482,
+    "end": 117.029
+  },
+  {
+    "text": "it's",
+    "start": 117.1558,
+    "end": 117.2464
+  },
+  {
+    "text": "a",
+    "start": 117.2554,
+    "end": 117.3097
+  },
+  {
+    "text": "coding",
+    "start": 117.3279,
+    "end": 117.5815
+  },
+  {
+    "text": "agent",
+    "start": 117.5906,
+    "end": 117.8352
+  },
+  {
+    "text": "not",
+    "start": 117.9348,
+    "end": 118.0888
+  },
+  {
+    "text": "an",
+    "start": 118.0978,
+    "end": 118.1703
+  },
+  {
+    "text": "open",
+    "start": 118.1884,
+    "end": 118.3877
+  },
+  {
+    "text": "API",
+    "start": 118.4058,
+    "end": 118.8315
+  },
+  {
+    "text": "Number",
+    "start": 119.4746,
+    "end": 119.7826
+  },
+  {
+    "text": "one",
+    "start": 119.8007,
+    "end": 120.0181
+  },
+  {
+    "text": "Google",
+    "start": 120.1902,
+    "end": 120.4438
+  },
+  {
+    "text": "AI",
+    "start": 120.4529,
+    "end": 120.6702
+  },
+  {
+    "text": "Studio",
+    "start": 120.6884,
+    "end": 121.1503
+  },
+  {
+    "text": "The",
+    "start": 121.7844,
+    "end": 121.884
+  },
+  {
+    "text": "strongest",
+    "start": 121.8931,
+    "end": 122.2283
+  },
+  {
+    "text": "free",
+    "start": 122.2373,
+    "end": 122.346
+  },
+  {
+    "text": "models",
+    "start": 122.3641,
+    "end": 122.654
+  },
+  {
+    "text": "Gemini",
+    "start": 122.7536,
+    "end": 123.0616
+  },
+  {
+    "text": "Helium",
+    "start": 123.0797,
+    "end": 123.4058
+  },
+  {
+    "text": "Gemini",
+    "start": 123.4873,
+    "end": 123.7772
+  },
+  {
+    "text": "four",
+    "start": 123.7953,
+    "end": 123.9674
+  },
+  {
+    "text": "Hydrogen",
+    "start": 123.9855,
+    "end": 124.3569
+  },
+  {
+    "text": "and",
+    "start": 124.5018,
+    "end": 124.5742
+  },
+  {
+    "text": "Gemini",
+    "start": 124.5833,
+    "end": 124.8732
+  },
+  {
+    "text": "three",
+    "start": 124.8913,
+    "end": 125.0543
+  },
+  {
+    "text": "point",
+    "start": 125.0725,
+    "end": 125.2445
+  },
+  {
+    "text": "eight",
+    "start": 125.2627,
+    "end": 125.3623
+  },
+  {
+    "text": "Flash",
+    "start": 125.3804,
+    "end": 125.6884
+  },
+  {
+    "text": "with",
+    "start": 125.8515,
+    "end": 125.9692
+  },
+  {
+    "text": "one",
+    "start": 125.9873,
+    "end": 126.1232
+  },
+  {
+    "text": "million",
+    "start": 126.1413,
+    "end": 126.3859
+  },
+  {
+    "text": "token",
+    "start": 126.404,
+    "end": 126.6304
+  },
+  {
+    "text": "context",
+    "start": 126.6485,
+    "end": 127.1015
+  },
+  {
+    "text": "Catch",
+    "start": 127.7445,
+    "end": 127.98
+  },
+  {
+    "text": "about",
+    "start": 128.125,
+    "end": 128.2971
+  },
+  {
+    "text": "twenty",
+    "start": 128.3152,
+    "end": 128.5326
+  },
+  {
+    "text": "requests",
+    "start": 128.5507,
+    "end": 128.8677
+  },
+  {
+    "text": "a",
+    "start": 128.8859,
+    "end": 128.9312
+  },
+  {
+    "text": "day",
+    "start": 128.9402,
+    "end": 129.067
+  },
+  {
+    "text": "on",
+    "start": 129.0851,
+    "end": 129.1667
+  },
+  {
+    "text": "top",
+    "start": 129.1848,
+    "end": 129.3569
+  },
+  {
+    "text": "models",
+    "start": 129.375,
+    "end": 129.6649
+  },
+  {
+    "text": "and",
+    "start": 129.7826,
+    "end": 129.8822
+  },
+  {
+    "text": "free",
+    "start": 129.9003,
+    "end": 130.0543
+  },
+  {
+    "text": "prompts",
+    "start": 130.0634,
+    "end": 130.317
+  },
+  {
+    "text": "improve",
+    "start": 130.3351,
+    "end": 130.5978
+  },
+  {
+    "text": "Google's",
+    "start": 130.6159,
+    "end": 130.8786
+  },
+  {
+    "text": "products",
+    "start": 130.8967,
+    "end": 131.2862
+  },
+  {
+    "text": "So",
+    "start": 131.9293,
+    "end": 132.2101
+  },
+  {
+    "text": "chat",
+    "start": 132.3098,
+    "end": 132.5181
+  },
+  {
+    "text": "free",
+    "start": 132.5362,
+    "end": 132.8532
+  },
+  {
+    "text": "Qwen",
+    "start": 133.4873,
+    "end": 133.75
+  },
+  {
+    "text": "DeepSeek",
+    "start": 133.8949,
+    "end": 134.2844
+  },
+  {
+    "text": "Mistral",
+    "start": 134.384,
+    "end": 134.8822
+  },
+  {
+    "text": "API",
+    "start": 135.5163,
+    "end": 135.9058
+  },
+  {
+    "text": "free",
+    "start": 135.9148,
+    "end": 136.259
+  },
+  {
+    "text": "Google",
+    "start": 136.9022,
+    "end": 137.183
+  },
+  {
+    "text": "AI",
+    "start": 137.192,
+    "end": 137.3913
+  },
+  {
+    "text": "Studio",
+    "start": 137.4094,
+    "end": 137.817
+  },
+  {
+    "text": "OpenRouter",
+    "start": 137.971,
+    "end": 138.4601
+  },
+  {
+    "text": "Groq",
+    "start": 138.5688,
+    "end": 138.8949
+  },
+  {
+    "text": "Coding",
+    "start": 139.538,
+    "end": 139.8551
+  },
+  {
+    "text": "agent",
+    "start": 139.8641,
+    "end": 140.1993
+  },
+  {
+    "text": "Freebuff",
+    "start": 140.8424,
+    "end": 141.5127
+  },
+  {
+    "text": "GPU",
+    "start": 142.1467,
+    "end": 142.7807
+  },
+  {
+    "text": "Kaggle",
+    "start": 143.4239,
+    "end": 143.9674
+  },
+  {
+    "text": "Free",
+    "start": 144.5833,
+    "end": 144.8098
+  },
+  {
+    "text": "is",
+    "start": 144.8188,
+    "end": 144.9185
+  },
+  {
+    "text": "never",
+    "start": 144.9275,
+    "end": 145.1359
+  },
+  {
+    "text": "quite",
+    "start": 145.154,
+    "end": 145.3442
+  },
+  {
+    "text": "free",
+    "start": 145.3623,
+    "end": 145.6793
+  },
+  {
+    "text": "Check",
+    "start": 146.3225,
+    "end": 146.558
+  },
+  {
+    "text": "the",
+    "start": 146.5761,
+    "end": 146.6576
+  },
+  {
+    "text": "limits",
+    "start": 146.6757,
+    "end": 147.0561
+  },
+  {
+    "text": "Pick",
+    "start": 147.6812,
+    "end": 147.8714
+  },
+  {
+    "text": "your",
+    "start": 147.8895,
+    "end": 147.9891
+  },
+  {
+    "text": "trade",
+    "start": 148.0072,
+    "end": 148.3515
+  },
+  {
+    "text": "Follow",
+    "start": 148.9945,
+    "end": 149.2663
+  },
+  {
+    "text": "for",
+    "start": 149.2844,
+    "end": 149.3931
+  },
+  {
+    "text": "more",
+    "start": 149.4112,
+    "end": 149.5742
+  },
+  {
+    "text": "AI",
+    "start": 149.5833,
+    "end": 149.837
+  },
+  {
+    "text": "explained",
+    "start": 149.9638,
+    "end": 150.4076
+  }
+]

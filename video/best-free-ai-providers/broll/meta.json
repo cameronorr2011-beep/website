@@ -1,0 +1,51 @@
+{
+  "6804117_code-on-screen": {
+    "frames": 311,
+    "fps": 12,
+    "w": 432,
+    "h": 768,
+    "source": "6804117_code-on-screen.mp4"
+  },
+  "9847377_city-night-drone": {
+    "frames": 473,
+    "fps": 12,
+    "w": 432,
+    "h": 768,
+    "source": "9847377_city-night-drone.mp4"
+  },
+  "36328529_developer-multiple-monitors": {
+    "frames": 169,
+    "fps": 12,
+    "w": 432,
+    "h": 768,
+    "source": "36328529_developer-multiple-monitors.mp4"
+  },
+  "39006644_programmer-laptop": {
+    "frames": 169,
+    "fps": 12,
+    "w": 432,
+    "h": 768,
+    "source": "39006644_programmer-laptop.mp4"
+  },
+  "28291384_forest-sunset": {
+    "frames": 392,
+    "fps": 12,
+    "w": 432,
+    "h": 768,
+    "source": "28291384_forest-sunset.mp4"
+  },
+  "15028198_golden-beach-waves": {
+    "frames": 563,
+    "fps": 12,
+    "w": 432,
+    "h": 768,
+    "source": "15028198_golden-beach-waves.mp4"
+  },
+  "856973_forest-stream": {
+    "frames": 164,
+    "fps": 12,
+    "w": 432,
+    "h": 768,
+    "source": "856973_forest-stream.mp4"
+  }
+}

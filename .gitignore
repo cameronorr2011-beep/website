@@ -31,3 +31,7 @@ artifacts/audit/
 
 # Logfare scratch
 .lf-out/
+
+# asset library download (large, not committed)
+.assets/
+.assets-download.log

@@ -1,0 +1,23 @@
+Strong AI models. Free. Right now. Ten providers. Zero dollars. Let's count them down.
+
+Number ten: Kaggle. Thirty GPU hours every week, free. Notebooks, datasets, and fifty-six thousand models. Not a chat app. A free GPU to run open models. Catch: it's an older P100, and it idles out after sixty minutes.
+
+Nine: Mistral. The free Vibe plan. Latest models, one hundred plus connectors. Limited messages, limited searches, limited coding. Catch: no free API.
+
+Eight: Cloudflare Workers AI. Ten thousand neurons a day, free. That runs GPT O S S one twenty B, Llama 4 Scout, and Gemma 4. Catch: DeepSeek, G L M and Kimi need a paid billing method.
+
+Seven: DeepSeek. The web chat and the app are free, running DeepSeek V four point one Flash, updated December fourteenth. One million token context, DeepThink and Search. Catch: the API is paid, from fifteen cents per million input tokens off-peak.
+
+Six: Qwen Chat. Free, with Qwen three point seven Plus, Qwen three point eight Max, and Qwen four Max. One million token context. Catch: daily limits aren't published.
+
+Five: Groq. Free plan: GPT O S S one twenty B, GPT O S S twenty B, Qwen three point eight twenty-seven B, and Whisper. Ten requests a minute, one hundred a day, two hundred thousand tokens a day. Catch: that daily token cap is small.
+
+Four: Gwarden. A limited-time promo makes DeepSeek V four point one Flash and Gemini four Argon zero dollars per million tokens. Plus a seven-day free trial. Catch: the promo can end, and keys come through Telegram.
+
+Three: OpenRouter. Thirty free models with one key, including Nemotron three Ultra, G L M five point three, and Gemma four. Fifty requests a day, or one thousand after ten dollars in credits. Catch: that cap is tight until you top up.
+
+Two: Freebuff. Ads pay for it, so zero dollars, no card. Thirty hours a day in the US, fifteen on DeepSeek V four point one Flash, unlimited messages per session. Beam, Nemotron Lightning, and Glyph Cluster are unmetered. Catch: it's a coding agent, not an open API.
+
+Number one: Google AI Studio. The strongest free models: Gemini Helium, Gemini four Hydrogen, and Gemini three point eight Flash, with one million token context. Catch: about twenty requests a day on top models, and free prompts improve Google's products.
+
+So: chat free? Qwen, DeepSeek, Mistral. API free? Google AI Studio, OpenRouter, Groq. Coding agent? Freebuff. GPU? Kaggle. Free is never quite free. Check the limits. Pick your trade. Follow for more AI, explained.
