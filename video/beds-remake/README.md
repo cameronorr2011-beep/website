@@ -129,3 +129,19 @@ python3 scripts/build_plates.py                   # shots/plates/*.jpg + shots/d
 python3 scripts/render.py --all --workers 4 --out /tmp/beds/frames   # 2,049 frames
 bash scripts/assemble.sh /tmp/beds/frames         # beds-9x16.mp4, beds-9x16-review.mp4
 ```
+
+## Google Drive (folder "What Bed Remake")
+
+Uploaded from the raw GitHub files on `main`; sizes match the repo files byte for byte.
+
+- Folder: https://drive.google.com/drive/folders/11s83vtAKoKM-LyvC6xs8SSLrWoxvP9iE
+- Master `beds-9x16.mp4` (70,027,497 bytes): https://drive.google.com/file/d/1af0eOJDmBMPOpUMDOReKgmuapcSPXuxT/view
+- Review `beds-9x16-review.mp4` (11,745,286 bytes): https://drive.google.com/file/d/1o9jQD9XNDVmzQEvr8SiF5c8XJt0YOCPG/view
+- Cover `cover.jpg` (415,886 bytes): https://drive.google.com/file/d/1Nu-LmtGyp_BL3zN7YQyoYBgzZhxQHCPN/view
+
+## Repo
+
+- Folder: `video/beds-remake/` on `main` of `cameronorr2011-beep/website`
+- Film commit: `15ffbf91` (97 files, all under `video/beds-remake/`), merged onto `main` in `279b8393`.
+- Raw master: https://raw.githubusercontent.com/cameronorr2011-beep/website/main/video/beds-remake/beds-9x16.mp4
+- The earlier `videos/what-bed-are-you-sleeping-in/` folder was not touched.
