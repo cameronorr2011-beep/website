@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import random
 import re
 import subprocess
 import time
@@ -18,6 +19,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
+import captions as cap
 import film_data as fd
 
 ROOT = fd.ROOT
@@ -312,103 +314,9 @@ CARD_SHADOW = _shadow.filter(ImageFilter.GaussianBlur(20))
 
 
 # ---------------------------------------------------------------------------
-# Captions: display tokens merged from the spoken words
+# Captions (tokens, cue chunks and line breaks) come from captions.py
 # ---------------------------------------------------------------------------
-MERGE = [
-    (("gpt", "o", "s", "s", "one", "twenty", "b"), "GPT-OSS 120B"),
-    (("gpt", "o", "s", "s", "twenty", "b"), "GPT-OSS 20B"),
-    (("qwen", "three", "point", "eight", "twentyseven", "b"), "QWEN3.8 27B"),
-    (("deepseek", "v", "four", "point", "one", "flash"), "DEEPSEEK V4.1 FLASH"),
-    (("qwen", "three", "point", "seven", "plus"), "QWEN3.7-PLUS"),
-    (("qwen", "three", "point", "eight", "max"), "QWEN3.8-MAX"),
-    (("qwen", "four", "max"), "QWEN4-MAX"),
-    (("g", "l", "m", "five", "point", "three"), "GLM 5.3"),
-    (("gemini", "four", "hydrogen"), "GEMINI 4 HYDROGEN"),
-    (("gemini", "four", "argon"), "GEMINI 4 ARGON"),
-    (("gemini", "three", "point", "eight", "flash"), "GEMINI 3.8 FLASH"),
-    (("gemini", "helium"), "GEMINI HELIUM"),
-    (("one", "million"), "ONE MILLION"),
-    (("ten", "thousand"), "10,000"),
-    (("fiftysix", "thousand"), "56,000"),
-    (("one", "hundred", "plus"), "100+"),
-    (("december", "fourteenth"), "DECEMBER 14"),
-    (("sevenday", "free", "trial"), "7-DAY FREE TRIAL"),
-    (("one", "hundred", "a", "day"), "100 A DAY"),
-    (("two", "hundred", "thousand", "tokens"), "200,000 TOKENS"),
-    (("ten", "dollars"), "$10"),
-    (("one", "hundred"), "100"),
-]
-_NORM = [fd.norm(w["text"]) for w in fd.WORDS]
-
-
-def build_display_tokens() -> list[dict]:
-    toks: list[dict] = []
-    i = 0
-    n = len(fd.WORDS)
-    while i < n:
-        hit = None
-        for pat, disp in MERGE:
-            k = len(pat)
-            if tuple(_NORM[i:i + k]) == pat:
-                hit = (k, disp)
-                break
-        if hit:
-            k, disp = hit
-            raw = fd.WORDS[i + k - 1]["text"]
-            toks.append({"text": disp, "start": fd.wt(i), "end": fd.wt(i + k - 1) + 0.2,
-                             "punct": raw[-1] if raw and raw[-1] in ".?!,:" else ""})
-            i += k
-        else:
-            raw = fd.WORDS[i]["text"]
-            clean = raw.upper().strip(",.:;")
-            clean = clean.replace("“", "").replace("”", "")
-            if clean:
-                toks.append({"text": clean, "start": fd.wt(i), "end": fd.WORDS[i]["end"] + VOICE_DELAY,
-                             "punct": raw[-1] if raw and raw[-1] in ".?!,:" else ""})
-            i += 1
-    return toks
-
-
-def build_chunks(toks: list[dict]) -> list[dict]:
-    chunks: list[list[dict]] = []
-    cur: list[dict] = []
-    for idx, tok in enumerate(toks):
-        cur.append(tok)
-        nxt = toks[idx + 1] if idx + 1 < len(toks) else None
-        punct = tok["punct"]
-        hard = bool(punct) and punct in ".?!"
-        soft = bool(punct) and punct in ",:"
-        gap = (nxt["start"] - tok["start"]) if nxt else 1.0
-        brk = False
-        if len(cur) >= 4:
-            brk = True
-        elif hard and len(cur) >= 1:
-            brk = True
-        elif len(cur) >= 2 and soft:
-            brk = True
-        elif len(cur) >= 3 and (hard or soft or gap > 0.72):
-            brk = True
-        if brk:
-            chunks.append(cur)
-            cur = []
-    if cur:
-        chunks.append(cur)
-    out = []
-    for i, ch in enumerate(chunks):
-        start = ch[0]["start"]
-        end = chunks[i + 1][0]["start"] if i + 1 < len(chunks) else fd.OUTRO["start"]
-        if len(ch) <= 2:
-            lines = [ch]
-        elif len(ch) == 3:
-            lines = [ch[:2], ch[2:]]
-        else:
-            lines = [ch[:2], ch[2:]]
-        out.append({"tokens": ch, "lines": lines, "start": start, "end": end})
-    return out
-
-
-DISPLAY_TOKENS = build_display_tokens()
-CHUNKS = build_chunks(DISPLAY_TOKENS)
+CHUNKS = cap.CHUNKS
 
 
 def caption_size(draw: ImageDraw.ImageDraw, chunk: dict) -> int:
@@ -889,7 +797,7 @@ def render_title(t: float) -> Image.Image:
         draw.rounded_rectangle((236, y, 844, y + 84), radius=42, fill=(8, 8, 12, 205), outline=(*hot, 255), width=3)
         draw_tracked(draw, 540, y + 17, "RANKED 10 TO 1  •  LET'S GO", font(str(F_BLACK), 40), (*gold, 255), 2.4, "m")
 
-    draw_tracked(draw, 540, 1470, "EVERY CLAIM CHECKED ON THE PROVIDER'S OWN SITE", font(str(F_BLACK), 28),
+    draw_tracked(draw, 540, 1470, "PRICES, MODELS & LIMITS CHECKED DEC 2026", font(str(F_BLACK), 28),
                  (255, 255, 255, 190), 2.8, "m", shadow=True)
     for y in (0, 1888):
         for i in range(-2, 20):
@@ -924,7 +832,6 @@ def render_outro(t: float) -> Image.Image:
     gold_soft = rgb("#FFE7A3")
 
     # drifting gold sparkles
-    import random
     rnd = random.Random(77)
     for _ in range(30):
         bx, by = rnd.uniform(40, 1040), rnd.uniform(120, 1800)
@@ -966,7 +873,7 @@ def render_outro(t: float) -> Image.Image:
         pp = ease_back((t - o["check"] + 0.02) / 0.24, 1.8)
         dy = (1 - pp) * 40
         draw_tracked(draw, 540, 1112 + dy, "CHECK THE LIMITS.  PICK YOUR TRADE.", font(str(F_BLACK), 40),
-                     (*white_or(gold_soft), 240), 3.0, "m", shadow=True)
+                     (*gold_soft, 240), 3.0, "m", shadow=True)
 
     # comment callout
     if t >= o["pick"] - 0.02:
@@ -991,14 +898,10 @@ def render_outro(t: float) -> Image.Image:
         if pp > 0.6:
             draw_tracked(draw, 540, cy0 + 26, "FOLLOW FOR MORE AI, EXPLAINED", font(str(F_BLACK), 46), (8, 8, 12, 255), 2.0, "m")
 
-    draw_tracked(draw, 540, 1748, "SOURCES: PROVIDER PRICING & DOCS PAGES  •  CHECKED 29 DEC 2026", font(str(F_BOLD), 23),
+    draw_tracked(draw, 540, 1748, "SOURCES: PRICING, DOCS & CONSOLE LIMITS  •  CHECKED 29 DEC 2026", font(str(F_BOLD), 23),
                  (255, 255, 255, 180), 2.4, "m", shadow=True)
     draw_tracked(draw, 540, 1824, "BEST FREE AI PROVIDERS  •  DEC 2026", font(str(F_BOLD), 23), (255, 255, 255, 135), 2.8, "m")
     return canvas.convert("RGB")
-
-
-def white_or(col):
-    return col
 
 
 # ---------------------------------------------------------------------------

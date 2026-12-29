@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pull frames from the final MP4: cover, poster, 16-frame contact sheet and per-card sheets."""
+"""Pull frames from the final MP4: cover, poster and a 20-frame contact sheet."""
 from __future__ import annotations
 
 import subprocess

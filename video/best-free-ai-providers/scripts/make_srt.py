@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Write the SRT caption file from the display-token timeline used in the film."""
+"""Write the SRT caption file from the display-token timeline used in the film.
+
+Covers every spoken cue, including the hook and outro (the outro is shown as
+graphic text in the film, so its lines are in the SRT only).
+"""
 from __future__ import annotations
 
 from pathlib import Path
 
-import render as R
+import captions as cap
 
 
 def ts(t: float) -> str:
@@ -17,18 +21,14 @@ def ts(t: float) -> str:
 
 def main() -> None:
     lines = []
-    n = 0
-    for i, c in enumerate(R.CHUNKS):
-        text = "\n".join(" ".join(tok["text"] for tok in line) for line in c["lines"])
+    for n, c in enumerate(cap.CHUNKS, start=1):
         start = c["start"]
-        end = c["end"] - 0.02
-        if end <= start + 0.05:
-            continue
-        n += 1
-        lines.append(f"{n}\n{ts(start)} --> {ts(end)}\n{text}\n")
+        end = max(start + 0.05, c["end"] - 0.02)
+        lines.append(f"{n}\n{ts(start)} --> {ts(end)}\n{cap.cue_text(c)}\n")
     out = Path(__file__).resolve().parents[1] / "best-free-ai-providers.srt"
     out.write_text("\n".join(lines), encoding="utf-8")
-    print("wrote", out, len(lines), "cues")
+    burned = sum(1 for c in cap.CHUNKS if c["start"] >= 8.1189 - 0.01 and c["start"] < 124.7616)
+    print("wrote", out, len(lines), "cues;", burned, "of them burned into the ten ranked cards")
 
 
 if __name__ == "__main__":

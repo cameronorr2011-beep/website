@@ -83,7 +83,7 @@ INTRO_END = FIRST_SEG_TIME
 DUR = round(WORDS[-1]["end"] + VOICE_DELAY + 3.7, 2)
 
 # ---------------------------------------------------------------------------
-# Provider content (facts checked 2026-12-29 against provider pages; see sources.md)
+# Provider content (facts checked 2026-12-29 against provider pages; see SOURCES.md)
 # ---------------------------------------------------------------------------
 PROVIDERS = [
     dict(
@@ -122,7 +122,7 @@ PROVIDERS = [
         badge=dict(label="WEB + APP", value="$0", sub="DeepSeek-V4.1-Flash-1214"),
         chips=[("DeepSeek-V4.1-Flash", "running"), ("1M context", "one million"), ("DeepThink + Search", "deepthink")],
         tiles=[("$0", "WEB CHAT + APP", "the web chat"), ("1M", "TOKEN CONTEXT", "one million"), ("$0.15", "API / 1M IN, OFF-PEAK", "fifteen")],
-        catch="No free API. Heavy use can hit daily limits.", catch_cue="catch",
+        catch="No free API. The API is paid per token.", catch_cue="catch",
         shot="07-deepseek.png", url="deepseek.com  •  api-docs.deepseek.com",
         broll=("36328529_developer-multiple-monitors", 0.5), broll2=("39006644_programmer-laptop", 3.0), bcut="catch",
     ),

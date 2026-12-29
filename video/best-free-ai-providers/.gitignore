@@ -1,0 +1,6 @@
+broll/*/
+parts/
+logs/
+cards/_pre/
+cards/_seam_*.jpg
+cards/_seams.jpg
