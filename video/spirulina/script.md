@@ -8,7 +8,7 @@
 | Cover | `cover.jpg` (1080×1920, 3D product end card at 61.5 s) |
 | Captions | `captions.srt` (39 cues, word-timed; unchanged) + burnt-in kinetic captions |
 | Audio loudness | −14.0 LUFS integrated, true peak −1.4 dBTP (unchanged mix) |
-| 3D | 8 animated 3D sequences, **1397 / 1902 frames = 46.57 s = 73.5 %** of runtime; 1216 unique frames rendered (1300 including a camera-timing re-render), 181 re-used |
+| 3D | 8 animated 3D sequences, **1397 / 1902 frames = 46.57 s = 73.4 %** of runtime; 1216 unique frames rendered (1300 including a camera-timing re-render), 181 re-used |
 
 **Logline.** A dark emerald helix tunnel opens the film: *"This water is not for drinking."* A beat later, in lime: *"It's a farm."* In 63 seconds the film explains a spirulina farm — the cyanobacterium that farms light in a bright laboratory of glass culture columns, the open ponds and closed tubes, the paddle wheels, the sunrise, the powder — and lands on a 96 BPM piano-and-strings drop as seven words hit: **LIGHT. CARBON. MIXING. WARMTH. GROWTH. HARVEST. SPIRULINA.** A dark jar turns on a cream pedestal, the lights snap on, an extruded 3D wordmark pops in, and the jar spins to face the lens.
 
@@ -32,7 +32,7 @@
 
 Music grid: 96 BPM, beat 0.625 s, bar 2.5 s, origin 1.60 s. Chords: Am–F–C–G (rising to F–C–G–Am in section E; build F–G; drop Am–F–C–G; question Am–F–C; final C).
 
-**3D coverage:** 129 + 224 + 240 + 150 + 114 + 67 + 194 + 279 = **1397 frames = 46.57 s (73.5 %)**; 2D-only sections C and F total 464 frames (15.47 s, 24.4 %); the remaining 1.4 % is the G→H hand-over and I open.
+**3D coverage:** 129 + 224 + 240 + 150 + 114 + 67 + 194 + 279 = **1397 frames = 46.57 s (73.4 %)**; 2D-only sections C and F total 464 frames (15.47 s, 24.4 %); the remaining 1.4 % is the G→H hand-over and I open.
 
 ---
 

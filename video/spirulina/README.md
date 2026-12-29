@@ -1,6 +1,6 @@
 # Spirulina — "Grown by light, tended by hand." (9:16 advert)
 
-A 63-second premium vertical advert about a spirulina farm: an original piano-and-strings score, three real CC BY-SA photographs, and **eight animated 3D sequences** rendered with Cycles (Blender 4.5.3, OpenImageDenoise). The script, voice, music timing, captions and cream/green palette are unchanged from the first cut. This cut replaces every static 3D plate with true moving 3D: **1397 of 1902 frames (46.6 s, 73.5 % of the runtime) are animated 3D**, with real camera moves and moving geometry, water, particles and light in every shot.
+A 63-second premium vertical advert about a spirulina farm: an original piano-and-strings score, three real CC BY-SA photographs, and **eight animated 3D sequences** rendered with Cycles (Blender 4.5.3, OpenImageDenoise). The script, voice, music timing, captions and cream/green palette are unchanged from the first cut. This cut replaces every static 3D plate with true moving 3D: **1397 of 1902 frames (46.6 s, 73.4 % of the runtime) are animated 3D**, with real camera moves and moving geometry, water, particles and light in every shot.
 
 ![cover](cover.jpg)
 
@@ -48,7 +48,7 @@ Kept local, not committed: `audio/stems/` (regenerate with `mix.py`), the render
 | H Pre-logo | 54.10–56.60 | (in `product`) | `product` (`a3d_product.py`) | Dark teaser: rim-lit turning jar on a cream stone pedestal, twin helix and floating motes barely visible |
 | I Logo | 56.60–63.40 | 279 total | `product` | At 56.60 the studio lights snap on and the extruded 3D **SPIRULINA** wordmark pops in; the camera pulls back and arcs while the jar spins two full turns and settles label-to-lens on a mirror floor |
 
-**On-screen 3D total: 1397 / 1902 frames = 46.57 s = 73.5 % of the 63.40 s runtime.** Rendered: 1216 unique frames (helix 129, lab 224, pond 240, tubes 150, dry 194, product 279; 1300 renders including the 84-frame product pull-back re-render). Re-used: 114 montage frames + 67 `helix_q` frames, all symlinked from rendered shots.
+**On-screen 3D total: 1397 / 1902 frames = 46.57 s = 73.4 % of the 63.40 s runtime.** Rendered: 1216 unique frames (helix 129, lab 224, pond 240, tubes 150, dry 194, product 279; 1300 renders including the 84-frame product pull-back re-render). Re-used: 114 montage frames + 67 `helix_q` frames, all symlinked from rendered shots.
 
 ## How it was made (pipeline)
 
