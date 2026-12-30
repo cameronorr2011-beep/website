@@ -1,0 +1,200 @@
+[
+ {
+  "file": "algae_klepnev.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 38.8,
+  "preview": "previews/algae_klepnev.jpg",
+  "mean_brightness": 95.8,
+  "std": 15.3
+ },
+ {
+  "file": "closterium_parvulum.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 30.5,
+  "preview": "previews/closterium_parvulum.jpg",
+  "mean_brightness": 130.0,
+  "std": 12.0
+ },
+ {
+  "file": "colonial_algae_klepnev.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 28.5,
+  "preview": "previews/colonial_algae_klepnev.jpg",
+  "mean_brightness": 86.9,
+  "std": 35.9
+ },
+ {
+  "file": "desmid_klepnev.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 43.7,
+  "preview": "previews/desmid_klepnev.jpg",
+  "mean_brightness": 83.7,
+  "std": 20.7
+ },
+ {
+  "file": "ephemeral_pond.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 122.0,
+  "preview": "previews/ephemeral_pond.jpg",
+  "mean_brightness": 125.1,
+  "std": 20.8
+ },
+ {
+  "file": "green_bubbly_liquid.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 15.0,
+  "preview": "previews/green_bubbly_liquid.jpg",
+  "mean_brightness": 50.8,
+  "std": 29.2
+ },
+ {
+  "file": "green_liquid_bubbles.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 15.0,
+  "preview": "previews/green_liquid_bubbles.jpg",
+  "mean_brightness": 132.2,
+  "std": 25.9
+ },
+ {
+  "file": "industrial_towers_steam.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 28.97,
+  "preview": "previews/industrial_towers_steam.jpg",
+  "mean_brightness": 159.8,
+  "std": 43.0
+ },
+ {
+  "file": "lab_mixing_liquids.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 13.8,
+  "preview": "previews/lab_mixing_liquids.jpg",
+  "mean_brightness": 153.9,
+  "std": 62.2
+ },
+ {
+  "file": "olive_oil_stream.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 14.13,
+  "preview": "previews/olive_oil_stream.jpg",
+  "mean_brightness": 140.4,
+  "std": 48.3
+ },
+ {
+  "file": "oooze_bioreactor.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 120.0,
+  "preview": "previews/oooze_bioreactor.jpg",
+  "mean_brightness": 55.5,
+  "std": 38.2
+ },
+ {
+  "file": "oscillatoria_gleocapsa.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 19.6,
+  "preview": "previews/oscillatoria_gleocapsa.jpg",
+  "mean_brightness": 147.6,
+  "std": 35.5
+ },
+ {
+  "file": "oscillatoria_motion.mp4",
+  "width": 544,
+  "height": 360,
+  "duration": 31.93,
+  "preview": "previews/oscillatoria_motion.jpg",
+  "mean_brightness": 197.1,
+  "std": 24.8
+ },
+ {
+  "file": "photosynthese_algen.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 21.9,
+  "preview": "previews/photosynthese_algen.jpg",
+  "mean_brightness": 113.3,
+  "std": 41.0
+ },
+ {
+  "file": "pond_water_100x.mp4",
+  "width": 640,
+  "height": 480,
+  "duration": 50.0,
+  "preview": "previews/pond_water_100x.jpg",
+  "mean_brightness": 181.9,
+  "std": 15.9
+ },
+ {
+  "file": "power_plant_smoke.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 29.67,
+  "preview": "previews/power_plant_smoke.jpg",
+  "mean_brightness": 105.9,
+  "std": 70.1
+ },
+ {
+  "file": "refinery_plant_night.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 15.23,
+  "preview": "previews/refinery_plant_night.jpg",
+  "mean_brightness": 94.6,
+  "std": 48.8
+ },
+ {
+  "file": "rotifer_on_alga.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 46.1,
+  "preview": "previews/rotifer_on_alga.jpg",
+  "mean_brightness": 114.8,
+  "std": 18.5
+ },
+ {
+  "file": "scientist_microscope.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 20.53,
+  "preview": "previews/scientist_microscope.jpg",
+  "mean_brightness": 120.1,
+  "std": 76.1
+ },
+ {
+  "file": "spirulina_farm.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 118.0,
+  "preview": "previews/spirulina_farm.jpg",
+  "mean_brightness": 50.5,
+  "std": 36.6
+ },
+ {
+  "file": "two_green_ciliates.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 33.2,
+  "preview": "previews/two_green_ciliates.jpg",
+  "mean_brightness": 118.4,
+  "std": 11.4
+ },
+ {
+  "file": "volvox_klepnev3.mp4",
+  "width": 1080,
+  "height": 608,
+  "duration": 42.8,
+  "preview": "previews/volvox_klepnev3.jpg",
+  "mean_brightness": 89.5,
+  "std": 18.8
+ }
+]

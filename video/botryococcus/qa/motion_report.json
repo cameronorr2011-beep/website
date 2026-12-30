@@ -1,0 +1,240 @@
+{
+ "00_flask": {
+  "t0": 0.0,
+  "t1": 7.0,
+  "kind": "3d",
+  "mean_abs_diff": 38.66,
+  "mean_luma": 11.3
+ },
+ "01_volvox_klepnev3": {
+  "t0": 7.0,
+  "t1": 10.5,
+  "kind": "real",
+  "mean_abs_diff": 10.55,
+  "mean_luma": 67.2
+ },
+ "02_green_bubbly_liquid": {
+  "t0": 10.5,
+  "t1": 13.5,
+  "kind": "real",
+  "mean_abs_diff": 14.29,
+  "mean_luma": 57.8
+ },
+ "03_colonial_algae_klepnev": {
+  "t0": 13.5,
+  "t1": 15.0,
+  "kind": "real",
+  "mean_abs_diff": 3.37,
+  "mean_luma": 77.5
+ },
+ "04_colony": {
+  "t0": 15.0,
+  "t1": 23.0,
+  "kind": "3d",
+  "mean_abs_diff": 4.72,
+  "mean_luma": 25.9
+ },
+ "05_refinery_plant_night": {
+  "t0": 23.0,
+  "t1": 30.9,
+  "kind": "real",
+  "mean_abs_diff": 10.23,
+  "mean_luma": 84.0
+ },
+ "06_scientist_microscope": {
+  "t0": 30.9,
+  "t1": 35.0,
+  "kind": "real",
+  "mean_abs_diff": 19.06,
+  "mean_luma": 89.4
+ },
+ "07_power_plant_smoke": {
+  "t0": 35.0,
+  "t1": 39.5,
+  "kind": "real",
+  "mean_abs_diff": 4.63,
+  "mean_luma": 103.5
+ },
+ "08_industrial_towers_steam": {
+  "t0": 39.5,
+  "t1": 43.0,
+  "kind": "real",
+  "mean_abs_diff": 11.43,
+  "mean_luma": 131.1
+ },
+ "09_pond_reflection": {
+  "t0": 43.0,
+  "t1": 46.0,
+  "kind": "real",
+  "mean_abs_diff": 23.88,
+  "mean_luma": 87.0
+ },
+ "10_water_drops_pond": {
+  "t0": 46.0,
+  "t1": 48.0,
+  "kind": "real",
+  "mean_abs_diff": 13.55,
+  "mean_luma": 111.1
+ },
+ "11_raceway": {
+  "t0": 48.0,
+  "t1": 54.0,
+  "kind": "3d",
+  "mean_abs_diff": 8.0,
+  "mean_luma": 83.6
+ },
+ "12_colony": {
+  "t0": 54.0,
+  "t1": 65.5,
+  "kind": "3d",
+  "mean_abs_diff": 6.64,
+  "mean_luma": 30.0
+ },
+ "13_colonial_algae_klepnev": {
+  "t0": 65.5,
+  "t1": 69.5,
+  "kind": "real",
+  "mean_abs_diff": 2.39,
+  "mean_luma": 75.2
+ },
+ "14_desmid_klepnev": {
+  "t0": 69.5,
+  "t1": 73.5,
+  "kind": "real",
+  "mean_abs_diff": 4.69,
+  "mean_luma": 64.4
+ },
+ "15_closterium_parvulum": {
+  "t0": 73.5,
+  "t1": 77.5,
+  "kind": "real",
+  "mean_abs_diff": 2.71,
+  "mean_luma": 100.8
+ },
+ "16_oscillatoria_gleocapsa": {
+  "t0": 77.5,
+  "t1": 83.5,
+  "kind": "real",
+  "mean_abs_diff": 6.62,
+  "mean_luma": 109.4
+ },
+ "17_spirulina_farm": {
+  "t0": 83.5,
+  "t1": 85.5,
+  "kind": "real",
+  "mean_abs_diff": 12.88,
+  "mean_luma": 120.1
+ },
+ "18_pbr": {
+  "t0": 85.5,
+  "t1": 99.5,
+  "kind": "3d",
+  "mean_abs_diff": 10.96,
+  "mean_luma": 52.4
+ },
+ "19_lab_mixing_liquids": {
+  "t0": 99.5,
+  "t1": 101.3,
+  "kind": "real",
+  "mean_abs_diff": 6.43,
+  "mean_luma": 114.9
+ },
+ "20_refinery": {
+  "t0": 101.3,
+  "t1": 108.0,
+  "kind": "3d",
+  "mean_abs_diff": 10.41,
+  "mean_luma": 65.0
+ },
+ "21_industrial_towers_steam": {
+  "t0": 108.0,
+  "t1": 110.5,
+  "kind": "real",
+  "mean_abs_diff": 5.65,
+  "mean_luma": 130.4
+ },
+ "22_fuel": {
+  "t0": 110.5,
+  "t1": 118.5,
+  "kind": "3d",
+  "mean_abs_diff": 2.93,
+  "mean_luma": 31.2
+ },
+ "23_refinery_plant_night": {
+  "t0": 118.5,
+  "t1": 121.5,
+  "kind": "real",
+  "mean_abs_diff": 5.89,
+  "mean_luma": 81.9
+ },
+ "24_power_plant_smoke": {
+  "t0": 121.5,
+  "t1": 124.5,
+  "kind": "real",
+  "mean_abs_diff": 9.58,
+  "mean_luma": 106.9
+ },
+ "25_lab_mixing_liquids": {
+  "t0": 124.5,
+  "t1": 128.3,
+  "kind": "real",
+  "mean_abs_diff": 13.32,
+  "mean_luma": 118.9
+ },
+ "26_oooze_bioreactor": {
+  "t0": 128.3,
+  "t1": 132.0,
+  "kind": "real",
+  "mean_abs_diff": 5.87,
+  "mean_luma": 43.0
+ },
+ "27_spirulina_farm": {
+  "t0": 132.0,
+  "t1": 136.0,
+  "kind": "real",
+  "mean_abs_diff": 12.14,
+  "mean_luma": 95.6
+ },
+ "28_industrial_towers_steam": {
+  "t0": 136.0,
+  "t1": 140.5,
+  "kind": "real",
+  "mean_abs_diff": 4.87,
+  "mean_luma": 123.1
+ },
+ "29_refinery": {
+  "t0": 140.5,
+  "t1": 145.6,
+  "kind": "3d",
+  "mean_abs_diff": 8.61,
+  "mean_luma": 63.9
+ },
+ "30_scientist_microscope": {
+  "t0": 145.6,
+  "t1": 152.0,
+  "kind": "real",
+  "mean_abs_diff": 23.57,
+  "mean_luma": 77.0
+ },
+ "31_flask": {
+  "t0": 152.0,
+  "t1": 158.0,
+  "kind": "3d",
+  "mean_abs_diff": 11.57,
+  "mean_luma": 45.2
+ },
+ "32_colony": {
+  "t0": 158.0,
+  "t1": 162.0,
+  "kind": "3d",
+  "mean_abs_diff": 4.2,
+  "mean_luma": 36.4
+ },
+ "33_colony": {
+  "t0": 162.0,
+  "t1": 167.0,
+  "kind": "3d",
+  "mean_abs_diff": 15.95,
+  "mean_luma": 34.5
+ }
+}
