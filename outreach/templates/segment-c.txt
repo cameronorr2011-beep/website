@@ -1,0 +1,15 @@
+Subject: Parts for an open-source algae sensor box (Algaephyte)
+
+Hi {{Company}} team,
+
+I'm Cameron Orr, a high school senior in Vista, California. I started Orr Biologicals and I build Algaephyte, an open-source microalgae monitoring project. {{Detail}}
+
+I'm asking if {{Company}} could donate a few parts for the drop-in sensor box in Algaephyte. My build list is: an ESP32 board, a DS18B20 temperature probe, a TSL2591 light sensor or an ADS1115, an analog pH probe module, a relay or MOSFET board for light dimming, a DS3231 clock, 12V LEDs, a 12V power supply, an air pump, an air stone, tubing, a check valve, a T fitting, an IP65 box, silicone, and 3D-printed brackets. One or two items from the list would help.
+
+Why this matters to me: I want to show students that algae monitoring can be built from cheap, easy-to-find parts. I will show the parts and the build in my videos and on my site, and I will credit {{Company}}.
+
+I can send photos, wiring diagrams, or more details. Thank you.
+
+Cameron Orr
+Vista, California
+orrbiologicals.com

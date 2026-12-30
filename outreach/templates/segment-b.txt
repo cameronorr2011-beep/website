@@ -1,0 +1,13 @@
+Subject: Open-source algae project (Algaephyte) — hardware request from a high school student
+
+Hi {{Company}} team,
+
+I'm Cameron Orr, a high school senior in Vista, California. I started Orr Biologicals and I am building Algaephyte, an open-source microalgae project. It has three parts: a sensor box, a photobioreactor, and a digital twin that models the culture. {{Detail}}
+
+I'm asking if {{Company}} could donate or discount hardware for this early build: a photobioreactor, a bioreactor controller, a small lab-scale cultivation system, or a sensor for monitoring algae. I will publish the designs, code, and results as open source so other students can repeat them.
+
+I can send photos of the work so far and a short project brief. If a donation is not possible, any advice on the right setup would help a lot. Thank you.
+
+Cameron Orr
+Vista, California
+orrbiologicals.com

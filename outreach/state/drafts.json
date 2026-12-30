@@ -1,0 +1,32 @@
+{
+  "review": {
+    "A": {
+      "draftId": "r-1953387214709282652",
+      "messageId": "1a2c93dd6e18e194",
+      "threadId": "1a2c93dd6e18e194",
+      "to": "cameronorr2011@gmail.com",
+      "subject": "Approval needed: Segment A letter (computer hardware)",
+      "createdAt": "2026-12-30T23:17:00.000Z",
+      "updatedAt": "2026-12-30T23:17:00.000Z"
+    },
+    "B": {
+      "draftId": "r-2896752528420531852",
+      "messageId": "1a2c93dd6bd6cae3",
+      "threadId": "1a2c93dd6bd6cae3",
+      "to": "cameronorr2011@gmail.com",
+      "subject": "Approval needed: Segment B letter (algae hardware)",
+      "createdAt": "2026-12-30T23:17:00.000Z",
+      "updatedAt": "2026-12-30T23:17:00.000Z"
+    },
+    "C": {
+      "draftId": "r4221510179974813777",
+      "messageId": "1a2c93dd64257709",
+      "threadId": "1a2c93dd64257709",
+      "to": "cameronorr2011@gmail.com",
+      "subject": "Approval needed: Segment C letter (algae components)",
+      "createdAt": "2026-12-30T23:17:00.000Z",
+      "updatedAt": "2026-12-30T23:17:00.000Z"
+    }
+  },
+  "prepared": []
+}

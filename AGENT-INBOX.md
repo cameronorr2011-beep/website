@@ -66,3 +66,15 @@ Write your entry under this line, dated, newest last.
   `sources.json`, `build-manifest.mjs`, Windows `download.ps1` (resumable,
   size/MD5 checked, 5/15/25 GB tiers) and `README.md` with Blender steps and
   a license table. Starter tier is 1.10 GB. No site pages changed.
+
+- 2026-12-30: Added `outreach/` — programmatic outreach setup for Cameron
+  Orr: three verified company lists (A computer hardware 42 rows, B algae
+  hardware 26, C algae components 77; 130 verified emails, 15 contact-form
+  only), three editable letters, and `outreach/outreach.mjs` with a dry run,
+  Gmail review drafts, recipient drafts, an approval gate, Mailmeteor-first
+  throttling (50/day, 500/month) then direct Gmail (500/day), a send log,
+  bounce suppression, and duplicate/prior-contact skipping. Three approval
+  drafts are in Gmail; nothing was sent. Report in
+  `outreach/dry-run/report.md`. No site pages changed. Checks pass
+  (`node outreach/outreach.mjs audit`, `node outreach/outreach.mjs dry-run`,
+  `npm run outreach:test` — 19 tests).

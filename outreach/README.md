@@ -1,0 +1,129 @@
+# Outreach tool
+
+This folder holds the outreach setup for Cameron Orr. It has three lists of companies, three short letters, and a script that prepares Gmail drafts, sends only after approval, and keeps a log.
+
+**No email goes out until Cameron approves the three letter drafts and runs the send command with `--live --approved --by "Cameron Orr"`.**
+
+## What is in this folder
+
+| Path | What it is |
+|---|---|
+| `lists/segment-a-computer-hardware.csv` | 42 computer hardware companies (34 verified emails, 8 contact forms) |
+| `lists/segment-b-algae-hardware.csv` | 26 algae hardware companies (25 verified emails, 1 contact form) |
+| `lists/segment-c-algae-components.csv` | 77 algae component companies (71 verified emails, 6 contact forms) |
+| `templates/segment-a.txt`, `segment-b.txt`, `segment-c.txt` | The three letters. First line is `Subject:`, then the body. |
+| `config.json` | Sender name, approval contact, daily and monthly limits, segment file paths. |
+| `state/suppressions.json` | Ten addresses that bounced or timed out on 2026-12-27. They are never emailed again. |
+| `state/prior-contacts.json` | 14 companies emailed on 2026-12-27 that did not bounce (skipped by default) and the 10 companies Cameron named as safe to re-contact at a corrected address. |
+| `state/drafts.json` | Gmail draft IDs: the three review drafts and the prepared recipient drafts. |
+| `state/log.jsonl` | Append-only log of every send, Mailmeteor queue, cancel, and bounce. |
+| `dry-run/report.md` | Filled examples for real companies and counts per segment. No email sent. |
+| `outreach.mjs`, `lib/` | The script and its helper modules. Only Node built-ins are used. |
+| `test/` | Tests. Run `npm run outreach:test` from the repo root. |
+
+`outreach/.env` (Gmail credentials) and `outreach/out/` (Mailmeteor batch files) are gitignored.
+
+## List rules
+
+- One row per company. Columns: `company, website, segment, category, email, alt_emails, contact_form_url, contact_page, source_page, detail, verification, checked_on, notes`.
+- An email is used only if it is published on the company's own site (`verified_on_source`) or in a public record such as an official manual or press release (`verified_public_record`). The `source_page` says where.
+- Rows with no usable email are marked `manual_form_only`. They have a `contact_form_url` and the script never emails them. Handle these by hand.
+- `detail` is one true sentence about the company that starts with "You..." or "Your...". It fills `{{Detail}}`. Keep it 5 to 30 words and end it with a period.
+- `{{Company}}` is filled with the `company` column.
+
+## Letters
+
+Edit only the three files in `templates/`. Keep the `Subject:` line first, keep `{{Company}}` and `{{Detail}}`, keep the signature (`Cameron Orr` / `Vista, California` / `orrbiologicals.com`), and keep one link in the body.
+
+After editing, run `node outreach/outreach.mjs audit` (checks the "one link" rule, the signature, the fields, and the lists), then:
+
+1. `node outreach/outreach.mjs drafts --review` rewrites the three approval drafts to Cameron.
+2. `node outreach/outreach.mjs drafts --refresh` rewrites open recipient drafts from the new letters.
+
+## Quick start
+
+Run these from the repo root:
+
+```bash
+node outreach/outreach.mjs audit            # static checks: lists, letters, counts
+node outreach/outreach.mjs audit --live     # also refetches source pages and re-checks every email
+node outreach/outreach.mjs dry-run          # filled examples and counts; sends nothing
+node outreach/outreach.mjs dry-run --out outreach/dry-run/report.md
+node outreach/outreach.mjs status           # counts, limits used, review drafts, open drafts
+```
+
+## Gmail API setup (one time)
+
+Create the credentials in Google Cloud, then store them in `outreach/.env` (never commit that file):
+
+1. Go to the Google Cloud Console and create a project (for example "Orr Biologicals Outreach").
+2. Enable the **Gmail API**.
+3. On the OAuth consent screen, choose **External** and add `cameronorr2011@gmail.com` as a test user.
+4. Create an OAuth client ID of type **Desktop app**.
+5. Copy `outreach/.env.example` to `outreach/.env` and fill in `GMAIL_CLIENT_ID` and `GMAIL_CLIENT_SECRET`.
+6. Run `node outreach/outreach.mjs gmail-auth`. Open the printed URL, sign in as cameronorr2011@gmail.com, and approve.
+7. Paste the printed `GMAIL_REFRESH_TOKEN=...` line into `outreach/.env`.
+
+The script uses the scopes `gmail.compose`, `gmail.send`, and `gmail.modify` (read for bounce notices, draft delete). It checks that the token belongs to cameronorr2011@gmail.com before it sends or drafts anything.
+
+Note: if the Google Cloud app stays in "Testing" mode, Google can expire the refresh token after about 7 days. Run `gmail-auth` again if the script reports a token error.
+
+## The approval flow
+
+1. `node outreach/outreach.mjs drafts --review` creates one Gmail draft per segment, addressed to cameronorr2011@gmail.com. Each draft holds a short note, a fill-in example, and the exact letter with its `Subject:` line. The draft IDs are saved in `state/drafts.json`.
+2. Cameron reads the three drafts in Gmail and replies "approved" (or asks for edits). Nothing is sent yet.
+3. `node outreach/outreach.mjs drafts --merge --limit 10` creates recipient Gmail drafts from the eligible rows. Each draft is a real draft addressed to that company, already filled in. Use `--segment A|B|C`, `--company text`, `--limit N`, or `--all`. Drafts are not sent.
+4. `node outreach/outreach.mjs send` shows the send plan and changes nothing.
+5. `node outreach/outreach.mjs send --live --approved --by "Cameron Orr"` sends. Without `--live --approved --by` (with the exact sender name) the command refuses to send and no draft leaves the mailbox.
+
+`safe` rules before every send: the address must not be on the bounce list, the company must not already be contacted (log or prior contacts), and two open drafts for the same company are blocked.
+
+## Limits and transport
+
+- **Mailmeteor share:** first 50 recipients per rolling 24 hours, and 500 per rolling 30 days. Mailmeteor has no public send API, so the script writes an import-ready CSV to `out/out/mailmeteor/` and marks those drafts `queued_mailmeteor`. Import that CSV in Mailmeteor and send it from the Mailmeteor campaign.
+- **Gmail API direct:** everything beyond the Mailmeteor share in `--transport auto` (the default), capped at 500 recipients per rolling 24 hours in total (Mailmeteor plus direct, because both use Gmail). `--transport gmail` sends all of it directly without Mailmeteor. `--transport mailmeteor` writes only the Mailmeteor batch and skips the rest.
+- Windows are rolling: the 24-hour day and 30-day month are measured from each queued/sent event in `state/log.jsonl`. Canceled Mailmeteor queues do not count.
+
+Mailmeteor batch columns: `Email, Company, Detail, Segment, Category, Website`. Use the segment letter as the campaign body, with `{{Company}}` and `{{Detail}}` as the merge tags. `Subject` is chosen in Mailmeteor; the subjects are in `templates/segment-*.txt` and in `state/drafts.json` (`subject`).
+
+After a Mailmeteor campaign:
+
+```bash
+node outreach/outreach.mjs mailmeteor import <report.csv> --remove-drafts
+node outreach/outreach.mjs mailmeteor cancel <batch.csv>   # if you did not send the batch
+```
+
+`import` reads a CSV with an email column and a status column (for example `email,status,reason`). `Sent`/`Delivered` closes the draft as sent. `Bounced`/`Failed` marks the draft bounced, adds the address to the bounce list, and logs `mailmeteor_failed`. `--remove-drafts` also deletes those Gmail drafts. `cancel` returns queued drafts to `prepared`; they are not counted as sent or toward the limits.
+
+## Bounces and duplicates
+
+- `node outreach/outreach.mjs bounce --email addr --reason "550 user unknown"` adds one address to the bounce list and marks any open draft for it as bounced.
+- `node outreach/outreach.mjs scan-bounces --days 30` reads Gmail bounce and delay notices and suppresses the failed addresses. Use `--dry-run` to look first.
+- The script never emails an address on the bounce list. A row whose only address is suppressed becomes contact-form only (or is skipped if it has no contact form).
+- Duplicates are checked by website domain, normalized company name, and every email across all three lists and against the log. The same company is never emailed twice.
+- Companies in `state/prior-contacts.json` (emailed 2026-12-27 without a bounce) are skipped by default. The 10 named re-contact companies may be emailed once at the corrected address; their old bad addresses stay on the bounce list.
+
+## Commands
+
+```text
+audit [--live]                     Check lists and letters; --live re-checks source pages
+dry-run [--n 5] [--segment A|B|C] [--out file]
+status                             Counts, limits used, drafts, log tail
+drafts --review                    Create or update the 3 approval drafts to Cameron
+drafts --merge [--limit N|--all] [--segment A|B|C] [--company text]
+drafts --refresh [--segment A|B|C]
+send [--live --approved --by "Cameron Orr"] [--transport auto|gmail|mailmeteor] [--limit N] [--segment A|B|C]
+mailmeteor import <report.csv> [--remove-drafts]
+mailmeteor cancel <batch.csv>
+bounce --email addr [--reason text] [--company name]
+scan-bounces [--days 30] [--dry-run]
+gmail-auth
+```
+
+## Tests
+
+```bash
+npm run outreach:test
+```
+
+The tests cover CSV parsing, template checks, list checks, throttle planning and rolling windows, cancel/requeue behavior, send execution with a fake Gmail client, Mailmeteor report import, bounce suppression, Gmail message building, and bounce notice parsing. They do not call Gmail or any other network service.

@@ -1,0 +1,86 @@
+{
+  "updatedAt": "2026-12-30",
+  "note": "Addresses that bounced or timed out. The sender never emails a suppressed address again. Sources: Gmail bounce and delay notices from the 2026-12-27 batch.",
+  "entries": [
+    {
+      "email": "info@ensoilalgae.com",
+      "domain": "ensoilalgae.com",
+      "company": "Ensoil Algae",
+      "reason": "Delivery failed on 2026-12-27: Google Group info does not exist (address not found).",
+      "date": "2026-12-27",
+      "source": "Gmail bounce message 1a2b94d596e4279b"
+    },
+    {
+      "email": "info@astarealusa.com",
+      "domain": "astarealusa.com",
+      "company": "AstaReal USA",
+      "reason": "Message blocked on 2026-12-27.",
+      "date": "2026-12-27",
+      "source": "Gmail bounce message 1a2b94d59198d361"
+    },
+    {
+      "email": "info@tritonai.com",
+      "domain": "tritonai.com",
+      "company": "Triton AI (Triton Algae Innovations)",
+      "reason": "Delivery failed on 2026-12-27: 550 5.1.1 address not found.",
+      "date": "2026-12-27",
+      "source": "Gmail bounce message 1a2b94d52303415b"
+    },
+    {
+      "email": "info@aquariumcoop.com",
+      "domain": "aquariumcoop.com",
+      "company": "Aquarium Co-Op",
+      "reason": "Delivery failed on 2026-12-27: address not found.",
+      "date": "2026-12-27",
+      "source": "Gmail bounce message 1a2b94cef2c5d116"
+    },
+    {
+      "email": "info@phycotech.net",
+      "domain": "phycotech.net",
+      "company": "PhycoTech",
+      "reason": "Delivery failed on 2026-12-27: domain phycotech.net not found. The real domain is phycotech.com.",
+      "date": "2026-12-27",
+      "source": "Gmail bounce message 1a2b94cec2afa5c9"
+    },
+    {
+      "email": "info@milwaukeeinstruments.com",
+      "domain": "milwaukeeinstruments.com",
+      "company": "Milwaukee Instruments",
+      "reason": "Delivery failed on 2026-12-27: address not found.",
+      "date": "2026-12-27",
+      "source": "Gmail bounce message 1a2b94c7dd8defa9"
+    },
+    {
+      "email": "info@globescientific.com",
+      "domain": "globescientific.com",
+      "company": "Globe Scientific",
+      "reason": "Message blocked on 2026-12-27.",
+      "date": "2026-12-27",
+      "source": "Gmail bounce message 1a2b94c782bf018e"
+    },
+    {
+      "email": "info@continuumaquatics.com",
+      "domain": "continuumaquatics.com",
+      "company": "Continuum Aquatics",
+      "reason": "Delivery failed on 2026-12-27: address not found.",
+      "date": "2026-12-27",
+      "source": "Gmail bounce message 1a2b94c05dfe3529"
+    },
+    {
+      "email": "info@flaquafarms.com",
+      "domain": "flaquafarms.com",
+      "company": "Florida Aqua Farms",
+      "reason": "Delivery failed on 2026-12-27: domain flaquafarms.com not found (typo for floridaaquafarms.com).",
+      "date": "2026-12-27",
+      "source": "Gmail bounce message 1a2b94b99af183f7"
+    },
+    {
+      "email": "info@pentairaes.com",
+      "domain": "pentairaes.com",
+      "company": "Pentair Aquatic Eco-Systems (Pentair AES)",
+      "reason": "Timed out on 2026-12-27 (status 4.4.1, delivery delayed).",
+      "date": "2026-12-27",
+      "source": "Gmail delay notice 1a2b94b85f4b46e6"
+    }
+  ]
+}

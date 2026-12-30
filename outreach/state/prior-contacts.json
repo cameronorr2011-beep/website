@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-27",
+  "note": "Companies already emailed on 2026-12-27 with different letters (subjects: 'High school senior building an open-source photobioreactor, asking for biology supplies' and 'High school senior asking about an algae internship'). They are skipped by default so the same company is not emailed twice. Companies in recontactAllowed are the ones Cameron named after their Dec 27 address bounced or timed out; those may be contacted once at the corrected address.",
+  "recontactAllowed": [
+    { "domain": "ensoilalgae.com", "reason": "info@ensoilalgae.com failed; use winston@ensoilalgae.com (with raj@ and gabe@ as alternates)." },
+    { "domain": "astarealusa.com", "reason": "info@astarealusa.com was blocked; use contact@astarealusa.com." },
+    { "domain": "tritonai.com", "reason": "info@tritonai.com did not exist; use dave@tritonai.com or the contact form." },
+    { "domain": "aquariumcoop.com", "reason": "info@aquariumcoop.com did not exist; use team@aquariumcoop.com." },
+    { "domain": "phycotech.com", "reason": "info@phycotech.net failed; the real domain and address is info@phycotech.com." },
+    { "domain": "milwaukeeinstruments.com", "reason": "info@milwaukeeinstruments.com did not exist; use sales@milwaukeeinstruments.com." },
+    { "domain": "globescientific.com", "reason": "info@globescientific.com was blocked; use mail@globescientific.com." },
+    { "domain": "continuumaquatics.com", "reason": "info@continuumaquatics.com did not exist; use the contact form or phone (570) 486-4787." },
+    { "domain": "floridaaquafarms.com", "reason": "info@flaquafarms.com failed (wrong domain); use floridaaquafarms@gmail.com or sales@florida-aqua-farms.com." },
+    { "domain": "pentairaes.com", "reason": "info@pentairaes.com timed out; use PAES.General@Pentair.com." }
+  ],
+  "contacts": [
+    { "domain": "sensorex.com", "email": "support@sensorex.com", "subject": "biology supplies", "messageId": "1a2b94c65e0dc225" },
+    { "domain": "aperainst.com", "email": "info@aperainst.com", "subject": "biology supplies", "messageId": "1a2b94c653c920cc" },
+    { "domain": "usplastic.com", "email": "info@usplastic.com", "subject": "biology supplies", "messageId": "1a2b94c652e93d6a" },
+    { "domain": "vernier.com", "email": "info@vernier.com", "subject": "biology supplies", "messageId": "1a2b94bf56834fdf" },
+    { "domain": "hannainst.com", "email": "aquarium@hannainst.com", "subject": "biology supplies", "messageId": "1a2b94bf4c8a6cce" },
+    { "domain": "pasco.com", "email": "info@pasco.com", "subject": "biology supplies", "messageId": "1a2b94bf474e704a" },
+    { "domain": "spectrumchemical.com", "email": "sales@spectrumchemical.com", "subject": "biology supplies", "messageId": "1a2b94c64fa53f48" },
+    { "domain": "fritzaquatics.com", "email": "info@fritzaquatics.com", "subject": "biology supplies", "messageId": "1a2b94bf574d2e46" },
+    { "domain": "twolittlefishies.com", "email": "info@twolittlefishies.com", "subject": "biology supplies", "messageId": "1a2b94bf430c328c" },
+    { "domain": "seachem.com", "email": "info@seachem.com", "subject": "biology supplies", "messageId": "1a2b94b853a136c9" },
+    { "domain": "bigelow.org", "email": "info@bigelow.org", "subject": "algae internship", "messageId": "1a2b94d49bb4f7fe" },
+    { "domain": "wardsci.com", "email": "info@wardsci.com", "subject": "biology supplies", "messageId": "1a2b94ce19ea5a9e" },
+    { "domain": "algagen.com", "email": "support@algagen.com", "subject": "biology supplies", "messageId": "1a2b94ce0c4cdc8a" },
+    { "domain": "reedmariculture.com", "email": "info@reedmariculture.com", "subject": "biology supplies", "messageId": "1a2b94b841c4c45c" }
+  ]
+}
