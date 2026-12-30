@@ -1,0 +1,132 @@
+[
+ {
+  "text": "Seven",
+  "start": 0.1,
+  "end": 0.4462
+ },
+ {
+  "text": "the",
+  "start": 0.6385,
+  "end": 0.7057
+ },
+ {
+  "text": "creator",
+  "start": 0.7154,
+  "end": 1.1096
+ },
+ {
+  "text": "Sixteen",
+  "start": 1.3769,
+  "end": 1.8288
+ },
+ {
+  "text": "cores",
+  "start": 1.8385,
+  "end": 2.1557
+ },
+ {
+  "text": "sixty-four",
+  "start": 2.3865,
+  "end": 2.8481
+ },
+ {
+  "text": "gigs",
+  "start": 2.8577,
+  "end": 3.05
+ },
+ {
+  "text": "of",
+  "start": 3.0596,
+  "end": 3.1365
+ },
+ {
+  "text": "RAM",
+  "start": 3.1462,
+  "end": 3.425
+ },
+ {
+  "text": "RTX",
+  "start": 3.7615,
+  "end": 4.05
+ },
+ {
+  "text": "five-zero-seventy-Ti",
+  "start": 4.0596,
+  "end": 5.0789
+ },
+ {
+  "text": "Four",
+  "start": 5.3577,
+  "end": 5.5308
+ },
+ {
+  "text": "grand",
+  "start": 5.5404,
+  "end": 5.8192
+ },
+ {
+  "text": "and",
+  "start": 5.9058,
+  "end": 5.9923
+ },
+ {
+  "text": "fifty-two",
+  "start": 6.0019,
+  "end": 6.5019
+ },
+ {
+  "text": "The",
+  "start": 6.7808,
+  "end": 6.9154
+ },
+ {
+  "text": "RAM",
+  "start": 6.925,
+  "end": 7.1558
+ },
+ {
+  "text": "costs",
+  "start": 7.1654,
+  "end": 7.4442
+ },
+ {
+  "text": "more",
+  "start": 7.4538,
+  "end": 7.6557
+ },
+ {
+  "text": "than",
+  "start": 7.6654,
+  "end": 7.7327
+ },
+ {
+  "text": "the",
+  "start": 7.7423,
+  "end": 7.7904
+ },
+ {
+  "text": "CPU",
+  "start": 7.8,
+  "end": 8.3193
+ },
+ {
+  "text": "Pixels",
+  "start": 8.5981,
+  "end": 8.9827
+ },
+ {
+  "text": "are",
+  "start": 8.9923,
+  "end": 9.0788
+ },
+ {
+  "text": "a",
+  "start": 9.0885,
+  "end": 9.1269
+ },
+ {
+  "text": "luxury",
+  "start": 9.1365,
+  "end": 9.5308
+ }
+]

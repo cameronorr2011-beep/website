@@ -1,0 +1,48 @@
+== MASTER ==
+codec_name=h264
+profile=High
+width=1080
+height=1920
+pix_fmt=yuv420p
+r_frame_rate=30/1
+avg_frame_rate=30/1
+codec_name=aac
+profile=LC
+sample_rate=48000
+channels=2
+r_frame_rate=0/0
+avg_frame_rate=0/0
+duration=88.336000
+size=82692675
+bit_rate=7488921
+== REVIEW ==
+codec_name=h264
+profile=High
+width=720
+height=1280
+pix_fmt=yuv420p
+r_frame_rate=30/1
+avg_frame_rate=30/1
+codec_name=aac
+profile=LC
+sample_rate=48000
+channels=2
+r_frame_rate=0/0
+avg_frame_rate=0/0
+duration=88.341000
+size=25348469
+bit_rate=2295511
+== DECODE CHECK (master) ==
+decode OK
+== DECODE CHECK (review) ==
+decode OK
+== BLACK DETECT ==
+no black segments >= 0.2 s
+== FREEZE DETECT ==
+no freezes >= 0.5 s
+== FRAME COUNT ==
+2650
+== LOUDNESS (master mp4 audio) ==
+    I:         -14.0 LUFS
+    LRA:         2.0 LU
+    Peak:       -0.9 dBFS

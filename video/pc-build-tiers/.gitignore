@@ -1,0 +1,13 @@
+# Local build and render scratch (final exports and stills are committed)
+src/bundle.js
+renders/
+/stills/
+audio/tmp/
+audio/mix_pre.wav
+audio/stem_voice.wav
+audio/stem_music_ducked.wav
+audio/stem_sfx.wav
+audio/mix_master.wav
+exports/logs/
+__pycache__/
+*.pyc
