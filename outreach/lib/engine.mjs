@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
-  normalizeEmail, normalizeCompany, isEmail, pacificDate, pacificTimeCompact,
+  normalizeEmail, emailDomain, normalizeCompany, isEmail, pacificDate, pacificTimeCompact,
 } from "./util.mjs";
 import { toCsv, parseCsvObjects } from "./csv.mjs";
 import { addSuppression, saveSuppressions, logEvent } from "./state.mjs";
@@ -9,7 +9,6 @@ import { altEmails } from "./lists.mjs";
 
 const LIFECYCLE = new Set(["queued_mailmeteor", "mailmeteor_sent", "mailmeteor_failed", "mailmeteor_canceled", "sent"]);
 const CONTACTED = new Set(["sent", "queued_mailmeteor", "mailmeteor_sent", "mailmeteor_failed"]);
-const MM_TYPES = new Set(["queued_mailmeteor", "mailmeteor_sent", "mailmeteor_failed"]);
 
 // ---------- activity derived from the append-only log ----------
 
@@ -43,7 +42,7 @@ export function deriveActivity(log = []) {
     a.types.add(ev.type);
     // Quota counts from the first queue/send event of the current (not canceled) lifecycle.
     if (ev.type === "queued_mailmeteor" || ev.type === "sent") {
-      if (!a.lifecycle || a.lifecycle === "mailmeteor_canceled") a.quotaTs = ev.ts;
+      if (!a.lifecycle || a.lifecycle === "mailmeteor_canceled" || a.lifecycle === "queued_mailmeteor") a.quotaTs = ev.ts;
     }
     if (LIFECYCLE.has(ev.type)) {
       a.lifecycle = ev.type;
@@ -62,8 +61,10 @@ export function deriveActivity(log = []) {
     a.quotaTime = Date.parse(a.quotaTs || a.firstTs);
     a.canceled = a.lifecycle === "mailmeteor_canceled";
     a.contacted = !a.canceled && (CONTACTED.has(a.lifecycle) || a.types.has("sent"));
-    a.mailmeteor = !a.canceled && Boolean(a.quotaTs) && [...a.types].some((t) => MM_TYPES.has(t));
-    a.direct = !a.canceled && a.types.has("sent");
+    // Quota follows the current lifecycle. A canceled Mailmeteor queue that is later
+    // sent directly through Gmail counts once, as a direct Gmail send.
+    a.mailmeteor = ["queued_mailmeteor", "mailmeteor_sent", "mailmeteor_failed"].includes(a.lifecycle);
+    a.direct = a.lifecycle === "sent";
   }
   const contactedDomains = new Set(attempts.filter((a) => a.contacted).map((a) => a.companyKey).filter(Boolean));
   return { attempts, contactedDomains };
@@ -112,14 +113,14 @@ export function recontactAllowed(domain, priorContacts) {
   );
 }
 
-const STATUS_ORDER = ["eligible", "drafted", "manual", "skip"];
-
 // Classifies every row of all three lists. A row can be:
 //   eligible  - verified email, not suppressed, company not contacted before, no draft yet
 //   drafted   - eligible, but a Gmail draft already exists for it
 //   manual    - contact form only, or every email is suppressed
 //   skip      - already emailed on Dec 27 (and not a named re-contact), already contacted
 //               by this log, or a duplicate of an earlier row
+// skipKind names the reason in a stable form: prior_contact, contacted_log, duplicate,
+// suppressed, or contact_form (manual rows).
 export function classifyRows(lists, state) {
   const suppressed = new Set((state.suppressions.entries || []).map((e) => normalizeEmail(e.email)));
   const { contactedDomains } = deriveActivity(state.log);
@@ -141,11 +142,12 @@ export function classifyRows(lists, state) {
       const rec = {
         segment: seg, row, company: row.company, domain, nameKey, emails,
         website: row.website, category: row.category, detail: row.detail,
-        contactFormUrl: row.contact_form_url, status: "eligible", reason: "", email: null,
+        contactFormUrl: row.contact_form_url, status: "eligible", skipKind: "", reason: "", email: null,
       };
       const duplicate = seenDomains.has(domain) || seenNames.has(nameKey) || emails.some((e) => seenEmails.has(e));
       if (duplicate) {
         rec.status = "skip";
+        rec.skipKind = "duplicate";
         rec.reason = "duplicate of an earlier row";
         results.push(rec);
         continue;
@@ -157,24 +159,28 @@ export function classifyRows(lists, state) {
       const prior = priorContactFor(domain, state.priorContacts);
       if (prior && !recontactAllowed(domain, state.priorContacts)) {
         rec.status = "skip";
+        rec.skipKind = "prior_contact";
         rec.reason = `already emailed ${state.priorContacts.date || "earlier"} (${prior.email}, no bounce reported)`;
         results.push(rec);
         continue;
       }
       if (contactedDomains.has(domain)) {
         rec.status = "skip";
+        rec.skipKind = "contacted_log";
         rec.reason = "already contacted by this outreach log";
         results.push(rec);
         continue;
       }
       if (!emails.length) {
         rec.status = "manual";
+        rec.skipKind = "contact_form";
         rec.reason = "contact form only; no verified email";
         results.push(rec);
         continue;
       }
       const usable = emails.filter((e) => isEmail(e) && !suppressed.has(e));
       if (!usable.length) {
+        rec.skipKind = "suppressed";
         if (row.contact_form_url) {
           rec.status = "manual";
           rec.reason = "all listed emails bounced earlier; use the contact form";
@@ -205,7 +211,6 @@ export function buildQueue(lists, state) {
     drafted: by("drafted"),
     manual: by("manual"),
     skipped: by("skip"),
-    statusOrder: STATUS_ORDER,
   };
 }
 
@@ -268,6 +273,34 @@ export function planTransport(prepared, usage, config, transport = "auto") {
 
 // ---------- sending ----------
 
+const MAILMETOR_HEADER = ["Email", "Company", "Detail", "Segment", "Category", "Website"];
+
+function mailmeteorCsv(drafts) {
+  const rows = drafts.map((d) => [
+    d.email, d.company, d.detail, d.segment, d.category || "", d.website || "",
+  ]);
+  return toCsv(MAILMETOR_HEADER, rows);
+}
+
+// Rewrites a Mailmeteor batch CSV from the drafts that are still queued for it.
+// Removes the file when no queued draft remains.
+export async function syncMailmeteorBatch(state, batchFile) {
+  if (!batchFile) return { file: null, rows: 0, removed: false };
+  const active = (state.drafts.prepared || [])
+    .filter((d) => d.status === "queued_mailmeteor" && d.batchFile === batchFile)
+    .sort((a, b) => String(a.queuedAt || "").localeCompare(String(b.queuedAt || "")) || String(a.email).localeCompare(String(b.email)));
+  if (!active.length) {
+    try {
+      await fs.unlink(batchFile);
+    } catch (e) {
+      if (e.code !== "ENOENT") throw e;
+    }
+    return { file: batchFile, rows: 0, removed: true };
+  }
+  await fs.writeFile(batchFile, mailmeteorCsv(active), "utf8");
+  return { file: batchFile, rows: active.length, removed: false };
+}
+
 export async function executeSend({
   state, config, prepared, usage, transport = "auto", gmail = null,
   mailmeteorDir, now = new Date(),
@@ -291,11 +324,7 @@ export async function executeSend({
     if (!mailmeteorDir) throw new Error("mailmeteorDir is required to queue Mailmeteor batches");
     await fs.mkdir(mailmeteorDir, { recursive: true });
     const batchFile = path.join(mailmeteorDir, `${pacificDate(now)}-segment-${seg}-${pacificTimeCompact(now)}.csv`);
-    const header = ["Email", "Company", "Detail", "Segment", "Category", "Website"];
-    const rows = items.map((a) => [
-      a.draft.email, a.draft.company, a.draft.detail, a.draft.segment, a.draft.category || "", a.draft.website || "",
-    ]);
-    await fs.writeFile(batchFile, toCsv(header, rows), "utf8");
+    await fs.writeFile(batchFile, mailmeteorCsv(items.map((a) => a.draft)), "utf8");
     result.batches.push({ segment: seg, file: batchFile, count: items.length });
     for (const a of items) {
       const d = a.draft;
@@ -371,22 +400,37 @@ export async function applyMailmeteorImport({
   state, reportRows, gmail = null, removeDrafts = false, now = new Date(),
 }) {
   const nowIso = now.toISOString();
-  const summary = { matched: 0, sent: 0, bounced: 0, ignored: 0, unmatched: [] };
+  const summary = { matched: 0, sent: 0, bounced: 0, suppressedNew: 0, ignored: 0, unmatched: [] };
   for (const row of reportRows) {
     const outcome = classifyMailmeteorStatus(row.status);
     if (outcome === "unknown" || !row.email) {
       summary.ignored++;
       continue;
     }
+    // Only drafts this script queued for Mailmeteor can be closed by its report.
     const d = (state.drafts.prepared || []).find(
-      (x) => normalizeEmail(x.email) === row.email && (x.status === "queued_mailmeteor" || x.status === "prepared" || x.status === "sent" || x.status === "bounced"),
+      (x) => normalizeEmail(x.email) === row.email && x.status === "queued_mailmeteor",
     );
     if (!d) {
-      summary.unmatched.push(row.email);
-      continue;
-    }
-    if (d.status === "sent" || d.status === "bounced") {
-      summary.ignored++;
+      if (outcome === "failed") {
+        // A failed address is suppressed even when no local draft matches it.
+        const addr = row.email;
+        const domain = emailDomain(addr);
+        const reason = row.reason || row.status;
+        const added = addSuppression(state, {
+          email: addr, domain, company: "", reason: `Mailmeteor reported: ${reason}`,
+          date: pacificDate(now), source: "Mailmeteor import",
+        });
+        await saveSuppressions(state);
+        await logEvent(state, {
+          ts: nowIso, type: "bounced", email: addr, domain, companyKey: domain, company: "",
+          attemptId: null, reason, source: "Mailmeteor import",
+        });
+        summary.bounced++;
+        if (added) summary.suppressedNew++;
+      } else {
+        summary.unmatched.push(row.email);
+      }
       continue;
     }
     summary.matched++;
@@ -412,12 +456,13 @@ export async function applyMailmeteorImport({
         subject: d.subject, detail: d.detail, transport: "mailmeteor", batchFile: d.batchFile || null,
         remoteStatus: row.status, reason: d.bounceReason,
       });
-      addSuppression(state, {
+      const added = addSuppression(state, {
         email: d.email, domain: d.domain, company: d.company,
         reason: `Mailmeteor reported: ${d.bounceReason}`, date: pacificDate(now), source: "Mailmeteor import",
       });
       await saveSuppressions(state);
       summary.bounced++;
+      if (added) summary.suppressedNew++;
     }
     if (removeDrafts && gmail && d.draftId) {
       try {
@@ -449,6 +494,8 @@ export async function cancelMailmeteorBatch({ state, batchFile, now = new Date()
     }
   }
   if (saveDraftsImpl) await saveDraftsImpl(state);
+  // Keep the import file in step: rewrite it, or remove it when empty.
+  if (count && batchFile) await syncMailmeteorBatch(state, batchFile);
   return count;
 }
 
@@ -471,10 +518,13 @@ export async function recordBounce({
     ts: now.toISOString(), type: "bounced", email: addr, domain, companyKey: domain,
     company: comp, attemptId: match?.attemptId || null, reason, source,
   });
-  // Take any open draft for this address out of the send queue.
+  // Take any open draft for this address out of the send queue, and refresh the
+  // Mailmeteor batch CSV of any queued draft so the file never lists a bad address.
   let marked = 0;
+  const touchedBatches = new Set();
   for (const d of state.drafts.prepared || []) {
     if (normalizeEmail(d.email) === addr && (d.status === "prepared" || d.status === "queued_mailmeteor")) {
+      if (d.status === "queued_mailmeteor" && d.batchFile) touchedBatches.add(d.batchFile);
       d.status = "bounced";
       d.bouncedAt = now.toISOString();
       d.bounceReason = reason;
@@ -482,5 +532,10 @@ export async function recordBounce({
     }
   }
   if (marked && saveDraftsImpl) await saveDraftsImpl(state);
-  return { added, email: addr, company: comp, domain, matchedAttempt: Boolean(match?.attemptId), markedDrafts: marked };
+  const batches = [];
+  for (const file of touchedBatches) batches.push(await syncMailmeteorBatch(state, file));
+  return {
+    added, email: addr, company: comp, domain, matchedAttempt: Boolean(match?.attemptId),
+    markedDrafts: marked, batches,
+  };
 }

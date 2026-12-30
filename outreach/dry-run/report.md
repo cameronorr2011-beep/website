@@ -1,6 +1,6 @@
 # Dry run: Orr Biologicals outreach
 
-Generated: Dec 30, 2026, 15:16 PT (Pacific)
+Generated: Dec 30, 2026, 15:29 PT (Pacific)
 
 **Preview only. The script did not send any email and did not create any draft.**
 
@@ -310,8 +310,8 @@ Contact-form only (no email sent):
 ## Segment C: algae components
 
 - Companies on the list: 77
-- Verified email addresses: 58
-- Contact form rows on the list: 19
+- Verified email addresses: 71
+- Contact form rows on the list: 6
 - Contact forms to handle by hand: 5
 - Ready to email now: 58
 - Skipped because already emailed: 14

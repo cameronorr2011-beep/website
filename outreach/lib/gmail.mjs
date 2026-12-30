@@ -253,7 +253,6 @@ export async function runGmailAuth(root) {
   const port = 53682;
   const redirectUri = `http://127.0.0.1:${port}/oauth2callback`;
   const scope = [
-    "https://www.googleapis.com/auth/gmail.compose",
     "https://www.googleapis.com/auth/gmail.send",
     "https://www.googleapis.com/auth/gmail.modify",
   ].join(" ");

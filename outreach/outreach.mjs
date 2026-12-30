@@ -119,7 +119,8 @@ async function cmdAudit(config) {
       if (r.kind === "form") {
         console.log(`FORM  [${r.seg}] ${r.company}: contact page HTTP ${r.status} (${r.result}) ${r.url}`);
       } else {
-        console.log(`${r.result === "not_found" ? "FAIL" : "CHECK"}  [${r.seg}] ${r.company} <${r.email}> HTTP ${r.status} (${r.result}) ${r.url}`);
+        const label = r.result === "not_found" && r.kind === "email" ? "FAIL" : "CHECK";
+        console.log(`${label}  [${r.seg}] ${r.company} <${r.email}> HTTP ${r.status} (${r.result}) ${r.url}`);
       }
     }
     console.log(
@@ -146,7 +147,7 @@ async function cmdDryRun(config) {
 
   const queue = buildQueue(lists, state);
   const counts = segmentCounts(lists);
-  const md = buildDryRunMarkdown({ config, lists, state, queue, counts, templates, n, segFilter });
+  const md = buildDryRunMarkdown({ config, state, queue, counts, templates, n, segFilter });
 
   console.log(md);
   if (args.out) {
@@ -157,7 +158,7 @@ async function cmdDryRun(config) {
   }
 }
 
-function buildDryRunMarkdown({ config, lists, state, queue, counts, templates, n, segFilter }) {
+function buildDryRunMarkdown({ config, state, queue, counts, templates, n, segFilter }) {
   const segs = segFilter ? [segFilter] : SEGMENTS;
   const lines = [];
   const shortfalls = [];
@@ -179,7 +180,7 @@ function buildDryRunMarkdown({ config, lists, state, queue, counts, templates, n
     const drafted = rows.filter((r) => r.status === "drafted").length;
     const manualQueue = rows.filter((r) => r.status === "manual").length;
     const skipped = rows.filter((r) => r.status === "skip");
-    const priorSkip = skipped.filter((r) => r.reason.startsWith("already emailed")).length;
+    const priorSkip = skipped.filter((r) => r.skipKind === "prior_contact").length;
     const otherSkip = skipped.length - priorSkip;
     const c = counts[seg];
     totals.total += c.total; totals.emails += c.verifiedEmails; totals.manual += c.manualOnly;
@@ -206,16 +207,16 @@ function buildDryRunMarkdown({ config, lists, state, queue, counts, templates, n
     const drafted = rows.filter((r) => r.status === "drafted");
     const manual = rows.filter((r) => r.status === "manual");
     const skipped = rows.filter((r) => r.status === "skip");
-    const priorSkipped = skipped.filter((r) => r.reason.startsWith("already emailed"));
-    const otherSkipped = skipped.filter((r) => !r.reason.startsWith("already emailed"));
+    const priorSkipped = skipped.filter((r) => r.skipKind === "prior_contact");
+    const otherSkipped = skipped.filter((r) => r.skipKind !== "prior_contact");
     const pool = [...eligible, ...drafted];
     const examples = pool.slice(0, n);
 
     lines.push(`## Segment ${seg}: ${def.name}`);
     lines.push("");
-    lines.push(`- Companies on the list: ${rows.length}`);
-    lines.push(`- Verified email addresses: ${rows.filter((r) => r.email).length}`);
-    lines.push(`- Contact form rows on the list: ${rows.filter((r) => !r.email).length}`);
+    lines.push(`- Companies on the list: ${counts[seg].total}`);
+    lines.push(`- Verified email addresses: ${counts[seg].verifiedEmails}`);
+    lines.push(`- Contact form rows on the list: ${counts[seg].manualOnly}`);
     lines.push(`- Contact forms to handle by hand: ${manual.length}`);
     lines.push(`- Ready to email now: ${pool.length}`);
     lines.push(`- Skipped because already emailed: ${priorSkipped.length}`);
@@ -360,7 +361,7 @@ async function cmdDrafts(config) {
   const nowIso = new Date().toISOString();
 
   if (doReview) {
-    const approvalNote = "Cameron: this is the exact wording for the Segment " + "{SEG}" + " letter. Edit the Subject line or the body if you want changes. Reply \"approved\" to approve it. The script fills {{Company}} with the company name and {{Detail}} with one true sentence about that company. Nothing is sent until you run the send command with --live --approved.";
+    const approvalNote = "Cameron: this is the exact wording for the Segment " + "{SEG}" + " letter. Reply \"approved\" to approve it, or reply with the changes you want. The script fills {{Company}} with the company name and {{Detail}} with one true sentence about that company. Nothing is sent until you run the send command with --live --approved.";
     for (const seg of SEGMENTS) {
       const row = lists[seg].rows[0];
       const message = buildReviewMessage({
@@ -464,6 +465,16 @@ async function cmdSend(config) {
     throw new Error('--transport must be "auto", "gmail", or "mailmeteor".');
   }
   const now = new Date();
+  const live = Boolean(args.live);
+  if (live) {
+    if (!args.approved) {
+      throw new Error("Refusing to send: add --approved only after you approved the three letter drafts in Gmail.");
+    }
+    const by = typeof args.by === "string" ? args.by.trim() : "";
+    if (by.toLowerCase() !== config.sender.name.toLowerCase()) {
+      throw new Error(`Refusing to send: --by must be "${config.sender.name}" after you review the drafts.`);
+    }
+  }
 
   // Safety pass: never send to a suppressed address or a company already contacted.
   const suppressed = suppressedEmails(state);
@@ -512,18 +523,16 @@ async function cmdSend(config) {
   for (const a of plan.assignments) console.log(`    ${a.transport === "mailmeteor" ? "MAILMETOR" : "GMAIL    "} [${a.draft.segment}] ${a.draft.company} <${a.draft.email}>`);
   for (const s of plan.skipped) console.log(`    SKIP      [${s.draft.segment}] ${s.draft.company} <${s.draft.email}>: ${s.reason}`);
 
-  if (!args.live) {
+  if (!live) {
     console.log("\nPreview only. Nothing was sent and no files were written.");
     console.log('To send for real: node outreach/outreach.mjs send --live --approved --by "Cameron Orr"');
     return;
   }
-
-  if (!args.approved) {
-    throw new Error('Refusing to send: add --approved only after you approved the three letter drafts in Gmail.');
-  }
-  const by = typeof args.by === "string" ? args.by.trim() : "";
-  if (by.toLowerCase() !== config.sender.name.toLowerCase()) {
-    throw new Error(`Refusing to send: --by must be "${config.sender.name}" after you review the drafts.`);
+  // The gate also needs the approval draft for every segment being sent on record.
+  const segsToSend = [...new Set(safe.map((d) => d.segment))];
+  const missingReview = segsToSend.filter((seg) => !state.drafts.review?.[seg]?.draftId);
+  if (missingReview.length) {
+    throw new Error(`Refusing to send: no approval draft on record for segment(s) ${missingReview.join(", ")}. Run "node outreach/outreach.mjs drafts --review" first.`);
   }
   if (mm.length && direct.length) {
     console.log("\nNote: Mailmeteor has no public send API. The script writes the Mailmeteor batch CSV and queues those drafts; it does not press send in Mailmeteor.");
@@ -579,10 +588,10 @@ async function cmdMailmeteor(config) {
     console.log("Mailmeteor report imported");
     console.log(`  rows read: ${reportRows.length}`);
     console.log(`  sent: ${summary.sent}`);
-    console.log(`  failed or bounced (now suppressed): ${summary.bounced}`);
+    console.log(`  failed or bounced: ${summary.bounced} (new addresses added to bounce list: ${summary.suppressedNew})`);
     console.log(`  ignored: ${summary.ignored}`);
     if (summary.unmatched.length) {
-      console.log(`  unmatched addresses (no open draft): ${summary.unmatched.join(", ")}`);
+      console.log(`  sent rows with no queued Mailmeteor draft (left open, not marked sent): ${summary.unmatched.join(", ")}`);
     }
     if (removeDrafts) console.log("  Gmail drafts for sent/bounced rows were deleted where a draft ID was known.");
     console.log("\nBounced or failed addresses stay on the bounce list and are never emailed again.");
@@ -595,6 +604,7 @@ async function cmdMailmeteor(config) {
     const count = await cancelMailmeteorBatch({ state, batchFile });
     const remaining = (state.drafts.prepared || []).filter((d) => d.status === "queued_mailmeteor").length;
     console.log(`Returned ${count} draft(s) from ${batchFile} to "prepared". They were not counted as sent.`);
+    console.log("The batch CSV was rewritten with the rows still queued, or removed when none remain.");
     console.log(`Still queued for Mailmeteor: ${remaining}`);
     return;
   }
@@ -613,6 +623,11 @@ async function cmdBounce(config) {
   console.log(res.added ? `Added to bounce list: ${res.email}` : `Already on bounce list: ${res.email}`);
   if (res.company) console.log(`  company: ${res.company}`);
   console.log(`  matched a send record: ${res.matchedAttempt ? "yes" : "no"}`);
+  if (res.batches?.length) {
+    for (const b of res.batches) {
+      console.log(b.removed ? `  Mailmeteor batch file removed (no rows left): ${b.file}` : `  Mailmeteor batch file updated (${b.rows} row(s) left): ${b.file}`);
+    }
+  }
   console.log("  This address will not be emailed again. Any open draft for it is marked bounced.");
 }
 

@@ -18,10 +18,6 @@ export async function loadTemplate(file) {
   return parseTemplate(await fs.readFile(file, "utf8"));
 }
 
-export function templateText(tpl) {
-  return `Subject: ${tpl.subject}\n\n${tpl.body}`;
-}
-
 export function placeholdersIn(text) {
   const found = new Set();
   for (const m of String(text ?? "").matchAll(/\{\{\s*([A-Za-z0-9_]+)\s*\}\}/g)) {

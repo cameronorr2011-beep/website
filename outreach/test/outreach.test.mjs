@@ -4,6 +4,8 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 
 import { parseCsv, parseCsvObjects, toCsv } from "../lib/csv.mjs";
 import {
@@ -22,6 +24,7 @@ import { decodePage, pageHasEmail } from "../lib/verify.mjs";
 import { normalizeDomain, normalizeCompany, domainMatches } from "../lib/util.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const execFileAsync = promisify(execFile);
 const config = JSON.parse(await fs.readFile(path.join(ROOT, "config.json"), "utf8"));
 const NOW = Date.parse("2026-12-30T20:00:00Z");
 setDraftsSaver(saveDrafts);
@@ -217,7 +220,7 @@ test("real queues: first five per segment are ready, prior contacts are skipped,
   assert.equal(q.eligible.length + q.drafted.length, 117);
   assert.equal(q.manual.length, 14);
   assert.equal(q.skipped.length, 14);
-  assert.ok(q.skipped.every((r) => r.segment === "C" && r.reason.startsWith("already emailed 2026-12-27")));
+  assert.ok(q.skipped.every((r) => r.segment === "C" && r.skipKind === "prior_contact" && r.reason.startsWith("already emailed 2026-12-27")));
 
   // all 10 named re-contacts are on the lists; 9 have a usable corrected address and 1 is contact-form only
   const allowed = state.priorContacts.recontactAllowed.map((x) => x.domain);
@@ -437,20 +440,25 @@ test("Mailmeteor import: sent rows close the draft, failed rows are suppressed a
   const before = state.log.length;
   const gmail = fakeGmail();
   const reportRows = parseMailmeteorReport(
-    "Email,Status,Reason\ninfo@good.example,Delivered,\ninfo@bad.example,Bounced,550 mailbox not found\nunknown@other.example,Sent,\n",
+    "Email,Status,Reason\ninfo@good.example,Delivered,\ninfo@bad.example,Bounced,550 mailbox not found\nghost@nowhere.example,Bounced,550 no such user\nunknown@other.example,Sent,\n",
   );
   const summary = await applyMailmeteorImport({ state, reportRows, gmail, removeDrafts: true, now: new Date(NOW) });
-  assert.deepEqual({ sent: summary.sent, bounced: summary.bounced, ignored: summary.ignored, matched: summary.matched }, { sent: 1, bounced: 1, ignored: 0, matched: 2 });
+  assert.deepEqual(
+    { sent: summary.sent, bounced: summary.bounced, ignored: summary.ignored, matched: summary.matched, suppressedNew: summary.suppressedNew },
+    { sent: 1, bounced: 2, ignored: 0, matched: 2, suppressedNew: 2 },
+  );
   assert.deepEqual(summary.unmatched, ["unknown@other.example"]);
   assert.equal(good.status, "sent");
   assert.equal(bad.status, "bounced");
   assert.deepEqual(gmail.deleted.sort(), ["draft-1", "draft-2"]);
 
   const sup = state.suppressions.entries;
-  assert.equal(sup.length, 1);
+  assert.equal(sup.length, 2);
   assert.equal(sup[0].email, "info@bad.example");
   assert.match(sup[0].reason, /550 mailbox not found/);
-  assert.equal(state.log.slice(before).map((e) => e.type).sort().join(","), "mailmeteor_failed,mailmeteor_sent");
+  assert.equal(sup[1].email, "ghost@nowhere.example", "a failed address is suppressed even with no matching draft");
+  assert.equal(sup[1].company, "");
+  assert.equal(state.log.slice(before).map((e) => e.type).sort().join(","), "bounced,mailmeteor_failed,mailmeteor_sent");
 
   // the bounced address is blocked in future lists
   const lists = tinyLists({
@@ -471,6 +479,68 @@ test("Mailmeteor import: sent rows close the draft, failed rows are suppressed a
   const reloaded = await loadState(root);
   assert.equal(reloaded.suppressions.entries[0].email, "info@bad.example");
   assert.deepEqual(reloaded.drafts.prepared.map((d) => d.status), ["sent", "bounced"]);
+});
+
+test("Mailmeteor import never closes a draft that was not queued for Mailmeteor", async () => {
+  const { state } = await freshState();
+  const open = draftDraft(1, { email: "open@open.example", domain: "open.example", companyKey: "open.example", status: "prepared" });
+  state.drafts.prepared.push(open);
+  await saveDrafts(state);
+  const reportRows = parseMailmeteorReport("Email,Status,Reason\nopen@open.example,Sent,\nghost@nowhere.example,Failed,550 no such user\n");
+  const summary = await applyMailmeteorImport({ state, reportRows, now: new Date(NOW) });
+  assert.equal(open.status, "prepared");
+  assert.equal(summary.sent, 0);
+  assert.deepEqual(summary.unmatched, ["open@open.example"]);
+  assert.equal(summary.bounced, 1);
+  assert.deepEqual(state.suppressions.entries.map((e) => e.email), ["ghost@nowhere.example"]);
+  assert.equal(state.log.filter((e) => e.type === "mailmeteor_sent").length, 0);
+  assert.equal(state.log.filter((e) => e.type === "bounced").length, 1);
+});
+
+test("bounce and cancel keep the Mailmeteor batch CSV in step with the queue", async () => {
+  const { dir, state } = await freshState();
+  const cfg = { ...config, limits: { ...config.limits, mailmeteorPerDay: 4 } };
+  state.drafts.prepared.push(
+    draftDraft(1, { email: "a@co1.example" }), draftDraft(2, { email: "b@co2.example" }), draftDraft(3, { email: "c@co3.example" }),
+  );
+  await saveDrafts(state);
+  const mmDir = path.join(dir, "mm");
+  const queued = await executeSend({
+    state, config: cfg, prepared: state.drafts.prepared, usage: computeUsage(state.log, NOW, cfg),
+    transport: "mailmeteor", gmail: null, mailmeteorDir: mmDir, now: new Date(NOW),
+  });
+  assert.equal(queued.batches.length, 1);
+  const file = queued.batches[0].file;
+  const batchEmails = async () => parseCsvObjects(await fs.readFile(file, "utf8")).rows.map((r) => r.Email);
+  assert.deepEqual(await batchEmails(), ["a@co1.example", "b@co2.example", "c@co3.example"]);
+
+  await recordBounce({ state, email: "a@co1.example", now: new Date(NOW) });
+  assert.equal(state.drafts.prepared[0].status, "bounced");
+  assert.deepEqual(await batchEmails(), ["b@co2.example", "c@co3.example"]);
+
+  const canceled = await cancelMailmeteorBatch({ state, batchFile: file, now: new Date(NOW) });
+  assert.equal(canceled, 2);
+  await assert.rejects(fs.stat(file), { code: "ENOENT" });
+  assert.deepEqual(state.drafts.prepared.map((d) => d.status), ["bounced", "prepared", "prepared"]);
+});
+
+test("cancel then Gmail send counts one email once, as a direct send", async () => {
+  const { dir, state } = await freshState();
+  const d = draftDraft(1, { status: "queued_mailmeteor", batchFile: path.join(os.tmpdir(), "old-batch.csv") });
+  state.drafts.prepared.push(d);
+  await queueEvent(state, d, hoursAgo(1));
+  await saveDrafts(state);
+  await cancelMailmeteorBatch({ state, batchFile: d.batchFile, now: new Date(NOW - 30 * 60 * 1000) });
+  assert.equal(d.status, "prepared");
+  const gmail = fakeGmail();
+  const res = await executeSend({
+    state, config, prepared: state.drafts.prepared, usage: computeUsage(state.log, NOW - 10 * 60 * 1000, config),
+    transport: "gmail", gmail, mailmeteorDir: path.join(dir, "mm"), now: new Date(NOW),
+  });
+  assert.equal(res.sent.length, 1);
+  assert.equal(d.status, "sent");
+  const u = computeUsage(state.log, NOW, config);
+  assert.deepEqual({ mailmeteorDay: u.mailmeteorDay, mailmeteorMonth: u.mailmeteorMonth, directDay: u.directDay, gmailDay: u.gmailDay }, { mailmeteorDay: 0, mailmeteorMonth: 0, directDay: 1, gmailDay: 1 });
 });
 
 // ---------- bounces ----------
@@ -603,6 +673,10 @@ test("env parsing, page decoding, and email helpers", () => {
   const cfHex = [key, ...[..."info@example.com"].map((c) => c.charCodeAt(0) ^ key)].map((b) => b.toString(16).padStart(2, "0")).join("");
   const cf = decodePage(`<span data-cfemail="${cfHex}">Email</span>`);
   assert.equal(pageHasEmail({ body: cf }, "info@example.com"), true);
+  // HTML numeric entities (decimal and hex) used in mailto links
+  const entities = decodePage("&#105;&#110;&#102;&#111;&#64;alita.com and &#x73;&#x61;&#x6c;&#x65;&#x73;&#64;seachem.com");
+  assert.equal(pageHasEmail({ body: entities }, "info@alita.com"), true);
+  assert.equal(pageHasEmail({ body: entities }, "sales@seachem.com"), true);
   assert.equal(pageHasEmail({ body: "no contact here" }, "info@acme.example"), false);
 
   assert.equal(normalizeDomain("https://www.Example.com/Path?x=1"), "example.com");
@@ -612,4 +686,27 @@ test("env parsing, page decoding, and email helpers", () => {
   assert.equal(normalizeCompany("Acme (US) LLC"), "acme");
   assert.equal(domainMatches("ncma.bigelow.org", "bigelow.org"), true);
   assert.equal(domainMatches("notbigelow.org", "bigelow.org"), false);
+});
+
+test("CLI: dry-run reports true list counts; send refuses to send without approval", async () => {
+  const repoRoot = path.dirname(ROOT);
+  const cli = path.join(ROOT, "outreach.mjs");
+  const dry = await execFileAsync(process.execPath, [cli, "dry-run"], { cwd: repoRoot, maxBuffer: 4 * 1024 * 1024 });
+  assert.match(dry.stdout, /\| C: algae components \| 77 \| 71 \| 6 \| 58 \| 5 \| 0 \| 14 \| 0 \|/);
+  const segC = dry.stdout.slice(dry.stdout.indexOf("## Segment C"));
+  assert.match(segC, /- Verified email addresses: 71/);
+  assert.match(segC, /- Contact form rows on the list: 6/);
+  assert.doesNotMatch(segC, /Verified email addresses: 58/);
+  assert.match(segC, /Already emailed on 2026-12-27 and skipped: /);
+
+  const preview = await execFileAsync(process.execPath, [cli, "send"], { cwd: repoRoot });
+  assert.match(preview.stdout, /No prepared drafts to send/);
+
+  for (const flags of [["--live"], ["--live", "--approved"], ["--live", "--approved", "--by", "Someone Else"], ["--live", "--by", "Cameron Orr"]]) {
+    await assert.rejects(
+      execFileAsync(process.execPath, [cli, "send", ...flags], { cwd: repoRoot }),
+      (err) => /Refusing to send/.test(err.stderr),
+      `expected refusal for: ${flags.join(" ")}`,
+    );
+  }
 });

@@ -58,10 +58,6 @@ export function isHttpUrl(v) {
   }
 }
 
-export function escapeRegExp(s) {
-  return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
 export function wordCount(s) {
   return String(s ?? "").trim().split(/\s+/).filter(Boolean).length;
 }

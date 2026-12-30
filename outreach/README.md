@@ -64,17 +64,17 @@ Create the credentials in Google Cloud, then store them in `outreach/.env` (neve
 6. Run `node outreach/outreach.mjs gmail-auth`. Open the printed URL, sign in as cameronorr2011@gmail.com, and approve.
 7. Paste the printed `GMAIL_REFRESH_TOKEN=...` line into `outreach/.env`.
 
-The script uses the scopes `gmail.compose`, `gmail.send`, and `gmail.modify` (read for bounce notices, draft delete). It checks that the token belongs to cameronorr2011@gmail.com before it sends or drafts anything.
+The script uses the scopes `gmail.modify` (drafts, read for bounce notices) and `gmail.send`. It checks that the token belongs to cameronorr2011@gmail.com before it sends or drafts anything.
 
 Note: if the Google Cloud app stays in "Testing" mode, Google can expire the refresh token after about 7 days. Run `gmail-auth` again if the script reports a token error.
 
 ## The approval flow
 
 1. `node outreach/outreach.mjs drafts --review` creates one Gmail draft per segment, addressed to cameronorr2011@gmail.com. Each draft holds a short note, a fill-in example, and the exact letter with its `Subject:` line. The draft IDs are saved in `state/drafts.json`.
-2. Cameron reads the three drafts in Gmail and replies "approved" (or asks for edits). Nothing is sent yet.
+2. Cameron reads the three drafts in Gmail and replies "approved", or replies with the changes he wants. The letters are edited in `templates/` (then `drafts --review` refreshes the approval copies). The script does not read edits made inside the Gmail drafts. Nothing is sent yet.
 3. `node outreach/outreach.mjs drafts --merge --limit 10` creates recipient Gmail drafts from the eligible rows. Each draft is a real draft addressed to that company, already filled in. Use `--segment A|B|C`, `--company text`, `--limit N`, or `--all`. Drafts are not sent.
 4. `node outreach/outreach.mjs send` shows the send plan and changes nothing.
-5. `node outreach/outreach.mjs send --live --approved --by "Cameron Orr"` sends. Without `--live --approved --by` (with the exact sender name) the command refuses to send and no draft leaves the mailbox.
+5. `node outreach/outreach.mjs send --live --approved --by "Cameron Orr"` sends. Without `--live --approved --by` (with the exact sender name) the command refuses to send and no draft leaves the mailbox. It also refuses if an approval draft is not on record for a segment being sent.
 
 `safe` rules before every send: the address must not be on the bounce list, the company must not already be contacted (log or prior contacts), and two open drafts for the same company are blocked.
 
@@ -93,11 +93,11 @@ node outreach/outreach.mjs mailmeteor import <report.csv> --remove-drafts
 node outreach/outreach.mjs mailmeteor cancel <batch.csv>   # if you did not send the batch
 ```
 
-`import` reads a CSV with an email column and a status column (for example `email,status,reason`). `Sent`/`Delivered` closes the draft as sent. `Bounced`/`Failed` marks the draft bounced, adds the address to the bounce list, and logs `mailmeteor_failed`. `--remove-drafts` also deletes those Gmail drafts. `cancel` returns queued drafts to `prepared`; they are not counted as sent or toward the limits.
+`import` reads a CSV with an email column and a status column (for example `email,status,reason`). `Sent`/`Delivered` closes a queued draft as sent (a draft that was never queued for Mailmeteor is left open and reported as unmatched). `Bounced`/`Failed` marks the queued draft bounced, logs `mailmeteor_failed`, and adds the address to the bounce list even when no draft matches. `--remove-drafts` also deletes those Gmail drafts. `cancel` returns queued drafts to `prepared`, rewrites the batch CSV with the rows still queued (or removes it when empty), and does not count the rows as sent or toward the limits.
 
 ## Bounces and duplicates
 
-- `node outreach/outreach.mjs bounce --email addr --reason "550 user unknown"` adds one address to the bounce list and marks any open draft for it as bounced.
+- `node outreach/outreach.mjs bounce --email addr --reason "550 user unknown"` adds one address to the bounce list, marks any open draft for it as bounced, and rewrites (or removes) the Mailmeteor batch CSV that held it.
 - `node outreach/outreach.mjs scan-bounces --days 30` reads Gmail bounce and delay notices and suppresses the failed addresses. Use `--dry-run` to look first.
 - The script never emails an address on the bounce list. A row whose only address is suppressed becomes contact-form only (or is skipped if it has no contact form).
 - Duplicates are checked by website domain, normalized company name, and every email across all three lists and against the log. The same company is never emailed twice.

@@ -1,5 +1,5 @@
 import zlib from "node:zlib";
-import { normalizeEmail, isEmail } from "./util.mjs";
+import { normalizeEmail } from "./util.mjs";
 import { altEmails } from "./lists.mjs";
 
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
@@ -50,10 +50,16 @@ function cfDecode(hex) {
   }
 }
 
+function decodeEntity(entity, code) {
+  return Number.isInteger(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : entity;
+}
+
 export function decodePage(body) {
   let b = String(body || "");
   b = b
-    .replace(/&#0*64;|&#x0*40;/gi, "@")
+    // HTML numeric entities for every character, e.g. &#105; or &#x69; (used for mailto links).
+    .replace(/&#x([0-9a-f]{1,6});/gi, (m, hex) => decodeEntity(m, parseInt(hex, 16)))
+    .replace(/&#(\d{1,7});/g, (m, dec) => decodeEntity(m, Number(dec)))
     .replace(/\\u0040/gi, "@")
     .replace(/%40/g, "@")
     .replace(/\[\s*at\s*\]|\(\s*at\s*\)|_at_/gi, "@")
@@ -95,12 +101,12 @@ export async function liveVerifyLists(lists) {
   for (const seg of ["A", "B", "C"]) {
     for (const row of lists[seg].rows) {
       if (row.email) {
-        jobs.push({ seg, company: row.company, kind: "email", email: row.email, url: row.source_page, required: true });
+        jobs.push({ seg, company: row.company, kind: "email", email: row.email, url: row.source_page });
         for (const a of altEmails(row)) {
-          jobs.push({ seg, company: row.company, kind: "alt", email: a, url: row.source_page, alternateUrl: row.contact_page, required: false });
+          jobs.push({ seg, company: row.company, kind: "alt", email: a, url: row.source_page, alternateUrl: row.contact_page });
         }
       } else {
-        jobs.push({ seg, company: row.company, kind: "form", email: null, url: row.contact_form_url || row.source_page, required: false });
+        jobs.push({ seg, company: row.company, kind: "form", email: null, url: row.contact_form_url || row.source_page });
       }
     }
   }
@@ -144,4 +150,3 @@ export async function liveVerifyLists(lists) {
   return { results, summary };
 }
 
-export { isEmail };
