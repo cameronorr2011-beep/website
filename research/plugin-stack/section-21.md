@@ -63,9 +63,9 @@ hyperframes.
 ### Delegation and subagents
 
 - **stablyai/orca** — MIT. Fleet of agents on your own subscriptions.
-  Install is a desktop GUI app (macOS/Windows/Linux) from orca.dev or
-  `brew install --cask stablyai/orca/orca`. Cloud note: it does not work in
-  a cloud chat; there is no headless or cloud install in the README.
+  Desktop GUI app only (macOS/Windows/Linux), from orca.dev or
+  `brew install --cask stablyai/orca/orca`. Not usable in Freebuff cloud
+  chats; there is no headless or cloud install in the README.
 
 - **ruvnet/ruflo** — MIT. Multi-agent swarms, MCP server and hooks.
   ```bash
@@ -89,8 +89,8 @@ hyperframes.
   optional paid API keys or database access. Install only the skills a job
   needs.
 
-- **Imbad0202/academic-research-skills** — CC BY-NC 4.0 (non-commercial; not
-  MIT). Research to finalize pipeline.
+- **Imbad0202/academic-research-skills** — CC BY-NC 4.0. Non-commercial use
+  only; not MIT. Research to finalize pipeline.
   ```text
   /plugin marketplace add Imbad0202/academic-research-skills
   /plugin install academic-research-skills
@@ -163,3 +163,96 @@ hyperframes.
   asks which skills to install. Partner tools in the README are optional and
   some are paid. Claude Code plugin needs interactive `/plugin`; use `npx`
   in a cloud chat.
+
+### Second batch (added 2026-12-30)
+
+- **headroomlabs-ai/headroom** — Apache-2.0. Token compression for tool
+  output, logs, files and RAG, as a proxy or MCP server. No API key.
+  ```bash
+  uv tool install --python 3.13 "headroom-ai[all]"
+  headroom proxy --port 8787
+  headroom mcp install
+  ```
+  Or `pip install "headroom-ai[all]"`. MCP config for a client that cannot
+  find the command:
+  ```toml
+  [mcp_servers.headroom]
+  command = "headroom"
+  args = ["mcp", "serve"]
+  ```
+  Set `HEADROOM_OFFLINE=1` to keep it offline.
+
+- **cheaper-inference/OmniRoute** — MIT. One endpoint to hundreds of models
+  with free-tier routing, caching and token compression. Needs Node 22.22.2+
+  (or Docker).
+  ```bash
+  npm install -g --ignore-scripts --include=optional omniroute
+  omniroute
+  ```
+  Then open `http://localhost:20128`, set a password, connect a provider and
+  create a key in Dashboard -> API Keys. Endpoint is
+  `http://localhost:20128/v1`. Some free tiers need provider accounts; paid
+  keys are optional. **Warning: it stores provider API keys on the local disk**
+  (encrypted with AES-256-GCM when `STORAGE_ENCRYPTION_KEY` is set, plaintext
+  without it). Ask Cameron for approval before using it or adding any key.
+
+- **earendil-works/pi** — MIT. Agent toolkit with a coding CLI and TUI.
+  Needs Node 22.19+.
+  ```bash
+  curl -fsSL https://pi.dev/install.sh | sh   # or: npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+  pi update
+  ```
+  Cloud note: the TUI needs an interactive terminal; use one-shot flags in a
+  non-interactive cloud shell. It uses your own model provider login or key.
+
+- **herdrdev/herdr** — Apache-2.0. Terminal runtime for running many coding
+  agents side by side.
+  ```bash
+  curl -fsSL https://herdr.dev/install.sh | sh   # or: brew install herdr / mise use -g herdr
+  herdr
+  ```
+  Cloud note: a TUI and background terminal server; it needs a real terminal,
+  not a headless job.
+
+- **OthersideAI/self-operating-computer** — MIT. Computer-use agent driven by
+  screenshots, clicks and keys.
+  ```bash
+  pip install self-operating-computer
+  operate
+  ```
+  Needs a model API key: OpenAI by default, or Gemini, Claude, Qwen or a local
+  Ollama model. Cloud note: needs a desktop display plus screen recording and
+  accessibility permissions; not usable in a headless cloud chat without a
+  virtual desktop.
+
+- **sickn33/agentic-awesome-skills** — MIT code, CC BY 4.0 original writing;
+  imported skills keep their own terms. 4,000+ reusable agent skills.
+  Install one skill with GitHub CLI:
+  ```bash
+  gh skill preview sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md@v23.8.0
+  gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent codex --scope user --pin v23.8.0
+  ```
+  Use `--agent claude-code` for Claude Code. Do not install all skills; read
+  each `SKILL.md` and check its licence first.
+
+- **apify/apify-mcp-server** — MIT. MCP server for scraping sites, maps and
+  shops through Apify Actors. Hosted endpoint `https://mcp.apify.com`.
+  ```bash
+  claude mcp add apify "https://mcp.apify.com" -t http
+  ```
+  Local stdio instead (Node 22+): `npx -y @apify/actors-mcp-server` with env
+  `APIFY_TOKEN`. Free tier: connecting is free, the free plan includes $5 of
+  monthly platform usage; Actor runs above that bill to the Apify account.
+  Ask Cameron before running paid Actors.
+
+- **mudler/LocalAI** — MIT. Run language, voice, image and video models on
+  your own hardware. No API key.
+  ```bash
+  curl -sSL https://localai.io/install.sh | sh
+  # or Docker Compose:
+  curl -fsSL https://localai.io/install/docker-compose.yaml -o docker-compose.yaml
+  docker compose up -d
+  ```
+  Then open `http://localhost:8080` and load a model. Cloud note: works on a
+  CPU-only cloud VM, but large models need RAM or a GPU; local hardware is
+  faster.
