@@ -52,6 +52,8 @@ node outreach/outreach.mjs dry-run --out outreach/dry-run/report.md
 node outreach/outreach.mjs status           # counts, limits used, review drafts, open drafts
 ```
 
+`audit --live` fetches every `source_page` again with a plain HTTP request. Some sites block automated requests (403 or timeout) or show contact details only after JavaScript runs; those rows print `CHECK`, not `FAIL`. Only a reachable page that lacks the email prints `FAIL`, and PDF sources are listed for a quick hand check.
+
 ## Gmail API setup (one time)
 
 Create the credentials in Google Cloud, then store them in `outreach/.env` (never commit that file):
