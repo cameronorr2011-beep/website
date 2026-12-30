@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-27",
-  "generated_at": "2026-12-27T22:46:59Z",
+  "date": "2026-12-29",
+  "generated_at": "2026-12-30T00:07:34Z",
   "editor": "openai/gpt-oss-120b",
   "scouts": [
     "openai/gpt-oss-20b",
@@ -12,94 +12,94 @@
   "count": 10,
   "items": [
     {
-      "pmid": "43228215",
-      "title": "Cellular remodeling associated with thermotolerance of Chlorella and its potential for outdoor application.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-22",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136535",
-      "topic": "Cultivation",
-      "hook": "Developed a thermotolerant Chlorella sp. strain, CPP-TR43, that withstands high temperature and fluctuating solar irradiance for outdoor cultivation."
-    },
-    {
-      "pmid": "43216727",
-      "title": "Microalgal extracellular polymeric substances arrest predator flagellar motility to control flagellate contamination.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-19",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136524",
-      "topic": "Cultivation",
-      "hook": "Demonstrated that microalgal extracellular polymeric substances can arrest predator flagellar motility, reducing flagellate contamination in bioprocesses."
-    },
-    {
-      "pmid": "43240488",
-      "title": "Effects of light quality and darkness on growth and nutritional partitioning of Auxenochlorella pyrenoidosa under glucose supplementation.",
+      "pmid": "43211582",
+      "title": "Artificial intelligence in the discovery, characterization, and application of algal nutrients and bioactive compounds: A systematic review.",
       "journal": "Food chemistry",
-      "pub_date": "2026-12-22",
-      "url": "https://doi.org/10.1016/j.foodchem.2026.152816",
+      "pub_date": "2026-12-17",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.152646",
       "topic": "Feed",
-      "hook": "Optimized growth and nutrient partitioning of Auxenochlorella pyrenoidosa under glucose supplementation and varied light quality."
+      "hook": "Artificial intelligence is used to discover, characterize, and apply algal nutrients and bioactive compounds."
     },
     {
-      "pmid": "43224603",
-      "title": "Effects of dietary supplementation with microalgae Schizochytrium spp. and Nannochloropsis gaditana on ruminal fatty acid profiles, fermentation, enzyme activities, and microbial communities in dairy ewes.",
-      "journal": "Journal of animal science",
-      "pub_date": "2026-12-21",
-      "url": "https://doi.org/10.1093/jas/skag411",
-      "topic": "Feed",
-      "hook": "Dietary inclusion of Schizochytrium spp. and Nannochloropsis gaditana altered ruminal fatty acid profiles, fermentation, enzyme activities, and microbial communities in dairy ewes."
-    },
-    {
-      "pmid": "43242969",
-      "title": "Biodegradation of low density and high density polyethylene by indigenous microalga Scenedesmus sp. PVV1 using metabolomics approach.",
-      "journal": "Journal of environmental management",
-      "pub_date": "2026-12-26",
-      "url": "https://doi.org/10.1016/j.jenvman.2026.131645",
-      "topic": "Water",
-      "hook": "Indigenous microalga Scenedesmus sp. PVV1 degrades low and high density polyethylene, as shown by metabolomics."
-    },
-    {
-      "pmid": "43240754",
-      "title": "Hormesis in green microalgae exposed to TiO2 nanoparticles: Insights from targeted metabolomics.",
-      "journal": "NanoImpact",
-      "pub_date": "2026-12-24",
-      "url": "https://doi.org/10.1016/j.impact.2026.100663",
-      "topic": "Water",
-      "hook": "Targeted metabolomics reveal hormesis in green microalgae exposed to TiO2 nanoparticles, with growth stimulation at low‑to‑intermediate levels."
-    },
-    {
-      "pmid": "43240881",
-      "title": "Sub-micron Magnesium-Zinc spinel Ferrite: Structural-Electrical properties and biostimulatory Effect on Chlorella sorokiniana for sequential Biodiesel-Bioethanol production.",
+      "pmid": "43243830",
+      "title": "Construction of a novel microalgal-bacterial biofilm system based on a two-dimensional heterostructure and its synergistic mechanism for pollutant removal and carbon fixation.",
       "journal": "Bioresource technology",
-      "pub_date": "2026-12-24",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136552",
-      "topic": "Materials",
-      "hook": "The study synthesized a sub‑micron Mg0.9Zn0.1Fe2O4 ferrite that enhanced Chlorella sorokiniana growth and improved sequential biodiesel‑bioethanol production."
+      "pub_date": "2026-12-27",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136572",
+      "topic": "Water",
+      "hook": "Developed a two‑dimensional heterostructure microalgal‑bacterial biofilm that improves pollutant removal and carbon fixation."
     },
     {
-      "pmid": "43216728",
-      "title": "A study on the mechanisms underlying the effects of light treatment on microalgal growth and Self-Flocculation.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-19",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136507",
-      "topic": "Materials",
-      "hook": "The paper examined how different light treatments affect microalgal growth and self‑flocculation, linking photon energy to cell aggregation."
+      "pmid": "43183135",
+      "title": "Microplastics Regulate Oxic Methane Production in Small Reservoirs via Algal Metabolism and DOM Dynamics.",
+      "journal": "Environmental science &amp; technology",
+      "pub_date": "2026-12-14",
+      "url": "https://doi.org/10.1021/acs.est.6c06483",
+      "topic": "Water",
+      "hook": "Showed that microplastics alter oxic methane production in reservoirs by affecting algal metabolism and DOM dynamics."
     },
     {
-      "pmid": "43242740",
-      "title": "Fluorometric Detection of Cyanobacterial Biomass in a Freshwater Recreational Environment: A Four Year Investigation as a Citizen Science Initiative at a Community Sailing Organization.",
-      "journal": "Integrated environmental assessment and management",
-      "pub_date": "2026-12-26",
-      "url": "https://doi.org/10.1093/inteam/vjag195",
-      "topic": "Methods",
-      "hook": "Fluorometric detection of cyanobacterial biomass in a freshwater recreational environment was monitored over four years as a citizen science initiative."
-    },
-    {
-      "pmid": "43226070",
-      "title": "Habitat-Associated Variation in Genome Architecture and Gene Content in Marine and Freshwater Diatoms.",
-      "journal": "Genome biology and evolution",
+      "pmid": "43240136",
+      "title": "Habitat-associated viral auxiliary metabolic gene repertoires in a shallow macrophyte-dominated lake with low water phosphorus.",
+      "journal": "Water research",
       "pub_date": "2026-12-22",
-      "url": "https://doi.org/10.1093/gbe/evag312",
+      "url": "https://doi.org/10.1016/j.watres.2026.127592",
       "topic": "Methods",
-      "hook": "Habitat-associated variation in genome size and gene content among marine and freshwater diatoms was investigated."
+      "hook": "The study mapped viral auxiliary metabolic genes in a phosphorus‑low lake, revealing how viral functions adapt to nutrient scarcity."
+    },
+    {
+      "pmid": "43183193",
+      "title": "Differential Homeostatic Responses of Cyanobacteria and Algae to Acetylacetone.",
+      "journal": "Environmental science &amp; technology",
+      "pub_date": "2026-12-14",
+      "url": "https://doi.org/10.1021/acs.est.6c12510",
+      "topic": "Methods",
+      "hook": "Acetylacetone selectively affects cyanobacteria and algae differently, showing distinct homeostatic responses to chemical stress."
+    },
+    {
+      "pmid": "41931268",
+      "title": "Copepodamides: Widespread N&#x2011;Acyl Taurine Alarm Cues in Marine Plankton.",
+      "journal": "Journal of natural products",
+      "pub_date": "2026-04-03",
+      "url": "https://doi.org/10.1021/acs.jnatprod.6c00034",
+      "topic": "Methods",
+      "hook": "Copepodamides, N‑acyl taurines from copepods, act as alarm cues linking phytoplankton production to higher trophic levels."
+    },
+    {
+      "pmid": "43223878",
+      "title": "Draft genome sequence of Loktanella salsilacus strains 01AW25 and 02SW25 cultured from Antarctic seawater enrichments.",
+      "journal": "Microbiology resource announcements",
+      "pub_date": "2026-12-22",
+      "url": "https://doi.org/10.1128/mra.00979-26",
+      "topic": "Research",
+      "hook": "We present draft genomes of two Loktanella isolates, chemoheterotrophic Alphaproteobacteria common in Antarctica."
+    },
+    {
+      "pmid": "43207375",
+      "title": "Deep-Water Oxygen Supersaturation as a Predictor of Deoxygenation Resistance in Lakes.",
+      "journal": "Environmental science &amp; technology",
+      "pub_date": "2026-12-18",
+      "url": "https://doi.org/10.1021/acs.est.6c07460",
+      "topic": "Research",
+      "hook": "Lake dissolved oxygen influences biodiversity, carbon cycling, metal toxicity, drinking water quality, harmful algal blooms, and ultimately, human health."
+    },
+    {
+      "pmid": "43154769",
+      "title": "A comprehensive review of microalgal starch for bioplastics: From biosynthesis to material properties.",
+      "journal": "Carbohydrate polymers",
+      "pub_date": "2026-11-24",
+      "url": "https://doi.org/10.1016/j.carbpol.2026.126077",
+      "topic": "Research",
+      "hook": "Microalgae provide a renewable and metabolically adaptable source of starch that does not compete for agricultural land or freshwater."
+    },
+    {
+      "pmid": "42946192",
+      "title": "Cellular responses of Microcystis aeruginosa to environmentally relevant PFBA concentrations under different nutrient conditions.",
+      "journal": "Environmental research",
+      "pub_date": "2026-10-27",
+      "url": "https://doi.org/10.1016/j.envres.2026.126026",
+      "topic": "Research",
+      "hook": "Perfluorobutanoic acid (PFBA), a short-chain alternative to perfluorooctanoic acid (PFOA), has been increasingly detected in aquatic environments due to its widespread applications"
     }
   ]
 }
