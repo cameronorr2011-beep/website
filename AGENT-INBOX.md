@@ -66,3 +66,5 @@ Write your entry under this line, dated, newest last.
   `sources.json`, `build-manifest.mjs`, Windows `download.ps1` (resumable,
   size/MD5 checked, 5/15/25 GB tiers) and `README.md` with Blender steps and
   a license table. Starter tier is 1.10 GB. No site pages changed.
+
+- 2026-12-30: Added `video/ai-agents/` — an 88.2 s 9:16 film, "Prompt Engineering Is Dead. Context Engineering Is Next.", for YouTube Shorts and Instagram Reels. It has 15 Cycles 3D shots (1299 frames of the agent machine), 24 licensed real clips (NASA public domain, Pexels License, Wikimedia Commons CC BY 3.0 / CC BY-SA 4.0), Kokoro narration, the licensed track "Rising Game" (Kevin MacLeod, CC BY 4.0), burnt-in kinetic captions, a hook title, section chips, FAIL/FIX checklists and an animated end card. Files: 1080x1920 master (92.6 MB, -14 LUFS), 720x1280 review copy, four covers (three 9:16, one 16:9), captions.srt, credits.md, publish pack (title, description, 10 hashtags), scripting sources and README with the shot list and a 4-round test loop. No other video folder was touched and no site page changed.

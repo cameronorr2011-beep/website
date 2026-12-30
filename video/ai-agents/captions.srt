@@ -1,0 +1,91 @@
+1
+00:00:00,350 --> 00:00:02,002
+Prompt engineering is dead.
+
+2
+00:00:02,370 --> 00:00:04,299
+Context engineering is next.
+
+3
+00:00:04,570 --> 00:00:06,862
+An agent is not a smarter chatbot.
+
+4
+00:00:07,060 --> 00:00:09,651
+It's a model, with tools, memory, and a loop.
+
+5
+00:00:09,890 --> 00:00:12,971
+You give it a goal, and it works until the job is done.
+
+6
+00:00:13,290 --> 00:00:16,542
+A tool call is how the model touches the real world.
+
+7
+00:00:16,780 --> 00:00:20,523
+It searches, runs code, reads a file, or calls an API.
+
+8
+00:00:20,790 --> 00:00:24,063
+The tool does the work, and sends a real result back.
+
+9
+00:00:24,430 --> 00:00:26,274
+Memory is the agent's shelf.
+
+10
+00:00:26,540 --> 00:00:30,347
+It saves what matters: your preferences, the task, and what worked.
+
+11
+00:00:30,550 --> 00:00:34,890
+But a shelf is not a brain. If it keeps everything, it fills with noise.
+
+12
+00:00:35,130 --> 00:00:38,873
+So a good agent forgets. It ranks, and keeps only what helps.
+
+13
+00:00:39,190 --> 00:00:43,402
+Everything the model sees sits in one place: the context window.
+
+14
+00:00:43,600 --> 00:00:47,044
+Your prompt, the history, the tool results, and the memories.
+
+15
+00:00:47,260 --> 00:00:51,728
+When it fills with junk, the model gets slower, dumber, and forgets the start.
+
+16
+00:00:51,900 --> 00:00:54,341
+That's why context engineering is next.
+
+17
+00:00:54,710 --> 00:00:59,029
+So how does an agent actually work? Plan. Act. Observe. Repeat.
+
+18
+00:00:59,400 --> 00:01:02,780
+It plans a step. It calls a tool. It reads the result.
+
+19
+00:01:03,020 --> 00:01:06,848
+Then it loops, with better information. That loop is the agent.
+
+20
+00:01:07,220 --> 00:01:13,587
+Agents fail in three ways. Context overflows. Memory goes stale. And the loop never stops.
+
+21
+00:01:13,860 --> 00:01:20,035
+The fix is design. Trim what goes in. Save what matters. Check the result before you loop again.
+
+22
+00:01:20,400 --> 00:01:24,356
+The skill is no longer writing prompts. It is designing the loop.
+
+23
+00:01:24,630 --> 00:01:26,686
+Follow for more AI, made simple.
