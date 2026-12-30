@@ -4,6 +4,8 @@ An 88.2-second, 9:16 film for YouTube Shorts and Instagram Reels by Cameron Orr.
 
 ![cover](covers/cover_01_core.jpg)
 
+**Google Drive folder (shared: anyone with the link):** https://drive.google.com/drive/folders/11C5TxUSa6VCcqDpTwita6ku4jazI6bmI — master, review copy, four covers, description.txt, README.md, credits.md, captions.srt, youtube-post-pack.md.
+
 ## Deliverables
 
 | File | What it is |
