@@ -1,0 +1,17 @@
+Prompt Engineering Is Dead. Context Engineering Is Next.
+
+Prompt engineering is dead. Context engineering is next. Here is how an AI agent actually works: tools, memory and the loop.
+
+An agent is not a smarter chatbot. It is a model with tools, memory and a loop that keeps going until the job is done. A tool call is how the model touches the real world. Memory is the agent's shelf: it saves what matters and forgets what does not. Everything the model sees sits in one context window, so when that window fills with junk, the model gets slower, dumber and forgets the start. That is why context engineering is next.
+
+Inside this short: a working agent machine rendered in 3D (Blender Cycles): a plasma core, a robot arm that picks tools, a glass memory shelf, a glass context tank that overflows, and a loop track that runs Plan, Act, Observe, Repeat. Real footage of mission control, robotics and supercomputers sits beside it.
+
+The loop in one line: Plan. Act. Observe. Repeat. Then trim what goes in, save what matters, and check the result before you loop again.
+
+Agents fail in three ways: context overflows, memory goes stale, and the loop never stops.
+
+Follow for more AI, made simple.
+
+Music: "Rising Game" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/. Footage: NASA (public domain), Pexels (Pexels License), Wikimedia Commons (CC BY 3.0, CC BY-SA 4.0). Full credits: video/ai-agents/credits.md.
+
+#AIagents #ContextEngineering #PromptEngineering #AI #LLM #AgenticAI #ArtificialIntelligence #MachineLearning #TechExplained #AIshorts

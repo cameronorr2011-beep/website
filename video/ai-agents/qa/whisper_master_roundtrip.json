@@ -1,0 +1,27 @@
+{
+ "source": "how-ai-agents-work_1080x1920_master.mp4 audio (AAC 320k) -> 16 kHz mono",
+ "model": "faster-whisper base.en int8",
+ "music": "Rising Game - Kevin MacLeod (incompetech.com), CC BY 4.0",
+ "ref_words": 239,
+ "hyp_words": 239,
+ "word_ratio": 0.992,
+ "diffs": [
+  [
+   [
+    "your"
+   ],
+   [
+    "you're"
+   ]
+  ],
+  [
+   [
+    "design"
+   ],
+   [
+    "designed"
+   ]
+  ]
+ ],
+ "hyp": "Prompt engineering is dead. Context engineering is next. An agent is not a smarter chatbot. It's a model with tools, memory, and a loop. You give it a goal and it works until the job is done. A tool call is how the model touches the real world. It searches, runs code, reads a file or calls an API. The tool does the work and sends a real result back. Memory is the agent's shelf. It saves what matters, your preferences, the task, and what worked. But a shelf is not a brain if it keeps everything it fills with noise. So a good agent forgets, it ranks and keeps only what helps. Everything the model sees sits in one place, the context window. You're prompt the history, the tool results, and the memories. When it fills with junk, the model gets slower, dumber, and forgets the start. That's why context engineering is next. So how does an agent actually work, plan, act, observe, repeat? It plans a step, it calls a tool, it reads the result. Then it loops with better information, that loop is the agent. Agents fail in three ways. Context overflows, memory goes stale, and the loop never stops. The fix is designed, trim what goes in, save what matters, check the result before you loop again. The skill is no longer writing prompts, it is designing the loop. Follow for more AI made simple."
+}

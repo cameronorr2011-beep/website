@@ -1,0 +1,630 @@
+{
+ "3d": {
+  "D1": {
+   "n": 60,
+   "diff_start_mid": [
+    60.63,
+    82.47
+   ],
+   "diff_mid_end": [
+    59.39,
+    82.1
+   ],
+   "diff_start_end": [
+    73.62,
+    89.8
+   ],
+   "status": "MOVES"
+  },
+  "D2": {
+   "n": 84,
+   "diff_start_mid": [
+    25.03,
+    53.13
+   ],
+   "diff_mid_end": [
+    25.78,
+    54.19
+   ],
+   "diff_start_end": [
+    32.55,
+    61.01
+   ],
+   "status": "MOVES"
+  },
+  "D3a": {
+   "n": 90,
+   "diff_start_mid": [
+    45.38,
+    73.05
+   ],
+   "diff_mid_end": [
+    43.58,
+    69.7
+   ],
+   "diff_start_end": [
+    49.63,
+    74.88
+   ],
+   "status": "MOVES"
+  },
+  "D3b": {
+   "n": 60,
+   "diff_start_mid": [
+    36.52,
+    58.82
+   ],
+   "diff_mid_end": [
+    36.91,
+    60.14
+   ],
+   "diff_start_end": [
+    41.37,
+    67.96
+   ],
+   "status": "MOVES"
+  },
+  "D4": {
+   "n": 84,
+   "diff_start_mid": [
+    19.82,
+    37.82
+   ],
+   "diff_mid_end": [
+    22.27,
+    42.08
+   ],
+   "diff_start_end": [
+    20.02,
+    42.74
+   ],
+   "status": "MOVES"
+  },
+  "D4b": {
+   "n": 84,
+   "diff_start_mid": [
+    30.04,
+    49.22
+   ],
+   "diff_mid_end": [
+    23.97,
+    40.94
+   ],
+   "diff_start_end": [
+    25.73,
+    45.91
+   ],
+   "status": "MOVES"
+  },
+  "D4c": {
+   "n": 93,
+   "diff_start_mid": [
+    18.78,
+    36.45
+   ],
+   "diff_mid_end": [
+    16.19,
+    33.67
+   ],
+   "diff_start_end": [
+    18.35,
+    38.76
+   ],
+   "status": "MOVES"
+  },
+  "D5": {
+   "n": 96,
+   "diff_start_mid": [
+    26.9,
+    54.02
+   ],
+   "diff_mid_end": [
+    32.42,
+    54.5
+   ],
+   "diff_start_end": [
+    45.35,
+    66.83
+   ],
+   "status": "MOVES"
+  },
+  "D5b": {
+   "n": 90,
+   "diff_start_mid": [
+    38.41,
+    65.98
+   ],
+   "diff_mid_end": [
+    43.58,
+    64.38
+   ],
+   "diff_start_end": [
+    57.68,
+    83.97
+   ],
+   "status": "MOVES"
+  },
+  "D6": {
+   "n": 96,
+   "diff_start_mid": [
+    33.56,
+    72.66
+   ],
+   "diff_mid_end": [
+    32.45,
+    74.24
+   ],
+   "diff_start_end": [
+    41.61,
+    82.48
+   ],
+   "status": "MOVES"
+  },
+  "D6b": {
+   "n": 90,
+   "diff_start_mid": [
+    51.98,
+    85.28
+   ],
+   "diff_mid_end": [
+    53.27,
+    88.4
+   ],
+   "diff_start_end": [
+    58.85,
+    88.4
+   ],
+   "status": "MOVES"
+  },
+  "D8b": {
+   "n": 96,
+   "diff_start_mid": [
+    52.09,
+    84.95
+   ],
+   "diff_mid_end": [
+    46.51,
+    82.4
+   ],
+   "diff_start_end": [
+    51.32,
+    84.7
+   ],
+   "status": "MOVES"
+  },
+  "D7": {
+   "n": 66,
+   "diff_start_mid": [
+    29.27,
+    58.48
+   ],
+   "diff_mid_end": [
+    29.76,
+    57.74
+   ],
+   "diff_start_end": [
+    36.93,
+    67.51
+   ],
+   "status": "MOVES"
+  },
+  "D7b": {
+   "n": 90,
+   "diff_start_mid": [
+    68.07,
+    83.81
+   ],
+   "diff_mid_end": [
+    46.27,
+    80.97
+   ],
+   "diff_start_end": [
+    69.52,
+    88.46
+   ],
+   "status": "MOVES"
+  },
+  "D8": {
+   "n": 120,
+   "diff_start_mid": [
+    22.77,
+    55.47
+   ],
+   "diff_mid_end": [
+    21.4,
+    55.67
+   ],
+   "diff_start_end": [
+    29.93,
+    67.94
+   ],
+   "status": "MOVES"
+  }
+ },
+ "real": {
+  "0:keys_macro": {
+   "n": 29,
+   "diff_start_mid": [
+    4.86,
+    17.14
+   ],
+   "diff_mid_end": [
+    5.12,
+    18.91
+   ],
+   "diff_start_end": [
+    6.15,
+    22.71
+   ],
+   "status": "MOVES"
+  },
+  "3:hands_day": {
+   "n": 53,
+   "diff_start_mid": [
+    34.4,
+    57.97
+   ],
+   "diff_mid_end": [
+    61.91,
+    74.25
+   ],
+   "diff_start_end": [
+    62.92,
+    75.99
+   ],
+   "status": "MOVES"
+  },
+  "5:programmer": {
+   "n": 53,
+   "diff_start_mid": [
+    4.45,
+    11.87
+   ],
+   "diff_mid_end": [
+    4.71,
+    12.49
+   ],
+   "diff_start_end": [
+    5.42,
+    12.77
+   ],
+   "status": "MOVES"
+  },
+  "6:terminal": {
+   "n": 53,
+   "diff_start_mid": [
+    10.6,
+    16.35
+   ],
+   "diff_mid_end": [
+    21.23,
+    30.17
+   ],
+   "diff_start_end": [
+    20.18,
+    29.12
+   ],
+   "status": "MOVES"
+  },
+  "7:robot": {
+   "n": 83,
+   "diff_start_mid": [
+    4.66,
+    14.83
+   ],
+   "diff_mid_end": [
+    7.29,
+    23.85
+   ],
+   "diff_start_end": [
+    6.85,
+    23.1
+   ],
+   "status": "MOVES"
+  },
+  "8:orex": {
+   "n": 74,
+   "diff_start_mid": [
+    16.28,
+    37.67
+   ],
+   "diff_mid_end": [
+    13.5,
+    32.58
+   ],
+   "diff_start_end": [
+    23.2,
+    45.19
+   ],
+   "status": "MOVES"
+  },
+  "9:racks": {
+   "n": 74,
+   "diff_start_mid": [
+    1.48,
+    2.5
+   ],
+   "diff_mid_end": [
+    1.36,
+    1.61
+   ],
+   "diff_start_end": [
+    1.16,
+    0.81
+   ],
+   "status": "MOVES"
+  },
+  "11:boards": {
+   "n": 53,
+   "diff_start_mid": [
+    28.62,
+    75.26
+   ],
+   "diff_mid_end": [
+    17.1,
+    61.61
+   ],
+   "diff_start_end": [
+    37.92,
+    81.95
+   ],
+   "status": "MOVES"
+  },
+  "13:programmer": {
+   "n": 59,
+   "diff_start_mid": [
+    4.15,
+    12.38
+   ],
+   "diff_mid_end": [
+    3.45,
+    10.31
+   ],
+   "diff_start_end": [
+    5.43,
+    14.92
+   ],
+   "status": "MOVES"
+  },
+  "15:terminal": {
+   "n": 59,
+   "diff_start_mid": [
+    9.16,
+    16.5
+   ],
+   "diff_mid_end": [
+    5.93,
+    12.6
+   ],
+   "diff_start_end": [
+    11.51,
+    18.84
+   ],
+   "status": "MOVES"
+  },
+  "16:cables": {
+   "n": 62,
+   "diff_start_mid": [
+    3.33,
+    14.33
+   ],
+   "diff_mid_end": [
+    62.75,
+    94.12
+   ],
+   "diff_start_end": [
+    62.86,
+    94.22
+   ],
+   "status": "MOVES"
+  },
+  "18:mcc": {
+   "n": 41,
+   "diff_start_mid": [
+    18.37,
+    50.85
+   ],
+   "diff_mid_end": [
+    16.43,
+    48.08
+   ],
+   "diff_start_end": [
+    26.4,
+    64.66
+   ],
+   "status": "MOVES"
+  },
+  "20:hands_day": {
+   "n": 50,
+   "diff_start_mid": [
+    24.49,
+    52.53
+   ],
+   "diff_mid_end": [
+    26.72,
+    52.86
+   ],
+   "diff_start_end": [
+    33.3,
+    58.33
+   ],
+   "status": "MOVES"
+  },
+  "22:orex": {
+   "n": 56,
+   "diff_start_mid": [
+    7.57,
+    25.92
+   ],
+   "diff_mid_end": [
+    7.59,
+    25.97
+   ],
+   "diff_start_end": [
+    1.76,
+    6.54
+   ],
+   "status": "MOVES"
+  },
+  "23:orex": {
+   "n": 56,
+   "diff_start_mid": [
+    4.69,
+    17.57
+   ],
+   "diff_mid_end": [
+    3.92,
+    15.64
+   ],
+   "diff_start_end": [
+    6.59,
+    23.45
+   ],
+   "status": "MOVES"
+  },
+  "24:racks": {
+   "n": 53,
+   "diff_start_mid": [
+    7.84,
+    12.56
+   ],
+   "diff_mid_end": [
+    1.65,
+    2.76
+   ],
+   "diff_start_end": [
+    8.13,
+    12.85
+   ],
+   "status": "MOVES"
+  },
+  "25:racks": {
+   "n": 68,
+   "diff_start_mid": [
+    49.21,
+    88.15
+   ],
+   "diff_mid_end": [
+    54.91,
+    89.01
+   ],
+   "diff_start_end": [
+    47.22,
+    86.85
+   ],
+   "status": "MOVES"
+  },
+  "28:terminal": {
+   "n": 74,
+   "diff_start_mid": [
+    12.9,
+    20.65
+   ],
+   "diff_mid_end": [
+    5.74,
+    12.22
+   ],
+   "diff_start_end": [
+    11.43,
+    18.29
+   ],
+   "status": "MOVES"
+  },
+  "30:boards": {
+   "n": 44,
+   "diff_start_mid": [
+    2.08,
+    7.6
+   ],
+   "diff_mid_end": [
+    1.8,
+    4.75
+   ],
+   "diff_start_end": [
+    3.48,
+    16.91
+   ],
+   "status": "MOVES"
+  },
+  "32:orex": {
+   "n": 59,
+   "diff_start_mid": [
+    3.38,
+    8.02
+   ],
+   "diff_mid_end": [
+    2.53,
+    5.44
+   ],
+   "diff_start_end": [
+    2.78,
+    7.19
+   ],
+   "status": "MOVES"
+  },
+  "33:orex": {
+   "n": 59,
+   "diff_start_mid": [
+    2.07,
+    4.28
+   ],
+   "diff_mid_end": [
+    65.66,
+    88.57
+   ],
+   "diff_start_end": [
+    65.58,
+    88.62
+   ],
+   "status": "MOVES"
+  },
+  "35:terminal": {
+   "n": 47,
+   "diff_start_mid": [
+    31.14,
+    47.72
+   ],
+   "diff_mid_end": [
+    19.3,
+    36.42
+   ],
+   "diff_start_end": [
+    31.67,
+    47.04
+   ],
+   "status": "MOVES"
+  },
+  "36:orex": {
+   "n": 47,
+   "diff_start_mid": [
+    19.2,
+    37.7
+   ],
+   "diff_mid_end": [
+    9.64,
+    28.15
+   ],
+   "diff_start_end": [
+    14.72,
+    34.42
+   ],
+   "status": "MOVES"
+  },
+  "37:robot": {
+   "n": 47,
+   "diff_start_mid": [
+    18.07,
+    34.45
+   ],
+   "diff_mid_end": [
+    13.98,
+    30.26
+   ],
+   "diff_start_end": [
+    14.4,
+    35.96
+   ],
+   "status": "MOVES"
+  }
+ }
+}
