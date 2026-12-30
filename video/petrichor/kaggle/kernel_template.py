@@ -197,8 +197,11 @@ def main():
     log(f"JOB {json.dumps(JOB)}")
     log("hello from Kaggle; python " + sys.version.split()[0])
     for cmd in (["nvidia-smi"], ["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], ["df", "-h", "/tmp", "/kaggle/working"]):
-        r = subprocess.run(cmd, capture_output=True, text=True)
-        print((r.stdout or r.stderr).strip()[:1500], flush=True)
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True)
+            print((r.stdout or r.stderr).strip()[:1500], flush=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"skip {' '.join(cmd)}: {e}", flush=True)
     WORKING.mkdir(parents=True, exist_ok=True)
     extract_scripts()
     blender = find_blender()
