@@ -1,0 +1,2001 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "total": 88.336,
+ "segments": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "start": 0.0,
+   "end": 4.05,
+   "dur": 4.05,
+   "voiceStart": 0.1,
+   "voiceEnd": 3.58,
+   "spokenEnd": 3.294,
+   "audioDur": 3.48,
+   "text": "Five thousand dollars, or zero? Eight PC builds, ranked.",
+   "speaker": "HOOK"
+  },
+  {
+   "id": "t0",
+   "kind": "tier",
+   "start": 4.05,
+   "end": 13.363,
+   "dur": 9.313,
+   "voiceStart": 4.17,
+   "voiceEnd": 13.434,
+   "spokenEnd": 13.143,
+   "audioDur": 9.264,
+   "text": "One: the rescued desktop. Free off the curb, with a spare SSD. Linux boots. Games? Solitaire at twenty frames. The dust is free. So is the disappointment.",
+   "speaker": "1",
+   "tierIndex": 0
+  },
+  {
+   "id": "t200",
+   "kind": "tier",
+   "start": 13.363,
+   "end": 21.253,
+   "dur": 7.89,
+   "voiceStart": 13.483,
+   "voiceEnd": 21.307,
+   "spokenEnd": 21.033,
+   "audioDur": 7.824,
+   "text": "Two: the scavenger. Used office tower, used GPU, mismatched fans. Esports at sixty frames. Cable spaghetti? Finally, a meal.",
+   "speaker": "2",
+   "tierIndex": 1
+  },
+  {
+   "id": "t400",
+   "kind": "tier",
+   "start": 21.253,
+   "end": 29.105,
+   "dur": 7.851,
+   "voiceStart": 21.373,
+   "voiceEnd": 29.173,
+   "spokenEnd": 28.885,
+   "audioDur": 7.8,
+   "text": "Three: the first real build. Used Radeon, real power supply, actual cable ties. One-oh-eight-oh, sixty to ninety frames. Honest work.",
+   "speaker": "3",
+   "tierIndex": 2
+  },
+  {
+   "id": "t700",
+   "kind": "tier",
+   "start": 29.105,
+   "end": 36.927,
+   "dur": 7.823,
+   "voiceStart": 29.225,
+   "voiceEnd": 37.001,
+   "spokenEnd": 36.707,
+   "audioDur": 7.776,
+   "text": "Four: the budget tower. Ryzen five, RTX three-zero-fifty. Cyberpunk near fifty, Counter-Strike over a hundred. It fits your budget better than your rent.",
+   "speaker": "4",
+   "tierIndex": 3
+  },
+  {
+   "id": "t1000",
+   "kind": "tier",
+   "start": 36.927,
+   "end": 44.01,
+   "dur": 7.082,
+   "voiceStart": 37.047,
+   "voiceEnd": 44.079,
+   "spokenEnd": 43.79,
+   "audioDur": 7.032,
+   "text": "Five: the Goldilocks build. RTX five-zero-sixty. Cyberpunk around a hundred frames. Finally, friends stop faking compliments.",
+   "speaker": "5",
+   "tierIndex": 4
+  },
+  {
+   "id": "t2000",
+   "kind": "tier",
+   "start": 44.01,
+   "end": 54.545,
+   "dur": 10.536,
+   "voiceStart": 44.13,
+   "voiceEnd": 54.57,
+   "spokenEnd": 54.285,
+   "audioDur": 10.44,
+   "text": "Six: the enthusiast. Ninety-eight-hundred-X-three-D, with a nine-zero-seventy-X-T. A hundred-plus at fourteen-forty. Real total? Two thousand six hundred thirty-six dollars. The budget left the chat.",
+   "speaker": "6",
+   "tierIndex": 5
+  },
+  {
+   "id": "t3000",
+   "kind": "tier",
+   "start": 54.545,
+   "end": 64.456,
+   "dur": 9.911,
+   "voiceStart": 54.665,
+   "voiceEnd": 64.481,
+   "spokenEnd": 64.196,
+   "audioDur": 9.816,
+   "text": "Seven: the creator. Sixteen cores, sixty-four gigs of RAM, RTX five-zero-seventy-Ti. Four grand and fifty-two. The RAM costs more than the CPU. Pixels are a luxury.",
+   "speaker": "7",
+   "tierIndex": 6
+  },
+  {
+   "id": "t5000",
+   "kind": "tier",
+   "start": 64.456,
+   "end": 76.818,
+   "dur": 12.362,
+   "voiceStart": 64.576,
+   "voiceEnd": 76.6,
+   "spokenEnd": 76.318,
+   "audioDur": 12.024,
+   "text": "Eight: the no-ceiling RTX five-oh-ninety showpiece. Glass, LCD, eight thousand eight hundred seventy-seven dollars. Cyberpunk near a hundred in four-K. The card alone costs six thousand nine hundred. That's not a budget. That's a ransom note.",
+   "speaker": "8",
+   "tierIndex": 7
+  },
+  {
+   "id": "verdict",
+   "kind": "outro",
+   "start": 76.818,
+   "end": 84.164,
+   "dur": 7.346,
+   "voiceStart": 76.938,
+   "voiceEnd": 84.138,
+   "spokenEnd": 83.844,
+   "audioDur": 7.2,
+   "text": "Best value: the Goldilocks. Best jump: the enthusiast. Most ridiculous: the five-thousand-dollar tier that now costs almost nine grand.",
+   "speaker": "VERDICT"
+  },
+  {
+   "id": "cta",
+   "kind": "outro",
+   "start": 84.164,
+   "end": 88.186,
+   "dur": 4.022,
+   "voiceStart": 84.284,
+   "voiceEnd": 87.332,
+   "spokenEnd": 87.036,
+   "audioDur": 3.048,
+   "text": "Which one would you build? Comment your budget. Follow for more.",
+   "speaker": "CTA"
+  }
+ ],
+ "words": [
+  {
+   "text": "Five",
+   "start": 0.2,
+   "end": 0.46,
+   "localStart": 0.2,
+   "localEnd": 0.46,
+   "seg": "hook"
+  },
+  {
+   "text": "thousand",
+   "start": 0.469,
+   "end": 0.71,
+   "localStart": 0.469,
+   "localEnd": 0.71,
+   "seg": "hook"
+  },
+  {
+   "text": "dollars",
+   "start": 0.719,
+   "end": 1.142,
+   "localStart": 0.719,
+   "localEnd": 1.142,
+   "seg": "hook"
+  },
+  {
+   "text": "or",
+   "start": 1.229,
+   "end": 1.306,
+   "localStart": 1.229,
+   "localEnd": 1.306,
+   "seg": "hook"
+  },
+  {
+   "text": "zero",
+   "start": 1.315,
+   "end": 1.652,
+   "localStart": 1.315,
+   "localEnd": 1.652,
+   "seg": "hook"
+  },
+  {
+   "text": "Eight",
+   "start": 1.919,
+   "end": 2.121,
+   "localStart": 1.919,
+   "localEnd": 2.121,
+   "seg": "hook"
+  },
+  {
+   "text": "PC",
+   "start": 2.131,
+   "end": 2.438,
+   "localStart": 2.131,
+   "localEnd": 2.438,
+   "seg": "hook"
+  },
+  {
+   "text": "builds",
+   "start": 2.448,
+   "end": 2.765,
+   "localStart": 2.448,
+   "localEnd": 2.765,
+   "seg": "hook"
+  },
+  {
+   "text": "ranked",
+   "start": 3.025,
+   "end": 3.294,
+   "localStart": 3.025,
+   "localEnd": 3.294,
+   "seg": "hook"
+  },
+  {
+   "text": "One",
+   "start": 4.27,
+   "end": 4.53,
+   "localStart": 0.22,
+   "localEnd": 0.48,
+   "seg": "t0"
+  },
+  {
+   "text": "the",
+   "start": 4.799,
+   "end": 4.866,
+   "localStart": 0.749,
+   "localEnd": 0.816,
+   "seg": "t0"
+  },
+  {
+   "text": "rescued",
+   "start": 4.876,
+   "end": 5.212,
+   "localStart": 0.826,
+   "localEnd": 1.162,
+   "seg": "t0"
+  },
+  {
+   "text": "desktop",
+   "start": 5.222,
+   "end": 5.664,
+   "localStart": 1.172,
+   "localEnd": 1.614,
+   "seg": "t0"
+  },
+  {
+   "text": "Free",
+   "start": 5.931,
+   "end": 6.172,
+   "localStart": 1.881,
+   "localEnd": 2.122,
+   "seg": "t0"
+  },
+  {
+   "text": "off",
+   "start": 6.181,
+   "end": 6.306,
+   "localStart": 2.131,
+   "localEnd": 2.256,
+   "seg": "t0"
+  },
+  {
+   "text": "the",
+   "start": 6.316,
+   "end": 6.383,
+   "localStart": 2.266,
+   "localEnd": 2.333,
+   "seg": "t0"
+  },
+  {
+   "text": "curb",
+   "start": 6.393,
+   "end": 6.691,
+   "localStart": 2.343,
+   "localEnd": 2.641,
+   "seg": "t0"
+  },
+  {
+   "text": "with",
+   "start": 6.835,
+   "end": 6.922,
+   "localStart": 2.785,
+   "localEnd": 2.872,
+   "seg": "t0"
+  },
+  {
+   "text": "a",
+   "start": 6.931,
+   "end": 6.97,
+   "localStart": 2.881,
+   "localEnd": 2.92,
+   "seg": "t0"
+  },
+  {
+   "text": "spare",
+   "start": 6.98,
+   "end": 7.239,
+   "localStart": 2.93,
+   "localEnd": 3.189,
+   "seg": "t0"
+  },
+  {
+   "text": "SSD",
+   "start": 7.249,
+   "end": 7.691,
+   "localStart": 3.199,
+   "localEnd": 3.641,
+   "seg": "t0"
+  },
+  {
+   "text": "Linux",
+   "start": 7.97,
+   "end": 8.278,
+   "localStart": 3.92,
+   "localEnd": 4.228,
+   "seg": "t0"
+  },
+  {
+   "text": "boots",
+   "start": 8.287,
+   "end": 8.614,
+   "localStart": 4.237,
+   "localEnd": 4.564,
+   "seg": "t0"
+  },
+  {
+   "text": "Games",
+   "start": 8.893,
+   "end": 9.326,
+   "localStart": 4.843,
+   "localEnd": 5.276,
+   "seg": "t0"
+  },
+  {
+   "text": "Solitaire",
+   "start": 9.605,
+   "end": 10.076,
+   "localStart": 5.555,
+   "localEnd": 6.026,
+   "seg": "t0"
+  },
+  {
+   "text": "at",
+   "start": 10.085,
+   "end": 10.153,
+   "localStart": 6.035,
+   "localEnd": 6.103,
+   "seg": "t0"
+  },
+  {
+   "text": "twenty",
+   "start": 10.162,
+   "end": 10.393,
+   "localStart": 6.112,
+   "localEnd": 6.343,
+   "seg": "t0"
+  },
+  {
+   "text": "frames",
+   "start": 10.403,
+   "end": 10.816,
+   "localStart": 6.353,
+   "localEnd": 6.766,
+   "seg": "t0"
+  },
+  {
+   "text": "The",
+   "start": 11.095,
+   "end": 11.239,
+   "localStart": 7.045,
+   "localEnd": 7.189,
+   "seg": "t0"
+  },
+  {
+   "text": "dust",
+   "start": 11.249,
+   "end": 11.47,
+   "localStart": 7.199,
+   "localEnd": 7.42,
+   "seg": "t0"
+  },
+  {
+   "text": "is",
+   "start": 11.489,
+   "end": 11.566,
+   "localStart": 7.439,
+   "localEnd": 7.516,
+   "seg": "t0"
+  },
+  {
+   "text": "free",
+   "start": 11.576,
+   "end": 11.883,
+   "localStart": 7.526,
+   "localEnd": 7.833,
+   "seg": "t0"
+  },
+  {
+   "text": "So",
+   "start": 12.162,
+   "end": 12.451,
+   "localStart": 8.112,
+   "localEnd": 8.401,
+   "seg": "t0"
+  },
+  {
+   "text": "is",
+   "start": 12.46,
+   "end": 12.528,
+   "localStart": 8.41,
+   "localEnd": 8.478,
+   "seg": "t0"
+  },
+  {
+   "text": "the",
+   "start": 12.537,
+   "end": 12.605,
+   "localStart": 8.487,
+   "localEnd": 8.555,
+   "seg": "t0"
+  },
+  {
+   "text": "disappointment",
+   "start": 12.614,
+   "end": 13.143,
+   "localStart": 8.564,
+   "localEnd": 9.093,
+   "seg": "t0"
+  },
+  {
+   "text": "Two",
+   "start": 13.583,
+   "end": 13.843,
+   "localStart": 0.22,
+   "localEnd": 0.48,
+   "seg": "t200"
+  },
+  {
+   "text": "the",
+   "start": 14.054,
+   "end": 14.112,
+   "localStart": 0.691,
+   "localEnd": 0.749,
+   "seg": "t200"
+  },
+  {
+   "text": "scavenger",
+   "start": 14.122,
+   "end": 14.574,
+   "localStart": 0.758,
+   "localEnd": 1.21,
+   "seg": "t200"
+  },
+  {
+   "text": "Used",
+   "start": 14.841,
+   "end": 15.081,
+   "localStart": 1.478,
+   "localEnd": 1.718,
+   "seg": "t200"
+  },
+  {
+   "text": "office",
+   "start": 15.091,
+   "end": 15.36,
+   "localStart": 1.728,
+   "localEnd": 1.997,
+   "seg": "t200"
+  },
+  {
+   "text": "tower",
+   "start": 15.37,
+   "end": 15.629,
+   "localStart": 2.006,
+   "localEnd": 2.266,
+   "seg": "t200"
+  },
+  {
+   "text": "used",
+   "start": 15.87,
+   "end": 16.033,
+   "localStart": 2.506,
+   "localEnd": 2.67,
+   "seg": "t200"
+  },
+  {
+   "text": "GPU",
+   "start": 16.043,
+   "end": 16.514,
+   "localStart": 2.68,
+   "localEnd": 3.151,
+   "seg": "t200"
+  },
+  {
+   "text": "mismatched",
+   "start": 16.735,
+   "end": 17.052,
+   "localStart": 3.372,
+   "localEnd": 3.689,
+   "seg": "t200"
+  },
+  {
+   "text": "fans",
+   "start": 17.062,
+   "end": 17.437,
+   "localStart": 3.699,
+   "localEnd": 4.074,
+   "seg": "t200"
+  },
+  {
+   "text": "Esports",
+   "start": 17.716,
+   "end": 18.091,
+   "localStart": 4.353,
+   "localEnd": 4.728,
+   "seg": "t200"
+  },
+  {
+   "text": "at",
+   "start": 18.1,
+   "end": 18.168,
+   "localStart": 4.737,
+   "localEnd": 4.805,
+   "seg": "t200"
+  },
+  {
+   "text": "sixty",
+   "start": 18.177,
+   "end": 18.456,
+   "localStart": 4.814,
+   "localEnd": 5.093,
+   "seg": "t200"
+  },
+  {
+   "text": "frames",
+   "start": 18.466,
+   "end": 18.918,
+   "localStart": 5.103,
+   "localEnd": 5.555,
+   "seg": "t200"
+  },
+  {
+   "text": "Cable",
+   "start": 19.197,
+   "end": 19.456,
+   "localStart": 5.833,
+   "localEnd": 6.093,
+   "seg": "t200"
+  },
+  {
+   "text": "spaghetti",
+   "start": 19.466,
+   "end": 19.812,
+   "localStart": 6.103,
+   "localEnd": 6.449,
+   "seg": "t200"
+  },
+  {
+   "text": "Finally",
+   "start": 20.091,
+   "end": 20.523,
+   "localStart": 6.728,
+   "localEnd": 7.16,
+   "seg": "t200"
+  },
+  {
+   "text": "a",
+   "start": 20.764,
+   "end": 20.783,
+   "localStart": 7.401,
+   "localEnd": 7.42,
+   "seg": "t200"
+  },
+  {
+   "text": "meal",
+   "start": 20.793,
+   "end": 21.033,
+   "localStart": 7.43,
+   "localEnd": 7.67,
+   "seg": "t200"
+  },
+  {
+   "text": "Three",
+   "start": 21.473,
+   "end": 21.877,
+   "localStart": 0.22,
+   "localEnd": 0.624,
+   "seg": "t400"
+  },
+  {
+   "text": "the",
+   "start": 22.175,
+   "end": 22.242,
+   "localStart": 0.922,
+   "localEnd": 0.989,
+   "seg": "t400"
+  },
+  {
+   "text": "first",
+   "start": 22.252,
+   "end": 22.56,
+   "localStart": 0.999,
+   "localEnd": 1.307,
+   "seg": "t400"
+  },
+  {
+   "text": "real",
+   "start": 22.569,
+   "end": 22.704,
+   "localStart": 1.316,
+   "localEnd": 1.451,
+   "seg": "t400"
+  },
+  {
+   "text": "build",
+   "start": 22.713,
+   "end": 22.944,
+   "localStart": 1.46,
+   "localEnd": 1.691,
+   "seg": "t400"
+  },
+  {
+   "text": "Used",
+   "start": 23.212,
+   "end": 23.462,
+   "localStart": 1.958,
+   "localEnd": 2.208,
+   "seg": "t400"
+  },
+  {
+   "text": "Radeon",
+   "start": 23.471,
+   "end": 23.894,
+   "localStart": 2.218,
+   "localEnd": 2.641,
+   "seg": "t400"
+  },
+  {
+   "text": "real",
+   "start": 24.125,
+   "end": 24.288,
+   "localStart": 2.872,
+   "localEnd": 3.035,
+   "seg": "t400"
+  },
+  {
+   "text": "power",
+   "start": 24.298,
+   "end": 24.548,
+   "localStart": 3.045,
+   "localEnd": 3.295,
+   "seg": "t400"
+  },
+  {
+   "text": "supply",
+   "start": 24.558,
+   "end": 24.904,
+   "localStart": 3.305,
+   "localEnd": 3.651,
+   "seg": "t400"
+  },
+  {
+   "text": "actual",
+   "start": 25.163,
+   "end": 25.433,
+   "localStart": 3.91,
+   "localEnd": 4.18,
+   "seg": "t400"
+  },
+  {
+   "text": "cable",
+   "start": 25.442,
+   "end": 25.663,
+   "localStart": 4.189,
+   "localEnd": 4.41,
+   "seg": "t400"
+  },
+  {
+   "text": "ties",
+   "start": 25.673,
+   "end": 26.019,
+   "localStart": 4.42,
+   "localEnd": 4.766,
+   "seg": "t400"
+  },
+  {
+   "text": "One-oh-eight-oh",
+   "start": 26.298,
+   "end": 26.817,
+   "localStart": 5.045,
+   "localEnd": 5.564,
+   "seg": "t400"
+  },
+  {
+   "text": "sixty",
+   "start": 27.067,
+   "end": 27.356,
+   "localStart": 5.814,
+   "localEnd": 6.103,
+   "seg": "t400"
+  },
+  {
+   "text": "to",
+   "start": 27.365,
+   "end": 27.413,
+   "localStart": 6.112,
+   "localEnd": 6.16,
+   "seg": "t400"
+  },
+  {
+   "text": "ninety",
+   "start": 27.423,
+   "end": 27.644,
+   "localStart": 6.17,
+   "localEnd": 6.391,
+   "seg": "t400"
+  },
+  {
+   "text": "frames",
+   "start": 27.654,
+   "end": 28.077,
+   "localStart": 6.401,
+   "localEnd": 6.824,
+   "seg": "t400"
+  },
+  {
+   "text": "Honest",
+   "start": 28.356,
+   "end": 28.654,
+   "localStart": 7.103,
+   "localEnd": 7.401,
+   "seg": "t400"
+  },
+  {
+   "text": "work",
+   "start": 28.663,
+   "end": 28.885,
+   "localStart": 7.41,
+   "localEnd": 7.631,
+   "seg": "t400"
+  },
+  {
+   "text": "Four",
+   "start": 29.325,
+   "end": 29.642,
+   "localStart": 0.22,
+   "localEnd": 0.537,
+   "seg": "t700"
+  },
+  {
+   "text": "the",
+   "start": 29.901,
+   "end": 29.959,
+   "localStart": 0.797,
+   "localEnd": 0.855,
+   "seg": "t700"
+  },
+  {
+   "text": "budget",
+   "start": 29.969,
+   "end": 30.2,
+   "localStart": 0.864,
+   "localEnd": 1.095,
+   "seg": "t700"
+  },
+  {
+   "text": "tower",
+   "start": 30.209,
+   "end": 30.517,
+   "localStart": 1.105,
+   "localEnd": 1.412,
+   "seg": "t700"
+  },
+  {
+   "text": "Ryzen",
+   "start": 30.784,
+   "end": 31.111,
+   "localStart": 1.68,
+   "localEnd": 2.006,
+   "seg": "t700"
+  },
+  {
+   "text": "five",
+   "start": 31.121,
+   "end": 31.409,
+   "localStart": 2.016,
+   "localEnd": 2.305,
+   "seg": "t700"
+  },
+  {
+   "text": "RTX",
+   "start": 31.659,
+   "end": 31.986,
+   "localStart": 2.555,
+   "localEnd": 2.881,
+   "seg": "t700"
+  },
+  {
+   "text": "three-zero-fifty",
+   "start": 31.996,
+   "end": 32.688,
+   "localStart": 2.891,
+   "localEnd": 3.583,
+   "seg": "t700"
+  },
+  {
+   "text": "Cyberpunk",
+   "start": 32.967,
+   "end": 33.477,
+   "localStart": 3.862,
+   "localEnd": 4.372,
+   "seg": "t700"
+  },
+  {
+   "text": "near",
+   "start": 33.486,
+   "end": 33.592,
+   "localStart": 4.381,
+   "localEnd": 4.487,
+   "seg": "t700"
+  },
+  {
+   "text": "fifty",
+   "start": 33.602,
+   "end": 33.986,
+   "localStart": 4.497,
+   "localEnd": 4.881,
+   "seg": "t700"
+  },
+  {
+   "text": "Counter-Strike",
+   "start": 34.063,
+   "end": 34.563,
+   "localStart": 4.958,
+   "localEnd": 5.458,
+   "seg": "t700"
+  },
+  {
+   "text": "over",
+   "start": 34.573,
+   "end": 34.746,
+   "localStart": 5.468,
+   "localEnd": 5.641,
+   "seg": "t700"
+  },
+  {
+   "text": "a",
+   "start": 34.755,
+   "end": 34.784,
+   "localStart": 5.651,
+   "localEnd": 5.68,
+   "seg": "t700"
+  },
+  {
+   "text": "hundred",
+   "start": 34.794,
+   "end": 35.102,
+   "localStart": 5.689,
+   "localEnd": 5.997,
+   "seg": "t700"
+  },
+  {
+   "text": "It",
+   "start": 35.38,
+   "end": 35.515,
+   "localStart": 6.276,
+   "localEnd": 6.41,
+   "seg": "t700"
+  },
+  {
+   "text": "fits",
+   "start": 35.525,
+   "end": 35.717,
+   "localStart": 6.42,
+   "localEnd": 6.612,
+   "seg": "t700"
+  },
+  {
+   "text": "your",
+   "start": 35.727,
+   "end": 35.813,
+   "localStart": 6.622,
+   "localEnd": 6.708,
+   "seg": "t700"
+  },
+  {
+   "text": "budget",
+   "start": 35.823,
+   "end": 36.073,
+   "localStart": 6.718,
+   "localEnd": 6.968,
+   "seg": "t700"
+  },
+  {
+   "text": "better",
+   "start": 36.082,
+   "end": 36.265,
+   "localStart": 6.978,
+   "localEnd": 7.16,
+   "seg": "t700"
+  },
+  {
+   "text": "than",
+   "start": 36.275,
+   "end": 36.371,
+   "localStart": 7.17,
+   "localEnd": 7.266,
+   "seg": "t700"
+  },
+  {
+   "text": "your",
+   "start": 36.38,
+   "end": 36.467,
+   "localStart": 7.276,
+   "localEnd": 7.362,
+   "seg": "t700"
+  },
+  {
+   "text": "rent",
+   "start": 36.477,
+   "end": 36.707,
+   "localStart": 7.372,
+   "localEnd": 7.603,
+   "seg": "t700"
+  },
+  {
+   "text": "Five",
+   "start": 37.147,
+   "end": 37.551,
+   "localStart": 0.22,
+   "localEnd": 0.624,
+   "seg": "t1000"
+  },
+  {
+   "text": "the",
+   "start": 37.801,
+   "end": 37.868,
+   "localStart": 0.874,
+   "localEnd": 0.941,
+   "seg": "t1000"
+  },
+  {
+   "text": "Goldilocks",
+   "start": 37.878,
+   "end": 38.359,
+   "localStart": 0.951,
+   "localEnd": 1.432,
+   "seg": "t1000"
+  },
+  {
+   "text": "build",
+   "start": 38.368,
+   "end": 38.609,
+   "localStart": 1.441,
+   "localEnd": 1.682,
+   "seg": "t1000"
+  },
+  {
+   "text": "RTX",
+   "start": 38.876,
+   "end": 39.309,
+   "localStart": 1.949,
+   "localEnd": 2.381,
+   "seg": "t1000"
+  },
+  {
+   "text": "five-zero-sixty",
+   "start": 39.318,
+   "end": 40.107,
+   "localStart": 2.391,
+   "localEnd": 3.18,
+   "seg": "t1000"
+  },
+  {
+   "text": "Cyberpunk",
+   "start": 40.386,
+   "end": 40.905,
+   "localStart": 3.458,
+   "localEnd": 3.978,
+   "seg": "t1000"
+  },
+  {
+   "text": "around",
+   "start": 40.915,
+   "end": 41.097,
+   "localStart": 3.987,
+   "localEnd": 4.17,
+   "seg": "t1000"
+  },
+  {
+   "text": "a",
+   "start": 41.107,
+   "end": 41.126,
+   "localStart": 4.18,
+   "localEnd": 4.199,
+   "seg": "t1000"
+  },
+  {
+   "text": "hundred",
+   "start": 41.136,
+   "end": 41.376,
+   "localStart": 4.208,
+   "localEnd": 4.449,
+   "seg": "t1000"
+  },
+  {
+   "text": "frames",
+   "start": 41.386,
+   "end": 41.799,
+   "localStart": 4.458,
+   "localEnd": 4.872,
+   "seg": "t1000"
+  },
+  {
+   "text": "Finally",
+   "start": 42.078,
+   "end": 42.54,
+   "localStart": 5.151,
+   "localEnd": 5.612,
+   "seg": "t1000"
+  },
+  {
+   "text": "friends",
+   "start": 42.636,
+   "end": 42.847,
+   "localStart": 5.708,
+   "localEnd": 5.92,
+   "seg": "t1000"
+  },
+  {
+   "text": "stop",
+   "start": 42.857,
+   "end": 43.04,
+   "localStart": 5.93,
+   "localEnd": 6.112,
+   "seg": "t1000"
+  },
+  {
+   "text": "faking",
+   "start": 43.049,
+   "end": 43.28,
+   "localStart": 6.122,
+   "localEnd": 6.353,
+   "seg": "t1000"
+  },
+  {
+   "text": "compliments",
+   "start": 43.29,
+   "end": 43.79,
+   "localStart": 6.362,
+   "localEnd": 6.862,
+   "seg": "t1000"
+  },
+  {
+   "text": "Six",
+   "start": 44.23,
+   "end": 44.72,
+   "localStart": 0.22,
+   "localEnd": 0.71,
+   "seg": "t2000"
+  },
+  {
+   "text": "the",
+   "start": 44.931,
+   "end": 44.989,
+   "localStart": 0.922,
+   "localEnd": 0.98,
+   "seg": "t2000"
+  },
+  {
+   "text": "enthusiast",
+   "start": 44.999,
+   "end": 45.566,
+   "localStart": 0.989,
+   "localEnd": 1.557,
+   "seg": "t2000"
+  },
+  {
+   "text": "Ninety-eight-hundred-X-three-D",
+   "start": 45.833,
+   "end": 46.968,
+   "localStart": 1.824,
+   "localEnd": 2.958,
+   "seg": "t2000"
+  },
+  {
+   "text": "with",
+   "start": 47.17,
+   "end": 47.256,
+   "localStart": 3.16,
+   "localEnd": 3.247,
+   "seg": "t2000"
+  },
+  {
+   "text": "a",
+   "start": 47.266,
+   "end": 47.285,
+   "localStart": 3.256,
+   "localEnd": 3.276,
+   "seg": "t2000"
+  },
+  {
+   "text": "nine-zero-seventy-X-T",
+   "start": 47.295,
+   "end": 48.516,
+   "localStart": 3.285,
+   "localEnd": 4.506,
+   "seg": "t2000"
+  },
+  {
+   "text": "A",
+   "start": 48.795,
+   "end": 48.91,
+   "localStart": 4.785,
+   "localEnd": 4.901,
+   "seg": "t2000"
+  },
+  {
+   "text": "hundred-plus",
+   "start": 48.92,
+   "end": 49.43,
+   "localStart": 4.91,
+   "localEnd": 5.42,
+   "seg": "t2000"
+  },
+  {
+   "text": "at",
+   "start": 49.439,
+   "end": 49.506,
+   "localStart": 5.43,
+   "localEnd": 5.497,
+   "seg": "t2000"
+  },
+  {
+   "text": "fourteen-forty",
+   "start": 49.516,
+   "end": 50.16,
+   "localStart": 5.506,
+   "localEnd": 6.151,
+   "seg": "t2000"
+  },
+  {
+   "text": "Real",
+   "start": 50.439,
+   "end": 50.66,
+   "localStart": 6.43,
+   "localEnd": 6.651,
+   "seg": "t2000"
+  },
+  {
+   "text": "total",
+   "start": 50.67,
+   "end": 50.968,
+   "localStart": 6.66,
+   "localEnd": 6.958,
+   "seg": "t2000"
+  },
+  {
+   "text": "Two",
+   "start": 51.247,
+   "end": 51.439,
+   "localStart": 7.237,
+   "localEnd": 7.43,
+   "seg": "t2000"
+  },
+  {
+   "text": "thousand",
+   "start": 51.449,
+   "end": 51.757,
+   "localStart": 7.439,
+   "localEnd": 7.747,
+   "seg": "t2000"
+  },
+  {
+   "text": "six",
+   "start": 51.766,
+   "end": 51.987,
+   "localStart": 7.756,
+   "localEnd": 7.978,
+   "seg": "t2000"
+  },
+  {
+   "text": "hundred",
+   "start": 51.997,
+   "end": 52.218,
+   "localStart": 7.987,
+   "localEnd": 8.208,
+   "seg": "t2000"
+  },
+  {
+   "text": "thirty-six",
+   "start": 52.228,
+   "end": 52.651,
+   "localStart": 8.218,
+   "localEnd": 8.641,
+   "seg": "t2000"
+  },
+  {
+   "text": "dollars",
+   "start": 52.66,
+   "end": 53.055,
+   "localStart": 8.651,
+   "localEnd": 9.045,
+   "seg": "t2000"
+  },
+  {
+   "text": "The",
+   "start": 53.333,
+   "end": 53.458,
+   "localStart": 9.324,
+   "localEnd": 9.449,
+   "seg": "t2000"
+  },
+  {
+   "text": "budget",
+   "start": 53.468,
+   "end": 53.747,
+   "localStart": 9.458,
+   "localEnd": 9.737,
+   "seg": "t2000"
+  },
+  {
+   "text": "left",
+   "start": 53.756,
+   "end": 53.901,
+   "localStart": 9.747,
+   "localEnd": 9.891,
+   "seg": "t2000"
+  },
+  {
+   "text": "the",
+   "start": 53.91,
+   "end": 53.958,
+   "localStart": 9.901,
+   "localEnd": 9.949,
+   "seg": "t2000"
+  },
+  {
+   "text": "chat",
+   "start": 53.968,
+   "end": 54.285,
+   "localStart": 9.958,
+   "localEnd": 10.276,
+   "seg": "t2000"
+  },
+  {
+   "text": "Seven",
+   "start": 54.765,
+   "end": 55.111,
+   "localStart": 0.22,
+   "localEnd": 0.566,
+   "seg": "t3000"
+  },
+  {
+   "text": "the",
+   "start": 55.304,
+   "end": 55.371,
+   "localStart": 0.758,
+   "localEnd": 0.826,
+   "seg": "t3000"
+  },
+  {
+   "text": "creator",
+   "start": 55.381,
+   "end": 55.775,
+   "localStart": 0.835,
+   "localEnd": 1.23,
+   "seg": "t3000"
+  },
+  {
+   "text": "Sixteen",
+   "start": 56.042,
+   "end": 56.494,
+   "localStart": 1.497,
+   "localEnd": 1.949,
+   "seg": "t3000"
+  },
+  {
+   "text": "cores",
+   "start": 56.504,
+   "end": 56.821,
+   "localStart": 1.958,
+   "localEnd": 2.276,
+   "seg": "t3000"
+  },
+  {
+   "text": "sixty-four",
+   "start": 57.052,
+   "end": 57.513,
+   "localStart": 2.506,
+   "localEnd": 2.968,
+   "seg": "t3000"
+  },
+  {
+   "text": "gigs",
+   "start": 57.523,
+   "end": 57.715,
+   "localStart": 2.978,
+   "localEnd": 3.17,
+   "seg": "t3000"
+  },
+  {
+   "text": "of",
+   "start": 57.725,
+   "end": 57.802,
+   "localStart": 3.18,
+   "localEnd": 3.256,
+   "seg": "t3000"
+  },
+  {
+   "text": "RAM",
+   "start": 57.811,
+   "end": 58.09,
+   "localStart": 3.266,
+   "localEnd": 3.545,
+   "seg": "t3000"
+  },
+  {
+   "text": "RTX",
+   "start": 58.427,
+   "end": 58.715,
+   "localStart": 3.881,
+   "localEnd": 4.17,
+   "seg": "t3000"
+  },
+  {
+   "text": "five-zero-seventy-Ti",
+   "start": 58.725,
+   "end": 59.744,
+   "localStart": 4.18,
+   "localEnd": 5.199,
+   "seg": "t3000"
+  },
+  {
+   "text": "Four",
+   "start": 60.023,
+   "end": 60.196,
+   "localStart": 5.478,
+   "localEnd": 5.651,
+   "seg": "t3000"
+  },
+  {
+   "text": "grand",
+   "start": 60.206,
+   "end": 60.484,
+   "localStart": 5.66,
+   "localEnd": 5.939,
+   "seg": "t3000"
+  },
+  {
+   "text": "and",
+   "start": 60.571,
+   "end": 60.658,
+   "localStart": 6.026,
+   "localEnd": 6.112,
+   "seg": "t3000"
+  },
+  {
+   "text": "fifty-two",
+   "start": 60.667,
+   "end": 61.167,
+   "localStart": 6.122,
+   "localEnd": 6.622,
+   "seg": "t3000"
+  },
+  {
+   "text": "The",
+   "start": 61.446,
+   "end": 61.581,
+   "localStart": 6.901,
+   "localEnd": 7.035,
+   "seg": "t3000"
+  },
+  {
+   "text": "RAM",
+   "start": 61.59,
+   "end": 61.821,
+   "localStart": 7.045,
+   "localEnd": 7.276,
+   "seg": "t3000"
+  },
+  {
+   "text": "costs",
+   "start": 61.831,
+   "end": 62.109,
+   "localStart": 7.285,
+   "localEnd": 7.564,
+   "seg": "t3000"
+  },
+  {
+   "text": "more",
+   "start": 62.119,
+   "end": 62.321,
+   "localStart": 7.574,
+   "localEnd": 7.776,
+   "seg": "t3000"
+  },
+  {
+   "text": "than",
+   "start": 62.331,
+   "end": 62.398,
+   "localStart": 7.785,
+   "localEnd": 7.853,
+   "seg": "t3000"
+  },
+  {
+   "text": "the",
+   "start": 62.408,
+   "end": 62.456,
+   "localStart": 7.862,
+   "localEnd": 7.91,
+   "seg": "t3000"
+  },
+  {
+   "text": "CPU",
+   "start": 62.465,
+   "end": 62.985,
+   "localStart": 7.92,
+   "localEnd": 8.439,
+   "seg": "t3000"
+  },
+  {
+   "text": "Pixels",
+   "start": 63.263,
+   "end": 63.648,
+   "localStart": 8.718,
+   "localEnd": 9.103,
+   "seg": "t3000"
+  },
+  {
+   "text": "are",
+   "start": 63.658,
+   "end": 63.744,
+   "localStart": 9.112,
+   "localEnd": 9.199,
+   "seg": "t3000"
+  },
+  {
+   "text": "a",
+   "start": 63.754,
+   "end": 63.792,
+   "localStart": 9.208,
+   "localEnd": 9.247,
+   "seg": "t3000"
+  },
+  {
+   "text": "luxury",
+   "start": 63.802,
+   "end": 64.196,
+   "localStart": 9.256,
+   "localEnd": 9.651,
+   "seg": "t3000"
+  },
+  {
+   "text": "Eight",
+   "start": 64.676,
+   "end": 64.965,
+   "localStart": 0.22,
+   "localEnd": 0.508,
+   "seg": "t5000"
+  },
+  {
+   "text": "the",
+   "start": 65.253,
+   "end": 65.311,
+   "localStart": 0.797,
+   "localEnd": 0.855,
+   "seg": "t5000"
+  },
+  {
+   "text": "no-ceiling",
+   "start": 65.32,
+   "end": 65.743,
+   "localStart": 0.864,
+   "localEnd": 1.287,
+   "seg": "t5000"
+  },
+  {
+   "text": "RTX",
+   "start": 65.753,
+   "end": 66.099,
+   "localStart": 1.297,
+   "localEnd": 1.643,
+   "seg": "t5000"
+  },
+  {
+   "text": "five-oh-ninety",
+   "start": 66.109,
+   "end": 66.609,
+   "localStart": 1.653,
+   "localEnd": 2.153,
+   "seg": "t5000"
+  },
+  {
+   "text": "showpiece",
+   "start": 66.618,
+   "end": 67.128,
+   "localStart": 2.162,
+   "localEnd": 2.672,
+   "seg": "t5000"
+  },
+  {
+   "text": "Glass",
+   "start": 67.395,
+   "end": 67.886,
+   "localStart": 2.939,
+   "localEnd": 3.43,
+   "seg": "t5000"
+  },
+  {
+   "text": "LCD",
+   "start": 67.992,
+   "end": 68.395,
+   "localStart": 3.535,
+   "localEnd": 3.939,
+   "seg": "t5000"
+  },
+  {
+   "text": "eight",
+   "start": 68.617,
+   "end": 68.722,
+   "localStart": 4.16,
+   "localEnd": 4.266,
+   "seg": "t5000"
+  },
+  {
+   "text": "thousand",
+   "start": 68.732,
+   "end": 69.059,
+   "localStart": 4.276,
+   "localEnd": 4.603,
+   "seg": "t5000"
+  },
+  {
+   "text": "eight",
+   "start": 69.088,
+   "end": 69.174,
+   "localStart": 4.631,
+   "localEnd": 4.718,
+   "seg": "t5000"
+  },
+  {
+   "text": "hundred",
+   "start": 69.184,
+   "end": 69.443,
+   "localStart": 4.728,
+   "localEnd": 4.987,
+   "seg": "t5000"
+  },
+  {
+   "text": "seventy-seven",
+   "start": 69.453,
+   "end": 69.953,
+   "localStart": 4.997,
+   "localEnd": 5.497,
+   "seg": "t5000"
+  },
+  {
+   "text": "dollars",
+   "start": 69.963,
+   "end": 70.338,
+   "localStart": 5.506,
+   "localEnd": 5.881,
+   "seg": "t5000"
+  },
+  {
+   "text": "Cyberpunk",
+   "start": 70.617,
+   "end": 71.126,
+   "localStart": 6.16,
+   "localEnd": 6.67,
+   "seg": "t5000"
+  },
+  {
+   "text": "near",
+   "start": 71.136,
+   "end": 71.242,
+   "localStart": 6.68,
+   "localEnd": 6.785,
+   "seg": "t5000"
+  },
+  {
+   "text": "a",
+   "start": 71.251,
+   "end": 71.28,
+   "localStart": 6.795,
+   "localEnd": 6.824,
+   "seg": "t5000"
+  },
+  {
+   "text": "hundred",
+   "start": 71.29,
+   "end": 71.549,
+   "localStart": 6.833,
+   "localEnd": 7.093,
+   "seg": "t5000"
+  },
+  {
+   "text": "in",
+   "start": 71.559,
+   "end": 71.617,
+   "localStart": 7.103,
+   "localEnd": 7.16,
+   "seg": "t5000"
+  },
+  {
+   "text": "four-K",
+   "start": 71.626,
+   "end": 72.04,
+   "localStart": 7.17,
+   "localEnd": 7.583,
+   "seg": "t5000"
+  },
+  {
+   "text": "The",
+   "start": 72.318,
+   "end": 72.453,
+   "localStart": 7.862,
+   "localEnd": 7.997,
+   "seg": "t5000"
+  },
+  {
+   "text": "card",
+   "start": 72.463,
+   "end": 72.655,
+   "localStart": 8.006,
+   "localEnd": 8.199,
+   "seg": "t5000"
+  },
+  {
+   "text": "alone",
+   "start": 72.665,
+   "end": 72.876,
+   "localStart": 8.208,
+   "localEnd": 8.42,
+   "seg": "t5000"
+  },
+  {
+   "text": "costs",
+   "start": 72.886,
+   "end": 73.213,
+   "localStart": 8.43,
+   "localEnd": 8.756,
+   "seg": "t5000"
+  },
+  {
+   "text": "six",
+   "start": 73.222,
+   "end": 73.472,
+   "localStart": 8.766,
+   "localEnd": 9.016,
+   "seg": "t5000"
+  },
+  {
+   "text": "thousand",
+   "start": 73.482,
+   "end": 73.751,
+   "localStart": 9.026,
+   "localEnd": 9.295,
+   "seg": "t5000"
+  },
+  {
+   "text": "nine",
+   "start": 73.761,
+   "end": 73.915,
+   "localStart": 9.305,
+   "localEnd": 9.458,
+   "seg": "t5000"
+  },
+  {
+   "text": "hundred",
+   "start": 73.924,
+   "end": 74.232,
+   "localStart": 9.468,
+   "localEnd": 9.776,
+   "seg": "t5000"
+  },
+  {
+   "text": "That's",
+   "start": 74.511,
+   "end": 74.722,
+   "localStart": 10.055,
+   "localEnd": 10.266,
+   "seg": "t5000"
+  },
+  {
+   "text": "not",
+   "start": 74.732,
+   "end": 74.867,
+   "localStart": 10.276,
+   "localEnd": 10.41,
+   "seg": "t5000"
+  },
+  {
+   "text": "a",
+   "start": 74.876,
+   "end": 74.915,
+   "localStart": 10.42,
+   "localEnd": 10.458,
+   "seg": "t5000"
+  },
+  {
+   "text": "budget",
+   "start": 74.924,
+   "end": 75.261,
+   "localStart": 10.468,
+   "localEnd": 10.805,
+   "seg": "t5000"
+  },
+  {
+   "text": "That's",
+   "start": 75.54,
+   "end": 75.722,
+   "localStart": 11.083,
+   "localEnd": 11.266,
+   "seg": "t5000"
+  },
+  {
+   "text": "a",
+   "start": 75.732,
+   "end": 75.761,
+   "localStart": 11.276,
+   "localEnd": 11.305,
+   "seg": "t5000"
+  },
+  {
+   "text": "ransom",
+   "start": 75.77,
+   "end": 76.078,
+   "localStart": 11.314,
+   "localEnd": 11.622,
+   "seg": "t5000"
+  },
+  {
+   "text": "note",
+   "start": 76.088,
+   "end": 76.318,
+   "localStart": 11.631,
+   "localEnd": 11.862,
+   "seg": "t5000"
+  },
+  {
+   "text": "Best",
+   "start": 77.038,
+   "end": 77.288,
+   "localStart": 0.22,
+   "localEnd": 0.47,
+   "seg": "verdict"
+  },
+  {
+   "text": "value",
+   "start": 77.298,
+   "end": 77.615,
+   "localStart": 0.48,
+   "localEnd": 0.797,
+   "seg": "verdict"
+  },
+  {
+   "text": "the",
+   "start": 77.865,
+   "end": 77.923,
+   "localStart": 1.047,
+   "localEnd": 1.105,
+   "seg": "verdict"
+  },
+  {
+   "text": "Goldilocks",
+   "start": 77.933,
+   "end": 78.538,
+   "localStart": 1.114,
+   "localEnd": 1.72,
+   "seg": "verdict"
+  },
+  {
+   "text": "Best",
+   "start": 78.806,
+   "end": 79.046,
+   "localStart": 1.987,
+   "localEnd": 2.228,
+   "seg": "verdict"
+  },
+  {
+   "text": "jump",
+   "start": 79.056,
+   "end": 79.277,
+   "localStart": 2.237,
+   "localEnd": 2.458,
+   "seg": "verdict"
+  },
+  {
+   "text": "the",
+   "start": 79.479,
+   "end": 79.537,
+   "localStart": 2.66,
+   "localEnd": 2.718,
+   "seg": "verdict"
+  },
+  {
+   "text": "enthusiast",
+   "start": 79.546,
+   "end": 80.123,
+   "localStart": 2.728,
+   "localEnd": 3.305,
+   "seg": "verdict"
+  },
+  {
+   "text": "Most",
+   "start": 80.402,
+   "end": 80.652,
+   "localStart": 3.583,
+   "localEnd": 3.833,
+   "seg": "verdict"
+  },
+  {
+   "text": "ridiculous",
+   "start": 80.662,
+   "end": 81.258,
+   "localStart": 3.843,
+   "localEnd": 4.439,
+   "seg": "verdict"
+  },
+  {
+   "text": "the",
+   "start": 81.412,
+   "end": 81.488,
+   "localStart": 4.593,
+   "localEnd": 4.67,
+   "seg": "verdict"
+  },
+  {
+   "text": "five-thousand-dollar",
+   "start": 81.498,
+   "end": 82.171,
+   "localStart": 4.68,
+   "localEnd": 5.353,
+   "seg": "verdict"
+  },
+  {
+   "text": "tier",
+   "start": 82.181,
+   "end": 82.383,
+   "localStart": 5.362,
+   "localEnd": 5.564,
+   "seg": "verdict"
+  },
+  {
+   "text": "that",
+   "start": 82.392,
+   "end": 82.498,
+   "localStart": 5.574,
+   "localEnd": 5.68,
+   "seg": "verdict"
+  },
+  {
+   "text": "now",
+   "start": 82.508,
+   "end": 82.671,
+   "localStart": 5.689,
+   "localEnd": 5.853,
+   "seg": "verdict"
+  },
+  {
+   "text": "costs",
+   "start": 82.681,
+   "end": 82.979,
+   "localStart": 5.862,
+   "localEnd": 6.16,
+   "seg": "verdict"
+  },
+  {
+   "text": "almost",
+   "start": 82.988,
+   "end": 83.306,
+   "localStart": 6.17,
+   "localEnd": 6.487,
+   "seg": "verdict"
+  },
+  {
+   "text": "nine",
+   "start": 83.315,
+   "end": 83.488,
+   "localStart": 6.497,
+   "localEnd": 6.67,
+   "seg": "verdict"
+  },
+  {
+   "text": "grand",
+   "start": 83.498,
+   "end": 83.844,
+   "localStart": 6.68,
+   "localEnd": 7.026,
+   "seg": "verdict"
+  },
+  {
+   "text": "Which",
+   "start": 84.384,
+   "end": 84.567,
+   "localStart": 0.22,
+   "localEnd": 0.403,
+   "seg": "cta"
+  },
+  {
+   "text": "one",
+   "start": 84.576,
+   "end": 84.673,
+   "localStart": 0.412,
+   "localEnd": 0.508,
+   "seg": "cta"
+  },
+  {
+   "text": "would",
+   "start": 84.682,
+   "end": 84.759,
+   "localStart": 0.518,
+   "localEnd": 0.595,
+   "seg": "cta"
+  },
+  {
+   "text": "you",
+   "start": 84.769,
+   "end": 84.807,
+   "localStart": 0.605,
+   "localEnd": 0.643,
+   "seg": "cta"
+  },
+  {
+   "text": "build",
+   "start": 84.817,
+   "end": 85.067,
+   "localStart": 0.653,
+   "localEnd": 0.903,
+   "seg": "cta"
+  },
+  {
+   "text": "Comment",
+   "start": 85.334,
+   "end": 85.651,
+   "localStart": 1.17,
+   "localEnd": 1.487,
+   "seg": "cta"
+  },
+  {
+   "text": "your",
+   "start": 85.661,
+   "end": 85.748,
+   "localStart": 1.497,
+   "localEnd": 1.583,
+   "seg": "cta"
+  },
+  {
+   "text": "budget",
+   "start": 85.757,
+   "end": 86.046,
+   "localStart": 1.593,
+   "localEnd": 1.881,
+   "seg": "cta"
+  },
+  {
+   "text": "Follow",
+   "start": 86.325,
+   "end": 86.661,
+   "localStart": 2.16,
+   "localEnd": 2.497,
+   "seg": "cta"
+  },
+  {
+   "text": "for",
+   "start": 86.671,
+   "end": 86.767,
+   "localStart": 2.506,
+   "localEnd": 2.603,
+   "seg": "cta"
+  },
+  {
+   "text": "more",
+   "start": 86.776,
+   "end": 87.036,
+   "localStart": 2.612,
+   "localEnd": 2.872,
+   "seg": "cta"
+  }
+ ]
+}
