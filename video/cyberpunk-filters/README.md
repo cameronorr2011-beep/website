@@ -1,0 +1,168 @@
+# Cyberpunk Filters — 10 Fixes That Made My 3D Scene Look REAL
+
+A 54-second, 1080×1920, 30 fps YouTube Short in the style of the reference video
+"10 Fixes That Made My 3D Game Look REAL". One procedural cyberpunk alley, one
+camera move, ten numbered fixes revealed one at a time with a before/after split
+on the same shot.
+
+Everything on screen is generated in code: Three.js geometry, procedural canvas
+textures, custom GLSL post-processing, and DOM typography with open-licence
+fonts. No models, textures, HDRI or sound effects are downloaded or loaded.
+
+## What the video shows
+
+| Time | Beat | What happens |
+| --- | --- | --- |
+| 0.00 – 1.74 s | intro | Raw grey clay street, character K-07, 3D title "10 FIXES…" |
+| 1.74 s | drop | Fix 01 slams in on the drop downbeat; every fix starts on the beat grid |
+| 1.74 – 48.19 s | 10 fixes × 4.645 s | Each fix: title + HUD, 7 beats split-screen BEFORE/AFTER, divider wipes off, 4 beats full-frame AFTER |
+| 48.19 – 49.74 s | outro title | "SAME SCENE?!" over clay / final-master split |
+| 49.74 – 52.84 s | outro split | Clay left, all ten fixes right, live wipe divider |
+| 52.84 – 53.22 s | wipe | Divider sweeps off, full final master |
+| 53.22 – 54.00 s | CTA | "BUILT IN CODE." + follow line + music credit |
+
+The ten fixes, cumulative (each stage keeps the ones before it):
+
+1. **PBR textures** — 4 procedural map sets (albedo + normal + roughness), grime, decals, fabric.
+2. **Bloom + neon** — HDR emissive signs and tubes, soft-knee bloom, ACES tone map.
+3. **Ray-traced look** — key, rim, neon spill and fill lights, shadow map, contact shading.
+4. **Wet reflections** — planar reflection pass, puddle mask, glossy asphalt and water.
+5. **Volumetric fog** — exponential fog, additive light cones, drifting steam sprites.
+6. **Rain + ripples** — 1,500 GPU-animated streaks, 220 expanding puddle rings.
+7. **Depth of field** — depth-based circle of confusion, focus locked to the runner.
+8. **Colour grade** — filmic split-tone, saturation 1.19, contrast 1.15.
+9. **Chromatic aberration** — radial RGB split at the frame edges.
+10. **Film grain + vignette** — animated 4.4 % luma grain, elliptical vignette 0.31.
+
+## Music
+
+**"High Forever (Marlon Hoffstadt Remix)" — Petite Meller**, from
+*Cyberpunk: Edgerunners 2 (Original Series Soundtrack)* (2026-10-15).
+
+- Official upload: <https://soundcloud.com/marlonhoffstadt/highforever>
+- Apple Music: <https://music.apple.com/us/album/high-forever-marlon-hoffstadt-remix/6821164028?i=6821164032>
+
+How the edit was cut (numbers in `audio/edit.json`, script in `audio/build_mix.py`):
+
+- Tempo fit from the kick band: **154.99 BPM**, beat = 0.3871 s, grid phase 0.162 s.
+  The film's fix boundaries sit on the kick grid (25.324 s, 29.969 s, 34.614 s …).
+- Cut starts at 23.57 s of the official upload, so film 0 s = source 23.57 s and
+  Fix 01 lands on the drop downbeat.
+- Source high-energy section runs to 74.486 s, then falls into a quiet breakdown.
+  At film 50.916 s (= source 74.486 s) the edit loops the last 8 beats
+  (source 71.389 → 74.486 s, two bars) with an 8 ms equal-power crossfade, so the
+  outro keeps full energy. The loop ends exactly on the 54.0 s film end.
+- 0.04 s fade-in, 1.1 s fade-out from 52.9 s, gain −7.34 dB.
+- Measured (ffmpeg `ebur128`): integrated **−13.9 LUFS**, true peak **−6.8 dBFS**,
+  duration 54.0004 s, 48 kHz stereo.
+
+**Licence note:** the track and the mixed cut are copyrighted by their rights
+holders. They are **not** committed to this repository. For a YouTube Short, use
+the track through YouTube's Shorts audio library if it is available there (that
+clears the music for Shorts), or clear it with the rights holder. The credit line
+is also burned into the end card and is in `publish/youtube.md` for the
+description. The edit is cut and faded; it is not the full song.
+
+## Layout
+
+```
+video/cyberpunk-filters/
+  src/
+    timeline.mjs    edit timeline + beat grid + fix copy (single source of truth)
+    textures.js     procedural canvas textures (albedo / normal / roughness / decals)
+    post.js         PostPipeline: scene RT, reflection RT, bloom, DOF, grade, CA, grain, vignette
+    core.js         renderer, ground (wet look), lighting rig, env, camera, post wiring
+    city.js         buildings, windows, cables, pipes, far skyline
+    shops.js        ramen counter, arcade, vending, signage (procedural text textures)
+    props.js        bike, crates, bins, cones, cat, plants, litter
+    character.js    K-07: rig, armour, jacket, hair, sword, LEDs
+    effects.js      holo koi, light cones, steam, rain, ripples, fog, pods
+    neon.js         neon tube builder (shared emissive material + spill pools)
+    main.js         boot, font loading, per-frame edit state, DOM overlay, debug API
+    index.html / ui.css   overlay markup + styles (1080×1920 stage, scaled)
+    render.mjs      static server + headless Chromium still/frame/bench CLI
+  fonts/            Anton, Barlow Condensed, IBM Plex Mono + OFL licences
+  audio/            edit.json, build_mix.py (the WAVs are git-ignored)
+  publish/          title, description, tags, credit line, upload checklist
+  qa/               finish_check.py + final QA contact sheets (contact_*.jpg)
+  renders/          frames and MP4 output (git-ignored)
+```
+
+## Render pipeline
+
+Requirements used here: Node 24, repo-root `node_modules` (`esbuild`, `puppeteer-core`,
+`three`), `chrome-headless-shell` + SwiftShader libs under `.cache/` (see
+`src/render.mjs` for the lookup), ffmpeg with libx264/aac, Python with
+numpy/scipy/soundfile/pillow/librosa for the audio and QA scripts.
+
+1. **Bundle** the page script (from the repo root):
+
+   ```bash
+   ./node_modules/.bin/esbuild video/cyberpunk-filters/src/main.js \
+     --bundle --format=iife --target=chrome120 \
+     --outfile=video/cyberpunk-filters/dist/main.bundle.js --log-level=error
+   ```
+
+2. **Preview / stills** (headless, software WebGL, deterministic time):
+
+   ```bash
+   cd video/cyberpunk-filters
+   node src/render.mjs serve --port 8787                 # live page in a WebGL browser at /src/index.html
+   node src/render.mjs stills --frames 53,160,192,1600 --out qa/stills
+   node src/render.mjs stage --stage 10 --time 6.0 --out qa/stills/stage_10.jpg
+   ```
+
+3. **Frames** — 1620 JPEGs at 1080×1920 (`renders/frames/f_00000.jpg … f_01619.jpg`).
+   The renderer is deterministic: frame `n` is the scene at `t = n / 30`.
+   It resumes (skips existing files > 5 KB), so a stopped run can be restarted:
+
+   ```bash
+   node src/render.mjs frames --from 0 --to 1619 --out renders/frames --quality 95
+   ```
+
+   The 3D scene is rendered at 0.8 scale into post-processing targets and
+   upscaled in the final composite; DOM typography is laid out and captured at
+   full 1080×1920 so titles stay sharp. A single Chromium/SwiftShader process is
+   used on purpose: parallel workers were slower on 4 cores.
+
+4. **Audio mix** — rebuild `audio/mix.wav` from the official WAV (kept outside
+   git, e.g. `.cache/cp-audio/highforever_official.wav`):
+
+   ```bash
+   ../../.venv/bin/python audio/build_mix.py ../../.cache/cp-audio/highforever_official.wav audio/mix.wav
+   ```
+
+5. **Encode** master + phone review copy and run the checks:
+
+   ```bash
+   ./encode.sh
+   ```
+
+   - `renders/cyberpunk-filters-short-master-1080x1920.mp4`: H.264 High, yuv420p
+     BT.709, 1080×1920, 30 fps, 2-pass 12 Mbps VBR, AAC 320 kbps 48 kHz, `+faststart`.
+   - `renders/cyberpunk-filters-short-review-720x1280.mp4`: H.264 High, yuv420p
+     BT.709, 720×1280, 30 fps, CRF 25, AAC 160 kbps 48 kHz, `+faststart`, for phone review.
+
+## QA done
+
+- Clean stage sheets 0–10 at t = 6.0 s (`qa/stills/clean_stages.jpg`, `clean_s*.jpg`)
+  reviewed for flat/fake/over-bright areas; signs readable; bloom threshold and
+  wet-reflection strength retuned after those reviews.
+- Transition boundary stills (intro→Fix 01, tag pop, split start, wipe, outro wipe,
+  CTA) reviewed (`qa/stills/tmp_sheet5.jpg`).
+- Final rendered frames reviewed as contact sheets (`qa/contact_*.jpg`).
+- Audio checked with ffmpeg `ebur128` (loudness, true peak) and a per-section RMS
+  profile around the splice and fade. This is measurement, **not** a human listen.
+- Not checked by a person: full-speed audio playback and on-device playback of
+  the MP4s. Do one watch-through on a phone before publishing.
+
+## Honest limits
+
+- "Ray-traced look" (Fix 03) is a real-time lighting rig (key/rim/spill/fill +
+  shadow map + contact shading), not hardware ray tracing. Fix 04 uses a planar
+  reflection pass, not screen-space ray marching.
+- The scene renders through SwiftShader (software WebGL) in headless Chromium;
+  there is no live WebGL viewer at 30 fps in this environment.
+- The music edit keeps full energy by looping the last two high-energy bars before
+  the source breakdown; the splice is on the beat grid, but it has not been
+  ear-checked.

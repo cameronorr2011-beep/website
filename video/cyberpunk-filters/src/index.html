@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, initial-scale=1">
+<title>K-07 · Cyberpunk Fix Lab</title>
+<link rel="stylesheet" href="./ui.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <canvas id="snap" width="1080" height="1920"></canvas>
+  <div id="ui">
+    <div id="shadeTop" class="shade"></div>
+    <div id="shadeBottom" class="shade"></div>
+
+    <div id="splitChrome">
+      <div id="divider"></div>
+      <div id="vsKnob"><span>VS</span></div>
+      <div id="tagBefore" class="sideTag before"><i></i><span id="tagBeforeTxt">BEFORE</span></div>
+      <div id="tagAfter" class="sideTag after"><i></i><span id="tagAfterTxt">AFTER</span></div>
+      <div id="tagFull" class="sideTag full"><i></i><span id="tagFullTxt">FULL FRAME</span></div>
+    </div>
+
+    <div id="introTop">
+      <div id="brand"><span class="brandDot"></span>K-07 <em>//</em> CYBERPUNK FIX LAB</div>
+      <div id="introChip"><span class="recDot"></span>RAW CLAY · 0 EFFECTS</div>
+    </div>
+
+    <div id="hud">
+      <div id="hudRow">
+        <div id="fixCounter"><span id="fixNum">FIX 01</span><span id="fixOf">/ 10</span></div>
+        <div id="fixChip">MATERIAL PASS</div>
+      </div>
+      <div id="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div id="intro">
+      <div id="inKick">ONE ALLEY · ZERO ASSETS · TEN FIXES</div>
+      <div id="inLine1"><span class="inNum">10</span> FIXES</div>
+      <div id="inLine2">THAT MAKE IT LOOK</div>
+      <div id="inLine3">REAL<span class="dot">.</span></div>
+      <div id="inSub">Watch the left half get fixed — one pass at a time.</div>
+    </div>
+
+    <div id="fixHead">
+      <div id="fixKick"><span class="bar"></span><span id="fixKickTxt">FIX 01 · MATERIAL PASS</span></div>
+      <div id="fixTitle">PBR TEXTURES</div>
+      <div id="fixSub">Procedural grime, decals and normal maps</div>
+    </div>
+
+    <div id="outHead">
+      <div id="outKick">10 FIXES LATER</div>
+      <div id="outT1">SAME SCENE<span class="y">?!</span></div>
+      <div id="outT2">SAME CAMERA. SAME CODE.</div>
+      <div id="outSub">Only the rendering changed.</div>
+      <div id="outPill">FOLLOW FOR MORE 3D BREAKDOWNS</div>
+      <div id="outCredit">MUSIC  //  High Forever (Marlon Hoffstadt Remix) — Petite Meller</div>
+    </div>
+
+    <div id="caption">
+      <div id="capHook">Grey clay gets grime, panels, posters and fabric.</div>
+      <div id="capSpec">4 procedural map sets · albedo + normal + roughness · zero image files</div>
+    </div>
+
+    <div id="flash"></div>
+  </div>
+</div>
+<script src="/dist/main.bundle.js"></script>
+</body>
+</html>
