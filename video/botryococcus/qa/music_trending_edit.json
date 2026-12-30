@@ -1,0 +1,42 @@
+{
+ "cues": [
+  {
+   "cue": "simulacra",
+   "title": "Simulacra",
+   "src_in": 0.0,
+   "src_out": 83.7,
+   "film_in": 0.0,
+   "film_out": 83.7,
+   "raw_lufs": -17.3,
+   "target_lufs": -17.0,
+   "gain_db": 0.3,
+   "placed": 83.7
+  },
+  {
+   "cue": "ignis",
+   "title": "Ignis",
+   "src_in": 83.66,
+   "src_out": 152.56,
+   "film_in": 83.3,
+   "film_out": 152.2,
+   "raw_lufs": -11.93,
+   "target_lufs": -16.0,
+   "gain_db": -4.07,
+   "placed": 68.9
+  },
+  {
+   "cue": "starfire",
+   "title": "Starfire",
+   "src_in": 100.0,
+   "src_out": 115.2,
+   "film_in": 151.8,
+   "film_out": 167.0,
+   "raw_lufs": -13.03,
+   "target_lufs": -14.5,
+   "gain_db": -1.47,
+   "placed": 15.2
+  }
+ ],
+ "crossfade_s": 0.4,
+ "bed_lufs": -16.15
+}

@@ -79,17 +79,43 @@ All 3D imagery is labelled **"ILLUSTRATIVE 3D RENDER"** on screen. It is not a p
 
 ---
 
-## 4. Music and sound effects (original, synthesised)
+## 4. Music and sound effects
 
-| Item | Detail |
-| --- | --- |
-| Title | Original score for this film (working title "Botryococcus — Tension and Resolve") |
-| Composer | Synthesised note by note in `scripts/score.py` (detuned saw string pads, additive piano, sub bass, taiko/kick/snare/hats, risers, impacts, convolution reverb) |
-| Licence | Original work made for this project — no third-party samples, no licence or attribution needed, cleared for YouTube |
-| Tempo / key | 90 BPM, A minor, resolves to C major at 152.0 s; drop/drive at 83.5 s (refinement), resolve 152.0 s (ending) |
-| Output | `audio/music.wav`, mixed to `audio/mix.wav` |
-| SFX | `scripts/mix.py`: synthesised whooshes on cuts and chimes on key words. No sample library used. |
-| Trending audio note | No third-party chart track was used. If Cameron wants a trending YouTube Shorts sound for reach, pick it in the YouTube app at upload time; the baked-in score is original and licence-free. |
+**Real licensed recordings (replaced the original synthesised score on 2026-12-30).** All three cues are by **Scott Buckley**, released under **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/). Attribution is required; Scott Buckley asks that the credit appears in the YouTube description (otherwise he files a Content ID claim). Source audio is stored in `raw/music/` (`tracks.json` has the URLs and licence fields); the 167.0 s bed is built by `scripts/build_music_trending.py` and mixed by `scripts/mix_trending.py`.
+
+| In film (s) | Track | Artist | Used from track | Licence | Source page | Role in the film |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.0–83.7 | **Simulacra** (2025) | Scott Buckley | 0.00–83.70 s, unchanged | **CC BY 4.0** | https://www.scottbuckley.com.au/library/simulacra/ | Hook from frame 1 (percussion, timpani, arpeggiated synths, chugging guitar from 0.0 s); quiet tense break ~36–43 s under "THE OIL WAS REAL. THE ECONOMICS WERE NOT."; rebuilds 43–83.5 s through habitat and biology |
+| 83.3–152.2 | **Ignis** (2024) | Scott Buckley | 83.66–152.56 s | **CC BY 4.0** | https://www.scottbuckley.com.au/library/ignis/ | Drop and drive from the beat at 83.5 s ("05 REFINEMENT"): orchestra, children's choir and driving synth through reactor, harvest, hydrocracking, 1982 yield, scale and the $59–186/barrel estimate |
+| 151.8–167.0 | **Starfire** (2026) | Scott Buckley | 100.00–115.20 s | **CC BY 4.0** | https://www.scottbuckley.com.au/library/starfire/ | Key lift (F → F♯) for the CTA and end card at 152.0 s; own 3.0 s fade-out 164.0–167.0 |
+
+Edit details: 0.40 s equal-power crossfades at 83.5 s and 152.0 s, cut points aligned to the beat grids (Ignis beats at 83.66 / 152.14 / 152.6 s). Cues level-matched to −17.0 / −16.0 / −14.5 LUFS in the bed (`qa/music_trending_edit.json`). Final stereo master: VO + bed + SFX, music ducked −5.7 dB (0.52) under speech, synth SFX at 0.80, loudness −14.0 LUFS, true peak −2.8 dBFS (`qa/ebur128_master_mp4.txt`).
+
+### Attribution block for the YouTube description (required)
+
+```
+Music:
+'Simulacra' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+'Ignis' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+'Starfire' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+Music edited (cut, crossfaded, level-matched) for this film.
+```
+
+### Trending-audio recon (2026-12-30) and why cleared cues are used
+
+Checked that day: YouTube Music "Trending 20 United States" (CLAVE ESPECIAL "SIETE", Rod Wave "Heaven or Hell", Travis Scott "Burn This Shit Down" and other hip-hop/Latin/holiday hits), tokchart.com "Trending audios" (Impostor Syndrome, John Mayer "If I Ever Get Around To Living" / "The Heart of Life", "Seasons of Love", Sunset Rollercoaster "Burgundy Red", PREP "Do What You Gotta", One Direction "Night Changes"), TikTok Creative Center (logged-out view shows hashtag trends only, no sound list), charts.youtube.com (blank when logged out). Every chart track is a copyrighted commercial recording (label/master licence, not available to this project) and none fits a 2:47 algae-to-crude-oil science film. YouTube Audio Library needs a login; Pixabay returned HTTP 403. No bot protection or login wall was bypassed.
+
+The cues used instead are real, full produced recordings by a cinematic composer whose library is cleared for commercial use with attribution (CC BY 4.0), widely used in YouTube science and documentary edits. This is **not** a claim that they are a TikTok or Shorts "trending sound" — they are the licence-clear cinematic tracks that fit the brief. If Cameron wants the on-app trending sound for reach, it can be picked in the YouTube app at upload time; that replaces or mixes with this baked-in audio.
+
+Candidates evaluated (20 real recordings, all listened to indirectly — no ears were available; see README "Audio checks"): 9 Scott Buckley tracks (Simulacra, Ignis, Aphelion, Starfire, Escape Velocity, Vanguard, Nightfall, Signal to Noise, Hyperion) and 10 Kevin MacLeod / Incompetech tracks (Mechanolith, Volatile Reaction, Ouroboros, Impact Lento, Exhilarate, Killers, Prelude and Action, Curse of the Scarab, Five Armies, Black Vortex, Impact Moderato). Kevin MacLeod tracks were rejected: dated electronic/synth production that does not fit the cinematic brief. Aphelion was the runner-up for the CTA. Scores and notes: `qa/music_candidates_clap_ast.log`, `qa/music_trending_windows.log`.
+
+### Sound effects (synthesised, unchanged)
+
+`scripts/mix.py`: synthesised whooshes on cuts and chimes on key words (no sample library). Same cues, levels and timing as the first mix; SFX bus at 0.80 in `scripts/mix_trending.py` to sit under the fuller music.
+
+### Original synthesised score (retired)
+
+`scripts/score.py` (90 BPM, A minor → C major, no third-party samples) is kept in the repo for reference; it is no longer in the film. **On-screen note:** the end card (162.0–167.0 s, burned into the frames) still reads "VOICE + MUSIC — Synthetic narration (Kokoro-82M, Apache-2.0) · original synthesised score." The audio it plays is now the Scott Buckley cues. Fixing that one line needs a re-render of the last 5 s (frames 4860–5010) with `render.py` line 434 changed; see README "Known limits".
 
 ---
 

@@ -26,7 +26,13 @@ HASHTAGS
 #BotryococcusBraunii #AlgaeBiofuel #Microalgae #AlgaeOil #GreenCrude #Biofuel #RenewableEnergy #Photobioreactor #Algae #Biotechnology
 
 DISCLOSURE
-Illustrative 3D renders (labelled on screen) were made with Blender Cycles. Real footage shows other green microalgae, not Botryococcus braunii. Narration is a synthetic voice (Kokoro-82M). The score is original and synthesised for this film. If YouTube's rules require it for the realistic 3D scenes, set "AI use: Yes" in YouTube Studio at upload (Attributes → AI use).
+Illustrative 3D renders (labelled on screen) were made with Blender Cycles. Real footage shows other green microalgae, not Botryococcus braunii. Narration is a synthetic voice (Kokoro-82M). If YouTube's rules require it for the realistic 3D scenes, set "AI use: Yes" in YouTube Studio at upload (Attributes → AI use).
+
+MUSIC CREDITS (CC BY 4.0 — please keep in the description)
+"Simulacra" by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+"Ignis" by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+"Starfire" by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+Music edited (cut, crossfaded, level-matched) for this film.
 
 FOOTAGE CREDITS
 "Вольвокс 3.webm", "Колониальная водоросль.webm", "Десмдиевая водоросль.webm" by Alexander Klepnev — CC BY 4.0
