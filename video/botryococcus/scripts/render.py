@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -24,8 +25,8 @@ sys.path.insert(0, str(HERE))
 from timeline import (W, H, FPS, DUR, NFRAMES, ROOT, SEGMENTS, CUTS, CHAPTERS, EVENTS, NOTES,  # noqa: E402
                       CREDIT_STRIPS, CUES, VO, wt, segment_at)
 
-THREED = Path("/tmp/bc/out")
-REAL = Path("/tmp/bc/real")
+THREED = Path(os.environ.get("BC_THREED", "/tmp/bc/out"))
+REAL = Path(os.environ.get("BC_REAL", "/tmp/bc/real"))
 FONTS = ROOT / "fonts"
 
 # ------------------------------------------------------------------ palette
@@ -431,7 +432,7 @@ def draw_events(ov, t, kind, kw, dur):
                 ("REAL FOOTAGE", "Alexander Klepnev, Anatoly Mikhaltsov (CC BY 4.0) · BCC Bioscience Image Library (CC0)"),
                 ("", "AADN Com, Studio Theresa Schubert (CC BY 3.0) · Mixkit (Mixkit Stock Video Free License)"),
                 ("3D", "Illustrative renders — Blender 4.5 Cycles. Not photographs of a real reactor, refinery or colony."),
-                ("VOICE + MUSIC", "Synthetic narration (Kokoro-82M, Apache-2.0) · original synthesised score."),
+                ("VOICE + MUSIC", "Synthetic narration (Kokoro-82M, Apache-2.0). Music: 'Simulacra', 'Ignis' and 'Starfire' by Scott Buckley (CC BY 4.0)."),
             ]
             y = cy + 26
             for tag, txt in credit_lines:
