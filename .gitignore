@@ -35,3 +35,7 @@ artifacts/audit/
 # asset library download (large, not committed)
 .assets/
 .assets-download.log
+
+# Music build intermediates (generated audio kept in music/phonk/ only as masters)
+music/phonk/candidates/*.wav
+music/phonk/screen/
