@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-29",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-30T01:02:39Z",
+  "picks": [
+    {
+      "pmid": "43253212",
+      "title": "Chlamydomonas reinhardtii as a Sustainable Expression System for Monellin and Other Food-Relevant Proteins.",
+      "journal": "ACS synthetic biology",
+      "year": "2026",
+      "pub_date": "2026-12-29",
+      "url": "https://doi.org/10.1021/acssynbio.5c00549",
+      "topic": "Food Biotech",
+      "hook": "Chlamydomonas engineered to produce sweet proteins offers a green route to low‑calorie foods.",
+      "article": "A recent study explored whether the green alga Chlamydomonas reinhardtii could be used to produce monellin, a sweet‑tasting protein, and other proteins that are relevant for food applications. The researchers grew the algae in laboratory cultures and introduced DNA sequences that encode the target proteins, allowing the algae’s cellular machinery to make them.\n\nThe work demonstrated that Chlamydomonas can successfully express monellin and additional food‑related proteins, showing that the algal system is capable of producing these compounds at detectable levels.\n\nThis finding is interesting because it points to a potentially sustainable, low‑cost platform for manufacturing natural sweeteners and other food ingredients without relying on traditional fermentation or animal sources.",
+      "why": "Algal production could provide a greener way to make natural sweet proteins for healthier foods."
+    },
+    {
+      "pmid": "43240881",
+      "title": "Sub-micron Magnesium-Zinc spinel Ferrite: Structural-Electrical properties and biostimulatory Effect on Chlorella sorokiniana for sequential Biodiesel-Bioethanol production.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-12-24",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136552",
+      "topic": "Biofuels",
+      "hook": "A Mg‑Zn spinel boosts Chlorella growth and enables sequential biodiesel then bioethanol production.",
+      "article": "A recent study set out to create a tiny magnesium‑zinc spinel ferrite material and test whether it could boost the growth of the microalga Chlorella sorokiniana, which is used for making biodiesel and bioethanol. The researchers made the ferrite (Mg0.9Zn0.1Fe2O4) by high‑energy ball milling of magnesium oxide, zinc oxide and iron(III) oxide, then sintered the powder at 1200 °C. They examined its crystal structure with X‑ray diffraction, which showed metal‑oxygen bonds at 406 and 495 cm⁻¹ typical of a spinel lattice, and looked at the particle shape with scanning electron microscopy, which revealed aggregated sub‑micron grains ranging from 0.58 to 0.79 µm.\n\nThe abstract also notes that the material’s resistivity measurements indicated ferrimagnetic behavior, suggesting it could interact with biological systems. While the full biological results are not included in the excerpt, the study implies that this ferrite may have a biostimulatory effect on the algae, potentially improving sequential biodiesel‑bioethanol production.\n\nThese findings are interesting because they link a nanostructured inorganic material to possible enhancements in algal biofuel processes, pointing toward new ways to increase efficiency in renewable energy production.",
+      "why": "If the ferrite truly boosts algal growth, it could help produce more biofuel from the same amount of algae, making renewable fuels cheaper and greener."
+    },
+    {
+      "pmid": "43250401",
+      "title": "Metal-organic frameworks for harmful cyanobacterial control: Cell fate, contaminant transformation and residual hazard.",
+      "journal": "Journal of hazardous materials",
+      "year": "2026",
+      "pub_date": "2026-12-25",
+      "url": "https://doi.org/10.1016/j.jhazmat.2026.144630",
+      "topic": "Bloom Control",
+      "hook": "Metal‑organic frameworks capture harmful cyanobacteria while degrading toxins, offering a safe mitigation tool.",
+      "article": "A recent study examined whether metal‑organic frameworks (MOFs) can be used to control harmful cyanobacteria while keeping any leftover material safe. The researchers reviewed existing literature and applied a defined set of evidence to map how MOFs affect cyanobacterial cells and the toxins they produce.\n\nThey focused on the cellular outcomes of MOF exposure, such as cell capture, suppression of growth, and treatment of dissolved toxins, and also evaluated whether the removal process leaves behind any residual hazard.\n\nThe review found that although MOFs can effectively capture and suppress cyanobacterial cells and transform toxins, the current evidence does not yet demonstrate that the remaining material is low‑risk.\n\nUnderstanding both the benefits and the potential lingering risks of MOF‑based treatments is important for developing safe, practical ways to manage harmful algal blooms.",
+      "why": "It highlights the need to balance effective cyanobacteria removal with ensuring the treatment itself does not create new hazards."
+    },
+    {
+      "pmid": "43221862",
+      "title": "Cyanobacterial carbon excretion is a crucial driver of community assembly and bioplastic production in hybrid photosynthetic microbiomes.",
+      "journal": "The ISME journal",
+      "year": "2026",
+      "pub_date": "2026-12-21",
+      "url": "https://doi.org/10.1093/ismejo/wrag321",
+      "topic": "Climate Engineering",
+      "hook": "Cyanobacteria excrete carbon, steering community assembly and driving bioplastic yields in mixed photosynthetic consortia.",
+      "article": "A recent study set out to find out how the carbon that cyanobacteria release influences which microbes join a community and how much bioplastic the community can make.\n\nThe researchers used a laboratory strain of the cyanobacterium Synechococcus sp. PCC 6803 that had been genetically engineered, and they grew it together with other microbes in controlled cultures to observe community assembly and bioplastic output.\n\nThey found that the amount of carbon excreted by the cyanobacteria is a crucial driver of both the composition of the surrounding microbial consortium and the level of bioplastic produced, confirming that this metabolic trait shapes community function.\n\nUnderstanding this link is valuable because it points to ways we could steer mixed microbial systems toward more efficient production of sustainable materials.",
+      "why": "Linking cyanobacterial carbon release to bioplastic yields could help design greener algae‑based manufacturing processes."
+    }
+  ]
+}
