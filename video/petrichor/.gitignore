@@ -1,0 +1,7 @@
+# Large intermediate 3D renders (kept in the shared Google Drive folder, not in git)
+renders/frames/
+renders/probes/
+renders/raw/
+renders/blend/
+__pycache__/
+*.pyc

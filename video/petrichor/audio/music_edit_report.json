@@ -1,0 +1,19 @@
+{
+  "track": "Let Go (feat. Veronika Redd)",
+  "artist": "Ark Patrol",
+  "edit": "slowed + warm hall reverb",
+  "slow_factor": 0.82,
+  "source_offset_s": 0.45,
+  "duration_s": 35.0,
+  "sample_rate": 48000,
+  "loudness_target": "-14 LUFS, TP -1.5 dBTP",
+  "pass1": {
+    "input_i": "-13.02",
+    "input_tp": "0.02",
+    "input_lra": "4.60",
+    "input_thresh": "-23.29",
+    "target_offset": "-0.83"
+  },
+  "source_url": "https://archive.org/download/ark-patrol-let-go-feat.-veronika-redd-256k/Ark%20Patrol%20-%20Let%20Go%20(feat.%20Veronika%20Redd)_256k.mp3",
+  "rights": "Third-party commercial recording. Requested by Cameron. Not claimed as cleared."
+}
