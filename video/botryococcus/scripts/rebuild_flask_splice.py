@@ -11,7 +11,7 @@ Audio is the unchanged trending mix (audio/mix.wav) encoded to AAC 256k exactly 
 Steps:
   1. composite the two ranges with render.py (BC_THREED=<new 3D dir>, BC_REAL=<real frames dir>)
   2. encode range A and range C with the master x264 settings (preset slow / CRF 21 / maxrate 4000k / g 60 / bf 2)
-  3. copy frames 210..4861 out of the old master as raw H.264 and concatenate A + middle + C
+  3. copy frames 210..4861 out of the old master (stream copy) and join A + middle + C with the concat demuxer
   4. mux with audio/mix.wav (AAC 256k, alimiter 0.80, faststart, title/comment metadata)
   5. re-encode the 720x1280 review copy and refresh the two vertical covers from the new hook frame
 
@@ -63,6 +63,7 @@ def main():
     ap.add_argument("--master", default=str(ROOT / "botryococcus-braunii-9x16.mp4"))
     ap.add_argument("--review", default=str(ROOT / "botryococcus-braunii-9x16-review.mp4"))
     ap.add_argument("--composite", action="store_true", help="run render.py for the two ranges (default: reuse frames)")
+    ap.add_argument("--no-covers", action="store_true", help="skip the cover stills (mechanics test)")
     a = ap.parse_args()
 
     work = Path(a.work); work.mkdir(parents=True, exist_ok=True)
@@ -78,30 +79,28 @@ def main():
         # stills for the covers (hook 1.2 s, title 4.3 s)
         run([py, str(HERE / "render.py"), "still", "--times", "1.2,4.3", "--out", str(work / "still")], env=env)
 
-    # ---- encode range A (new flask) and range C (new end card) as raw H.264 annex-B
-    a_h264, c_h264, mid_h264 = work / "a.h264", work / "c.h264", work / "mid.h264"
+    # ---- encode range A (new flask) and range C (new end card) as H.264 MP4 segments (video only)
+    a_mp4, c_mp4, m_mp4 = work / "a.mp4", work / "c.mp4", work / "m.mp4"
     run(["ffmpeg", "-v", "error", "-y", "-framerate", "30", "-start_number", "0", "-i", str(frames / "%05d.jpg"),
-         "-frames:v", "210", "-vf", VF] + XC + ["-f", "h264", str(a_h264)])
+         "-frames:v", "210", "-vf", VF] + XC + ["-an", "-video_track_timescale", "15360", str(a_mp4)])
     run(["ffmpeg", "-v", "error", "-y", "-framerate", "30", "-start_number", str(TAIL_START), "-i", str(frames / "%05d.jpg"),
-         "-frames:v", str(TAIL_N), "-vf", VF] + XC + ["-f", "h264", str(c_h264)])
-    # ---- copy the untouched middle out of the old master (starts on the keyframe at 7.000 s)
-    run(["ffmpeg", "-v", "error", "-y", "-i", a.old, "-ss", "7.0", "-frames:v", str(MID_N), "-an",
-         "-c:v", "copy", "-bsf:v", "h264_mp4toannexb", "-f", "h264", str(mid_h264)])
-    all_h264 = work / "all.h264"
-    with open(all_h264, "wb") as out:
-        for part in (a_h264, mid_h264, c_h264):
-            out.write(part.read_bytes())
-    # ---- mux picture + unchanged music mix into the final master
+         "-frames:v", str(TAIL_N), "-vf", VF] + XC + ["-an", "-video_track_timescale", "15360", str(c_mp4)])
+    # ---- copy the untouched middle (frames 210..4861) out of the old master, starting on the keyframe at 7.000 s
+    run(["ffmpeg", "-v", "error", "-y", "-ss", "7.0", "-i", a.old, "-frames:v", str(MID_N), "-an",
+         "-c:v", "copy", "-avoid_negative_ts", "make_zero", "-video_track_timescale", "15360", str(m_mp4)])
+    lst = work / "concat.txt"
+    lst.write_text("".join(f"file '{p.name}'\n" for p in (a_mp4, m_mp4, c_mp4)), encoding="utf-8")
+    # ---- mux A + middle + C with the unchanged music mix into the final master
     final_tmp = work / "master_new.mp4"
-    run(["ffmpeg", "-v", "error", "-y", "-framerate", "30", "-i", str(all_h264), "-i", a.audio,
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", a.audio,
          "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2",
-         "-af", AAC_AF, "-shortest", "-movflags", "+faststart", "-metadata", f"title={TITLE}",
+         "-af", AAC_AF, "-t", "167.0", "-movflags", "+faststart", "-metadata", f"title={TITLE}",
          "-metadata", f"comment={COMMENT}", str(final_tmp)])
     # ---- verify before replacing
-    info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
-                                      "-show_entries", "stream=nb_read_frames,width,height,r_frame_rate:format=duration,size",
+    info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                                      "-show_entries", "stream=nb_frames,width,height,r_frame_rate:format=duration,size",
                                       "-of", "json", str(final_tmp)], capture_output=True, text=True, check=True).stdout)
-    nb = int(info["streams"][0]["nb_read_frames"])
+    nb = int(info["streams"][0]["nb_frames"])
     dur = float(info["format"]["duration"])
     size_mb = int(info["format"]["size"]) / 1e6
     print(f"new master: {nb} frames, {dur:.3f} s, {size_mb:.2f} MB", flush=True)
@@ -117,17 +116,20 @@ def main():
     print(f"review: {Path(a.review).stat().st_size / 1e6:.1f} MB", flush=True)
 
     # ---- covers from the new hook frame (t=1.2 s) and title frame (t=4.3 s)
-    st = work / "still"
-    for src, dst in ((st / "t001.20.jpg", ROOT / "cover-9x16.jpg"), (st / "t004.30.jpg", ROOT / "cover-9x16-alt.jpg")):
-        im = Image.open(src).convert("RGB")
-        im.save(dst, quality=94)
-        print("cover:", dst.name, im.size, flush=True)
-    im = Image.open(st / "t001.20.jpg").convert("RGB")
-    w, h = im.size
-    ch = int(w * 9 / 16)
-    y0 = max(0, (h - ch) // 2 - 120)
-    im.crop((0, y0, w, y0 + ch)).resize((1280, 720), Image.LANCZOS).save(ROOT / "cover-16x9.jpg", quality=92)
-    print("cover: cover-16x9.jpg 1280x720", flush=True)
+    if a.no_covers:
+        print("covers skipped", flush=True)
+    else:
+        st = work / "still"
+        for src, dst in ((st / "t001.20.jpg", ROOT / "cover-9x16.jpg"), (st / "t004.30.jpg", ROOT / "cover-9x16-alt.jpg")):
+            im = Image.open(src).convert("RGB")
+            im.save(dst, quality=94)
+            print("cover:", dst.name, im.size, flush=True)
+        im = Image.open(st / "t001.20.jpg").convert("RGB")
+        w, h = im.size
+        ch = int(w * 9 / 16)
+        y0 = max(0, (h - ch) // 2 - 120)
+        im.crop((0, y0, w, y0 + ch)).resize((1280, 720), Image.LANCZOS).save(ROOT / "cover-16x9.jpg", quality=92)
+        print("cover: cover-16x9.jpg 1280x720", flush=True)
 
     # ---- encode report
     rep = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
