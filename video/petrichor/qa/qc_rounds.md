@@ -175,4 +175,15 @@ meshes are already elongated streaks). Final frames are rendered with these exac
 
 ## Final render and post checks
 
-(appended after the final render and the CPU finishing pass)
+Settings: `SAMPLES=14`, FAST pass (`--no-mblur --volume-fast`), `ADAPTIVE=0.08`, 1080×1920, 158 frames per
+scene (150 timeline frames + 8 crossfade handles), rendered on Colab T4 GPUs in chunks of 40 frames.
+Chunks were zipped on the Colab VM and moved as `envs.sh` parts under 1.9 MB (the host rejects larger files).
+
+Final frames viewed at full size (straight from the final render, before grading):
+
+| Scene | Frame | What I saw | Verdict |
+|-------|-------|------------|---------|
+| 01 asphalt | `asphalt_0025.jpg` | Dusty pink dusk sky with soft clouds, dark round-canopy tree silhouettes with a lit lamp post and a house with warm windows, mirror-like wet road with reflections of trees, lamp and house, visible rain streaks, grass tufts, low mist. Clean denoise, no fireflies. | PASS |
+| 02 soil | `soil_0030.jpg`, `soil_0140.jpg` | Wet dark soil bed with deep-green glossy fern leaves and seedlings, red bed edge, pebbles, puddle with concentric rain rings and reflected sky, warm rim light on leaf edges, misty hedge at the back, pale peach sky where the title sits. | PASS |
+| 03 porch | `porch_0025.jpg` | Warm rose dusk, wet corrugated roof underside, rocking chair with wooden back and amber seat, rust knitted throw in heavy folds, glowing lantern on a round wooden table, wet deck planks with sheen and reflections, rain streaks, pond with ripple rings, hedge row. | PASS |
+| 06 petals | `petals_0025.jpg` | Pink rose-like bloom of layered petals resting on its leaf, glass beads on the veined leaf, smaller blooms behind, soft bokeh lights on the dark background, wet wood table with mirror reflections, fallen petals. | PASS (petal edges still read as satin on close look) |
