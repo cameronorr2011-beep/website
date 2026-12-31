@@ -26,6 +26,15 @@ Work on the shop pages, the product copy, the guides or the `/phycolens` page be
 
 ## Now
 
+- 2026-12-31: FizzArcade, a free browser arcade fed by the public GameMonetize
+  catalog, is live at the root of orrbiologicals.com while `.arcade-live`
+  exists in the repo root. The old homepage is mirrored at `/homepage`
+  (`homepage.html`); `index.html` and every other page are unchanged. Delete
+  `.arcade-live` and push to restore the old homepage to `/` (no rebuild
+  needed). Source lives in `tools/arcade/`, generated output in `arcade/`,
+  tests in `tools/test_arcade.py`, notes in `docs/arcade/README.md`. The
+  validate workflow rebuilds and commits regenerated `arcade/`, `homepage.html`,
+  `ads.txt` and `*.html` back to main so Hostinger deploys the build.
 - 2026-12-11: every shop link now points at the store (`#shelf`, `#media`,
   `#kit`), the Algaephyte page uses the home header and footer, and the store
   shelf carries the 1 L f/2 concentrate at `$24`. Both repos are on `main`.

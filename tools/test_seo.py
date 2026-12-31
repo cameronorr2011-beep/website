@@ -264,7 +264,14 @@ class SEOTests(unittest.TestCase):
         # of letting the F rule block it with 403.
         docs_lines = [line for line in text.splitlines() if line.startswith('Redirect') and '/docs' in line]
         self.assertEqual(len(docs_lines), 1)
-        self.assertEqual(docs_lines[0].strip(), 'RedirectMatch 301 ^/docs/?$ /#journal')
+        # The old homepage lives at /homepage while the FizzArcade flag exists,
+        # so legacy section anchors target /homepage#... (see tools/test_arcade.py).
+        self.assertEqual(docs_lines[0].strip(), 'RedirectMatch 301 ^/docs/?$ /homepage#journal')
+        # FizzArcade root switch: flag-gated rules plus /homepage fallback.
+        self.assertIn('RewriteCond %{DOCUMENT_ROOT}/.arcade-live -f', text)
+        self.assertIn('RewriteRule ^$ arcade/index.html [L]', text)
+        self.assertIn('RewriteCond %{DOCUMENT_ROOT}/.arcade-live !-f', text)
+        self.assertIn('RewriteRule ^homepage(?:\\.html)?/?$ / [R=301,L]', text)
 
 
 if __name__ == '__main__': unittest.main()

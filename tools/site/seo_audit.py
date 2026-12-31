@@ -70,10 +70,15 @@ class Page(HTMLParser):
 def pages():
     # `orrtechnologies`, `videostack` and `studio-out` are sibling projects or
     # generated exports that live in this workspace; they are not site pages.
+    # `arcade` is the generated FizzArcade tree (mapped to root URLs by
+    # .htaccess while .arcade-live exists) and `homepage.html` is the generated
+    # mirror of the old homepage served at /homepage. Both have their own
+    # checks in tools/test_arcade.py, so the old-site inventory skips them.
     ignored = {'node_modules', 'sections', 'apps', 'dist', 'tools', 'admin', 'backend',
-               'video', 'orrtechnologies', 'videostack', 'studio-out'}
+               'video', 'orrtechnologies', 'videostack', 'studio-out', 'arcade'}
     candidates = (p for p in ROOT.rglob('*.html') if not any(
-        part.startswith('.') or part in ignored for part in p.relative_to(ROOT).parts))
+        part.startswith('.') or part in ignored for part in p.relative_to(ROOT).parts)
+        and p.relative_to(ROOT).as_posix() != 'homepage.html')
     # Sort by the repository-relative POSIX path so generated output is identical
     # on Windows and Linux (Path ordering is case-insensitive on Windows).
     return sorted(candidates, key=lambda p: p.relative_to(ROOT).as_posix())
