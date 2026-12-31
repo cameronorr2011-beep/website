@@ -40,13 +40,13 @@ PROBE_FRAMES = {
 
 # =========================================================================== scene 01  asphalt
 def build_asphalt(s, mode, args):
-    L.setup_render(samples=72, exposure=0.10, gpu=L.RENDER_GPU)
-    L.world_hdri(A("hdris", "belfast_sunset_puresky.hdr"), strength=0.95, rot_z=rad(-138))
+    L.setup_render(samples=72, exposure=-0.12, gpu=L.RENDER_GPU)
+    L.world_hdri(A("hdris", "belfast_sunset_puresky.hdr"), strength=0.46, rot_z=rad(-138))
     pz = -0.011
 
     def raw(x, y):
         base = 0.014 * L.fbm_xy(x, y, seed=11, octaves=3, base=1.1) + 0.007 * L.fbm_xy(x, y, seed=12, octaves=2, base=4.5)
-        base -= 0.052 * L.gauss2(x, y, 0.12, 0.55, 0.52, 0.78)
+        base -= 0.040 * L.gauss2(x, y, 0.26, 0.92, 0.34, 0.44)
         base -= 0.054 * L.gauss2(x, y, -0.62, 2.55, 0.52, 0.95)
         base -= 0.056 * L.gauss2(x, y, 0.52, 4.10, 0.60, 1.20)
         base -= 0.054 * L.gauss2(x, y, -0.25, 8.20, 0.95, 1.95)
@@ -138,9 +138,9 @@ def build_asphalt(s, mode, args):
     L.add_volume_cube("DuskMistVol", (0.0, 17.0, 3.1), (22.0, 22.0, 7.0), fog)
 
     # lights
-    L.add_sun("SettingSun", (0.13, -1.0, -0.22), 3.8, (1.0, 0.54, 0.27), angle=0.055)
-    L.add_area("WarmFill", (1.4, -1.2, 1.6), (0.1, 1.2, 0.1), 2.0, 10.0, (1.0, 0.70, 0.46))
-    L.add_area("SkyFill", (-2.6, 1.0, 2.2), (0.0, 1.5, 0.0), 3.0, 6.5, (0.92, 0.66, 0.55))
+    L.add_sun("SettingSun", (0.13, -1.0, -0.22), 3.4, (1.0, 0.54, 0.27), angle=0.055)
+    L.add_area("WarmFill", (1.4, -1.2, 1.6), (0.1, 1.2, 0.1), 2.0, 17.0, (1.0, 0.70, 0.46))
+    L.add_area("SkyFill", (-2.6, 1.0, 2.2), (0.0, 1.5, 0.0), 3.0, 5.5, (0.92, 0.66, 0.55))
 
     # water FX
     water = L.mat_water("RainWater", emission=0.012)
@@ -162,8 +162,8 @@ def build_asphalt(s, mode, args):
 
 # =========================================================================== scene 02  garden soil
 def build_soil(s, mode, args):
-    L.setup_render(samples=80, exposure=0.32, gpu=L.RENDER_GPU)
-    L.world_hdri(A("hdris", "rosendal_park_sunset_puresky.hdr"), strength=0.70, rot_z=rad(-98), tint=(1.0, 0.88, 0.80))
+    L.setup_render(samples=80, exposure=0.04, gpu=L.RENDER_GPU)
+    L.world_hdri(A("hdris", "rosendal_park_sunset_puresky.hdr"), strength=0.54, rot_z=rad(-120), tint=(1.0, 0.88, 0.80))
     pz = -0.010
 
     def raw(x, y):
@@ -279,7 +279,7 @@ def build_soil(s, mode, args):
                           height=0.23, name="PotDandelion", wet=0.6, coat_rough=0.05)
 
     # background hedge blobs behind the bed (soft depth)
-    hedge = L.mat_foliage("GardenHedge", c1=(0.016, 0.040, 0.014), c2=(0.060, 0.125, 0.032), rough=0.48, coat=0.12, scale=2.4, bump=0.6)
+    hedge = L.mat_foliage("GardenHedge", c1=(0.010, 0.030, 0.010), c2=(0.040, 0.105, 0.026), rough=0.55, coat=0.06, scale=2.4, bump=0.65)
     rng = random.Random(88)
     for i in range(13):
         hx = -2.7 + i * 0.45 + rng.uniform(-0.14, 0.14)
@@ -287,13 +287,13 @@ def build_soil(s, mode, args):
                            (rng.uniform(0.42, 0.62), rng.uniform(0.42, 0.62), rng.uniform(0.42, 0.66)), hedge, seed=90 + i, subdiv=2, bumps=0.32, lobes=18)
 
     # warm mist behind the bed
-    fog = L.mat_volume_scatter("GardenMist", density=0.0085, color=(1.0, 0.82, 0.64), anisotropy=0.55)
+    fog = L.mat_volume_scatter("GardenMist", density=0.0055, color=(1.0, 0.82, 0.64), anisotropy=0.55)
     L.add_volume_cube("GardenMistVol", (0.0, 3.4, 1.35), (8.0, 4.4, 2.9), fog)
 
     # lights
-    L.add_sun("WarmSun", (0.34, -0.82, -0.40), 4.4, (1.0, 0.60, 0.31), angle=0.045)
+    L.add_sun("WarmSun", (0.34, -0.82, -0.40), 3.8, (1.0, 0.60, 0.31), angle=0.045)
     L.add_area("GardenFill", (-1.1, -0.8, 1.5), (0.0, 0.5, 0.0), 1.8, 12.0, (1.0, 0.78, 0.58))
-    L.add_area("GardenRim", (1.0, 1.9, 1.05), (-0.1, 0.45, 0.10), 1.2, 60.0, (1.0, 0.58, 0.28))
+    L.add_area("GardenRim", (1.0, 1.9, 1.05), (-0.1, 0.45, 0.10), 1.2, 40.0, (1.0, 0.58, 0.28))
 
     # water FX
     water = L.mat_water("RainWater", emission=0.012)

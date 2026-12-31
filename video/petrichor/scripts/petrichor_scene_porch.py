@@ -21,12 +21,12 @@ def A(*parts):
 
 
 def build_porch(s, mode, args):
-    L.setup_render(samples=72, exposure=0.28, gpu=L.RENDER_GPU)
-    L.world_hdri(A("hdris", "qwantani_dusk_2_puresky.hdr"), strength=0.72, rot_z=rad(-130), tint=(1.0, 0.92, 0.88))
+    L.setup_render(samples=72, exposure=0.12, gpu=L.RENDER_GPU)
+    L.world_hdri(A("hdris", "qwantani_dusk_2_puresky.hdr"), strength=0.40, rot_z=rad(-130), tint=(1.0, 0.92, 0.88))
 
     # ---------------------------------------------------------------- porch floor
-    floor_wood = L.mat_pbr("PorchFloorWood", "brown_planks_09", scale=0.9, darken=0.48, rough_mult=0.90,
-                           bump=0.55, bump_dist=0.03, wet=0.82, tint=(0.84, 0.72, 0.60),
+    floor_wood = L.mat_pbr("PorchFloorWood", "brown_planks_09", scale=0.9, darken=0.42, rough_mult=1.0,
+                           bump=0.55, bump_dist=0.03, wet=0.64, tint=(0.84, 0.72, 0.60),
                            add_noise_variation=0.10, mapping_scale=(1.05, 0.42, 2.2))
     rng = random.Random(301)
     n_boards = 12
@@ -96,8 +96,8 @@ def build_porch(s, mode, args):
     chair = L.import_gltf("Rockingchair_01/Rockingchair_01.gltf", loc=(-0.58, 0.64, 0.0), rot=(0, 0, chair_rot),
                           height=1.06, name="RockingChair", wet=0.32, rough_mult=0.80, coat_rough=0.08)
     # knitted throw draped over the front half of the seat and hanging off the front
-    throw_mat = L.mat_cloth("RustWoolThrow", "knitted_fleece", color=(0.62, 0.135, 0.045), scale=2.0, rough_mult=0.98,
-                            wet=0.0, sheen=0.22, bump=1.0, mapping_scale=(8.0, 8.0, 8.0))
+    throw_mat = L.mat_cloth("RustWoolThrow", "knitted_fleece", color=(0.95, 0.21, 0.06), scale=2.0, rough_mult=0.98,
+                            wet=0.0, sheen=0.12, bump=1.0, mapping_scale=(8.0, 8.0, 8.0))
     us = np.linspace(-1.0, 1.0, 45)
     vs = np.linspace(0.0, 1.0, 56)
 
@@ -205,11 +205,11 @@ def build_porch(s, mode, args):
         L.add_foliage_blob(f"YardBackShrub_{i}", (hx, hy, hz), (hs * 1.15, hs * 0.95, hs * 0.90), hedge, seed=360 + i, subdiv=2, bumps=0.34, lobes=22)
 
     # warm dusk mist outside, starting at the porch edge
-    fog = L.mat_volume_scatter("StormMist", density=0.012, color=(0.72, 0.62, 0.66), anisotropy=0.55)
+    fog = L.mat_volume_scatter("StormMist", density=0.007, color=(0.82, 0.68, 0.68), anisotropy=0.55)
     L.add_volume_cube("StormMistVol", (0.0, 7.2, 1.65), (10.0, 7.2, 4.8), fog)
 
     # ---------------------------------------------------------------- lights
-    L.add_area("StormSkyL", (0.5, 9.0, 4.5), (0.2, 4.0, 0.3), 5.0, 520.0, (0.56, 0.58, 0.86))
+    L.add_area("StormSkyL", (0.5, 9.0, 4.5), (0.2, 4.0, 0.3), 5.0, 300.0, (0.62, 0.60, 0.84))
     L.add_area("PorchWarmFill", (0.2, -1.3, 2.15), (0.0, 0.9, 0.55), 1.4, 46.0, (1.0, 0.64, 0.38))
     L.add_area("YardCoolRim", (-2.6, 4.4, 2.0), (0.0, 0.6, 0.6), 2.0, 40.0, (0.58, 0.60, 0.88))
 
