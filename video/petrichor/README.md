@@ -60,15 +60,25 @@ Inside the kernel: downloads Blender 4.5.3 LTS, extracts the embedded scripts, f
 assets with `scripts/fetch_assets.py`, runs a build check, renders with Cycles on the GPU (CUDA/OptiX,
 OpenImageDenoise, AgX Medium High Contrast, 1080×1920), and zips the outputs under `/kaggle/working`.
 
-Google Colab path: open `kaggle/petrichor_colab.ipynb` in Colab, set the runtime to T4 GPU, edit the config
-cell (`MODE`, `SCENES`, `FRAMES`, `SAMPLES`, `FAST`, `CHUNK`), and run the cells. It mounts Google Drive first,
-clones this repo (the PR branch, then `main` as fallback), downloads Blender and the CC0 assets, and renders the
-chosen scenes. Every probe scene is zipped as `petrichor_probe_<scene>.zip` and every 40-frame final chunk as
-`frames_<scene>_<start>-<end>.zip`; each zip is copied to **My Drive / Petrichor short / colab_out /** as soon
-as it is ready. Final chunks already on Drive are skipped, so a new session resumes where the last one stopped.
-`FAST = True` adds `--no-mblur --volume-fast`; `SAMPLES` overrides the per-scene samples for a faster final pass.
+Google Colab path (used for this render; Kaggle GPU stayed `QUEUED`): open `kaggle/petrichor_colab.ipynb` on a
+T4 GPU runtime. Cell 3 clones this repo (branch `BRANCH`, default `freebuff/f70cff4242a64d9e87e44235`; it fetches
+and checks out the latest commit when `/content/petrichor_repo` already exists), installs Blender 4.5.3 LTS and
+the CC0 assets. Cell 4 reads `kaggle/colab_run.json` from the repo when present, so a run is configured from git
+(`MODE`, `SCENES`, `FRAMES`, `SAMPLES`, `FAST`, `ADAPTIVE`, `CHUNK`, `SKIP_CHECK`, optional `JOBS` frame ranges)
+and started with **Run all**; it then zips every probe scene (`petrichor_probe_<scene>…zip`) or every 40-frame
+final chunk (`frames_<scene>_<start>-<end>.zip`) and uploads the zip to `envs.sh`, printing
+`XFER <zip> <url> <MB>`. The zips are downloaded here and unzipped into `renders/probes/` or
+`renders/frames/<scene>/`. Google Drive OAuth could not be completed from this cloud browser (Google asked
+for phone verification), so `USE_DRIVE` is `False` and `envs.sh` is the transport.
 
-## Finishing and encode (CPU only)
+Fast final settings (verified by the probe rounds, see `qa/qc_rounds.md`): `SAMPLES = 14` (global `--samples`),
+`FAST = True` → `--no-mblur --volume-fast` = no motion blur (drop meshes are already elongated streaks), coarse
+volume steps (48 max steps, rate 2.5), fewer light paths (max 5 / diffuse 2 / glossy 3 / transmission 5 /
+transparent 8) and the FAST OIDN prefilter, `ADAPTIVE = 0.08` with min 8 samples. On the T4 this gives
+11–14 s per frame for scenes 1–6 and 18–22 s for steam at full 1080×1920; the default 72–88 samples with
+motion blur took 60–170 s per frame.
+
+## Finishing, encode and delivery (CPU only)
 
 ```bash
 # typography / end-card previews from probe stills
