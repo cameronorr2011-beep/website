@@ -48,6 +48,9 @@ def reset_scene():
 def setup_render(samples=64, width=W, height=H, gpu=True, motion_blur=True, shutter=0.42,
                  samples_override=None, exposure=0.0, look="AgX - Medium High Contrast"):
     s = bpy.context.scene
+    if SAMPLE_OVERRIDE:
+        # global --samples override from petrichor_render.py applies to every scene
+        samples_override = SAMPLE_OVERRIDE
     s.render.engine = "CYCLES"
     s.render.resolution_x = width
     s.render.resolution_y = height

@@ -6,5 +6,6 @@
   "FAST": true,
   "ADAPTIVE": 0.05,
   "USE_DRIVE": false,
+  "SKIP_CHECK": true,
   "CHUNK": 40
 }
