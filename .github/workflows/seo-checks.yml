@@ -3,8 +3,11 @@ on:
   pull_request:
   push:
     branches: [main]
+
+# Read-only by default; only the publish job on main gets write access.
 permissions:
-  contents: write
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -21,14 +24,44 @@ jobs:
         run: npm ci
       - name: Build all committed site bundles and canonical pages
         run: npm run build
+      - name: Confirm generated pages are deterministic
+        run: git diff --exit-code -- '*.html' sitemap.xml blog/data/kb.json Simulation/dist game/dist js/biological-cinema.js arcade/ homepage.html
+      - name: Validate all public pages and scientific status
+        run: python -m unittest discover -s tools -p 'test_*.py'
+      - name: Verify the static regression suite
+        run: npm test
+      - name: Check browser script syntax
+        run: |
+          for file in js/*.js arcade/assets/*.js; do node --check "$file"; done
+          node --check Simulation/js/persistence.js
+          node --check Simulation/js/simulation-app.js
+          node --check tools/site/qa_seo.mjs
+
+  publish:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install locked JavaScript dependencies
+        run: npm ci
+      - name: Build all committed site bundles and canonical pages
+        run: npm run build
       - name: Publish regenerated pages when the build changed them
         # `npm run build` writes the FizzArcade tree (arcade/), homepage.html,
-        # ads.txt and a few regenerated pages. On main, commit that fresh
-        # output so Hostinger deploys exactly what was built and tested. Bot
-        # pushes do not start new workflow runs, and the determinism check
-        # below then proves the committed tree equals the build. Never stage
-        # .github/: GITHUB_TOKEN cannot push workflow file changes.
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        # ads.txt and a few regenerated pages. This job runs only after the
+        # validate job passed on the same commit. Never stage .github/:
+        # GITHUB_TOKEN cannot push workflow file changes. Bot pushes do not
+        # start new workflow runs.
         run: |
           git config user.name "fizzarcade-build-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -49,13 +82,3 @@ jobs:
           fi
       - name: Confirm generated pages are deterministic
         run: git diff --exit-code -- '*.html' sitemap.xml blog/data/kb.json Simulation/dist game/dist js/biological-cinema.js arcade/ homepage.html
-      - name: Validate all public pages and scientific status
-        run: python -m unittest discover -s tools -p 'test_*.py'
-      - name: Verify the static regression suite
-        run: npm test
-      - name: Check browser script syntax
-        run: |
-          for file in js/*.js arcade/assets/*.js; do node --check "$file"; done
-          node --check Simulation/js/persistence.js
-          node --check Simulation/js/simulation-app.js
-          node --check tools/site/qa_seo.mjs
