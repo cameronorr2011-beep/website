@@ -267,14 +267,16 @@ function buildDryRunMarkdown({ config, state, queue, counts, templates, n, segFi
   }
 
   if (shortfalls.length) {
-    lines.push("## Notes");
-    lines.push("");
-    for (const s of shortfalls) lines.push(`- ${s}`);
-    lines.push("");
     // A shortfall is only an error while some ready recipients remain (for example,
     // more examples asked than the list holds). When nothing is ready, the batch is done.
     const stillReady = queue.all.some((r) => r.status === "eligible" || r.status === "drafted");
-    if (stillReady) process.exitCode = 1;
+    if (stillReady) {
+      lines.push("## Notes");
+      lines.push("");
+      for (const s of shortfalls) lines.push(`- ${s}`);
+      lines.push("");
+      process.exitCode = 1;
+    }
   }
   return lines.join("\n");
 }

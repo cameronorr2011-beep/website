@@ -4,22 +4,22 @@ This folder holds the outreach setup for Cameron Orr. It has three lists of comp
 
 **No email goes out until Cameron approves the three letter drafts.** The send command requires `--live --approved --by "Cameron Orr"` or an approval on record for every segment.
 
-**Batch status (2026-12-31):** Cameron approved all three letters ("approvalled all", recorded 2026-12-30T23:41:29Z). All 117 emails went out directly through Gmail from cameronorr2011@gmail.com: 34 in segment A, 25 in segment B, and 58 in segment C. 0 failed. Mailmeteor was not used. The batch plan (`outreach/out/batch/plan.json`) is gitignored; run `batch plan` again to rebuild it for the items still pending.
+**Batch status (2026-12-31):** Cameron approved all three letters ("approvalled all", recorded 2026-12-30T23:41:29Z). All 117 emails went out directly through Gmail from cameronorr2011@gmail.com: 34 in segment A, 25 in segment B, and 58 in segment C. 0 were refused at send time. 2 later bounced: dave@tritonai.com (Triton AI) and techsupport@instantocean.com (Instant Ocean). Both are suppressed and their list rows are now contact-form only. Mailmeteor was not used. The batch plan (`outreach/out/batch/plan.json`) is gitignored; run `batch plan` again to rebuild it for the items still pending.
 
 ## What is in this folder
 
 | Path | What it is |
 |---|---|
 | `lists/segment-a-computer-hardware.csv` | 42 computer hardware companies (34 verified emails, 8 contact forms) |
-| `lists/segment-b-algae-hardware.csv` | 26 algae hardware companies (25 verified emails, 1 contact form) |
-| `lists/segment-c-algae-components.csv` | 77 algae component companies (71 verified emails, 6 contact forms) |
+| `lists/segment-b-algae-hardware.csv` | 26 algae hardware companies (24 verified emails, 2 contact forms) |
+| `lists/segment-c-algae-components.csv` | 77 algae component companies (70 verified emails, 7 contact forms) |
 | `templates/segment-a.txt`, `segment-b.txt`, `segment-c.txt` | The three letters. First line is `Subject:`, then the body. |
 | `config.json` | Sender name, approval contact, daily and monthly limits, segment file paths. |
-| `state/suppressions.json` | Ten addresses that bounced or timed out on 2026-12-27. They are never emailed again. |
+| `state/suppressions.json` | Twelve addresses that bounced: 10 on 2026-12-27 and 2 from the 2026-12-30/31 batch. They are never emailed again. |
 | `state/prior-contacts.json` | 14 companies emailed on 2026-12-27 that did not bounce (skipped by default) and the 10 companies Cameron named as safe to re-contact at a corrected address. |
 | `state/drafts.json` | Gmail draft IDs: the three review drafts and the prepared recipient drafts. |
 | `state/log.jsonl` | Append-only log of every send, Mailmeteor queue, cancel, and bounce. |
-| `dry-run/report.md` | Latest counts per segment: after the 2026-12-30/31 batch, 0 ready, 117 already contacted, 14 contact forms to handle by hand, 14 prior-contact skips. |
+| `dry-run/report.md` | Latest counts per segment: after the 2026-12-30/31 batch, 128 verified emails, 17 contact-form rows, 0 ready, 117 already contacted, 14 contact forms to handle by hand, 14 prior-contact skips. |
 | `outreach.mjs`, `lib/` | The script and its helper modules. Only Node built-ins are used. |
 | `test/` | Tests. Run `npm run outreach:test` from the repo root. |
 
@@ -95,7 +95,7 @@ node outreach/outreach.mjs batch record --json '[...]'
 node outreach/outreach.mjs batch status
 ```
 
-The 2026-12-30/31 batch sent all 117 emails this way (see `state/log.jsonl`, 117 `sent` events with transport `gmail-connector`, 0 bounces). `batch plan` uses the same eligible rows as `drafts --merge`: verified emails only, no suppressed addresses, no prior contacts, no duplicates. `batch next` skips anything already sent, refused, or suppressed. Re-running `batch plan` now writes 0 recipients. `batch record` takes a JSON array of results: `{attemptId, ok:true, messageId, threadId}` logs a `sent` event with transport `gmail-connector` and closes the record in `state/drafts.json`; `{attemptId, ok:false, retryable:false, error}` adds the address to the bounce list, marks it bounced, and logs a `bounced` event; `{attemptId, ok:false, retryable:true, error}` writes nothing, so the item stays pending for a retry. A result for an attempt already logged as sent is skipped, never logged twice.
+The 2026-12-30/31 batch sent all 117 emails this way (see `state/log.jsonl`: 117 `sent` events with transport `gmail-connector`, then 2 `bounced` events from Gmail bounce notices on 2026-12-31). `batch plan` uses the same eligible rows as `drafts --merge`: verified emails only, no suppressed addresses, no prior contacts, no duplicates. `batch next` skips anything already sent, refused, or suppressed. Re-running `batch plan` now writes 0 recipients. `batch record` takes a JSON array of results: `{attemptId, ok:true, messageId, threadId}` logs a `sent` event with transport `gmail-connector` and closes the record in `state/drafts.json`; `{attemptId, ok:false, retryable:false, error}` adds the address to the bounce list, marks it bounced, and logs a `bounced` event; `{attemptId, ok:false, retryable:true, error}` writes nothing, so the item stays pending for a retry. A result for an attempt already logged as sent is skipped, never logged twice. Record each result right after the connector call. If a session stops between a send and `batch record`, check the Gmail Sent folder before running `batch plan` again: a new plan uses new attempt IDs, so a send that was never recorded would look pending.
 
 ## Limits and transport
 
@@ -117,7 +117,7 @@ node outreach/outreach.mjs mailmeteor cancel <batch.csv>   # if you did not send
 ## Bounces and duplicates
 
 - `node outreach/outreach.mjs bounce --email addr --reason "550 user unknown"` adds one address to the bounce list, marks any open draft for it as bounced, and rewrites (or removes) the Mailmeteor batch CSV that held it.
-- `node outreach/outreach.mjs scan-bounces --days 30` reads Gmail bounce and delay notices and suppresses the failed addresses. Use `--dry-run` to look first. After the 2026-12-30/31 batch, no new bounce notices have been scanned yet; run `scan-bounces --dry-run` to check.
+- `node outreach/outreach.mjs scan-bounces --days 30` reads Gmail bounce and delay notices and suppresses the failed addresses. Use `--dry-run` to look first. After the 2026-12-30/31 batch, the Gmail bounce notices were checked on 2026-12-31: dave@tritonai.com (550 5.1.1, address not found) and techsupport@instantocean.com (550 5.4.1, access denied) bounced. Both were added with the `bounce` command and their list rows now show contact form only. `scan-bounces` itself needs Gmail API credentials, which are not set in this workspace.
 - The script never emails an address on the bounce list. A row whose only address is suppressed becomes contact-form only (or is skipped if it has no contact form).
 - Duplicates are checked by website domain, normalized company name, and every email across all three lists and against the log. The same company is never emailed twice.
 - Companies in `state/prior-contacts.json` (emailed 2026-12-27 without a bounce) are skipped by default. The 10 named re-contact companies may be emailed once at the corrected address; their old bad addresses stay on the bounce list.

@@ -81,6 +81,22 @@
       "reason": "Timed out on 2026-12-27 (status 4.4.1, delivery delayed).",
       "date": "2026-12-27",
       "source": "Gmail delay notice 1a2b94b85f4b46e6"
+    },
+    {
+      "email": "dave@tritonai.com",
+      "domain": "tritonai.com",
+      "company": "Triton AI (Triton Algae Innovations)",
+      "reason": "Bounce notice 2026-12-31 (550 5.1.1): the email account does not exist.",
+      "date": "2026-12-30",
+      "source": "manual bounce report"
+    },
+    {
+      "email": "techsupport@instantocean.com",
+      "domain": "instantocean.com",
+      "company": "Instant Ocean",
+      "reason": "Bounce notice 2026-12-31 (550 5.4.1): recipient address rejected, access denied.",
+      "date": "2026-12-30",
+      "source": "manual bounce report"
     }
   ]
 }

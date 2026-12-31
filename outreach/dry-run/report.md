@@ -1,6 +1,6 @@
 # Dry run: Orr Biologicals outreach
 
-Generated: Dec 30, 2026, 23:28 PT (Pacific)
+Generated: Dec 30, 2026, 23:36 PT (Pacific)
 
 **Preview only. The script did not send any email and did not create any draft.**
 
@@ -9,16 +9,16 @@ Generated: Dec 30, 2026, 23:28 PT (Pacific)
 | Segment | Companies | Verified emails | Contact form rows | Ready to email now | Contact forms to handle by hand | Gmail drafts open | Skipped: already emailed | Skipped: other |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: computer hardware | 42 | 34 | 8 | 0 | 8 | 0 | 0 | 34 |
-| B: algae hardware | 26 | 25 | 1 | 0 | 1 | 0 | 0 | 25 |
-| C: algae components | 77 | 71 | 6 | 0 | 5 | 0 | 14 | 58 |
-| **Total** | **145** | **130** | **15** | **0** | **14** | **0** | **14** | **117** |
+| B: algae hardware | 26 | 24 | 2 | 0 | 1 | 0 | 0 | 25 |
+| C: algae components | 77 | 70 | 7 | 0 | 5 | 0 | 14 | 58 |
+| **Total** | **145** | **128** | **17** | **0** | **14** | **0** | **14** | **117** |
 
 - **Verified emails:** addresses published on the company's own site, or a public record where the list says so.
 - **Contact form rows:** rows on the list with no verified email. The script never emails these.
 - **Contact forms to handle by hand:** contact-form rows that are not already covered by an earlier email (for example, PASCO and NCMA at Bigelow were emailed on 2026-12-27). Use their contact form links by hand if you want to reach them again.
 - **Skipped: already emailed:** companies emailed on 2026-12-27 (or already contacted by this script's log) that did not bounce. They are not emailed a second time.
 - **Named re-contacts:** the 10 companies whose 2026-12-27 email bounced or timed out may be emailed once at the corrected address. Their old bad addresses stay on the bounce list.
-- **Bounce list:** 10 addresses. The script never emails them again.
+- **Bounce list:** 12 addresses. The script never emails them again.
 
 ## Segment A: computer hardware
 
@@ -82,8 +82,8 @@ Contact-form only (no email sent):
 ## Segment B: algae hardware
 
 - Companies on the list: 26
-- Verified email addresses: 25
-- Contact form rows on the list: 1
+- Verified email addresses: 24
+- Contact form rows on the list: 2
 - Contact forms to handle by hand: 1
 - Ready to email now: 0
 - Skipped because already emailed: 0
@@ -125,8 +125,8 @@ Contact-form only (no email sent):
 ## Segment C: algae components
 
 - Companies on the list: 77
-- Verified email addresses: 71
-- Contact form rows on the list: 6
+- Verified email addresses: 70
+- Contact form rows on the list: 7
 - Contact forms to handle by hand: 5
 - Ready to email now: 0
 - Skipped because already emailed: 14
@@ -203,9 +203,3 @@ Contact-form only (no email sent):
 - API Fishcare: https://www.apifishcare.com/contact (contact form only; no verified email)
 - Carolina Biological Supply: https://carolina.formstack.com/forms/cust_svc (contact form only; no verified email)
 - Continuum Aquatics: https://www.continuumaquatics.com/contact.php (contact form only; no verified email)
-
-## Notes
-
-- Segment A has only 0 ready recipient(s), asked for 5.
-- Segment B has only 0 ready recipient(s), asked for 5.
-- Segment C has only 0 ready recipient(s), asked for 5.

@@ -196,16 +196,17 @@ test("real lists pass static validation and keep the expected counts", async () 
   const v = validateLists(lists, { suppressions: state.suppressions, priorContacts: state.priorContacts });
   assert.deepEqual(v.errors, []);
   assert.deepEqual(v.stats.A, { rows: 42, verifiedEmails: 34, manualOnly: 8, priorContactsSkipped: 0 });
-  assert.deepEqual(v.stats.B, { rows: 26, verifiedEmails: 25, manualOnly: 1, priorContactsSkipped: 0 });
-  assert.deepEqual(v.stats.C, { rows: 77, verifiedEmails: 71, manualOnly: 6, priorContactsSkipped: 14 });
-  assert.equal(state.suppressions.entries.length, 10);
+  // After the batch, two addresses bounced (Triton AI and Instant Ocean) and became contact-form rows.
+  assert.deepEqual(v.stats.B, { rows: 26, verifiedEmails: 24, manualOnly: 2, priorContactsSkipped: 0 });
+  assert.deepEqual(v.stats.C, { rows: 77, verifiedEmails: 70, manualOnly: 7, priorContactsSkipped: 14 });
+  assert.equal(state.suppressions.entries.length, 12);
+  assert.equal(state.log.filter((e) => e.type === "sent").length, 117);
+  assert.equal(state.log.filter((e) => e.type === "bounced").length, 2);
   // The 2026-12-30/31 batch sent all 117 emails and closed every record.
   const records = state.drafts.prepared || [];
   assert.equal(records.length, 117);
   assert.equal(records.filter((d) => d.status === "sent").length, 117);
   assert.equal(records.filter((d) => d.status !== "sent").length, 0);
-  assert.equal(state.log.filter((e) => e.type === "sent").length, 117);
-  assert.equal(state.log.filter((e) => e.type === "bounced").length, 0);
 });
 
 test("real queues: first five per segment are ready, prior contacts are skipped, named re-contacts are allowed", async () => {
@@ -224,8 +225,9 @@ test("real queues: first five per segment are ready, prior contacts are skipped,
     "Atlas Scientific", "DFRobot", "Waveform Lighting", "Alita", "UTEX Culture Collection of Algae",
   ]);
   for (const r of q.eligible.slice(0, 15)) assert.ok(r.email, `${r.company} needs an email`);
-  assert.equal(q.eligible.length + q.drafted.length, 117);
-  assert.equal(q.manual.length, 14);
+  // Two of the 117 verified addresses bounced after the batch and are now contact-form only.
+  assert.equal(q.eligible.length + q.drafted.length, 115);
+  assert.equal(q.manual.length, 16);
   assert.equal(q.skipped.length, 14);
   assert.ok(q.skipped.every((r) => r.segment === "C" && r.skipKind === "prior_contact" && r.reason.startsWith("already emailed 2026-12-27")));
 
@@ -233,8 +235,8 @@ test("real queues: first five per segment are ready, prior contacts are skipped,
   const allowed = state.priorContacts.recontactAllowed.map((x) => x.domain);
   const named = q.all.filter((r) => allowed.some((d) => domainMatches(r.domain, d) || domainMatches(d, r.domain)));
   assert.equal(named.length, 10);
-  assert.equal(named.filter((r) => r.status === "eligible").length, 9);
-  assert.deepEqual(named.filter((r) => r.status === "manual").map((r) => r.company), ["Continuum Aquatics"]);
+  assert.equal(named.filter((r) => r.status === "eligible").length, 8);
+  assert.deepEqual(named.filter((r) => r.status === "manual").map((r) => r.company), ["Triton AI (Triton Algae Innovations)", "Continuum Aquatics"]);
   // no bad Dec 27 address is used anywhere
   const suppressed = suppressedEmails(state);
   for (const r of q.eligible) assert.equal(suppressed.has(r.email), false, `${r.company} uses a suppressed address`);
@@ -695,9 +697,10 @@ test("env parsing, page decoding, and email helpers", () => {
   assert.equal(domainMatches("notbigelow.org", "bigelow.org"), false);
 });
 
-test("approval record covers segments; batch plan renders all 117 exact approved letters", async () => {
+test("approval record covers segments; batch plan renders exact approved letters for the 115 eligible rows", async () => {
   const live = await loadState(ROOT);
   const approval = { by: "Cameron Orr", at: "2026-12-31T00:00:00.000Z", says: "approvalled all", segments: ["A", "B", "C"] };
+  // The original batch had 117 rows; 2 addresses later bounced and their rows are now contact-form only.
   const base = { suppressions: live.suppressions, priorContacts: live.priorContacts, log: [] };
   const approved = { ...base, drafts: { review: live.drafts.review, prepared: [], approval } };
   const unapproved = { ...base, drafts: { review: live.drafts.review, prepared: [], approval: null } };
@@ -712,11 +715,11 @@ test("approval record covers segments; batch plan renders all 117 exact approved
     templates[seg] = parseTemplate(await fs.readFile(path.join(ROOT, config.segments[seg].template), "utf8"));
   }
   const plan = await buildBatchPlan({ lists, templates, state: approved, now: new Date(NOW) });
-  assert.equal(plan.count, 117);
+  assert.equal(plan.count, 115);
   const count = (s) => plan.items.filter((it) => it.segment === s).length;
-  assert.deepEqual([count("A"), count("B"), count("C")], [34, 25, 58]);
-  assert.equal(new Set(plan.items.map((it) => it.email)).size, 117);
-  assert.equal(new Set(plan.items.map((it) => it.attemptId)).size, 117);
+  assert.deepEqual([count("A"), count("B"), count("C")], [34, 24, 57]);
+  assert.equal(new Set(plan.items.map((it) => it.email)).size, 115);
+  assert.equal(new Set(plan.items.map((it) => it.attemptId)).size, 115);
   assert.equal(plan.approvedBy, "Cameron Orr");
   assert.equal(plan.approvalSays, "approvalled all");
   for (const it of plan.items) {
@@ -732,6 +735,8 @@ test("approval record covers segments; batch plan renders all 117 exact approved
   assert.equal(first.body, templates.A.body.replace(/\{\{\s*company\s*\}\}/gi, "ASUS").replace(/\{\{\s*detail\s*\}\}/gi, first.detail));
   assert.equal(plan.items.find((it) => it.company.startsWith("Pentair Aquatic")).email, "paes.general@pentair.com");
   assert.equal(plan.items.some((it) => it.email === "info@hannainst.com" || it.company === "Continuum Aquatics"), false);
+  // The 2 bounced companies are contact-form only now and never appear in a new plan.
+  assert.equal(plan.items.some((it) => it.company === "Triton AI (Triton Algae Innovations)" || it.company === "Instant Ocean"), false);
   await assert.rejects(buildBatchPlan({ lists, templates, state: unapproved, now: new Date(NOW) }), /Approval on record does not cover/);
 });
 
@@ -790,12 +795,13 @@ test("CLI: dry-run reports true list counts; send refuses to send without approv
   const cli = path.join(ROOT, "outreach.mjs");
   const dry = await execFileAsync(process.execPath, [cli, "dry-run"], { cwd: repoRoot, maxBuffer: 4 * 1024 * 1024 });
   // After the 117-email batch, no verified address is ready; every sent row is skipped.
-  assert.match(dry.stdout, /\| C: algae components \| 77 \| 71 \| 6 \| 0 \| 5 \| 0 \| 14 \| 58 \|/);
+  assert.match(dry.stdout, /\| C: algae components \| 77 \| 70 \| 7 \| 0 \| 5 \| 0 \| 14 \| 58 \|/);
+  assert.match(dry.stdout, /\| B: algae hardware \| 26 \| 24 \| 2 \| 0 \| 1 \| 0 \| 0 \| 25 \|/);
   assert.match(dry.stdout, /\| A: computer hardware \| 42 \| 34 \| 8 \| 0 \| 8 \| 0 \| 0 \| 34 \|/);
-  assert.match(dry.stdout, /\| \*\*Total\*\* \| \*\*145\*\* \| \*\*130\*\* \| \*\*15\*\* \| \*\*0\*\* \| \*\*14\*\* \| \*\*0\*\* \| \*\*14\*\* \| \*\*117\*\* \|/);
+  assert.match(dry.stdout, /\| \*\*Total\*\* \| \*\*145\*\* \| \*\*128\*\* \| \*\*17\*\* \| \*\*0\*\* \| \*\*14\*\* \| \*\*0\*\* \| \*\*14\*\* \| \*\*117\*\* \|/);
   const segC = dry.stdout.slice(dry.stdout.indexOf("## Segment C"));
-  assert.match(segC, /- Verified email addresses: 71/);
-  assert.match(segC, /- Contact form rows on the list: 6/);
+  assert.match(segC, /- Verified email addresses: 70/);
+  assert.match(segC, /- Contact form rows on the list: 7/);
   assert.doesNotMatch(segC, /Verified email addresses: 58/);
   assert.match(segC, /- Ready to email now: 0/);
   assert.match(segC, /Already emailed on 2026-12-27 and skipped: /);

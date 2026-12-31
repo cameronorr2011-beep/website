@@ -84,11 +84,16 @@ Write your entry under this line, dated, newest last.
   `outreach/state/drafts.json`). All 117 eligible companies with a verified
   email got the approved letter from cameronorr2011@gmail.com through the
   Gmail connector: 34 in segment A, 25 in segment B, 58 in segment C. 0
-  failed or bounced; Mailmeteor was not used. Every send is in
-  `outreach/state/log.jsonl` with company, email, segment, message id and
-  time, and in `outreach/state/drafts.json` as `sent`. Still manual: 14
-  contact-form-only rows. Still skipped: 14 segment C prior contacts from
-  2026-12-27. 10 old bad addresses stay on the bounce list. New CLI:
+  were refused at send time. 2 later bounced and are suppressed:
+  dave@tritonai.com (Triton AI, 550 5.1.1) and techsupport@instantocean.com
+  (Instant Ocean, 550 5.4.1). Both list rows now show contact form only, so
+  the lists hold 128 verified emails and 17 contact-form rows. Mailmeteor
+  was not used. Every send is in `outreach/state/log.jsonl` with company,
+  email, segment, message id and time (117 `sent`, 2 `bounced` events), and
+  in `outreach/state/drafts.json` as `sent`. Still manual: 14
+  contact-form-only rows (plus the 2 bounced companies by contact form if
+  wanted). Still skipped: 14 segment C prior contacts from 2026-12-27. The
+  bounce list has 12 addresses. New CLI:
   `approve`, `batch plan|next|record|status` (connector sends, retryable
   errors stay pending, refusals are suppressed and never retried). Report in
   `outreach/dry-run/report.md` now shows 0 ready / 117 already contacted.
