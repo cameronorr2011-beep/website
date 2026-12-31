@@ -40,17 +40,17 @@ PROBE_FRAMES = {
 
 # =========================================================================== scene 01  asphalt
 def build_asphalt(s, mode, args):
-    L.setup_render(samples=72, exposure=0.10, gpu=L.RENDER_GPU)
-    L.world_hdri(A("hdris", "kloppenheim_06_puresky.hdr"), strength=0.82, rot_z=rad(-6))
+    L.setup_render(samples=72, exposure=0.16, gpu=L.RENDER_GPU)
+    L.world_hdri(A("hdris", "belfast_sunset_puresky.hdr"), strength=1.02, rot_z=rad(50))
     pz = -0.011
 
     def raw(x, y):
-        base = 0.012 * L.fbm_xy(x, y, seed=11, octaves=3, base=1.1) + 0.006 * L.fbm_xy(x, y, seed=12, octaves=2, base=4.5)
-        base -= 0.050 * L.gauss2(x, y, 0.10, 0.45, 0.55, 0.95)
-        base -= 0.048 * L.gauss2(x, y, -0.62, 2.75, 0.70, 1.25)
-        base -= 0.050 * L.gauss2(x, y, 0.48, 4.40, 0.90, 1.65)
-        base -= 0.050 * L.gauss2(x, y, -0.15, 8.40, 1.35, 2.5)
-        base -= 0.050 * L.gauss2(x, y, 0.80, 13.0, 2.0, 3.4)
+        base = 0.014 * L.fbm_xy(x, y, seed=11, octaves=3, base=1.1) + 0.007 * L.fbm_xy(x, y, seed=12, octaves=2, base=4.5)
+        base -= 0.052 * L.gauss2(x, y, 0.12, 0.55, 0.52, 0.78)
+        base -= 0.054 * L.gauss2(x, y, -0.62, 2.55, 0.52, 0.95)
+        base -= 0.056 * L.gauss2(x, y, 0.52, 4.10, 0.60, 1.20)
+        base -= 0.054 * L.gauss2(x, y, -0.25, 8.20, 0.95, 1.95)
+        base -= 0.052 * L.gauss2(x, y, 0.85, 12.5, 1.55, 2.70)
         return base
 
     xs = np.linspace(-5.0, 5.0, 200)
@@ -104,7 +104,7 @@ def build_asphalt(s, mode, args):
     # distant right-hand houses with warm windows
     wall = L.mat_pbr("HouseWall", "beige_wall_001", scale=0.8, tint=(0.55, 0.52, 0.50), rough_mult=0.95, wet=0.3)
     roofm = L.mat_principled("HouseRoof", color=(0.022, 0.024, 0.030), rough=0.42, coat=0.4)
-    winm = L.mat_emission("HouseWindow", (1.0, 0.55, 0.24), 5.5)
+    winm = L.mat_emission("HouseWindow", (1.0, 0.56, 0.25), 9.0)
 
     def add_house(tag, cx, cy, w, d, h, rot):
         L.add_box(f"{tag}_body", (w, d, h), (cx, cy, h / 2), rot=(0, 0, rot), mat=wall)
@@ -124,23 +124,23 @@ def build_asphalt(s, mode, args):
     add_house("HouseB", 8.0, 21.5, 3.6, 4.0, 3.4, rad(-12))
 
     # far tree line, leaving the sunset gap open
-    tree_mat = L.mat_foliage("FarTrees", c1=(0.012, 0.022, 0.015), c2=(0.035, 0.055, 0.032), rough=0.5, coat=0.2, bump=0.15)
+    tree_mat = L.mat_foliage("FarTrees", c1=(0.010, 0.026, 0.012), c2=(0.034, 0.072, 0.028), rough=0.55, coat=0.10, bump=0.55, scale=2.2)
     rng = random.Random(55)
-    for i, cx in enumerate([-9.0, -7.0, -5.2, -3.6, 2.4, 3.8, 5.6, 7.4, 9.2, 11.0]):
-        cy = rng.uniform(23.0, 27.0)
-        L.add_foliage_blob(f"FarTree_{i}", (cx, cy, rng.uniform(2.6, 4.1)), (rng.uniform(2.6, 4.2), rng.uniform(2.2, 3.4), rng.uniform(2.4, 3.6)),
-                           tree_mat, seed=60 + i, subdiv=2, bumps=0.35)
-        if i % 2 == 0:
-            L.add_cylinder(f"FarTrunk_{i}", (cx, cy, 0.0), (cx, cy, 3.2), 0.16, L.mat_principled(f"BarkFar{i}", (0.02, 0.018, 0.015), 0.6), segments=10)
+    for i, cx in enumerate([-10.5, -8.2, -6.1, -4.2, -2.5, 2.6, 4.4, 6.3, 8.4, 10.6, 12.8]):
+        cy = rng.uniform(25.0, 30.0)
+        sc = rng.uniform(1.9, 2.7)
+        L.add_foliage_blob(f"FarTree_{i}", (cx, cy, rng.uniform(3.4, 4.6)), (sc * rng.uniform(1.0, 1.25), sc * rng.uniform(0.9, 1.1), sc * rng.uniform(1.15, 1.45)),
+                           tree_mat, seed=60 + i, subdiv=2, bumps=0.35, lobes=22)
+        L.add_cylinder(f"FarTrunk_{i}", (cx, cy, 0.0), (cx + rng.uniform(-0.2, 0.2), cy, rng.uniform(3.2, 4.0)), 0.15, L.mat_principled(f"BarkFar{i}", (0.02, 0.018, 0.015), 0.6), segments=10)
 
-    # atmosphere behind the foreground only
-    fog = L.mat_volume_scatter("DuskMist", density=0.0075, color=(0.72, 0.76, 0.84), anisotropy=0.55)
-    L.add_volume_cube("DuskMistVol", (0.0, 15.0, 3.1), (20.0, 22.0, 7.0), fog)
+    # light warm haze behind the foreground only
+    fog = L.mat_volume_scatter("DuskMist", density=0.0038, color=(0.95, 0.80, 0.66), anisotropy=0.55)
+    L.add_volume_cube("DuskMistVol", (0.0, 17.0, 3.1), (22.0, 22.0, 7.0), fog)
 
     # lights
-    L.add_sun("SettingSun", (0.16, -1.0, -0.21), 2.7, (1.0, 0.57, 0.29), angle=0.06)
-    L.add_area("WarmFill", (1.4, -1.0, 1.6), (0.1, 1.2, 0.1), 2.0, 16.0, (1.0, 0.72, 0.50))
-    L.add_area("SkyFill", (-2.6, 1.0, 2.2), (0.0, 1.5, 0.0), 3.0, 22.0, (0.55, 0.68, 0.95))
+    L.add_sun("SettingSun", (0.13, -1.0, -0.22), 3.8, (1.0, 0.54, 0.27), angle=0.055)
+    L.add_area("WarmFill", (1.4, -1.2, 1.6), (0.1, 1.2, 0.1), 2.0, 14.0, (1.0, 0.70, 0.46))
+    L.add_area("SkyFill", (-2.6, 1.0, 2.2), (0.0, 1.5, 0.0), 3.0, 9.0, (0.92, 0.66, 0.55))
 
     # water FX
     water = L.mat_water("RainWater", emission=0.012)
@@ -154,16 +154,16 @@ def build_asphalt(s, mode, args):
                radius=(0.0022, 0.0042), aspect=(10.0, 16.0), wind=(0.17, 0.045), seed=43,
                mat=L.mat_water("RainWaterStreak", emission=0.018))
 
-    L.add_camera((0.43, -2.25, 0.27), (0.02, 4.6, 0.40), lens=32.0, fstop=2.2,
-                 pos1=(0.24, -1.55, 0.25), target1=(0.0, 5.15, 0.37), focus=(0.12, 0.6, 0.0),
-                 mid=((0.34, -1.92, 0.262), (0.01, 4.85, 0.385), 80))
-    return {"lens": 32, "puddle_sites": len(r_sites), "splash_sites": len(s_sites), "frames": L.RENDER_FRAMES}
+    L.add_camera((0.46, -2.30, 0.34), (0.04, 4.9, 0.70), lens=30.0, fstop=2.8,
+                 pos1=(0.26, -1.62, 0.31), target1=(0.0, 5.35, 0.66), focus=(0.10, 1.25, 0.0),
+                 mid=((0.36, -1.96, 0.325), (0.02, 5.12, 0.68), 80))
+    return {"lens": 30, "puddle_sites": len(r_sites), "splash_sites": len(s_sites), "frames": L.RENDER_FRAMES}
 
 
 # =========================================================================== scene 02  garden soil
 def build_soil(s, mode, args):
-    L.setup_render(samples=80, exposure=0.20, gpu=L.RENDER_GPU)
-    L.world_hdri(A("hdris", "rosendal_park_sunset_puresky.hdr"), strength=0.95, rot_z=rad(18))
+    L.setup_render(samples=80, exposure=0.32, gpu=L.RENDER_GPU)
+    L.world_hdri(A("hdris", "rosendal_park_sunset_puresky.hdr"), strength=0.70, rot_z=rad(-98), tint=(1.0, 0.88, 0.80))
     pz = -0.010
 
     def raw(x, y):
@@ -182,23 +182,23 @@ def build_soil(s, mode, args):
     L.make_ground("GardenSoil", xs, ys, raw, pz, soil)
 
     # clods (real geometry, wet soil material)
-    clodm = L.mat_pbr("SoilClod", "brown_mud_03", scale=1.0, darken=0.36, rough_mult=0.95, bump=0.9, bump_dist=0.02,
-                      wet=1.0, tint=(0.90, 0.82, 0.74), mapping_scale=(28, 28, 28), val=0.9)
+    clodm = L.mat_pbr("SoilClod", "brown_mud_03", scale=1.0, darken=0.66, rough_mult=1.0, bump=0.95, bump_dist=0.02,
+                      wet=0.30, coat_rough=0.22, tint=(0.86, 0.70, 0.54), mapping_scale=(18, 18, 18), val=1.18)
     rng = random.Random(77)
     n_cl = 0
     for i in range(220):
-        if n_cl >= 70:
+        if n_cl >= 46:
             break
         cx = rng.uniform(-1.15, 1.25); cy = rng.uniform(-0.85, 2.2)
         if float(raw(cx, cy)) < pz + 0.005:
             continue
-        r = rng.uniform(0.010, 0.032)
-        zz = float(raw(cx, cy)) + r * 0.28
+        r = rng.uniform(0.008, 0.026)
+        zz = float(raw(cx, cy)) + r * 0.20
         o = L.add_ico(f"Clod_{i}", (cx, cy, zz), r, clodm, subdiv=2,
-                      scale=(rng.uniform(0.85, 1.35), rng.uniform(0.8, 1.3), rng.uniform(0.5, 0.85)),
-                      rot=(rng.uniform(-0.4, 0.4), rng.uniform(-0.4, 0.4), rng.uniform(0, 6.28)))
+                      scale=(rng.uniform(0.95, 1.5), rng.uniform(0.85, 1.35), rng.uniform(0.34, 0.58)),
+                      rot=(rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3), rng.uniform(0, 6.28)))
         n_cl += 1
-    pebble = L.mat_principled("WetPebble", color=(0.16, 0.15, 0.13), rough=0.22, coat=0.85, coat_rough=0.04)
+    pebble = L.mat_principled("WetPebble", color=(0.23, 0.21, 0.18), rough=0.34, coat=0.55, coat_rough=0.08)
     for i in range(26):
         cx = rng.uniform(-1.1, 1.2); cy = rng.uniform(-0.75, 1.9)
         r = rng.uniform(0.005, 0.014)
@@ -279,21 +279,21 @@ def build_soil(s, mode, args):
                           height=0.23, name="PotDandelion", wet=0.6, coat_rough=0.05)
 
     # background hedge blobs behind the bed (soft depth)
-    hedge = L.mat_foliage("GardenHedge", c1=(0.02, 0.05, 0.018), c2=(0.075, 0.15, 0.04), rough=0.3, coat=0.5, scale=2.0)
+    hedge = L.mat_foliage("GardenHedge", c1=(0.016, 0.040, 0.014), c2=(0.060, 0.125, 0.032), rough=0.48, coat=0.12, scale=2.4, bump=0.6)
     rng = random.Random(88)
-    for i in range(11):
-        hx = -2.4 + i * 0.48 + rng.uniform(-0.15, 0.15)
-        L.add_foliage_blob(f"Hedge_{i}", (hx, rng.uniform(4.0, 5.2), rng.uniform(0.35, 0.75)),
-                           (rng.uniform(0.45, 0.7), rng.uniform(0.5, 0.8), rng.uniform(0.45, 0.8)), hedge, seed=90 + i, subdiv=2, bumps=0.35)
+    for i in range(13):
+        hx = -2.7 + i * 0.45 + rng.uniform(-0.14, 0.14)
+        L.add_foliage_blob(f"Hedge_{i}", (hx, rng.uniform(4.3, 5.6), rng.uniform(0.30, 0.62)),
+                           (rng.uniform(0.42, 0.62), rng.uniform(0.42, 0.62), rng.uniform(0.42, 0.66)), hedge, seed=90 + i, subdiv=2, bumps=0.32, lobes=18)
 
     # warm mist behind the bed
-    fog = L.mat_volume_scatter("GardenMist", density=0.013, color=(0.92, 0.86, 0.76), anisotropy=0.55)
-    L.add_volume_cube("GardenMistVol", (0.0, 3.2, 1.35), (8.0, 4.2, 2.9), fog)
+    fog = L.mat_volume_scatter("GardenMist", density=0.0085, color=(1.0, 0.82, 0.64), anisotropy=0.55)
+    L.add_volume_cube("GardenMistVol", (0.0, 3.4, 1.35), (8.0, 4.4, 2.9), fog)
 
     # lights
-    L.add_sun("WarmSun", (0.34, -0.82, -0.44), 3.3, (1.0, 0.68, 0.38), angle=0.045)
-    L.add_area("GardenFill", (-1.1, -0.8, 1.5), (0.0, 0.5, 0.0), 1.8, 22.0, (1.0, 0.82, 0.64))
-    L.add_area("GardenRim", (1.0, 1.9, 1.05), (-0.1, 0.45, 0.10), 1.2, 55.0, (1.0, 0.60, 0.30))
+    L.add_sun("WarmSun", (0.34, -0.82, -0.40), 4.4, (1.0, 0.60, 0.31), angle=0.045)
+    L.add_area("GardenFill", (-1.1, -0.8, 1.5), (0.0, 0.5, 0.0), 1.8, 12.0, (1.0, 0.78, 0.58))
+    L.add_area("GardenRim", (1.0, 1.9, 1.05), (-0.1, 0.45, 0.10), 1.2, 60.0, (1.0, 0.58, 0.28))
 
     # water FX
     water = L.mat_water("RainWater", emission=0.012)
@@ -303,9 +303,9 @@ def build_soil(s, mode, args):
     print(f"[soil] puddle sites r={len(r_sites)} s={len(s_sites)}", flush=True)
     L.add_ripples("SoilRipples", r_sites, ripple_m, max_r=(0.06, 0.16), cycles=4, period=36, seed=53)
     L.add_splashes("SoilSplashes", s_sites, water, count_per_site=2, scale=(0.28, 0.62), seed=54)
-    L.add_rain("SoilRain", (-0.8, 1.1), (-0.9, 2.3), 2.2, 0.0, count=130, speed=(5.2, 7.4),
-               radius=(0.0018, 0.0034), aspect=(11.0, 17.0), wind=(0.10, 0.02), seed=55,
-               mat=L.mat_water("RainWaterStreak", emission=0.018))
+    L.add_rain("SoilRain", (-0.8, 1.1), (-0.6, 2.3), 2.2, 0.0, count=130, speed=(5.2, 7.4),
+               radius=(0.0015, 0.0030), aspect=(11.0, 17.0), wind=(0.10, 0.02), seed=55,
+               mat=L.mat_water("RainWaterStreak", emission=0.010))
 
     L.add_camera((0.43, -1.66, 0.67), (-0.03, 0.43, 0.06), lens=40.0, fstop=2.4,
                  pos1=(0.35, -1.36, 0.57), target1=(-0.02, 0.38, 0.055), focus=(-0.14, 0.08, 0.10),

@@ -104,7 +104,7 @@ def build_window(s, mode, args):
     L.add_uv_sphere("CurtainFinialR", (1.72, 2.73, 2.565), (0.035, 0.035, 0.035), rod, segments=16, rings=10)
 
     # ---------------------------------------------------------------- water beads + runners on the glass
-    water_glass = L.mat_water("WindowDropletWater", rough=0.01, emission=0.045)
+    water_glass = L.mat_water("WindowDropletWater", rough=0.01, emission=0.012)
     bm = bmesh.new()
     bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
     for f in bm.faces:
@@ -122,7 +122,7 @@ def build_window(s, mode, args):
     rng = random.Random(505)
     n_static = 0
     tries = 0
-    while n_static < 420 and tries < 6000:
+    while n_static < 310 and tries < 6000:
         tries += 1
         xx = rng.uniform(fx0 + 0.03, fx1 - 0.03)
         zz = rng.uniform(fz0 + 0.03, fz1 - 0.03)
@@ -131,9 +131,9 @@ def build_window(s, mode, args):
         if any(abs(zz - zm) < 0.045 for zm in mull_h):
             continue
         if n_static < 70:
-            r = rng.uniform(0.0055, 0.0110)
+            r = rng.uniform(0.0062, 0.0125)
         else:
-            r = rng.uniform(0.0018, 0.0052) * (1.0 if rng.random() > 0.12 else 1.7)
+            r = rng.uniform(0.0022, 0.0058) * (1.0 if rng.random() > 0.12 else 1.7)
         if xx < -0.64 or xx > 1.02:
             r *= 0.55
         # a few vertical clusters where beads gather
@@ -177,15 +177,15 @@ def build_window(s, mode, args):
     yard = L.mat_pbr("NightGardenGround", "forrest_ground_01", scale=0.5, darken=0.30, wet=1.0, rough_mult=0.82,
                      bump=0.5, bump_dist=0.03, tint=(0.55, 0.62, 0.56), mapping_scale=(0.5, 0.5, 1.0))
     L.add_box("NightGarden", (16.0, 11.0, 0.10), (0.0, 8.6, -0.17), mat=yard)
-    hedge = L.mat_foliage("NightHedge", c1=(0.010, 0.026, 0.016), c2=(0.040, 0.085, 0.036), rough=0.30, coat=0.48, scale=1.6)
-    for i in range(10):
-        hx = -3.0 + i * 0.66 + rng.uniform(-0.18, 0.18)
-        L.add_foliage_blob(f"NightHedge_{i}", (hx, rng.uniform(4.9, 6.0), rng.uniform(0.25, 0.72)),
-                           (rng.uniform(0.60, 0.95), rng.uniform(0.65, 1.0), rng.uniform(0.6, 0.95)), hedge, seed=520 + i, subdiv=2, bumps=0.4)
-    trunk_m = L.mat_principled("NightTreeTrunk", color=(0.022, 0.020, 0.018), rough=0.62, coat=0.3)
-    for i, (tx, ty, th, ts) in enumerate([(-1.55, 7.4, 5.6, 2.3), (0.35, 8.6, 6.2, 2.6), (1.95, 7.8, 5.8, 2.4)]):
-        L.add_cylinder(f"NightTreeTrunk_{i}", (tx, ty, -0.2), (tx, ty, th), 0.20, trunk_m, radius2=0.11, segments=12)
-        L.add_foliage_blob(f"NightCanopy_{i}", (tx + 0.2, ty, th - 0.6), (ts, ts * 0.85, ts * 1.05), hedge, seed=530 + i, subdiv=2, bumps=0.42)
+    hedge = L.mat_foliage("NightHedge", c1=(0.010, 0.028, 0.016), c2=(0.040, 0.090, 0.040), rough=0.50, coat=0.08, scale=2.0, bump=0.60)
+    for i in range(13):
+        hx = -3.4 + i * 0.56 + rng.uniform(-0.16, 0.16)
+        L.add_foliage_blob(f"NightHedge_{i}", (hx, rng.uniform(5.2, 6.4), rng.uniform(0.20, 0.62)),
+                           (rng.uniform(0.55, 0.88), rng.uniform(0.55, 0.85), rng.uniform(0.55, 0.85)), hedge, seed=520 + i, subdiv=2, bumps=0.34, lobes=20)
+    trunk_m = L.mat_principled("NightTreeTrunk", color=(0.022, 0.020, 0.018), rough=0.62, coat=0.2)
+    for i, (tx, ty, th, ts) in enumerate([(-1.75, 8.4, 6.4, 1.9), (0.45, 9.6, 7.0, 2.1), (2.15, 8.8, 6.6, 2.0)]):
+        L.add_cylinder(f"NightTreeTrunk_{i}", (tx, ty, -0.2), (tx, ty, th), 0.19, trunk_m, radius2=0.10, segments=12)
+        L.add_foliage_blob(f"NightCanopy_{i}", (tx + 0.2, ty, th - 0.4), (ts * 1.1, ts * 0.95, ts * 1.1), hedge, seed=530 + i, subdiv=2, bumps=0.34, lobes=24)
     garden_lamp = L.mat_emission("GardenLampGlobe", (1.0, 0.62, 0.30), 45.0)
     L.add_uv_sphere("GardenLampGlobe", (1.25, 6.6, 1.42), (0.050, 0.050, 0.060), garden_lamp, segments=18, rings=12)
     L.add_cylinder("GardenLampPost", (1.25, 6.6, -0.1), (1.25, 6.6, 1.36), 0.022, rod, segments=12)
@@ -260,44 +260,13 @@ def build_window(s, mode, args):
     plant = L.import_gltf("potted_plant_01/potted_plant_01.gltf", loc=(0.78, 2.39, table_z), rot=(0, 0, rad(205)),
                           height=0.37, name="TablePlant", wet=0.22, rough_mult=0.92, coat_rough=0.08)
 
-    # ---------------------------------------------------------------- armchair, cushion, knitted throw, rug
+    # ---------------------------------------------------------------- lounge chair + woven rug
     chair_loc = (0.80, 1.16, 0.0)
     chair_rot = rad(-138)
     chair = L.import_gltf("mid_century_lounge_chair/mid_century_lounge_chair.gltf", loc=chair_loc, rot=(0, 0, chair_rot),
                           height=0.96, name="LoungeChair", wet=0.18, rough_mult=0.86, coat_rough=0.10)
-    throw_mat = L.mat_cloth("WineWoolThrow", "knitted_fleece", color=(0.62, 0.21, 0.13), scale=2.2, rough_mult=0.95,
-                            wet=0.0, sheen=0.5, bump=0.75, mapping_scale=(6.0, 6.0, 6.0))
-    cushion = L.add_box("ChairCushion", (0.40, 0.125, 0.36), (0.02, 0.27, 0.61), rot=(rad(-14), 0, 0), mat=throw_mat,
-                        bevel=0.05, segments=4, smooth=True)
-    _attach_baked(cushion, lambda me: None, chair_loc, chair_rot)
-
-    # folds of a throw over the front of the seat
-    us = np.linspace(-1.0, 1.0, 22)
-    vs = np.linspace(0.0, 1.0, 24)
-    verts = []
-    for v in vs:
-        for u in us:
-            xx = 0.02 + u * 0.20 + 0.012 * math.sin(v * 12.0 + u * 4.0)
-            if v < 0.45:
-                t = v / 0.45
-                yy = 0.08 - 0.40 * t
-                zz = 0.455 - 0.005 * t + 0.012 * math.sin(u * 15.0) * (0.3 + 0.7 * t)
-            else:
-                t = (v - 0.45) / 0.55
-                yy = -0.32 - 0.045 * math.sin(t * 2.4) - 0.015 * t
-                zz = 0.450 - 0.34 * (t ** 0.92) + 0.016 * math.sin(u * 14.0 + 0.7) * (0.35 + 0.65 * t)
-            verts.append((xx, yy, zz))
-    faces = []
-    for j in range(len(vs) - 1):
-        for i in range(len(us) - 1):
-            a = j * len(us) + i
-            faces.append((a, a + 1, a + len(us) + 1, a + len(us)))
-    throw = L.new_mesh_obj("ChairThrow", verts, faces, mat=throw_mat, smooth=True)
-    sol = throw.modifiers.new("Solidify", "SOLIDIFY"); sol.thickness = 0.010
-    _attach_baked(throw, lambda me: None, chair_loc, chair_rot)
-
-    rug_m = L.mat_cloth("WoolRug", "knitted_fleece", color=(0.46, 0.20, 0.13), scale=2.4, rough_mult=1.0,
-                        wet=0.0, sheen=0.45, bump=0.6, mapping_scale=(2.6, 2.6, 2.6))
+    rug_m = L.mat_cloth("WoolRug", "knitted_fleece", color=(0.42, 0.17, 0.10), scale=2.4, rough_mult=1.0,
+                        wet=0.0, sheen=0.45, bump=0.9, mapping_scale=(4.2, 4.2, 4.2))
     L.add_box("FloorRug", (2.35, 2.0, 0.014), (0.38, 1.02, 0.008), rot=(0, 0, rad(2.5)), mat=rug_m, bevel=0.10, segments=4, smooth=True)
 
     # ---------------------------------------------------------------- lights

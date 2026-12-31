@@ -525,8 +525,8 @@ def mat_water(name="Water", rough=0.015, tint=(0.90, 0.96, 1.0), emission=0.0):
 
 
 def mat_ripple(name="RippleWater"):
-    return mat_principled(name, color=(0.82, 0.9, 0.94), rough=0.06, transmission=0.72, ior=1.333,
-                          coat=0.8, coat_rough=0.03, emission=(0.8, 0.9, 1.0), emission_strength=0.02)
+    return mat_principled(name, color=(0.90, 0.96, 1.0), rough=0.02, transmission=1.0, ior=1.333,
+                          coat=0.15, coat_rough=0.02, specular=0.5)
 
 
 def mat_emission(name, color=(1.0, 0.6, 0.3), strength=5.0):
@@ -1194,16 +1194,19 @@ def _splash_mesh(mat):
     if _SPLASH_MESH is not None and _SPLASH_MESH.name in bpy.data.meshes:
         return _SPLASH_MESH
     bm = bmesh.new()
-    # centre jet
-    bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0,
-                               matrix=Matrix.Translation((0, 0, 0.075)) @ Matrix.Diagonal((0.018, 0.018, 0.07, 1.0)))
-    for k in range(9):
-        a = 2 * PI * k / 9 + (k % 2) * 0.22
-        rr = 0.052 + (k % 3) * 0.010
-        zz = 0.035 + (k % 2) * 0.022
+    # slim centre jet
+    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0,
+                               matrix=Matrix.Translation((0, 0, 0.050)) @ Matrix.Diagonal((0.0085, 0.0085, 0.048, 1.0)))
+    # a few fine corona droplets thrown outward
+    for k in range(7):
+        rng_s = random.Random(17 + k)
+        a = 2 * PI * k / 7 + rng_s.uniform(-0.25, 0.25)
+        rr = rng_s.uniform(0.022, 0.045)
+        zz = rng_s.uniform(0.016, 0.046)
+        tilt = rng_s.uniform(0.35, 0.85)
         M = (Matrix.Translation((math.cos(a) * rr, math.sin(a) * rr, zz))
-             @ Euler((math.cos(a) * 0.5, math.sin(a) * 0.5, 0)).to_matrix().to_4x4()
-             @ Matrix.Diagonal((0.010, 0.010, 0.032 + 0.01 * (k % 3), 1.0)))
+             @ Euler((math.cos(a) * tilt, math.sin(a) * tilt, 0)).to_matrix().to_4x4()
+             @ Matrix.Diagonal((0.0042, 0.0042, rng_s.uniform(0.010, 0.020), 1.0)))
         bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0, matrix=M)
     me = bpy.data.meshes.new("SplashMesh")
     bm.to_mesh(me); bm.free()
@@ -1247,7 +1250,7 @@ def add_splashes(name, sites, mat, count_per_site=2, scale=(0.55, 1.15), seed=3,
     return objs
 
 
-def add_ripples(name, sites, mat, max_r=(0.10, 0.30), cycles=4, period=38, z_off=0.002, seed=4, thickness=0.018):
+def add_ripples(name, sites, mat, max_r=(0.10, 0.30), cycles=4, period=38, z_off=0.002, seed=4, thickness=0.0065):
     global _TORUS_MESH
     if _TORUS_MESH is None or _TORUS_MESH.name not in bpy.data.meshes:
         tmp = make_torus_mesh("RippleTorusBase", major_radius=1.0, minor_radius=thickness, major_seg=56, minor_seg=6, mat=mat)
@@ -1267,9 +1270,9 @@ def add_ripples(name, sites, mat, max_r=(0.10, 0.30), cycles=4, period=38, z_off
             bpy.context.collection.objects.link(o)
             o.location = (x, y, z + z_off)
             # one ripple expands from start to start+per, then disappears
-            keys = [(start - 1.0, 0.0001), (start + 0.4, 0.025), (start + per * 0.98, rmax), (start + per + 0.5, 0.0001)]
+            keys = [(start - 1.0, 0.0001), (start + 0.4, 0.020), (start + per * 0.55, rmax * 0.55), (start + per * 0.98, rmax), (start + per + 0.5, 0.0001)]
             for fr, sr in keys:
-                o.scale = (sr, sr, 0.18)
+                o.scale = (sr, sr, 0.085)
                 o.keyframe_insert("scale", frame=fr)
             objs.append(o)
     set_key_interp("BEZIER")
@@ -1286,26 +1289,36 @@ def add_glints(name, sites, z_off=0.003, emission=(1.0, 0.8, 0.55), strength=14.
     return out
 
 
-def add_drip_streams(name, edge_y, z_top, z_bot, xs, mat, seed=7, width=(0.003, 0.007), gap=0.0):
+def add_drip_streams(name, edge_y, z_top, z_bot, xs, mat, seed=7, width=(0.003, 0.007), gap=0.0, drops_per=3):
+    """Roof-edge drips: individual elongated drops that detach, fall and repeat."""
     rng = random.Random(seed)
     out = []
+    set_key_interp("LINEAR")
+    Hf = RENDER_FRAMES
     for i, x in enumerate(xs):
         w = rng.uniform(*width)
-        yoff = rng.uniform(-0.01, 0.02)
-        pts = []
-        for k in range(10):
-            t = k / 9
-            pts.append((x + 0.012 * math.sin(t * 2.2 + i) * t, edge_y + yoff + 0.035 * t, z_top - (z_top - z_bot) * t))
-        out.append(add_tube(f"{name}_{i}", pts, w, mat, resolution=6, bevel_res=2,
-                            taper=[1.0] * 3 + [0.82] * 4 + [0.55, 0.35, 0.25]))
-    # add beads along each stream
-    for i, x in enumerate(xs):
-        for k in range(3):
-            zz = rng.uniform(z_bot + 0.1, z_top - 0.1)
-            tt = (z_top - zz) / (z_top - z_bot)
-            o = add_uv_sphere(f"{name}_bead_{i}_{k}", (x + 0.012 * math.sin(tt * 2.2 + i) * tt, edge_y + 0.035 * tt, zz),
-                              (0.009, 0.009, 0.02), mat, segments=10, rings=8)
+        for k in range(drops_per):
+            r = w * rng.uniform(0.85, 1.35)
+            period = rng.uniform(16.0, 38.0)        # frames between drops
+            dur = rng.uniform(7.0, 10.5)            # fall frames
+            phase = rng.uniform(0.0, period)
+            yoff = rng.uniform(-0.012, 0.028)
+            xoff = rng.uniform(-0.018, 0.018)
+            o = add_uv_sphere(f"{name}_{i}_{k}", (x + xoff, edge_y + yoff, z_top),
+                              (r, r, r * rng.uniform(2.4, 3.6)), mat, segments=10, rings=8)
+            f0 = 1.0 + phase - period
+            while f0 < Hf + 2:
+                o.location = (x + xoff, edge_y + yoff, z_top)
+                o.keyframe_insert("location", frame=f0)
+                o.location = (x + xoff, edge_y + yoff, z_bot)
+                o.keyframe_insert("location", frame=f0 + dur)
+                o.location = (x + xoff, edge_y + yoff, z_bot - 0.004)
+                o.keyframe_insert("location", frame=f0 + dur + 0.4)
+                o.location = (x + xoff, edge_y + yoff, z_top - 0.004)
+                o.keyframe_insert("location", frame=f0 + dur + 0.8)
+                f0 += period
             out.append(o)
+    set_key_interp("BEZIER")
     return out
 
 
@@ -1476,10 +1489,10 @@ def mat_wisp(name="SteamWisp", alpha=0.10):
     return m
 
 
-def mat_foliage(name, c1=(0.025, 0.055, 0.02), c2=(0.07, 0.14, 0.035), rough=0.28, coat=0.55,
-                scale=3.0, bump=0.35, emission=None):
+def mat_foliage(name, c1=(0.025, 0.055, 0.02), c2=(0.07, 0.14, 0.035), rough=0.46, coat=0.18,
+                scale=3.0, bump=0.45, emission=None):
     """Wet foliage clumps / hedges driven by object-space noise (no UV needed)."""
-    m = mat_principled(name, color=c2, rough=rough, coat=coat, coat_rough=0.05, sheen=0.1)
+    m = mat_principled(name, color=c2, rough=rough, coat=coat, coat_rough=0.16, sheen=0.1, specular=0.35)
     nt = m.node_tree
     p = nt.nodes.get("Principled BSDF")
     tc = nt.nodes.new("ShaderNodeTexCoord")
@@ -1499,7 +1512,7 @@ def mat_foliage(name, c1=(0.025, 0.055, 0.02), c2=(0.07, 0.14, 0.035), rough=0.2
     nt.links.new(cr.outputs["Color"], p.inputs["Base Color"])
     bp = nt.nodes.new("ShaderNodeBump")
     bp.inputs["Strength"].default_value = bump
-    bp.inputs["Distance"].default_value = 0.05
+    bp.inputs["Distance"].default_value = 0.03
     nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], p.inputs["Normal"])
     if emission is not None:
@@ -1508,17 +1521,40 @@ def mat_foliage(name, c1=(0.025, 0.055, 0.02), c2=(0.07, 0.14, 0.035), rough=0.2
     return m
 
 
-def add_foliage_blob(name, loc, scale, mat, seed=0, subdiv=2, bumps=0.3):
-    """Irregular wet bush/tree blob: displaced icosphere, not a clean ball."""
-    rng = random.Random(seed)
-    bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=subdiv, radius=1.0)
-    for v in bm.verts:
-        n = 1.0 + bumps * (rng.random() - 0.5) * 2.0 + 0.18 * math.sin(v.co.x * 5.0 + seed) * math.cos(v.co.y * 4.0 + seed * 0.3)
-        v.co.x *= n; v.co.y *= n; v.co.z *= n * 0.85
+def add_foliage_blob(name, loc, scale, mat, seed=0, subdiv=2, bumps=0.3, lobes=20):
+    """Leafy bush / tree crown: a cluster of many small displaced lobes (no giant flat facets)."""
+    rng = random.Random(seed * 7919 + 13)
     if isinstance(scale, (int, float)):
         scale = (scale, scale, scale)
-    bmesh.ops.scale(bm, vec=Vector(scale), verts=bm.verts)
+    sx, sy, sz = scale
+    bm = bmesh.new()
+
+    def add_lobe(cx, cy, cz, rx, ry, rz, sub, jitter):
+        ret = bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=1.0)
+        ph = rng.uniform(0, 6.28)
+        ph2 = rng.uniform(0, 6.28)
+        for v in ret["verts"]:
+            n = v.co.normalized()
+            f = 1.0 + jitter * (0.50 * math.sin(n.x * 5.7 + ph) * math.cos(n.y * 4.9 + ph2)
+                                + 0.40 * math.sin(n.z * 6.8 + ph * 1.3) + 0.5 * (rng.random() - 0.5))
+            v.co.x = cx + n.x * rx * f
+            v.co.y = cy + n.y * ry * f
+            v.co.z = cz + n.z * rz * f
+
+    # inner mass so the crown is not see-through
+    add_lobe(0.0, 0.0, -0.05 * sz, sx * 0.60, sy * 0.60, sz * 0.56, 2, bumps)
+    # outer lobes on a lumpy ellipsoid shell (denser at the top/outside)
+    for i in range(lobes):
+        u = rng.uniform(-0.60, 1.0)
+        th = rng.uniform(0.0, 2 * PI)
+        shell = math.sqrt(max(0.05, 1.0 - min(0.96, abs(u)) ** 2))
+        rad_f = rng.uniform(0.50, 0.86)
+        cx = math.cos(th) * shell * rad_f * sx
+        cy = math.sin(th) * shell * rad_f * sy
+        cz = u * sz * 0.62 * rad_f
+        lr = rng.uniform(0.24, 0.40) * (1.0 - 0.18 * max(0.0, u))
+        add_lobe(cx, cy, cz, sx * lr * rng.uniform(0.9, 1.2), sy * lr * rng.uniform(0.9, 1.2),
+                 sz * lr * rng.uniform(0.78, 1.05), 2, bumps * 1.15)
     obj = bm_to_obj(name, bm, mat=mat, smooth=True)
     obj.location = loc
     obj.rotation_euler = (0, 0, rng.uniform(0, 6.28))

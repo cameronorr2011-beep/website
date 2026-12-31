@@ -21,8 +21,8 @@ def A(*parts):
 
 
 def build_porch(s, mode, args):
-    L.setup_render(samples=72, exposure=0.22, gpu=L.RENDER_GPU)
-    L.world_hdri(A("hdris", "overcast_soil_puresky.hdr"), strength=0.70, rot_z=rad(22))
+    L.setup_render(samples=72, exposure=0.32, gpu=L.RENDER_GPU)
+    L.world_hdri(A("hdris", "qwantani_dusk_2_puresky.hdr"), strength=0.62, rot_z=rad(25), tint=(1.0, 0.90, 0.86))
 
     # ---------------------------------------------------------------- porch floor
     floor_wood = L.mat_pbr("PorchFloorWood", "brown_planks_09", scale=0.9, darken=0.48, rough_mult=0.80,
@@ -96,8 +96,8 @@ def build_porch(s, mode, args):
     chair = L.import_gltf("Rockingchair_01/Rockingchair_01.gltf", loc=(-0.58, 0.64, 0.0), rot=(0, 0, chair_rot),
                           height=1.06, name="RockingChair", wet=0.32, rough_mult=0.80, coat_rough=0.08)
     # knitted throw draped over the front half of the seat and hanging off the front
-    throw_mat = L.mat_cloth("RustWoolThrow", "knitted_fleece", color=(0.74, 0.27, 0.14), scale=2.0, rough_mult=0.95,
-                            wet=0.0, sheen=0.55, bump=0.75, mapping_scale=(6.0, 6.0, 6.0))
+    throw_mat = L.mat_cloth("RustWoolThrow", "knitted_fleece", color=(0.60, 0.17, 0.075), scale=2.0, rough_mult=0.95,
+                            wet=0.0, sheen=0.55, bump=0.95, mapping_scale=(7.0, 7.0, 7.0))
     us = np.linspace(-1.0, 1.0, 31)
     vs = np.linspace(0.0, 1.0, 38)
 
@@ -154,8 +154,8 @@ def build_porch(s, mode, args):
     # small emissive core + warm light inside the lantern
     flame_m = L.mat_emission("LanternFlame", (1.0, 0.52, 0.22), 14.0)
     L.add_uv_sphere("LanternGlowCore", (tx - 0.15, ty - 0.005, tz + 0.19), (0.032, 0.032, 0.055), flame_m, segments=16, rings=10)
-    L.add_point("LanternLight", (tx - 0.14, ty - 0.06, tz + 0.22), 30.0, (1.0, 0.57, 0.29), radius=0.055)
-    L.add_point("WallSconceGlow", (-1.52, 1.35, 2.04), 15.0, (1.0, 0.58, 0.30), radius=0.06)
+    L.add_point("LanternLight", (tx - 0.14, ty - 0.06, tz + 0.22), 58.0, (1.0, 0.56, 0.27), radius=0.055)
+    L.add_point("WallSconceGlow", (-1.52, 1.35, 2.04), 22.0, (1.0, 0.57, 0.29), radius=0.06)
 
     # ceramic mug
     cer = L.mat_principled("MugCeramic", color=(0.72, 0.66, 0.56), rough=0.22, coat=0.75, coat_rough=0.04)
@@ -191,26 +191,26 @@ def build_porch(s, mode, args):
                                 tint=(0.72, 0.82, 0.68), mapping_scale=(0.55, 0.55, 1.0))
     L.make_ground("YardGround", ys_x, yy_y, yard_raw, yard_pz, yard_mat)
 
-    hedge = L.mat_foliage("YardHedge", c1=(0.012, 0.030, 0.014), c2=(0.045, 0.095, 0.030), rough=0.28, coat=0.50, scale=1.5)
+    hedge = L.mat_foliage("YardHedge", c1=(0.010, 0.028, 0.012), c2=(0.040, 0.090, 0.028), rough=0.48, coat=0.10, scale=1.8, bump=0.6)
     rng = random.Random(322)
-    for i in range(11):
-        hx = -3.6 + i * 0.72 + rng.uniform(-0.2, 0.2)
-        L.add_foliage_blob(f"YardHedge_{i}", (hx, rng.uniform(6.6, 8.2), rng.uniform(0.15, 0.65)),
-                           (rng.uniform(0.65, 1.1), rng.uniform(0.7, 1.2), rng.uniform(0.65, 1.05)), hedge, seed=330 + i, subdiv=2, bumps=0.4)
-    for i, (hx, hy, hz, hs) in enumerate([(-2.9, 9.0, 2.6, 2.1), (3.0, 9.5, 2.9, 2.3), (0.4, 11.0, 3.3, 2.2)]):
-        L.add_foliage_blob(f"YardCanopy_{i}", (hx, hy, hz), (hs, hs * 0.85, hs * 1.15), hedge, seed=340 + i, subdiv=2, bumps=0.4)
-    tr = L.mat_principled("YardTrunk", color=(0.035, 0.030, 0.025), rough=0.6, coat=0.35)
-    for i, (hx, hy) in enumerate([(-2.1, 9.0), (2.3, 9.5), (0.2, 10.8)]):
-        L.add_cylinder(f"YardTrunk_{i}", (hx, hy, -0.3), (hx, hy, 4.2), 0.20, tr, radius2=0.12, segments=12)
+    for i in range(14):
+        hx = -4.0 + i * 0.62 + rng.uniform(-0.18, 0.18)
+        L.add_foliage_blob(f"YardHedge_{i}", (hx, rng.uniform(6.9, 8.6), rng.uniform(0.10, 0.52)),
+                           (rng.uniform(0.60, 0.95), rng.uniform(0.55, 0.85), rng.uniform(0.55, 0.88)), hedge, seed=330 + i, subdiv=2, bumps=0.34, lobes=20)
+    for i, (hx, hy, hz, hs) in enumerate([(-3.1, 9.6, 3.1, 1.9), (3.2, 10.2, 3.4, 2.0), (0.3, 11.8, 3.8, 1.9)]):
+        L.add_foliage_blob(f"YardCanopy_{i}", (hx, hy, hz), (hs * 1.1, hs * 0.95, hs * 1.15), hedge, seed=340 + i, subdiv=2, bumps=0.34, lobes=24)
+    tr = L.mat_principled("YardTrunk", color=(0.035, 0.030, 0.025), rough=0.6, coat=0.25)
+    for i, (hx, hy) in enumerate([(-2.1, 9.6), (2.3, 10.2), (0.2, 11.6)]):
+        L.add_cylinder(f"YardTrunk_{i}", (hx, hy, -0.3), (hx, hy, 4.2), 0.18, tr, radius2=0.10, segments=12)
 
-    # mist outside, starting at the porch edge
-    fog = L.mat_volume_scatter("StormMist", density=0.016, color=(0.58, 0.66, 0.74), anisotropy=0.55)
-    L.add_volume_cube("StormMistVol", (0.0, 6.9, 1.55), (10.0, 7.2, 4.8), fog)
+    # warm dusk mist outside, starting at the porch edge
+    fog = L.mat_volume_scatter("StormMist", density=0.012, color=(0.72, 0.62, 0.66), anisotropy=0.55)
+    L.add_volume_cube("StormMistVol", (0.0, 7.2, 1.65), (10.0, 7.2, 4.8), fog)
 
     # ---------------------------------------------------------------- lights
-    L.add_area("StormSkyL", (0.5, 9.0, 4.5), (0.2, 4.0, 0.3), 5.0, 680.0, (0.54, 0.68, 0.92))
-    L.add_area("PorchWarmFill", (0.2, -1.3, 2.15), (0.0, 0.9, 0.55), 1.4, 26.0, (1.0, 0.66, 0.42))
-    L.add_area("YardCoolRim", (-2.6, 4.4, 2.0), (0.0, 0.6, 0.6), 2.0, 55.0, (0.50, 0.64, 0.88))
+    L.add_area("StormSkyL", (0.5, 9.0, 4.5), (0.2, 4.0, 0.3), 5.0, 520.0, (0.56, 0.58, 0.86))
+    L.add_area("PorchWarmFill", (0.2, -1.3, 2.15), (0.0, 0.9, 0.55), 1.4, 46.0, (1.0, 0.64, 0.38))
+    L.add_area("YardCoolRim", (-2.6, 4.4, 2.0), (0.0, 0.6, 0.6), 2.0, 40.0, (0.58, 0.60, 0.88))
 
     # ---------------------------------------------------------------- rain, drips, splashes, ripples
     water = L.mat_water("PorchRainWater", emission=0.022)
@@ -226,14 +226,14 @@ def build_porch(s, mode, args):
                mat=L.mat_water("PorchRainStreak", emission=0.028))
     # roof edge drips
     drip_xs = [-1.55 + i * 0.205 + rng.uniform(-0.04, 0.04) for i in range(16)]
-    L.add_drip_streams("RoofDrips", 3.54, 2.36, -0.37, drip_xs, L.mat_water("RoofDripWater", emission=0.03),
-                       seed=356, width=(0.003, 0.0065))
+    L.add_drip_streams("RoofDrips", 3.54, 2.36, -0.37, drip_xs, L.mat_water("RoofDripWater", emission=0.02),
+                       seed=356, width=(0.0032, 0.0062), drops_per=2)
     # small cold splashes on the wet porch edge
     edge_sites = [(-1.25, 3.16, 0.0), (-0.65, 3.05, 0.0), (0.25, 3.18, 0.0), (0.95, 3.08, 0.0), (1.42, 3.12, 0.0)]
     L.add_splashes("PorchEdgeSplashes", edge_sites, water, count_per_site=2, scale=(0.35, 0.75), seed=357, z_jitter=0.012)
 
-    L.add_camera((-0.54, -1.46, 1.28), (0.03, 2.48, 0.86), lens=34.0, fstop=2.8,
-                 pos1=(-0.43, -1.00, 1.22), target1=(0.04, 2.68, 0.83), focus=(-0.18, 0.72, 0.62),
-                 mid=((-0.485, -1.23, 1.25), (0.035, 2.58, 0.845), 80))
+    L.add_camera((-0.54, -1.46, 1.24), (0.03, 2.48, 0.76), lens=34.0, fstop=2.8,
+                 pos1=(-0.43, -1.00, 1.19), target1=(0.04, 2.68, 0.74), focus=(-0.18, 0.72, 0.62),
+                 mid=((-0.485, -1.23, 1.215), (0.035, 2.58, 0.75), 80))
     return {"lens": 34, "puddle_sites": len(r_sites), "splash_sites": len(s_sites), "chair": "Rockingchair_01 (CC0 Poly Haven)",
             "lantern": "Lantern_01 (CC0 Poly Haven)"}

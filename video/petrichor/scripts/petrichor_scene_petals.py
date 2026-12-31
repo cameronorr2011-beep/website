@@ -25,7 +25,7 @@ def _lerp(a, b, t):
     return a + (b - a) * t
 
 
-def _petal(tag, center, radius, length, width, phi, az, z0, cup, ruffle, droop, seed, mat, nu=11, nv=15):
+def _petal(tag, center, radius, length, width, phi, az, z0, cup, ruffle, droop, seed, mat, nu=19, nv=23):
     """One cupped, ruffled peony petal. Returns (object, sample_fn)."""
     rng = random.Random(seed)
     ph1, ph2 = rng.uniform(0, 6.28), rng.uniform(0, 6.28)
@@ -39,9 +39,9 @@ def _petal(tag, center, radius, length, width, phi, az, z0, cup, ruffle, droop, 
         dz = length * math.cos(phi) * (v ** 1.06)
         dz += cup * width * (u * u) * (v ** 0.75) * 0.85
         radial += 0.22 * cup * width * u * u * v
-        dz += ruffle * width * math.sin(u * 6.2 + ph1) * (v ** 1.7)
-        dz += 0.45 * ruffle * width * math.sin(u * 12.5 + ph2) * (v ** 2.1)
-        radial += 0.22 * ruffle * width * math.sin(u * 5.0 + ph1) * (v ** 1.5)
+        dz += ruffle * width * math.sin(u * 4.4 + ph1) * (v ** 1.7)
+        dz += 0.20 * ruffle * width * math.sin(u * 8.6 + ph2) * (v ** 2.0)
+        radial += 0.16 * ruffle * width * math.sin(u * 3.8 + ph1) * (v ** 1.5)
         dz -= droop * length * (v ** 2.2)
         x = cx + ca * radial - sa * lx
         y = cy + sa * radial + ca * lx
@@ -99,9 +99,9 @@ def add_peony(tag, center, radius, mats, seed=1, layers=6, petals_outer=8, bud=F
             phi0 *= 0.62
         length0 = radius * (1.0 - 0.40 * frac) * (0.80 if bud else 1.0)
         width_f = _lerp(0.68, 0.50, frac)
-        cup = _lerp(0.38, 0.62, frac)
-        ruffle = _lerp(0.34, 0.26, frac)
-        droop = _lerp(0.17, 0.0, frac) if not bud else 0.0
+        cup = _lerp(0.40, 0.62, frac)
+        ruffle = _lerp(0.20, 0.12, frac)
+        droop = _lerp(0.20, 0.0, frac) if not bud else 0.0
         base_az = l * 2.399 + rng.uniform(0, 6.28)
         for k in range(n):
             az = base_az + 2 * PI * k / n + rng.uniform(-0.16, 0.16)
@@ -156,8 +156,8 @@ def add_peony(tag, center, radius, mats, seed=1, layers=6, petals_outer=8, bud=F
 
 
 def build_petals(s, mode, args):
-    L.setup_render(samples=88, exposure=0.30, gpu=L.RENDER_GPU)
-    L.world_hdri(A("hdris", "rosendal_park_sunset_puresky.hdr"), strength=0.32, rot_z=rad(55))
+    L.setup_render(samples=88, exposure=0.24, gpu=L.RENDER_GPU)
+    L.world_hdri(A("hdris", "rosendal_park_sunset_puresky.hdr"), strength=0.34, rot_z=rad(55))
     TF = L.RENDER_FRAMES
     rng = random.Random(606)
 
@@ -165,10 +165,6 @@ def build_petals(s, mode, args):
     table_m = L.mat_pbr("WetDarkTable", "dark_wood", scale=1.0, darken=0.32, rough_mult=0.56, bump=0.40, bump_dist=0.008,
                         wet=1.0, tint=(0.74, 0.58, 0.44), mapping_scale=(1.7, 1.7, 1.7), add_noise_variation=0.12)
     L.add_plane("PetalTable", 1.5, 1.7, (0.0, 0.35, 0.0), mat=table_m)
-    puddle_m = L.mat_principled("TableWaterFilm", color=(0.035, 0.030, 0.024), rough=0.018, coat=1.0, coat_rough=0.01, ior=1.333)
-    for i, (px, py, prx, pry, rz) in enumerate([(-0.085, 0.02, 0.095, 0.070, 0.4), (0.10, 0.16, 0.120, 0.085, -0.5),
-                                                (0.01, 0.40, 0.150, 0.095, 0.15), (-0.11, 0.30, 0.060, 0.085, 0.8)]):
-        L.add_ico(f"TablePuddle_{i}", (px, py, 0.0005), 1.0, puddle_m, subdiv=3, scale=(prx, pry, 0.0005), rot=(0, 0, rz))
 
     # ---------------------------------------------------------------- petal materials + bead mesh
     mats_rose = [
@@ -276,7 +272,7 @@ def build_petals(s, mode, args):
     for i, (px, py, yaw, matidx) in enumerate([(-0.13, 0.03, 0.7, 0), (0.155, 0.04, 2.5, 0), (0.035, -0.045, 1.6, 0),
                                                 (-0.045, 0.18, 4.0, 1), (0.185, 0.235, 5.2, 0)]):
         obj, fn = _petal(f"FallenPetal_{i}", (px, py, 0.003 + i * 0.0006), 0.020, 0.046, 0.034, rad(84), yaw,
-                         0.0, 0.5, 0.35, 0.05, 700 + i, mats_blush[matidx] if i % 2 else mats_rose[matidx], nu=9, nv=11)
+                         0.0, 0.5, 0.22, 0.05, 700 + i, mats_blush[matidx] if i % 2 else mats_rose[matidx], nu=15, nv=17)
 
     # ---------------------------------------------------------------- dark garden backdrop + bokeh
     bg_m = L.mat_principled("MacroBackdrop", color=(0.010, 0.022, 0.012), rough=1.0)
@@ -285,12 +281,12 @@ def build_petals(s, mode, args):
                                            (-0.26, 1.05, 0.8, 0.24), (0.27, 1.08, -0.8, 0.25), (0.08, 1.12, 2.6, 0.22)]):
         L.make_leaf_sheet(f"BackLeaf_{i}", ln, ln * 0.42, leaf_dark, yaw=yaw, pitch=rad(66), roll=0.1, loc=(bx, by, 0.01),
                           curl=0.25, waves=0.12, serration=0.04, nu=9, nv=11, fold=0.3, seed=800 + i)
-    bokeh_mats = [L.mat_emission("BokehWarm", (1.0, 0.58, 0.28), 22.0), L.mat_emission("BokehGold", (1.0, 0.72, 0.40), 16.0),
-                  L.mat_emission("BokehPale", (0.95, 0.86, 0.72), 10.0)]
-    for i in range(13):
-        bx = rng.uniform(-0.17, 0.17); by = rng.uniform(0.58, 1.05); bz = rng.uniform(0.15, 0.36)
-        br = rng.uniform(0.004, 0.009)
-        L.add_uv_sphere(f"Bokeh_{i}", (bx, by, bz), (br, br, br), bokeh_mats[i % 3], segments=14, rings=8)
+    bokeh_mats = [L.mat_emission("BokehWarm", (1.0, 0.58, 0.28), 70.0), L.mat_emission("BokehGold", (1.0, 0.72, 0.40), 52.0),
+                  L.mat_emission("BokehPale", (0.95, 0.86, 0.72), 36.0)]
+    for i in range(16):
+        bx = rng.uniform(-0.20, 0.20); by = rng.uniform(0.72, 1.10); bz = rng.uniform(0.12, 0.34)
+        br = rng.uniform(0.0013, 0.0026)
+        L.add_uv_sphere(f"Bokeh_{i}", (bx, by, bz), (br, br, br), bokeh_mats[i % 3], segments=12, rings=8)
 
     # ---------------------------------------------------------------- lights
     L.add_spot("PetalKey", (-0.34, 0.44, 0.55), (0.005, 0.065, 0.115), 30.0, (1.0, 0.74, 0.48), angle=rad(34), blend=0.65, radius=0.028)
@@ -305,9 +301,9 @@ def build_petals(s, mode, args):
     water = L.mat_water("MacroRainWater", emission=0.06)
     if splash_sites:
         L.add_splashes("PetalSplashes", splash_sites, water, count_per_site=1, scale=(0.10, 0.20), seed=911, z_jitter=0.0)
-    L.add_rain("MacroRain", (-0.11, 0.13), (-0.18, 0.30), 0.62, 0.12, count=24, speed=(1.9, 3.0),
-               radius=(0.0007, 0.0015), aspect=(9.0, 15.0), wind=(0.035, 0.012), seed=912,
-               mat=L.mat_water("MacroRainStreak", emission=0.10))
+    L.add_rain("MacroRain", (-0.11, 0.13), (-0.16, 0.30), 0.52, 0.12, count=16, speed=(1.7, 2.5),
+               radius=(0.00042, 0.00085), aspect=(6.0, 9.0), wind=(0.035, 0.012), seed=912,
+               mat=L.mat_water("MacroRainStreak", emission=0.05))
 
     L.add_camera((0.015, -0.545, 0.270), (0.006, 0.085, 0.108), lens=55.0, fstop=2.8,
                  pos1=(0.002, -0.487, 0.254), target1=(0.006, 0.085, 0.106), focus=(0.005, 0.08, 0.115),

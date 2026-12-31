@@ -33,7 +33,7 @@ def add_trunk(name, base, radius, height, mat, seed, lean=(0.0, 0.0), nth=20, nz
             x = base[0] + lean[0] * (t ** 1.6) + r * math.cos(th)
             y = base[1] + lean[1] * (t ** 1.6) + r * math.sin(th)
             verts.append((x, y, base[2] - 0.25 + z))
-            uvs.append((k / nth * 5.0, z * 0.42))
+            uvs.append((k / nth * 3.0 + seed * 0.37, z * 0.52))
     faces = []
     for j in range(nz):
         for k in range(nth):
@@ -45,7 +45,7 @@ def add_trunk(name, base, radius, height, mat, seed, lean=(0.0, 0.0), nth=20, nz
 
 def build_forest(s, mode, args):
     L.setup_render(samples=72, exposure=0.22, gpu=L.RENDER_GPU)
-    L.world_hdri(A("hdris", "misty_pines.hdr"), strength=0.80, rot_z=rad(-24))
+    L.world_hdri(A("hdris", "misty_pines.hdr"), strength=0.78, rot_z=rad(-24), tint=(1.0, 0.94, 0.86))
     pz = -0.010
 
     def xc(y):
@@ -72,12 +72,12 @@ def build_forest(s, mode, args):
     L.make_ground("ForestFloor", xs, ys, raw, pz, trail)
 
     # ---------------------------------------------------------------- trunks
-    bark = L.mat_pbr("PineBark", "pine_bark", scale=1.0, coord="UV", darken=0.44, rough_mult=0.90, bump=0.85,
-                     bump_dist=0.05, wet=0.95, tint=(0.80, 0.74, 0.66), mapping_scale=(1.0, 1.0, 1.0),
-                     add_noise_variation=0.12)
-    bark2 = L.mat_pbr("PineBarkDark", "knotted_pine_bark", scale=1.0, coord="UV", darken=0.42, rough_mult=0.92, bump=0.85,
-                      bump_dist=0.05, wet=0.95, tint=(0.74, 0.68, 0.60), mapping_scale=(1.0, 1.0, 1.0),
-                      add_noise_variation=0.12)
+    bark = L.mat_pbr("PineBark", "pine_bark", scale=1.0, coord="UV", darken=0.56, rough_mult=0.95, bump=1.0,
+                     bump_dist=0.07, wet=0.55, coat_rough=0.12, tint=(0.90, 0.72, 0.56), mapping_scale=(1.0, 1.0, 1.0),
+                     add_noise_variation=0.16, normal_strength=1.4)
+    bark2 = L.mat_pbr("PineBarkDark", "knotted_pine_bark", scale=1.0, coord="UV", darken=0.56, rough_mult=0.95, bump=1.0,
+                      bump_dist=0.07, wet=0.55, coat_rough=0.12, tint=(0.86, 0.68, 0.52), mapping_scale=(1.0, 1.0, 1.0),
+                      add_noise_variation=0.16, normal_strength=1.4)
     trunks = [
         ("TrunkL0", (-1.18, 0.72, 0.0), 0.29, 16.0, (0.25, 0.35), 1, bark),
         ("TrunkR0", (1.28, 2.25, 0.0), 0.25, 15.0, (-0.15, 0.20), 2, bark2),
@@ -176,14 +176,14 @@ def build_forest(s, mode, args):
                           nu=7, nv=8, fold=0.10, seed=i)
 
     # ---------------------------------------------------------------- mist and light
-    fog = L.mat_volume_scatter("ForestMist", density=0.0185, color=(0.66, 0.75, 0.78), anisotropy=0.60)
+    fog = L.mat_volume_scatter("ForestMist", density=0.0150, color=(0.78, 0.76, 0.70), anisotropy=0.60)
     L.add_volume_cube("ForestMistVol", (0.0, 11.5, 3.9), (19.0, 31.0, 8.8), fog)
 
-    L.add_sun("ForestSun", (0.42, -0.64, -0.64), 4.2, (1.0, 0.67, 0.36), angle=0.035)
-    L.add_spot("SunShaft", (-4.6, 8.6, 7.6), (0.35, 1.9, 0.35), 5200.0, (1.0, 0.71, 0.40), angle=rad(25), blend=0.60, radius=0.26)
-    L.add_spot("SunShaft2", (-4.2, 6.2, 7.0), (0.9, 3.6, 0.2), 2800.0, (1.0, 0.72, 0.42), angle=rad(19), blend=0.65, radius=0.2)
-    L.add_area("TrailFill", (-1.2, -1.0, 2.6), (0.1, 1.7, 0.45), 3.2, 42.0, (0.55, 0.70, 0.86))
-    L.add_area("TrailWarmRim", (1.8, 5.2, 2.4), (-0.1, 1.2, 0.5), 1.6, 65.0, (1.0, 0.63, 0.34))
+    L.add_sun("ForestSun", (0.42, -0.64, -0.60), 4.6, (1.0, 0.62, 0.31), angle=0.035)
+    L.add_spot("SunShaft", (-4.6, 8.6, 7.6), (0.35, 1.9, 0.35), 6200.0, (1.0, 0.68, 0.36), angle=rad(25), blend=0.60, radius=0.26)
+    L.add_spot("SunShaft2", (-4.2, 6.2, 7.0), (0.9, 3.6, 0.2), 3200.0, (1.0, 0.68, 0.38), angle=rad(19), blend=0.65, radius=0.2)
+    L.add_area("TrailFill", (-1.2, -1.0, 2.6), (0.1, 1.7, 0.45), 3.2, 30.0, (0.90, 0.72, 0.58))
+    L.add_area("TrailWarmRim", (1.8, 5.2, 2.4), (-0.1, 1.2, 0.5), 1.6, 85.0, (1.0, 0.61, 0.31))
 
     # ---------------------------------------------------------------- water FX (light rain, puddles, drips)
     water = L.mat_water("ForestRainWater", emission=0.015)
