@@ -143,7 +143,36 @@ OIDN (RGB + albedo + normal guides) output shows no visible noise or smearing on
 
 ---
 
-## Round 4 — verification of all Round-3 fixes at the same lean settings
-(see `qa/qc_rounds.md` continuation below; results are appended when the probes are viewed)
+## Round 4 — verification of all Round-3 fixes at the lean settings (21 stills)
 
-PENDING
+Measured per frame: asphalt 11.0–11.8 s, soil 11.8–13.9 s, porch 13.8–14.0 s, forest 13.0–13.9 s,
+window 13.7–13.9 s, petals 11.7–12.6 s, steam 21.2–22.4 s.
+
+| # | Scene | What I saw at full size | Verdict |
+|---|-------|-------------------------|---------|
+| 01 | asphalt | Dusty pink sunset sky with soft clouds, dark tree row with lamp post and warm windows, wet road reflecting trees and sunset, rain streaks, grass tufts, ripples and drops. Trees are stylised round clusters; foreground is still a wide reflective puddle, road texture in the mid band. | PASS |
+| 02 | soil | Close wet soil bed, deep green glossy ferns and seedlings, red bed edge, pebbles, rippled puddle with concentric rain rings, dark hedge, pale peach sky behind the title. | PASS |
+| 03 | porch | Warm rose dusk sky, warm wet planks with soft sheen, deep rust knitted throw with folds, lantern glowing on the table, falling drips, dark green hedge row + back shrubs, glassy ripple on the yard. Hedge is stylised round clusters. | PASS |
+| 04 | forest | Same as Round 3: golden mist, bark grain, shafts, mossy rocks, flowers, trunk reflections, glassy rings. | PASS |
+| 05 | window | Terracotta woven rug on wood floor, cream linen curtains hanging clear of the recess, leather lounge chair, warm lamp, books, potted plant, bug-free glass with beads and running streaks, blue dusk garden with lamp and hedges. | PASS |
+| 06 | petals | Rosier petals and fuller bloom, but tips are still sharp and spiky, inner shadows black, fallen petals still pale bowls. | FAIL → round 5 |
+| 07 | steam | Dreamy pink-gold dawn, bench and reflections, ripple rings, steam veils; but still pastel-low-contrast with blown centre, giant faceted near canopies and one detached canopy clump. | FAIL → round 5 |
+
+### Round 5 — petals + steam only (2 stills each, 14 spp, FAST)
+Measured: petals 12.5–13.3 s, steam 18.2–20.1 s.
+
+| # | Scene | What I saw at full size | Verdict |
+|---|-------|-------------------------|---------|
+| 06 | petals | Full pink bloom resting on its leaf over the wet dark table, 11 outer petals in 7 layers, incurved inner petals close the centre into a soft crown, rosier palette, glistening glass beads on the veined leaf, small warm bokeh, reflections and flat fallen petals. Reads as a satin/paper-craft bloom on close look (sharp petal edges), but as a 3D pink peony at video pace. | PASS (caveat) |
+| 07 | steam | Cleaner: detached clump removed, near trees only frame the top corners, mid trees are soft misty silhouettes, bench with mirror reflection and fold lines, glassy ripple rings, sun discs in puddles, warm rose-gold fog. Tree silhouettes are still stylised clumps and the frame is pastel. | PASS (caveat) |
+
+### Decision
+All 7 scenes pass at the lean settings (14 samples, FAST pass, adaptive 0.08, no motion blur — drop
+meshes are already elongated streaks). Final frames are rendered with these exact settings
+(config in `kaggle/colab_run.json`).
+
+---
+
+## Final render and post checks
+
+(appended after the final render and the CPU finishing pass)
