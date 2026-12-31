@@ -133,6 +133,26 @@ video/petrichor/
   final/           master, review, posting kit, video_qa_report.json
 ```
 
+## Final render log
+
+Settings: 14 samples, FAST pass (`--no-mblur --volume-fast`), adaptive sampling 0.08, 1080×1920, OIDN denoise,
+158 frames per scene (150 timeline frames + 8 crossfade handles), on Google Colab T4 GPUs in chunks of 40 frames.
+
+| Scene | Per-frame GPU time | Frames collected | Status |
+|-------|--------------------|------------------|--------|
+| 01 asphalt | 10.4–12.4 s | 158 / 158 | done |
+| 02 soil | 11.4–13.1 s | 158 / 158 | done |
+| 03 porch | 12.2–14.2 s | 158 / 158 | done |
+| 04 forest | 13–14 s (probe) | 0 / 158 | blocked: Colab GPU usage limit reached 2026-12-31 11:08 UTC; Kaggle kernels queued |
+| 05 window | 13.7–13.9 s (probe) | 0 / 158 | blocked: same |
+| 06 petals | 11.4–13.5 s | 158 / 158 | done |
+| 07 steam | 18–22 s (probe) | 0 / 158 | blocked: same |
+
+Transport: each 40-frame chunk is zipped on the Colab VM and the zip is split into parts under 1.9 MB
+(`envs.sh` rejects files over 2 MiB). Part URLs come back as `XPARTS <zip> <count> <url> …`; the parts are
+downloaded, concatenated, checked with `zipfile.testzip()` and unzipped into `renders/frames/<scene>/`.
+The CPU finishing pass, video QA and QuickShare upload run after all seven scenes are collected.
+
 ## Repo and PR
 
 Source lives on branch `freebuff/f70cff4242a64d9e87e44235` in
