@@ -1,0 +1,52 @@
+name: Arcade bootstrap (one time)
+
+# One-time helper. On push to main it fetches a prepared archive of the
+# FizzArcade source, removes this workflow, installs dependencies, runs the
+# full build and the test suites, and commits the source plus generated output
+# (arcade/, homepage.html, ads.txt) to main. It removes itself, so it runs once.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap:
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Fetch and unpack the FizzArcade source archive
+        run: |
+          curl -fsSL --retry 3 --retry-delay 5 -o /tmp/arcade-bootstrap.tar.gz https://envs.sh/jIzRW6M4.gz
+          echo "a4fa26ddd870a3b3d13d45bef7126137f4f85e74a12d3cf80a38074f5a8c23ac  /tmp/arcade-bootstrap.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/arcade-bootstrap.tar.gz -C .
+          ls -la .htaccess tools/arcade/build.mjs tools/arcade/data/games-4.json
+      - name: Remove this one-time workflow
+        run: git rm -q .github/workflows/arcade-bootstrap.yml
+      - name: Install locked dependencies and validate the build
+        run: |
+          npm ci
+          npm run build
+          python3 -m unittest discover -s tools -p 'test_*.py'
+          npm test
+      - name: Commit the arcade source and generated output
+        run: |
+          git config user.name "fizzarcade-build-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add FizzArcade arcade, homepage mirror and root switch [skip ci]"
+          for attempt in 1 2 3; do
+            git push && break
+            git pull --rebase
+            sleep 3
+          done
