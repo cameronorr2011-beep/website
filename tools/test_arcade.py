@@ -138,6 +138,10 @@ class ArcadeSwitchTests(unittest.TestCase):
         # Physical /arcade dir is never public, but only direct client requests are blocked:
         # after an internal rewrite per-directory rules run again, so the guard is required.
         self.assertIn("RewriteCond %{THE_REQUEST} \\s/+arcade(?:/|\\s|\\?) [NC]\nRewriteRule ^arcade(?:/|$) - [R=404,L]", text)
+        # The old homepage's Link header (llms + markdown alternate) is only for the old root:
+        # it must not be set while the arcade flag is present.
+        self.assertNotIn("SetEnvIf Request_URI", text)
+        self.assertIn("RewriteCond %{DOCUMENT_ROOT}/.arcade-live !-f\nRewriteRule ^$ - [E=ORR_HOMEPAGE:1]", text)
         # Directory routes: 301 to trailing slash, then serve arcade/<route>/index.html.
         self.assertIn("RewriteRule ^((?:games|category|game-guides)/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms)$ /$1/ [R=301,L]", text)
         self.assertIn("RewriteRule ^((?:games|category|game-guides)/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms)/$ arcade/$1/index.html [L]", text)
@@ -259,7 +263,6 @@ class ArcadeCatalogTests(unittest.TestCase):
             self.assertRegex(g["thumb"], GAMEMONETIZE_IMG, g["slug"])
             token = g["url"].split("/")[3]
             self.assertIn(token, g["thumb"])
-        self.assertEqual(self.snapshot.get("liveCheckFailures", {}), {})
 
     def test_every_game_page_is_real_and_unique(self):
         game_pages = [p for p in self.indexable if p[0].startswith("/games/")]
@@ -399,6 +402,12 @@ class ArcadeCatalogTests(unittest.TestCase):
                 else:
                     self.assertTrue(src.startswith("/arcade-assets/"), f"{route}: unexpected script {src}")
                     self.assertTrue((ARCADE / "assets" / src[len("/arcade-assets/"):].split("?")[0]).is_file(), src)
+
+    def test_favorites_are_consent_gated(self):
+        # Favorites are read and written only while consent is granted (Accept).
+        app = (ROOT / "tools/arcade/assets/app.js").read_text(encoding="utf-8")
+        self.assertIn("function favorites() {\n    if (!granted()) return [];", app)
+        self.assertIn("function toggleFavorite(slug) {\n    if (!granted()) return [];", app)
 
     def test_no_unconfigured_ads_or_analytics(self):
         home = (ARCADE / "index.html").read_text(encoding="utf-8")

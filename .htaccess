@@ -16,13 +16,9 @@ AddType application/javascript .mjs
 AddType text/markdown .markdown
 </IfModule>
 
-# The homepage advertises its agent resources (see mod_headers below). SetEnvIf
-# runs in the post-read phase, so the flag is not renamed by an internal
-# redirect the way a per-directory rewrite flag can be.
-<IfModule mod_setenvif.c>
-SetEnvIf Request_URI "^/(\?.*)?$" ORR_HOMEPAGE
-</IfModule>
-
+# The old homepage advertises its agent resources (see mod_headers below).
+# ORR_HOMEPAGE is set in mod_rewrite only while the arcade flag is absent, so
+# the arcade root never carries the old homepage's Link header.
 # Block dotfiles (.env, .git) and source/tooling files from HTTP access.
 # Serves only site content; blocks anything sensitive that ends up in the
 # web root (scripts, backups, logs). 2.4 and 2.2 syntax both covered.
@@ -39,7 +35,8 @@ SetEnvIf Request_URI "^/(\?.*)?$" ORR_HOMEPAGE
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
-# Fallback for the Link header flag; SetEnvIf above is the primary source.
+# Link header flag for "/" while the old homepage is at the root.
+RewriteCond %{DOCUMENT_ROOT}/.arcade-live !-f
 RewriteRule ^$ - [E=ORR_HOMEPAGE:1]
 
 # Source partials, audit artifacts and tooling are not public landing pages.
@@ -249,7 +246,7 @@ ExpiresByType application/javascript "access plus 1 hour"
 Header set Cache-Control "max-age=3600, must-revalidate"
 </FilesMatch>
 
-# The homepage advertises its agent resources with RFC 8288 Link headers.
+# The old homepage advertises its agent resources (see mod_headers below).
 # ORR_HOMEPAGE is set only for "/" (see the mod_rewrite block above).
 Header set Link '</llms.txt>; rel="llms", </agent/index.markdown>; rel="alternate"; type="text/markdown"' env=ORR_HOMEPAGE
 

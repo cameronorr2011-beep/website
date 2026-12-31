@@ -32,6 +32,12 @@ they still land on the right section of the restored homepage.
 
 To switch the arcade on again, restore `.arcade-live` and push.
 
+Small leftover while the arcade stays off: `robots.txt` still lists
+`https://orrbiologicals.com/arcade-sitemap.xml`, which answers 404 once the
+flag is gone (delete that line if the arcade will not return), and the old
+`sitemap.xml` lists `/` rather than `/homepage` (the mirror is linked from
+every arcade page and sets canonical `/homepage`).
+
 ## Rebuild the arcade
 
 ```sh
@@ -42,11 +48,13 @@ npm run arcade:fetch          # refresh data/games-1..4.json from the public fee
 ```
 
 `arcade/`, `homepage.html` and `ads.txt` are generated, but they are committed
-so Hostinger can serve them. On every push to `main`, the validate workflow
-(`.github/workflows/seo-checks.yml`) runs `npm run build`; if the build changed
-any generated file it commits that fresh output back to `main` as a build bot,
-then proves the tree is deterministic. Edit `tools/arcade/` or `index.html`
-and push; do not edit `arcade/` or `homepage.html` by hand.
+so Hostinger can serve them. Every push and pull request runs the read-only
+`validate` job in `.github/workflows/seo-checks.yml` (build, determinism,
+Python tests, `npm test`, script syntax). Only when that passes, a separate
+`publish` job on pushes to `main` (the only job with `contents: write`) rebuilds
+and, if the build changed any generated file, commits that fresh output back to
+`main` as a build bot and proves the tree is deterministic. Edit `tools/arcade/`
+or `index.html` and push; do not edit `arcade/` or `homepage.html` by hand.
 
 ## GameMonetize configuration (what Cameron must paste)
 

@@ -72,26 +72,23 @@
   }
 
   // ---------- favorites ----------
+  // Favorites are read and written only while consent is granted (Accept).
+  // When the consent record is missing, rejected or older than a year this
+  // returns an empty list and nothing is written.
   function favorites() {
+    if (!granted()) return [];
     var list = readJson(FAV_KEY, []);
     return Array.isArray(list) ? list.filter(function (x) { return typeof x === 'string'; }) : [];
   }
   function isFavorite(slug) { return favorites().indexOf(slug) !== -1; }
   function toggleFavorite(slug) {
-    if (!granted()) {
-      var list = favorites();
-      var idx = list.indexOf(slug);
-      if (idx === -1) list.push(slug); else list.splice(idx, 1);
-      writeJson(FAV_KEY, list);
-      emit();
-      return list;
-    }
-    var current = favorites();
-    var at = current.indexOf(slug);
-    if (at === -1) current.push(slug); else current.splice(at, 1);
-    writeJson(FAV_KEY, current);
+    if (!granted()) return [];
+    var list = favorites();
+    var at = list.indexOf(slug);
+    if (at === -1) list.push(slug); else list.splice(at, 1);
+    writeJson(FAV_KEY, list);
     emit();
-    return current;
+    return list;
   }
 
   // ---------- recently played ----------
