@@ -175,9 +175,9 @@ def build_window(s, mode, args):
 
     # ---------------------------------------------------------------- exterior dusk garden
     yard = L.mat_pbr("NightGardenGround", "forrest_ground_01", scale=0.5, darken=0.30, wet=1.0, rough_mult=0.82,
-                     bump=0.5, bump_dist=0.03, tint=(0.55, 0.62, 0.56), mapping_scale=(0.5, 0.5, 1.0))
+                     bump=0.5, bump_dist=0.03, tint=(0.62, 0.64, 0.52), mapping_scale=(0.5, 0.5, 1.0))
     L.add_box("NightGarden", (16.0, 11.0, 0.10), (0.0, 8.6, -0.17), mat=yard)
-    hedge = L.mat_foliage("NightHedge", c1=(0.010, 0.028, 0.016), c2=(0.040, 0.090, 0.040), rough=0.50, coat=0.08, scale=2.0, bump=0.60)
+    hedge = L.mat_foliage("NightHedge", c1=(0.016, 0.032, 0.014), c2=(0.070, 0.125, 0.045), rough=0.56, coat=0.04, scale=2.0, bump=0.65)
     for i in range(13):
         hx = -3.4 + i * 0.56 + rng.uniform(-0.16, 0.16)
         L.add_foliage_blob(f"NightHedge_{i}", (hx, rng.uniform(5.2, 6.4), rng.uniform(0.20, 0.62)),
@@ -265,14 +265,15 @@ def build_window(s, mode, args):
     chair_rot = rad(-138)
     chair = L.import_gltf("mid_century_lounge_chair/mid_century_lounge_chair.gltf", loc=chair_loc, rot=(0, 0, chair_rot),
                           height=0.96, name="LoungeChair", wet=0.18, rough_mult=0.86, coat_rough=0.10)
-    rug_m = L.mat_cloth("WoolRug", "knitted_fleece", color=(0.42, 0.17, 0.10), scale=2.4, rough_mult=1.0,
-                        wet=0.0, sheen=0.45, bump=0.9, mapping_scale=(4.2, 4.2, 4.2))
-    L.add_box("FloorRug", (2.35, 2.0, 0.014), (0.38, 1.02, 0.008), rot=(0, 0, rad(2.5)), mat=rug_m, bevel=0.10, segments=4, smooth=True)
+    rug_m = L.mat_cloth("WoolRug", "knitted_fleece", color=(0.62, 0.24, 0.10), scale=2.4, rough_mult=1.0,
+                        wet=0.0, sheen=0.25, bump=1.0, mapping_scale=(7.0, 7.0, 7.0))
+    L.add_box("FloorRug", (1.85, 1.45, 0.016), (0.66, 1.16, 0.008), rot=(0, 0, rad(4.5)), mat=rug_m, bevel=0.07, segments=4, smooth=True)
 
     # ---------------------------------------------------------------- lights
     L.add_area("RoomWarmFill", (0.15, -1.7, 2.55), (0.10, 1.7, 0.80), 1.6, 26.0, (1.0, 0.65, 0.42))
     L.add_area("LampBounce", (-0.35, 2.72, 1.35), (0.10, 1.25, 0.55), 1.0, 16.0, (1.0, 0.58, 0.32))
     L.add_area("WindowCoolKick", (0.9, 2.60, 2.25), (0.45, 1.6, 0.85), 0.9, 12.0, (0.52, 0.66, 1.0))
+    L.add_point("GardenWarmGlow", (-0.55, 4.1, 1.15), 55.0, (1.0, 0.60, 0.32), radius=0.25)
 
     # outside rain
     L.add_rain("GardenRain", (-1.6, 2.0), (3.15, 6.6), 3.1, 0.1, count=230, speed=(6.2, 8.4),
