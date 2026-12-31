@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
 permissions:
-  contents: read
+  contents: write
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -21,15 +21,41 @@ jobs:
         run: npm ci
       - name: Build all committed site bundles and canonical pages
         run: npm run build
+      - name: Publish regenerated pages when the build changed them
+        # `npm run build` writes the FizzArcade tree (arcade/), homepage.html,
+        # ads.txt and a few regenerated pages. On main, commit that fresh
+        # output so Hostinger deploys exactly what was built and tested. Bot
+        # pushes do not start new workflow runs, and the determinism check
+        # below then proves the committed tree equals the build. Never stage
+        # .github/: GITHUB_TOKEN cannot push workflow file changes.
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "fizzarcade-build-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html' sitemap.xml blog/data/kb.json Simulation/dist game/dist js/biological-cinema.js arcade homepage.html ads.txt
+          if git diff --cached --quiet; then
+            echo "Generated output already matches the build."
+          else
+            git commit -m "Rebuild generated pages and arcade output [skip ci]"
+            for attempt in 1 2 3; do
+              if git push 2>/tmp/push-err.txt; then break; fi
+              if [ "$attempt" = "3" ]; then
+                tail -c 1200 /tmp/push-err.txt
+                exit 1
+              fi
+              git pull --rebase
+              sleep 2
+            done
+          fi
       - name: Confirm generated pages are deterministic
-        run: git diff --exit-code -- '*.html' sitemap.xml blog/data/kb.json Simulation/dist game/dist js/biological-cinema.js
+        run: git diff --exit-code -- '*.html' sitemap.xml blog/data/kb.json Simulation/dist game/dist js/biological-cinema.js arcade/ homepage.html
       - name: Validate all public pages and scientific status
         run: python -m unittest discover -s tools -p 'test_*.py'
       - name: Verify the static regression suite
         run: npm test
       - name: Check browser script syntax
         run: |
-          for file in js/*.js; do node --check "$file"; done
+          for file in js/*.js arcade/assets/*.js; do node --check "$file"; done
           node --check Simulation/js/persistence.js
           node --check Simulation/js/simulation-app.js
           node --check tools/site/qa_seo.mjs
