@@ -27,8 +27,8 @@ jobs:
           cache: npm
       - name: Fetch and unpack the FizzArcade source archive
         run: |
-          curl -fsSL --retry 3 --retry-delay 5 -o /tmp/arcade-bootstrap.tar.gz https://envs.sh/jIzRW6M4.gz
-          echo "a4fa26ddd870a3b3d13d45bef7126137f4f85e74a12d3cf80a38074f5a8c23ac  /tmp/arcade-bootstrap.tar.gz" | sha256sum -c -
+          curl -fsSL --retry 3 --retry-delay 5 -o /tmp/arcade-bootstrap.tar.gz https://envs.sh/IEThe9jv.gz
+          echo "bdb680052f9d2ff11b01509449706feaa934293eb115020f7fa61ad05a6ef124  /tmp/arcade-bootstrap.tar.gz" | sha256sum -c -
           tar -xzf /tmp/arcade-bootstrap.tar.gz -C .
           ls -la .htaccess tools/arcade/build.mjs tools/arcade/data/games-4.json
       - name: Remove this one-time workflow
