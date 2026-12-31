@@ -1,0 +1,12 @@
+[  0.00 -   4.00] This water is not for drinking, it's a farm.
+[  4.00 -  12.00] Meet spirulina, a cyanobacterium that farms light, feed it light and bicarbonate, and it grows.
+[ 12.00 -  19.00] A farm keeps the water warm, mixed, oxygenated and rich in nutrients.
+[ 19.00 -  24.00] Open ponds, close tubes, careful control.
+[ 24.00 -  27.00] At sunrise, light reaches every channel.
+[ 27.00 -  30.00] Paddle wheels keep the culture moving.
+[ 30.00 -  33.00] The culture keeps growing.
+[ 37.00 -  42.00] Light carbon mixing, warmth, growth, harvest, spirulina.
+[ 46.00 -  48.00] So what does it become?
+[ 48.00 -  55.00] A protein rich food, dried to a powder, harvest is simple, strain, rinse, dry.
+[ 57.00 -  61.00] Spirulina, grown by light, tended by hand.
+DONE

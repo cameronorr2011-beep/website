@@ -16,13 +16,9 @@ AddType application/javascript .mjs
 AddType text/markdown .markdown
 </IfModule>
 
-# The homepage advertises its agent resources (see mod_headers below). SetEnvIf
-# runs in the post-read phase, so the flag is not renamed by an internal
-# redirect the way a per-directory rewrite flag can be.
-<IfModule mod_setenvif.c>
-SetEnvIf Request_URI "^/(\?.*)?$" ORR_HOMEPAGE
-</IfModule>
-
+# The old homepage advertises its agent resources (see mod_headers below).
+# ORR_HOMEPAGE is set in mod_rewrite only while the arcade flag is absent, so
+# the arcade root never carries the old homepage's Link header.
 # Block dotfiles (.env, .git) and source/tooling files from HTTP access.
 # Serves only site content; blocks anything sensitive that ends up in the
 # web root (scripts, backups, logs). 2.4 and 2.2 syntax both covered.
@@ -39,7 +35,8 @@ SetEnvIf Request_URI "^/(\?.*)?$" ORR_HOMEPAGE
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
-# Fallback for the Link header flag; SetEnvIf above is the primary source.
+# Link header flag for "/" while the old homepage is at the root.
+RewriteCond %{DOCUMENT_ROOT}/.arcade-live !-f
 RewriteRule ^$ - [E=ORR_HOMEPAGE:1]
 
 # Source partials, audit artifacts and tooling are not public landing pages.
@@ -64,6 +61,48 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+# --- FizzArcade temporary root switch --------------------------------------
+# While the flag file `.arcade-live` exists in the site root, "/" serves the
+# arcade (arcade/index.html) and the old Orr Biologicals homepage is served at
+# /homepage from homepage.html. Delete `.arcade-live` and push to switch back:
+# "/" serves index.html again, /homepage answers 301 -> "/", and the arcade
+# files in /arcade stay on disk, unused. No rebuild is needed either way.
+#
+# The arcade files stay in /arcade/ on disk but are served from root paths:
+#   /games/{slug}/ /category/{slug}/ /categories/ /game-guides/{slug}/
+#   /search/ /favorites/ /recently-played/ /arcade-about/ /arcade-privacy/
+#   /arcade-terms/   -> arcade/<route>/index.html
+#   /arcade-assets/* -> arcade/assets/*      /arcade-sitemap.xml -> arcade/sitemap.xml
+
+# With the flag removed, /homepage (and homepage.html) goes back to "/".
+RewriteCond %{DOCUMENT_ROOT}/.arcade-live !-f
+RewriteRule ^homepage(?:\.html)?/?$ / [R=301,L]
+
+# The physical /arcade directory is never a public URL. The THE_REQUEST guard
+# keeps this to direct client requests: after an internal rewrite such as
+# "^$ -> arcade/index.html" per-directory rules run again, and an unguarded
+# ^arcade block would turn those served files into 404s.
+RewriteCond %{THE_REQUEST} \s/+arcade(?:/|\s|\?) [NC]
+RewriteRule ^arcade(?:/|$) - [R=404,L]
+
+# Root of the site: the arcade while the flag exists.
+RewriteCond %{DOCUMENT_ROOT}/.arcade-live -f
+RewriteRule ^$ arcade/index.html [L]
+
+# Canonical trailing slash for arcade directory routes (only while live).
+RewriteCond %{DOCUMENT_ROOT}/.arcade-live -f
+RewriteRule ^((?:games|category|game-guides)/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms)$ /$1/ [R=301,L]
+
+# Serve arcade routes from their files in /arcade/ while the flag exists.
+RewriteCond %{DOCUMENT_ROOT}/.arcade-live -f
+RewriteRule ^((?:games|category|game-guides)/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms)/$ arcade/$1/index.html [L]
+
+RewriteCond %{DOCUMENT_ROOT}/.arcade-live -f
+RewriteRule ^arcade-assets/(.+)$ arcade/assets/$1 [L]
+
+RewriteCond %{DOCUMENT_ROOT}/.arcade-live -f
+RewriteRule ^arcade-sitemap\.xml$ arcade/sitemap.xml [L]
 
 # --- agent content negotiation ---------------------------------------------
 # Runs after the canonical-host and trailing-slash redirects, so http:// and
@@ -113,8 +152,8 @@ Redirect 301 /winter-home-growing-warmth               /blog/winter-home-growing
 # Product / concept equivalents on the rebuilt homepage
 # /research/ is now a real topic and methodology hub.
 RedirectMatch 301 ^/research$ /research/
-RedirectMatch 301 ^/technology/?$                      /#stack
-RedirectMatch 301 ^/projects/?$                        /#stack
+RedirectMatch 301 ^/technology/?$                      /homepage#stack
+RedirectMatch 301 ^/projects/?$                        /homepage#stack
 # The restored Digital Lab remains the canonical simulation workspace. Keep
 # the short legacy bookmark useful without redirecting the canonical route.
 Redirect 301 /lab                                      /Simulation/
@@ -148,19 +187,19 @@ Redirect 301 /vision-contamination-detection           /blog/vision-contaminatio
 Redirect 301 /computer-vision-contamination-detection  /blog/vision-contamination-detection
 Redirect 301 /edge-ai-biological-systems               /blog/edge-ai-biological-systems
 Redirect 301 /federated-learning-network               /blog/federated-learning-network
-RedirectMatch 301 ^/federated-learning-biotech/?$      /#mesh
-RedirectMatch 301 ^/troubleshooting/?$                /#faults
-RedirectMatch 301 ^/faq/?$                             /#faq
+RedirectMatch 301 ^/federated-learning-biotech/?$      /homepage#mesh
+RedirectMatch 301 ^/troubleshooting/?$                /homepage#faults
+RedirectMatch 301 ^/faq/?$                             /homepage#faq
 # Exact match only: a prefix `Redirect /docs` would 301 every /docs/* path to
 # the homepage before the docs 403 rule above can run, leaking audit artifacts
 # as soft-200s instead of blocking them.
-RedirectMatch 301 ^/docs/?$ /#journal
-RedirectMatch 301 ^/main-dashboard/?$                  /#simulation
-RedirectMatch 301 ^/pbr_simulation/?$                  /#simulation
-RedirectMatch 301 ^/contact/?$                         /#deploy
-RedirectMatch 301 ^/shop/?$                            /#deploy
-RedirectMatch 301 ^/about/?$                           /
-RedirectMatch 301 ^/mycophyte/?$                       /
+RedirectMatch 301 ^/docs/?$ /homepage#journal
+RedirectMatch 301 ^/main-dashboard/?$                  /homepage#simulation
+RedirectMatch 301 ^/pbr_simulation/?$                  /homepage#simulation
+RedirectMatch 301 ^/contact/?$                         /homepage#deploy
+RedirectMatch 301 ^/shop/?$                            /homepage#deploy
+RedirectMatch 301 ^/about/?$                           /homepage
+RedirectMatch 301 ^/mycophyte/?$                       /homepage
 
 # Cyanoflow research platform (standalone page)
 RedirectMatch 301 ^/CyanoFlow/?$ /cyanoflow
@@ -207,7 +246,7 @@ ExpiresByType application/javascript "access plus 1 hour"
 Header set Cache-Control "max-age=3600, must-revalidate"
 </FilesMatch>
 
-# The homepage advertises its agent resources with RFC 8288 Link headers.
+# The old homepage advertises its agent resources (see mod_headers below).
 # ORR_HOMEPAGE is set only for "/" (see the mod_rewrite block above).
 Header set Link '</llms.txt>; rel="llms", </agent/index.markdown>; rel="alternate"; type="text/markdown"' env=ORR_HOMEPAGE
 

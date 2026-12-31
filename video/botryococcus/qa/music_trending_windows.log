@@ -1,0 +1,32 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/555 [00:00<?, ?it/s]Loading weights: 100%|██████████| 555/555 [00:00<00:00, 36802.03it/s]
+
+==== simulacra dur=234.31s tempo=129.2 beats=478
+  hook 0-10              rms= -18.3dB fit=[('heroic epic orchestral climax', 52.6), ('music building up tension toward a climax', 50.9), ('hard-hitting dramatic opening of an action trailer', 49.1)] mood=[('heroic', 43.9), ('triumphant', 37.0), ('tense', 35.3), ('aggressive', 28.7)]
+  what 10-20             rms= -18.3dB fit=[('heroic epic orchestral climax', 49.1), ('driving action music with pounding drums', 47.8), ('music building up tension toward a climax', 47.1)] mood=[('heroic', 38.1), ('tense', 34.0), ('triumphant', 33.8), ('aggressive', 21.9)]
+  history 24-34          rms= -18.3dB fit=[('heroic epic orchestral climax', 55.1), ('music building up tension toward a climax', 52.5), ('driving action music with pounding drums', 48.6)] mood=[('heroic', 45.2), ('triumphant', 37.6), ('tense', 36.7), ('aggressive', 28.4)]
+  quiet 39.5-49.5        rms= -18.3dB fit=[('music building up tension toward a climax', 43.0), ('driving action music with pounding drums', 33.9), ('heroic epic orchestral climax', 33.2)] mood=[('tense', 36.2), ('mysterious', 33.6), ('triumphant', 30.9), ('heroic', 29.0)]
+  habitat 46-56          rms= -18.3dB fit=[('heroic epic orchestral climax', 60.7), ('music building up tension toward a climax', 53.9), ('hard-hitting dramatic opening of an action trailer', 49.3)] mood=[('heroic', 50.8), ('triumphant', 40.6), ('tense', 38.8), ('aggressive', 26.5)]
+  bio build 60-70        rms= -18.3dB fit=[('heroic epic orchestral climax', 54.4), ('driving action music with pounding drums', 49.2), ('music building up tension toward a climax', 48.3)] mood=[('heroic', 42.2), ('triumphant', 34.1), ('tense', 33.4), ('aggressive', 27.4)]
+  pre-drop 73.5-83.5     rms= -18.3dB fit=[('heroic epic orchestral climax', 60.4), ('music building up tension toward a climax', 51.4), ('hard-hitting dramatic opening of an action trailer', 49.5)] mood=[('heroic', 49.2), ('triumphant', 38.0), ('tense', 34.8), ('aggressive', 30.8)]
+  beats near 83.5: [82.71, 83.24, 83.71, 84.17]
+  beats near 0.0: [0.95, 1.44]
+
+==== ignis dur=191.80s tempo=123.0 beats=325
+  drop 84-94             rms= -15.7dB fit=[('heroic epic orchestral climax', 66.9), ('triumphant hopeful uplifting emotional finale', 59.5), ('hard-hitting dramatic opening of an action trailer', 49.1)] mood=[('heroic', 55.1), ('triumphant', 50.0), ('tense', 42.1), ('melancholic', 38.1)]
+  refine 96-106          rms= -15.7dB fit=[('heroic epic orchestral climax', 67.7), ('hard-hitting dramatic opening of an action trailer', 55.3), ('triumphant hopeful uplifting emotional finale', 54.6)] mood=[('heroic', 56.9), ('triumphant', 45.2), ('tense', 36.0), ('melancholic', 29.2)]
+  pbr 106-116            rms= -15.7dB fit=[('heroic epic orchestral climax', 68.3), ('hard-hitting dramatic opening of an action trailer', 54.8), ('triumphant hopeful uplifting emotional finale', 53.6)] mood=[('heroic', 56.6), ('triumphant', 45.4), ('tense', 34.9), ('melancholic', 28.7)]
+  crack 116-126          rms= -15.7dB fit=[('heroic epic orchestral climax', 68.0), ('triumphant hopeful uplifting emotional finale', 54.4), ('hard-hitting dramatic opening of an action trailer', 52.8)] mood=[('heroic', 55.5), ('triumphant', 44.8), ('tense', 37.4), ('melancholic', 31.6)]
+  scale 128-138          rms= -15.7dB fit=[('heroic epic orchestral climax', 69.1), ('hard-hitting dramatic opening of an action trailer', 56.1), ('music building up tension toward a climax', 51.7)] mood=[('heroic', 58.7), ('triumphant', 47.4), ('tense', 36.1), ('melancholic', 30.5)]
+  price 138-148          rms= -15.7dB fit=[('heroic epic orchestral climax', 65.7), ('hard-hitting dramatic opening of an action trailer', 55.3), ('triumphant hopeful uplifting emotional finale', 52.3)] mood=[('heroic', 54.3), ('triumphant', 42.3), ('tense', 37.9), ('melancholic', 31.5)]
+  outlook 142-152        rms= -15.7dB fit=[('heroic epic orchestral climax', 66.8), ('hard-hitting dramatic opening of an action trailer', 57.6), ('music building up tension toward a climax', 52.2)] mood=[('heroic', 58.1), ('triumphant', 43.9), ('tense', 36.3), ('melancholic', 30.0)]
+  beats near 84.0: [83.2, 83.66, 84.15, 84.64]
+  beats near 152.0: [151.16, 151.65, 152.14, 152.6]
+
+==== aphelion dur=422.25s tempo=95.7 beats=577
+  pre 330-340            rms= -21.8dB fit=[('heroic epic orchestral climax', 65.0), ('triumphant hopeful uplifting emotional finale', 57.6), ('hard-hitting dramatic opening of an action trailer', 46.7)] mood=[('heroic', 53.1), ('triumphant', 46.8), ('tense', 42.7), ('melancholic', 38.1)]
+  climax 350-360         rms= -21.8dB fit=[('heroic epic orchestral climax', 61.0), ('triumphant hopeful uplifting emotional finale', 53.2), ('music building up tension toward a climax', 44.4)] mood=[('heroic', 48.4), ('tense', 42.2), ('triumphant', 40.3), ('melancholic', 37.3)]
+  climax 357-367         rms= -21.8dB fit=[('heroic epic orchestral climax', 60.3), ('triumphant hopeful uplifting emotional finale', 52.7), ('music building up tension toward a climax', 43.7)] mood=[('heroic', 50.6), ('tense', 43.1), ('triumphant', 40.7), ('melancholic', 38.5)]
+  end fade 380-390       rms= -21.8dB fit=[('calm sad gentle fading ending', 56.4), ('heroic epic orchestral climax', 52.7), ('triumphant hopeful uplifting emotional finale', 50.9)] mood=[('tense', 45.3), ('heroic', 44.0), ('melancholic', 40.9), ('triumphant', 39.5)]
+  beats near 351.0: [350.06, 350.69, 351.32, 351.92]
+  beats near 352.0: [351.32, 351.92, 352.57, 353.18]

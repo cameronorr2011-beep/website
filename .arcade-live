@@ -1,0 +1,11 @@
+FizzArcade temporary root switch.
+
+While this file exists in the repository root, .htaccess serves the arcade at
+https://orrbiologicals.com/ and the old Orr Biologicals homepage at
+https://orrbiologicals.com/homepage.
+
+To switch back:
+  1. Delete this file (.arcade-live).
+  2. Commit and push to main (Hostinger deploys public_html).
+Then "/" serves index.html (the old homepage) again and /homepage answers
+301 to "/". The arcade files in /arcade stay on disk, unused.

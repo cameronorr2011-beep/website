@@ -2,7 +2,10 @@
   "name": "orr-biologicals-site",
   "private": true,
   "scripts": {
-    "build": "npm run build:cinema && python3 tools/site/build_seo.py && npm run build:simulation && npm run build:game && python3 tools/site/apply_consent.py",
+    "build": "npm run build:cinema && python3 tools/site/build_seo.py && npm run build:simulation && npm run build:game && python3 tools/site/apply_consent.py && node tools/arcade/build.mjs && python3 tools/site/build_homepage_mirror.py",
+    "arcade:fetch": "node tools/arcade/fetch-games.mjs",
+    "arcade:build": "node tools/arcade/build.mjs",
+    "arcade:mirror": "python3 tools/site/build_homepage_mirror.py",
     "build:site": "npm --prefix site run build",
     "start": "node server.js",
     "dev": "npm run build:site && node --watch server.js",

@@ -1,0 +1,48 @@
+TITLE
+Botryococcus braunii: The Microalga That Makes Crude Oil | Algae Biofuel Explained
+
+DESCRIPTION
+This green pond scum makes crude oil. Botryococcus braunii is a colonial green microalga that packs up to 30–40% of its dry weight as liquid hydrocarbons — and lab reports reach 75%. Its oil, botryococcenes (C30–C37), can be hydrocracked into gasoline, jet fuel and diesel. In a 1982 test, oil from a natural bloom gave 67% gasoline, 15% jet fuel and 15% diesel.
+
+So why isn't it everywhere? It grows slowly, contamination is common, and harvesting costs more than petroleum. This short explains the organism, its 1849 discovery, fossil algal oil shales (kukersite, torbanite, coorongite), the 1970s oil-shock research years, the biology of the colony and its oily matrix, strains A, B and L, and the realistic path to fuel.
+
+A hybrid film: real, openly licensed footage of microalgae, labs, ponds and refineries mixed with labelled illustrative Blender Cycles 3D renders of things a camera can't easily film (reactor interior, colony macro, cracking unit, oil drop).
+
+CHAPTERS
+0:00 This green pond scum makes crude oil
+0:03 What Botryococcus braunii is: 30–40% oil by dry weight
+0:15 Botryococcenes: long-chain liquid hydrocarbons
+0:20 History: named 1849, oil shales, 1970s oil shocks, U.S. Aquatic Species Program 1978–1996, Japan
+0:43 Habitat: fresh and brackish ponds and lakes, slow growth
+0:54 Biology: colony, oily matrix, photosynthesis, Types A, B and L
+1:23 Refinement: harvest, dewater, extract, hydrocracking, the scale problem
+2:01 Outlook: renewable fuels, specialty chemicals, $59–186/barrel estimate, ExxonMobil 2022, still a research organism
+2:32 Follow Orr Biologicals
+
+KEYWORDS
+Botryococcus braunii, algae biofuel, microalgae oil, green crude, botryococcenes, algal biofuel, photobioreactor, microalgae, renewable diesel, sustainable aviation fuel, algae oil, oil shale, kukersite, biofuel research
+
+HASHTAGS
+#BotryococcusBraunii #AlgaeBiofuel #Microalgae #AlgaeOil #GreenCrude #Biofuel #RenewableEnergy #Photobioreactor #Algae #Biotechnology
+
+DISCLOSURE
+Illustrative 3D renders (labelled on screen) were made with Blender Cycles. Real footage shows other green microalgae, not Botryococcus braunii. Narration is a synthetic voice (Kokoro-82M). If YouTube's rules require it for the realistic 3D scenes, set "AI use: Yes" in YouTube Studio at upload (Attributes → AI use).
+
+MUSIC CREDITS (CC BY 4.0 — please keep in the description)
+"Simulacra" by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+"Ignis" by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+"Starfire" by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+Music edited (cut, crossfaded, level-matched) for this film.
+
+FOOTAGE CREDITS
+"Вольвокс 3.webm", "Колониальная водоросль.webm", "Десмдиевая водоросль.webm" by Alexander Klepnev — CC BY 4.0
+"Closterium parvulum.webm" by Anatoly Mikhaltsov — CC BY 4.0
+"Video- The Cyanobacteria- Oscillatoria and Gleocapsa.webm" by Berkshire Community College Bioscience Image Library — CC0 1.0
+"VIDEOPHONIC - La Ferme à Spiruline, au CCO.webm" by AADN Com — CC BY 3.0
+"DIY Algae bioreactor - for art installation 'ooze'.webm" by Studio Theresa Schubert — CC BY 3.0
+Mixkit clips (Mixkit Stock Video Free License): Thick green and bubbly liquid seen in detail; Petrochemical plant at night; Scientist observing through a microscope; Smoke from power plant; Towers and steam outlets of an industrial plant; Tree reflected in a pond; Drops falling into the water of a pond; Scientist mixing liquids in a laboratory.
+Wikimedia Commons source links: https://commons.wikimedia.org (full list in video/botryococcus/credits.md)
+
+FOLLOW
+Orr Biologicals — open-source biotechnology for all: https://orrbiologicals.com
+More real microalgae science every week. Follow the channel and tell us in the comments: would you grow your own oil?

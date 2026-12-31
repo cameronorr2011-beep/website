@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-27",
-  "generated_at": "2026-12-27T22:46:59Z",
+  "date": "2026-12-30",
+  "generated_at": "2026-12-31T00:55:31Z",
   "editor": "openai/gpt-oss-120b",
   "scouts": [
     "openai/gpt-oss-20b",
@@ -12,94 +12,94 @@
   "count": 10,
   "items": [
     {
-      "pmid": "43228215",
-      "title": "Cellular remodeling associated with thermotolerance of Chlorella and its potential for outdoor application.",
+      "pmid": "43254341",
+      "title": "Capturing violaxanthin at scale: from strain discovery to photobioreactor production in Chlorella sp. HS2.",
       "journal": "Bioresource technology",
-      "pub_date": "2026-12-22",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136535",
+      "pub_date": "2026-12-29",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136588",
       "topic": "Cultivation",
-      "hook": "Developed a thermotolerant Chlorella sp. strain, CPP-TR43, that withstands high temperature and fluctuating solar irradiance for outdoor cultivation."
+      "hook": "The study scaled violaxanthin production by isolating a Chlorella sp. HS2 strain and optimizing photobioreactor conditions."
     },
     {
-      "pmid": "43216727",
-      "title": "Microalgal extracellular polymeric substances arrest predator flagellar motility to control flagellate contamination.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-19",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136524",
-      "topic": "Cultivation",
-      "hook": "Demonstrated that microalgal extracellular polymeric substances can arrest predator flagellar motility, reducing flagellate contamination in bioprocesses."
-    },
-    {
-      "pmid": "43240488",
-      "title": "Effects of light quality and darkness on growth and nutritional partitioning of Auxenochlorella pyrenoidosa under glucose supplementation.",
+      "pmid": "43253959",
+      "title": "Gamma irradiation-assisted enhancement of biomass productivity and omega-3/omega-6-enriched lipid composition in Chlorella sorokiniana.",
       "journal": "Food chemistry",
-      "pub_date": "2026-12-22",
-      "url": "https://doi.org/10.1016/j.foodchem.2026.152816",
-      "topic": "Feed",
-      "hook": "Optimized growth and nutrient partitioning of Auxenochlorella pyrenoidosa under glucose supplementation and varied light quality."
+      "pub_date": "2026-12-28",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.152869",
+      "topic": "Cultivation",
+      "hook": "Gamma irradiation produced a Chlorella sorokiniana mutant with higher biomass yield and enriched omega-3/omega-6 lipids."
     },
     {
-      "pmid": "43224603",
-      "title": "Effects of dietary supplementation with microalgae Schizochytrium spp. and Nannochloropsis gaditana on ruminal fatty acid profiles, fermentation, enzyme activities, and microbial communities in dairy ewes.",
-      "journal": "Journal of animal science",
+      "pmid": "43142350",
+      "title": "Engineering a Photosynthetic Marine Microalga into a Living Biocatalyst for Continuous Polyethylene Terephthalate (PET) Degradation.",
+      "journal": "Environmental science &amp; technology",
+      "pub_date": "2026-12-06",
+      "url": "https://doi.org/10.1021/acs.est.6c11387",
+      "topic": "Cultivation",
+      "hook": "An engineered marine microalga was shown to continuously degrade polyethylene terephthalate while maintaining stable growth."
+    },
+    {
+      "pmid": "43253212",
+      "title": "Chlamydomonas reinhardtii as a Sustainable Expression System for Monellin and Other Food-Relevant Proteins.",
+      "journal": "ACS synthetic biology",
+      "pub_date": "2026-12-29",
+      "url": "https://doi.org/10.1021/acssynbio.5c00549",
+      "topic": "Feed",
+      "hook": "Chlamydomonas reinhardtii was used as a sustainable system to produce monellin and other food-relevant proteins."
+    },
+    {
+      "pmid": "43014257",
+      "title": "Phycocyanin as a structuring agent enhances gel properties of soybean protein isolate hydrogels: Insights into noncovalent interactions involving hydrogen bonding.",
+      "journal": "Food chemistry",
+      "pub_date": "2026-11-10",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.152080",
+      "topic": "Feed",
+      "hook": "Phycocyanin from Arthrospira platensis enhanced the gel properties of soybean protein isolate hydrogels through hydrogen‑bonding interactions."
+    },
+    {
+      "pmid": "43256935",
+      "title": "Dual transcriptomics reveal commensal interactions between microalgae and phycosphere bacteria.",
+      "journal": "Microbiology spectrum",
+      "pub_date": "2026-12-30",
+      "url": "https://doi.org/10.1128/spectrum.00922-26",
+      "topic": "Water",
+      "hook": "Dual transcriptomics reveal commensal interactions between microalgae and phycosphere bacteria."
+    },
+    {
+      "pmid": "43149233",
+      "title": "Genomic analysis of Alteromonas sp. HT1 reveals its potential in ulvan degradation.",
+      "journal": "Marine genomics",
+      "pub_date": "2026-09-22",
+      "url": "https://doi.org/10.1016/j.margen.2026.101282",
+      "topic": "Water",
+      "hook": "Genomic analysis of Alteromonas sp. HT1 shows its potential in ulvan degradation."
+    },
+    {
+      "pmid": "43223112",
+      "title": "A multi-endpoint assessment of the enhanced toxicity of colored microplastic leachates to Microcystis aeruginosa under humic acid-mediated photochemistry.",
+      "journal": "Ecotoxicology and environmental safety",
       "pub_date": "2026-12-21",
-      "url": "https://doi.org/10.1093/jas/skag411",
-      "topic": "Feed",
-      "hook": "Dietary inclusion of Schizochytrium spp. and Nannochloropsis gaditana altered ruminal fatty acid profiles, fermentation, enzyme activities, and microbial communities in dairy ewes."
-    },
-    {
-      "pmid": "43242969",
-      "title": "Biodegradation of low density and high density polyethylene by indigenous microalga Scenedesmus sp. PVV1 using metabolomics approach.",
-      "journal": "Journal of environmental management",
-      "pub_date": "2026-12-26",
-      "url": "https://doi.org/10.1016/j.jenvman.2026.131645",
-      "topic": "Water",
-      "hook": "Indigenous microalga Scenedesmus sp. PVV1 degrades low and high density polyethylene, as shown by metabolomics."
-    },
-    {
-      "pmid": "43240754",
-      "title": "Hormesis in green microalgae exposed to TiO2 nanoparticles: Insights from targeted metabolomics.",
-      "journal": "NanoImpact",
-      "pub_date": "2026-12-24",
-      "url": "https://doi.org/10.1016/j.impact.2026.100663",
-      "topic": "Water",
-      "hook": "Targeted metabolomics reveal hormesis in green microalgae exposed to TiO2 nanoparticles, with growth stimulation at low‑to‑intermediate levels."
-    },
-    {
-      "pmid": "43240881",
-      "title": "Sub-micron Magnesium-Zinc spinel Ferrite: Structural-Electrical properties and biostimulatory Effect on Chlorella sorokiniana for sequential Biodiesel-Bioethanol production.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-24",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136552",
+      "url": "https://doi.org/10.1016/j.ecoenv.2026.121216",
       "topic": "Materials",
-      "hook": "The study synthesized a sub‑micron Mg0.9Zn0.1Fe2O4 ferrite that enhanced Chlorella sorokiniana growth and improved sequential biodiesel‑bioethanol production."
+      "hook": "Colored microplastic leachates showed higher toxicity to Microcystis aeruginosa when humic acid mediated photochemistry was present."
     },
     {
-      "pmid": "43216728",
-      "title": "A study on the mechanisms underlying the effects of light treatment on microalgal growth and Self-Flocculation.",
-      "journal": "Bioresource technology",
-      "pub_date": "2026-12-19",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136507",
+      "pmid": "43194630",
+      "title": "Lipidomics of Microalgae Extracts Targeting Obesity-Related Pathways: A Comparative Study of Limnospira platensis, Chlorella vulgaris, and Microchloropsis gaditana.",
+      "journal": "Journal of agricultural and food chemistry",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1021/acs.jafc.6c12278",
       "topic": "Materials",
-      "hook": "The paper examined how different light treatments affect microalgal growth and self‑flocculation, linking photon energy to cell aggregation."
+      "hook": "Lipid extracts from Limnospira platensis, Chlorella vulgaris, and Microchloropsis gaditana were compared for obesity‑related pathways."
     },
     {
-      "pmid": "43242740",
-      "title": "Fluorometric Detection of Cyanobacterial Biomass in a Freshwater Recreational Environment: A Four Year Investigation as a Citizen Science Initiative at a Community Sailing Organization.",
-      "journal": "Integrated environmental assessment and management",
-      "pub_date": "2026-12-26",
-      "url": "https://doi.org/10.1093/inteam/vjag195",
-      "topic": "Methods",
-      "hook": "Fluorometric detection of cyanobacterial biomass in a freshwater recreational environment was monitored over four years as a citizen science initiative."
-    },
-    {
-      "pmid": "43226070",
-      "title": "Habitat-Associated Variation in Genome Architecture and Gene Content in Marine and Freshwater Diatoms.",
-      "journal": "Genome biology and evolution",
-      "pub_date": "2026-12-22",
-      "url": "https://doi.org/10.1093/gbe/evag312",
-      "topic": "Methods",
-      "hook": "Habitat-associated variation in genome size and gene content among marine and freshwater diatoms was investigated."
+      "pmid": "42981944",
+      "title": "Effects of ultrasound-assisted Saccharomyces cerevisiae fermentation on Dunaliella salina flavor: Insights from GC&#x202f;&#xd7;&#x202f;GC-MS and metabolomics.",
+      "journal": "Food chemistry",
+      "pub_date": "2026-11-02",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.151909",
+      "topic": "Materials",
+      "hook": "Ultrasound‑assisted Saccharomyces cerevisiae fermentation reduced fishy and grassy off‑odors in Dunaliella salina."
     }
   ]
 }

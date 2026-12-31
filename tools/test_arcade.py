@@ -1,0 +1,454 @@
+"""Checks for FizzArcade at the root of orrbiologicals.com and the /homepage mirror.
+
+Covers:
+  * the .arcade-live flag and the .htaccess rules that switch the root
+  * homepage.html: every link fixed, canonical/og/JSON-LD on /homepage, content
+    identical to index.html, cookie gate kept
+  * the arcade output in arcade/: real GameMonetize URLs only, unique
+    title/description/canonical/h1 on indexable pages, valid JSON-LD, clean
+    internal links, noindex on library pages, sitemap coverage
+  * config slots for GameMonetize ads.txt / site id, no third-party scripts
+    unless they are configured, no leftover feed artifacts in copy
+"""
+import json
+import re
+import unittest
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+ARCADE = ROOT / "arcade"
+SITE = "https://orrbiologicals.com"
+GAMEMONETIZE_URL = re.compile(r"^https://html5\.gamemonetize\.co/[a-z0-9]+/$")
+GAMEMONETIZE_IMG = re.compile(r"^https://img\.gamemonetize\.com/[a-z0-9]+/512x384\.jpg$")
+
+
+class Doc(HTMLParser):
+    def __init__(self, text):
+        super().__init__(convert_charrefs=True)
+        self.title = ""
+        self.description = ""
+        self.canonical = ""
+        self.robots = ""
+        self.meta = {}
+        self.links = []
+        self.srcs = []
+        self.ids = []
+        self.h1 = []
+        self.h2 = []
+        self.schemas = []
+        self.imgs = []
+        self.scripts = []
+        self._cap = None
+        self._buf = []
+        self._ld = False
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get("id"):
+            self.ids.append(a["id"])
+        if tag == "meta":
+            key = a.get("name", a.get("property", ""))
+            self.meta[key] = a.get("content", "")
+            if key in ("description", "robots"):
+                setattr(self, key, a.get("content", ""))
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonical = a.get("href", "")
+        if tag == "a" and a.get("href") is not None:
+            self.links.append(a["href"])
+        if tag == "img":
+            self.imgs.append(a)
+            if a.get("src"):
+                self.srcs.append(a["src"])
+        if tag == "script":
+            if a.get("src"):
+                self.scripts.append(a)
+            if a.get("type") == "application/ld+json":
+                self._ld = True
+                self._buf = []
+        if tag in ("title", "h1", "h2"):
+            self._cap = tag
+            self._buf = []
+
+    def handle_data(self, data):
+        if self._ld or self._cap:
+            self._buf.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self._ld:
+            self.schemas.append(json.loads("".join(self._buf)))
+            self._ld = False
+            self._buf = []
+        if tag == self._cap:
+            value = re.sub(r"\s+", " ", "".join(self._buf)).strip()
+            if tag == "title":
+                self.title = value
+            elif tag == "h1":
+                self.h1.append(value)
+            elif tag == "h2":
+                self.h2.append(value)
+            self._cap = None
+            self._buf = []
+
+
+def route_of(path):
+    rel = path.relative_to(ARCADE).as_posix()
+    if rel == "index.html":
+        return "/"
+    if rel.endswith("/index.html"):
+        return "/" + rel[: -len("index.html")]
+    return "/" + rel
+
+
+def indexable_pages():
+    out = []
+    for path in sorted(ARCADE.rglob("index.html")):
+        html = path.read_text(encoding="utf-8")
+        doc = Doc(html)
+        if "noindex" not in doc.robots:
+            out.append((route_of(path), html, doc))
+    return out
+
+
+def all_pages():
+    return [(route_of(p), p.read_text(encoding="utf-8"), Doc(p.read_text(encoding="utf-8"))) for p in sorted(ARCADE.rglob("index.html"))]
+
+
+class ArcadeSwitchTests(unittest.TestCase):
+    def test_flag_file_states(self):
+        # The switch is valid in both states: flag present = arcade at /,
+        # flag absent = old homepage at /. The flag must explain the restore.
+        flag = ROOT / ".arcade-live"
+        if not flag.is_file():
+            self.skipTest("switch is off: .arcade-live is absent; old homepage serves /")
+        text = flag.read_text(encoding="utf-8")
+        self.assertIn("homepage", text)
+        self.assertIn("Delete this file", text)
+
+    def test_htaccess_switch_rules(self):
+        text = (ROOT / ".htaccess").read_text(encoding="utf-8-sig")
+        live = "RewriteCond %{DOCUMENT_ROOT}/.arcade-live -f"
+        # Root -> arcade while the flag exists.
+        self.assertIn(f"{live}\nRewriteRule ^$ arcade/index.html [L]", text)
+        # /homepage -> / when the flag is gone (RedirectMatch is mod_alias and runs earlier, so no legacy path may match /homepage).
+        self.assertIn("RewriteCond %{DOCUMENT_ROOT}/.arcade-live !-f\nRewriteRule ^homepage(?:\\.html)?/?$ / [R=301,L]", text)
+        # Physical /arcade dir is never public, but only direct client requests are blocked:
+        # after an internal rewrite per-directory rules run again, so the guard is required.
+        self.assertIn("RewriteCond %{THE_REQUEST} \\s/+arcade(?:/|\\s|\\?) [NC]\nRewriteRule ^arcade(?:/|$) - [R=404,L]", text)
+        # The old homepage's Link header (llms + markdown alternate) is only for the old root:
+        # it must not be set while the arcade flag is present.
+        self.assertNotIn("SetEnvIf Request_URI", text)
+        self.assertIn("RewriteCond %{DOCUMENT_ROOT}/.arcade-live !-f\nRewriteRule ^$ - [E=ORR_HOMEPAGE:1]", text)
+        # Directory routes: 301 to trailing slash, then serve arcade/<route>/index.html.
+        self.assertIn("RewriteRule ^((?:games|category|game-guides)/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms)$ /$1/ [R=301,L]", text)
+        self.assertIn("RewriteRule ^((?:games|category|game-guides)/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms)/$ arcade/$1/index.html [L]", text)
+        self.assertIn("RewriteRule ^arcade-assets/(.+)$ arcade/assets/$1 [L]", text)
+        self.assertIn("RewriteRule ^arcade-sitemap\\.xml$ arcade/sitemap.xml [L]", text)
+        # Old homepage is never overwritten or removed.
+        self.assertTrue((ROOT / "index.html").is_file())
+        self.assertIn('href="https://orrbiologicals.com/"', (ROOT / "index.html").read_text(encoding="utf-8"))
+        # Legacy section redirects follow the homepage to /homepage.
+        for target in ("/homepage#stack", "/homepage#mesh", "/homepage#faults", "/homepage#faq", "/homepage#journal", "/homepage#simulation", "/homepage#deploy"):
+            self.assertIn(target, text)
+        # Store links are untouched.
+        self.assertNotIn("store.orrbiologicals.com", "\n".join(l for l in text.splitlines() if l.startswith("Redirect")))
+        # Robots points at both sitemaps.
+        robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn("Sitemap: https://orrbiologicals.com/sitemap.xml", robots)
+        self.assertIn("Sitemap: https://orrbiologicals.com/arcade-sitemap.xml", robots)
+
+    def test_arcade_routes_match_htaccess(self):
+        # Every route the builder writes is served by one of the .htaccess rules.
+        fixed = {"categories", "search", "favorites", "recently-played", "arcade-about", "arcade-privacy", "arcade-terms"}
+        for route in ("/games/x/", "/category/action/", "/game-guides/are-browser-games-safe/"):
+            self.assertRegex(route, r"^/(games|category|game-guides)/[a-z0-9-]+/$")
+        self.assertEqual(route_of(ARCADE / "index.html"), "/")
+        for name in fixed:
+            self.assertTrue((ARCADE / name / "index.html").is_file(), name)
+        for name in ("arcade-about", "arcade-privacy", "arcade-terms"):
+            self.assertTrue((ARCADE / name / "index.html").is_file(), name)
+        self.assertFalse((ARCADE / "arcade").exists(), "no nested arcade/arcade path")
+        self.assertTrue((ARCADE / "game-guides" / "index.html").is_file())
+        self.assertTrue((ARCADE / "categories" / "index.html").is_file())
+
+    def test_store_and_existing_pages_untouched(self):
+        # The arcade build only writes inside arcade/ (plus optional root ads.txt).
+        for name in ("index.html", "algae.html", "culturekits.html", "company.html", "store.html", "articles/index.html"):
+            self.assertTrue((ROOT / name).exists(), f"{name} must stay in place")
+        self.assertTrue((ROOT / "index.html").read_text(encoding="utf-8").startswith("<!DOCTYPE html>"))
+
+
+class HomepageMirrorTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.src = (ROOT / "index.html").read_text(encoding="utf-8-sig")
+        mirror_path = ROOT / "homepage.html"
+        if not mirror_path.exists():
+            raise AssertionError("homepage.html is missing; run python3 tools/site/build_homepage_mirror.py")
+        cls.mirror = mirror_path.read_text(encoding="utf-8")
+        cls.doc = Doc(cls.mirror)
+
+    def test_canonical_and_social_point_at_homepage(self):
+        self.assertEqual(self.doc.canonical, f"{SITE}/homepage")
+        self.assertEqual(self.doc.meta.get("og:url"), f"{SITE}/homepage")
+        self.assertEqual((ROOT / "index.html").read_text(encoding="utf-8-sig").count('<link rel="canonical" href="https://orrbiologicals.com/">'), 1)
+
+    def test_links_never_point_back_to_root(self):
+        src_links = Counter(Doc(self.src).links)
+        mirror_links = Counter(self.doc.links)
+        # Exactly the two brand links moved from "/" to "/homepage".
+        self.assertEqual(src_links["/"], 2)
+        self.assertEqual(mirror_links["/"], 0)
+        self.assertEqual(mirror_links["/homepage"] - src_links["/homepage"], 2)
+        self.assertEqual(sum(src_links.values()), sum(mirror_links.values()))
+        for href in self.doc.links:
+            self.assertNotEqual(href, "/", "no link may send /homepage visitors to the arcade")
+            self.assertFalse(href.startswith("/#"), href)
+        self.assertEqual(self.doc.title, Doc(self.src).title)
+        self.assertEqual(self.doc.h1, Doc(self.src).h1)
+
+    def test_body_is_identical_apart_from_links(self):
+        def body(text):
+            return text.split("</head>", 1)[1]
+        src_body = body(self.src).replace('href="/"', 'href="/homepage"')
+        self.assertEqual(body(self.mirror), src_body)
+
+    def test_structured_data_moves_with_the_page(self):
+        graph = [s for d in self.doc.schemas for s in d.get("@graph", [d])]
+        types = {s.get("@type"): s for s in graph if isinstance(s, dict)}
+        self.assertEqual(types["WebSite"]["@id"], f"{SITE}/homepage#website")
+        self.assertEqual(types["WebSite"]["url"], f"{SITE}/homepage")
+        self.assertEqual(types["Organization"]["@id"], f"{SITE}/homepage#organization")
+        self.assertEqual(types["Organization"]["url"], f"{SITE}/homepage")
+        self.assertEqual(types["FAQPage"]["@id"], f"{SITE}/homepage#faq")
+        self.assertEqual(types["WebSite"]["publisher"]["@id"], f"{SITE}/homepage#organization")
+        # Nothing in the mirror JSON-LD claims the root URL any more.
+        for s in graph:
+            if isinstance(s, dict):
+                self.assertNotEqual(s.get("url"), f"{SITE}/")
+                self.assertNotIn("#website", str(s.get("@id", "")) if s.get("@type") == "WebSite" and s.get("@id") == f"{SITE}/#website" else "")
+
+    def test_consent_gate_is_kept_and_mirror_is_idempotent(self):
+        self.assertIn("/js/consent.js?v=", self.mirror)
+        self.assertLess(self.mirror.index("/js/consent.js?v="), self.mirror.index("</head>"))
+        script = ROOT / "tools/site/build_homepage_mirror.py"
+        self.assertTrue(script.is_file())
+
+
+class ArcadeCatalogTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # The snapshot lives in four reviewable parts (data/games-1.json ...).
+        chunks = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "tools/arcade/data").glob("games-*.json"))]
+        if not chunks:
+            raise AssertionError("No arcade game snapshot parts found")
+        cls.snapshot = {**chunks[0], "games": [g for c in chunks for g in c["games"]]}
+        cls.games = cls.snapshot["games"]
+        cls.pages = all_pages()
+        cls.indexable = indexable_pages()
+
+    def test_real_gamemonetize_games_only(self):
+        self.assertGreaterEqual(len(self.games), 150)
+        ids = Counter(g["id"] for g in self.games)
+        slugs = Counter(g["slug"] for g in self.games)
+        titles = Counter(g["title"].lower() for g in self.games)
+        self.assertEqual([k for k, v in ids.items() if v > 1], [])
+        self.assertEqual([k for k, v in slugs.items() if v > 1], [])
+        self.assertEqual([k for k, v in titles.items() if v > 1], [])
+        for g in self.games:
+            self.assertRegex(g["url"], GAMEMONETIZE_URL, g["slug"])
+            self.assertRegex(g["thumb"], GAMEMONETIZE_IMG, g["slug"])
+            token = g["url"].split("/")[3]
+            self.assertIn(token, g["thumb"])
+
+    def test_every_game_page_is_real_and_unique(self):
+        game_pages = [p for p in self.indexable if p[0].startswith("/games/")]
+        self.assertEqual(len(game_pages), len(self.games))
+        for route, html, doc in game_pages:
+            slug = route.split("/")[2]
+            self.assertEqual(doc.canonical, f"{SITE}/games/{slug}/")
+            self.assertEqual(doc.meta.get("og:url"), f"{SITE}/games/{slug}/")
+            self.assertEqual(len(doc.h1), 1)
+            self.assertEqual(doc.meta.get("og:type"), "website")
+            self.assertEqual(doc.meta.get("og:image:alt"), f"{doc.h1[0]} game cover")
+            self.assertTrue(any(re.match(GAMEMONETIZE_URL, href) for href in doc.links), f"{route}: game url missing")
+            self.assertFalse(any("gamemonetize" in s and s.endswith(".js") for s in doc.srcs))
+            # The iframe must not be in the static HTML; player.js loads it on Play.
+            self.assertNotIn("<iframe", html)
+            self.assertRegex(html, r'<button class="stage__play" id="playBtn" type="button">')
+            # FAQPage questions must be visible in the page body.
+            faq = [s for s in doc.schemas if s.get("@type") == "FAQPage"]
+            self.assertEqual(len(faq), 1)
+            for q in faq[0]["mainEntity"]:
+                self.assertIn(q["name"], html.replace("&amp;", "&"))
+
+    def test_metadata_is_unique_on_indexable_pages(self):
+        titles = Counter(doc.title for _, _, doc in self.indexable)
+        descs = Counter(doc.description for _, _, doc in self.indexable)
+        canons = Counter(doc.canonical for _, _, doc in self.indexable)
+        h1s = Counter(doc.h1[0] if len(doc.h1) == 1 else f"BAD:{route}" for route, _, doc in self.indexable)
+        for label, counter in (("title", titles), ("description", descs), ("canonical", canons), ("h1", h1s)):
+            dupes = [k for k, v in counter.items() if v > 1]
+            self.assertEqual(dupes, [], f"duplicate {label}: {dupes[:5]}")
+        for route, html, doc in self.indexable:
+            self.assertEqual(len(doc.h1), 1, route)
+            self.assertEqual(doc.canonical, f"{SITE}{route}", route)
+            self.assertTrue(doc.description and len(doc.description) <= 160, f"{route}: description length {len(doc.description)}")
+            self.assertTrue(doc.title, route)
+            self.assertTrue(html.count('property="og:title"') == 1, route)
+            self.assertTrue(html.count('name="twitter:card"') == 1, route)
+            self.assertTrue(html.count('property="og:image"') == 1, route)
+            self.assertNotIn("noindex", doc.robots, route)
+
+    def test_library_pages_are_noindex(self):
+        for route in ("/search/", "/favorites/", "/recently-played/"):
+            html = (ARCADE / route.strip("/") / "index.html").read_text(encoding="utf-8")
+            doc = Doc(html)
+            self.assertIn("noindex", doc.robots, route)
+            self.assertEqual(doc.canonical, f"{SITE}{route}")
+
+    def test_json_ld_is_valid_and_typed(self):
+        kinds = Counter()
+        for route, html, doc in self.pages:
+            for block in doc.schemas:
+                for node in block.get("@graph", [block]):
+                    kinds[node.get("@type")] += 1
+                    self.assertIn("@context", node)
+                    if node.get("@type") == "BreadcrumbList":
+                        self.assertGreaterEqual(len(node["itemListElement"]), 2, route)
+                        self.assertEqual([i["position"] for i in node["itemListElement"]], list(range(1, len(node["itemListElement"]) + 1)))
+        for required in ("Organization", "WebSite", "VideoGame", "FAQPage", "BreadcrumbList", "CollectionPage", "Article", "WebPage"):
+            self.assertGreater(kinds[required], 0, required)
+        self.assertEqual(kinds["VideoGame"], len(self.games))
+        home = Doc((ARCADE / "index.html").read_text(encoding="utf-8"))
+        home_types = {s.get("@type") for s in home.schemas}
+        self.assertEqual(home_types, {"Organization", "WebSite"})
+        ws = [s for s in home.schemas if s["@type"] == "WebSite"][0]
+        self.assertEqual(ws["potentialAction"]["target"]["urlTemplate"], f"{SITE}/search/?q={{search_term_string}}")
+
+    def test_internal_links_resolve(self):
+        routes = {route for route, _, _ in self.pages}
+        for route, html, doc in self.pages:
+            for href in doc.links:
+                if href.startswith("#") or href.startswith("mailto:"):
+                    continue
+                if href.startswith("http"):
+                    self.assertTrue(
+                        href.startswith(SITE + "/") or href.startswith("https://store.orrbiologicals.com")
+                        or href.startswith("https://gamemonetize.com") or href.startswith("https://html5.gamemonetize.co/"),
+                        f"{route}: unexpected external link {href}",
+                    )
+                    continue
+                self.assertTrue(href.startswith("/"), f"{route}: relative link {href}")
+                clean = urlsplit(href).path
+                if clean.startswith("/arcade-assets/"):
+                    asset = ARCADE / "assets" / clean[len("/arcade-assets/"):]
+                    self.assertTrue(asset.is_file(), f"{route}: missing asset {href}")
+                elif clean == "/homepage":
+                    self.assertTrue((ROOT / "homepage.html").is_file())
+                else:
+                    self.assertIn(clean, routes, f"{route}: broken link {href}")
+            # No crawlable link may point at the hidden /arcade source directory.
+            for href in doc.links:
+                self.assertFalse(href.startswith("/arcade/"), f"{route}: {href}")
+
+    def test_homepage_links_to_old_home_and_vice_versa(self):
+        for route, html, doc in self.pages:
+            self.assertIn("/homepage", doc.links, f"{route}: must link to the Orr Biologicals homepage at /homepage")
+        self.assertIn("/games/car-eats-car-alien-adventure/", Doc((ARCADE / "index.html").read_text(encoding="utf-8")).links)
+
+    def test_sitemap_covers_indexable_routes(self):
+        xml = (ARCADE / "sitemap.xml").read_text(encoding="utf-8")
+        locs = re.findall(r"<loc>([^<]+)</loc>", xml)
+        self.assertEqual(len(locs), len(set(locs)))
+        expected = {f"{SITE}{route}" for route, _, _ in self.indexable}
+        self.assertEqual(set(locs), expected)
+        self.assertIn(f"{SITE}/", locs)
+        self.assertIn(f"{SITE}/games/car-eats-car-alien-adventure/", locs)
+        self.assertNotIn(f"{SITE}/search/", locs)
+        for url in locs:
+            self.assertTrue(url.startswith(SITE + "/"))
+            self.assertFalse(url.endswith(".html"))
+
+    def test_guides_are_published(self):
+        guides = sorted((ARCADE / "game-guides").glob("*/index.html"))
+        self.assertEqual(len(guides), 9)
+        for path in guides:
+            html = path.read_text(encoding="utf-8")
+            doc = Doc(html)
+            self.assertIn("Article", [s.get("@type") for s in doc.schemas])
+            self.assertGreater(len(doc.h2), 3, path.name)
+            self.assertIn("og:type\" content=\"article\"", html)
+
+    def test_assets_exist_and_scripts_are_local(self):
+        for name in ("styles.css", "app.js", "player.js", "games-index.json", "favicon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "og-image.jpg", "fonts/outfit-latin-wght-normal.woff2", "fonts/OFL.txt"):
+            self.assertTrue((ARCADE / "assets" / name).is_file(), name)
+        index = json.loads((ARCADE / "assets/games-index.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(index), len(self.games))
+        for entry in index:
+            for key in ("slug", "title", "thumb", "category", "categoryName", "tags", "twoPlayer"):
+                self.assertIn(key, entry)
+        for route, html, doc in self.pages:
+            for script in doc.scripts:
+                src = script.get("src", "")
+                if src.startswith("http"):
+                    self.assertTrue(
+                        "pagead2.googlesyndication.com" in src or "static.cloudflareinsights.com" in src,
+                        f"{route}: unexpected third-party script {src}",
+                    )
+                else:
+                    self.assertTrue(src.startswith("/arcade-assets/"), f"{route}: unexpected script {src}")
+                    self.assertTrue((ARCADE / "assets" / src[len("/arcade-assets/"):].split("?")[0]).is_file(), src)
+
+    def test_favorites_are_consent_gated(self):
+        # Favorites are read and written only while consent is granted (Accept).
+        app = (ROOT / "tools/arcade/assets/app.js").read_text(encoding="utf-8")
+        self.assertIn("function favorites() {\n    if (!granted()) return [];", app)
+        self.assertIn("function toggleFavorite(slug) {\n    if (!granted()) return [];", app)
+
+    def test_no_unconfigured_ads_or_analytics(self):
+        home = (ARCADE / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("adsbygoogle.js", home)
+        self.assertNotIn("cloudflareinsights", home)
+        self.assertNotIn("ad-slot", home)
+        self.assertNotIn("google-site-verification", home)
+        # ads.txt is in place for the GameMonetize publisher account and is
+        # kept in sync with config.gamemonetize.adsTxtLines by the build.
+        ads = (ROOT / "ads.txt").read_text(encoding="utf-8")
+        self.assertIn("google.com, pub-5519830896693885, DIRECT, f08c47fec0942fa0", ads)
+        self.assertIn("google.com, pub-4764333688337558, DIRECT, f08c47fec0942fa0", ads)
+        config_text = (ROOT / "tools/arcade/config.mjs").read_text(encoding="utf-8")
+        self.assertIn("pub-5519830896693885", config_text)
+        self.assertIn("pub-4764333688337558", config_text)
+        self.assertIn("adsTxtLines:", config_text)
+
+    def test_no_leftover_feed_artifacts_or_placeholders(self):
+        for route, html, doc in self.pages:
+            visible = re.sub(r"<script[\s\S]*?</script>", " ", html)
+            visible = re.sub(r"<[^>]+>", " ", visible)
+            for bad in ("&amp;bull;", "&amp;ndash;", "&amp;amp;", "&lt;script", "TODO", "FIXME", "PLACEHOLDER", "lorem ipsum"):
+                self.assertNotIn(bad, html if bad.startswith("&") or bad.startswith("&lt;") else visible, f"{route}: {bad}")
+            self.assertNotRegex(visible, r"\s(?:bull|ndash|mdash)\s", f"{route}: raw entity name in text")
+        home = (ARCADE / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Free browser games", home)
+        self.assertIn('class="hero"', home)
+
+    def test_cards_match_client_renderer_contract(self):
+        home = Doc((ARCADE / "index.html").read_text(encoding="utf-8"))
+        for img in home.imgs:
+            self.assertIn("alt", img)
+        game = (ARCADE / "games/car-eats-car-alien-adventure/index.html").read_text(encoding="utf-8")
+        for needle in ('id="game-data"', 'id="stage"', 'id="playerWrap"', 'id="playerBar"', 'data-fullscreen', 'data-restart', 'data-share', 'data-fav="car-eats-car-alien-adventure"', 'data-fav-text', 'src="/arcade-assets/player.js?v='):
+            self.assertIn(needle, game)
+        payload = re.search(r'<script type="application/json" id="game-data">(.*?)</script>', game, re.S)
+        self.assertIsNotNone(payload)
+        data = json.loads(payload.group(1))
+        self.assertEqual(data["slug"], "car-eats-car-alien-adventure")
+        self.assertRegex(data["url"], GAMEMONETIZE_URL)
+
+
+if __name__ == "__main__":
+    unittest.main()

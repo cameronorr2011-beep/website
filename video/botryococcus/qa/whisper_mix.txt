@@ -1,0 +1,48 @@
+[  0.00 -   3.00] This green pond scum makes crude oil.
+[  3.00 -   6.00] Meat, botryococcus brawnii, a green,
+[  6.00 -   8.00] colonial mike oil.
+[  8.00 -  12.00] Its colonies are often 30% to 40% oil by dry weight.
+[ 12.00 -  14.00] Reports reach 75%.
+[ 14.00 -  18.00] That oil is a mix of long-chain liquid hydrocarbons,
+[ 18.00 -  20.00] called botryococcynes.
+[ 20.00 -  23.00] It was named in 1849.
+[ 23.00 -  26.00] Fossil oil shales, like Estonia's Cukersight
+[ 26.00 -  28.00] and Australia's Corongite,
+[ 28.00 -  31.00] are rock built from blooms like this.
+[ 31.00 -  33.00] After the 70s oil shocks,
+[ 33.00 -  37.00] the United States studied algal fuel for 18 years.
+[ 37.00 -  39.00] Japan kept the research going.
+[ 39.00 -  41.00] The oil was real.
+[ 41.00 -  43.00] The economics were not.
+[ 43.00 -  46.00] In the wild, it lives in fresh and brackish ponds
+[ 46.00 -  47.00] and lakes worldwide.
+[ 47.00 -  49.00] But it grows slowly.
+[ 49.00 -  52.00] One cell division can take three days or more.
+[ 52.00 -  54.00] Fast algae usually win.
+[ 54.00 -  56.00] Look at a colony.
+[ 56.00 -  60.00] Green cells ring a clear, oily matrix that holds them together.
+[ 60.00 -  63.00] Sunlight and carbon dioxide go in.
+[ 63.00 -  66.00] Liquid hydrocarbons come out, outside the cells.
+[ 66.00 -  70.00] Type of makes long-chain dienes and trines.
+[ 70.00 -  74.00] Type B makes botryococcynes, the oil that cracks into fuel.
+[ 74.00 -  79.00] Type L makes lycopaedien, a 40-carbon molecule.
+[ 79.00 -  83.00] Some researchers now propose these are three separate species.
+[ 83.00 -  85.00] Growing it is one challenge.
+[ 85.00 -  87.00] Getting the oil out is another.
+[ 87.00 -  92.00] In a photobioreactor, pumps keep the culture moving under steady light.
+[ 92.00 -  95.00] Harvest means concentrating the cells,
+[ 95.00 - 101.00] removing water, then extracting the oil with solvents, pressure, or electric pulses.
+[101.00 - 105.00] The oil is then hydrocracked with hydrogen over a catalyst.
+[105.00 - 111.00] In 1982, oil from a natural bloom gave 67% gasoline,
+[111.00 - 115.00] 15% jet fuel, and 15% diesel.
+[115.00 - 117.00] The hard part is scale.
+[117.00 - 121.00] Slow growth and costly harvest keep productivity low.
+[121.00 - 123.00] So where does it stand?
+[123.00 - 128.00] Renewable diesel and jet fuel, especially chemicals high-value products.
+[128.00 - 133.00] But contamination is common, and harvesting costs more than petroleum.
+[133.00 - 138.00] Algal oil was once estimated at up to $186 a barrel.
+[138.00 - 140.00] When crude was under 20.
+[140.00 - 145.00] In 2022, ExxonMobil ended its algae-fuel funding.
+[145.00 - 152.00] Botryococcus is a research organism, not yet a commercial fuel crop.
+[152.00 - 156.00] Botryococcus brawnia, a micro-alga that makes oil.
+[156.00 - 161.00] Follow or biologicals for more real micro-algae science.

@@ -1,5 +1,5 @@
 import http from "node:http";
-import { createReadStream } from "node:fs";
+import { createReadStream, existsSync, statSync } from "node:fs";
 import { stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,6 +13,8 @@ const TYPES = new Map([
   [".json", "application/json; charset=utf-8"], [".svg", "image/svg+xml"],
   [".jpg", "image/jpeg"], [".jpeg", "image/jpeg"], [".png", "image/png"],
   [".webp", "image/webp"],   [".txt", "text/plain; charset=utf-8"],
+  [".xml", "application/xml; charset=utf-8"],
+  [".woff2", "font/woff2"],
   [".markdown", "text/markdown; charset=utf-8"],
   [".md", "text/markdown; charset=utf-8"],
   [".glb", "model/gltf-binary"], [".gltf", "model/gltf+json"],
@@ -21,9 +23,11 @@ const TYPES = new Map([
   [".mp4", "video/mp4"], [".webm", "video/webm"],
 ]);
 
-function safePath(requestUrl) {
-  const pathname = decodeURIComponent(new URL(requestUrl || "/", "http://localhost").pathname);
-  const blocked = /^(?:\/(?:server|tools|docs|sections|apps|node_modules|\.git|culturetrace)(?:\/|$)|\/(?:\.env|\.gitignore|\.gitattributes)(?:$|\/))/i;
+// Directory routes that the arcade serves from root paths while live.
+const ARCADE_ROUTE = /^\/((?:games|category|game-guides)\/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms)(\/?)$/;
+
+function safePath(pathname) {
+  const blocked = /^(?:\/(?:server|tools|docs|sections|apps|node_modules|\.git|culturetrace)(?:\/|$)|(?:\/\.(?!well-known\/))|\/(?:\.env|\.gitignore|\.gitattributes)(?:$|\/))/i;
   if (blocked.test(pathname)) return null;
   const relative = pathname.replace(/^\/+/, "");
   const candidate = path.resolve(ROOT, relative);
@@ -41,9 +45,47 @@ async function resolveFile(candidate) {
   return path.extname(candidate) ? null : resolveFile(`${candidate}.html`);
 }
 
+// Emulates the FizzArcade block in .htaccess so local QA, axe and Lighthouse
+// see the same routes as Hostinger: flag present -> arcade at "/", old
+// homepage at /homepage; flag absent -> "/" is index.html and /homepage 301s
+// to "/". The arcade's physical /arcade directory is never public.
+function mapRequest(requestUrl) {
+  const url = new URL(requestUrl || "/", "http://localhost");
+  const pathname = decodeURIComponent(url.pathname);
+  const live = existsSync(path.join(ROOT, ".arcade-live"));
+  if (live) {
+    if (pathname === "/") return { file: path.join(ROOT, "arcade", "index.html") };
+    const route = pathname.match(ARCADE_ROUTE);
+    if (route) {
+      if (!route[2]) return { redirect: `${pathname}/` };
+      return { file: path.join(ROOT, "arcade", ...route[1].split("/"), "index.html") };
+    }
+    if (pathname.startsWith("/arcade-assets/")) {
+      const assetsRoot = path.join(ROOT, "arcade", "assets");
+      const asset = path.resolve(assetsRoot, pathname.slice("/arcade-assets/".length));
+      let isFile = false;
+      try { isFile = statSync(asset).isFile(); } catch { /* missing */ }
+      if (!asset.startsWith(`${assetsRoot}${path.sep}`) || !isFile) return { notFound: true };
+      return { file: asset };
+    }
+    if (pathname === "/arcade-sitemap.xml") return { file: path.join(ROOT, "arcade", "sitemap.xml") };
+    if (/^\/arcade(?:\/|$)/.test(pathname)) return { notFound: true };
+    return { file: safePath(pathname) };
+  }
+  if (/^\/homepage(?:\/|\.html)?$/.test(pathname)) return { redirect: "/" };
+  if (/^\/arcade(?:\/|$)/.test(pathname)) return { notFound: true };
+  return { file: safePath(pathname) };
+}
+
 const server = http.createServer(async (request, response) => {
   try {
-    const file = await resolveFile(safePath(request.url));
+    const target = mapRequest(request.url);
+    if (target.redirect) {
+      response.writeHead(301, { Location: target.redirect });
+      response.end();
+      return;
+    }
+    const file = target.notFound ? null : await resolveFile(target.file);
     if (!file) { response.writeHead(404); response.end("Not found\n"); return; }
     const contentType = TYPES.get(path.extname(file).toLowerCase()) || "application/octet-stream";
     const size = (await stat(file)).size;

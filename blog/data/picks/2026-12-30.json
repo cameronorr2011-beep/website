@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-30",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-31T01:53:10Z",
+  "picks": [
+    {
+      "pmid": "43256935",
+      "title": "Dual transcriptomics reveal commensal interactions between microalgae and phycosphere bacteria.",
+      "journal": "Microbiology spectrum",
+      "year": "2026",
+      "pub_date": "2026-12-30",
+      "url": "https://doi.org/10.1128/spectrum.00922-26",
+      "topic": "Ecology Interaction",
+      "hook": "Dual transcriptomics map how microalgae and surrounding bacteria cooperate in the phycosphere.",
+      "article": "A recent study set out to clarify how two common bacteria that live close to microalgae, known as the phycosphere, interact with their algal hosts. The researchers focused on a Rhodobacteraceae species (Yoonia sp. TsM2_T14_2) and a Flavobacteriaceae species (Maribacter sp. IgM3_T14_3) that are frequently found around algae.\n\nThey used dual transcriptomics, a technique that simultaneously measures gene activity in both the algae and the bacteria, to capture the molecular dialogue between the partners. The work was carried out with cultured microalgae and their associated bacteria under laboratory conditions.\n\nThe analysis revealed that the two bacterial strains engage in commensal interactions with the algae, meaning the bacteria benefit while the algae are not harmed. Specific patterns of gene expression indicated that the bacteria receive nutrients from the algal host and may assist in processing algal metabolites.\n\nUnderstanding these subtle, mutually beneficial relationships helps illuminate the complex web of life in aquatic ecosystems and could inform future efforts to harness algae–bacteria partnerships for sustainable biotechnologies.",
+      "why": "Knowing how algae and nearby bacteria cooperate can guide the design of more efficient algal biofuel and bioproduct systems."
+    },
+    {
+      "pmid": "43254341",
+      "title": "Capturing violaxanthin at scale: from strain discovery to photobioreactor production in Chlorella sp. HS2.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-12-29",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136588",
+      "topic": "Pigment Production",
+      "hook": "From strain hunting to photobioreactors, violaxanthin is captured at industrial scale in Chlorella sp. HS2.",
+      "article": "A recent study set out to create a microalgal strain that could produce large amounts of violaxanthin, a valuable carotenoid with antioxidant properties. The researchers engineered a high‑violaxanthin mutant, named HS‑V, from the fast‑growing microalga Chlorella sp. HS2. They identified the mutation responsible for the increased violaxanthin by comparing the genomes of the mutant and the parent strain, which revealed a loss‑of‑function change in the carotenoid isomerase gene (CRTSIO). The engineered strain was then grown in photobioreactors, demonstrating that the mutation enabled higher violaxanthin accumulation without compromising overall biomass production. This work shows a path toward scalable, cost‑effective production of violaxanthin from algae.",
+      "why": "It points to a practical way to produce antioxidant violaxanthin at commercial scales using engineered algae."
+    },
+    {
+      "pmid": "43240754",
+      "title": "Hormesis in green microalgae exposed to TiO<sub>2</sub> nanoparticles: Insights from targeted metabolomics.",
+      "journal": "NanoImpact",
+      "year": "2026",
+      "pub_date": "2026-12-24",
+      "url": "https://doi.org/10.1016/j.impact.2026.100663",
+      "topic": "Nanoparticle Toxicology",
+      "hook": "Low‑dose TiO₂ sparks hormesis in green microalgae, revealed by targeted metabolomics.",
+      "article": "A recent study set out to uncover how tiny titanium dioxide (TiO2) nanoparticles affect the physiology of a green microalga, looking for the classic hormesis pattern of low‑dose stimulation and high‑dose inhibition. The researchers grew the microalga *Raphidocelis subcapitata* and exposed it to a range of nano‑TiO2 concentrations, measuring growth alongside targeted metabolomic changes. They found that low‑to‑intermediate levels of nano‑TiO2 indeed promoted algal growth, while higher concentrations suppressed it, confirming the hormetic response. The metabolomic analysis revealed shifts in specific metabolic pathways that accompany this biphasic growth pattern. Understanding these dose‑dependent effects helps clarify how engineered nanomaterials interact with photosynthetic microbes, which is valuable for both environmental risk assessment and the design of algae‑based technologies.",
+      "why": "It shows how nanomaterial doses can boost or hinder algae, informing safe use in biotech and ecosystem monitoring."
+    },
+    {
+      "pmid": "43250503",
+      "title": "Engineering microalgae for disease therapy: A three-tier cascade from living cells to biomimetic nanomaterials.",
+      "journal": "Biomaterials advances",
+      "year": "2026",
+      "pub_date": "2026-12-25",
+      "url": "https://doi.org/10.1016/j.bioadv.2026.215376",
+      "topic": "Therapeutic Engineering",
+      "hook": "Engineered microalgae serve as living drug factories and nanomaterial precursors for disease therapy.",
+      "article": "A recent study set out to harness the natural abilities of microalgae—photosynthetic oxygen production, self‑propulsion, and production of bioactive molecules—to create a multi‑step therapeutic platform. The researchers engineered living algal cells, then derived cell‑based vesicles and further processed them into biomimetic nanomaterials, forming a three‑tier cascade.\n\nThe work involved genetically modifying a model microalga, isolating vesicles shed by the engineered cells, and fabricating nanomaterials that mimic the vesicle surface. Each step was designed to retain the functional traits of the original algae while adding new capabilities.\n\nThe study demonstrated that the engineered algae could continuously generate therapeutic outputs across all three tiers, with the operating tier dictated by lesion scale, allowing the system to adapt its activity to the size of a disease site.\n\nThis approach is interesting because it links the innate functions of living algae with engineered delivery formats, offering a flexible way to target diseases at different scales.",
+      "why": "It shows how algae’s natural traits can be turned into adaptable, multi‑scale disease‑treatment tools."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Local-only heavy intermediates (regenerate with the scripts in scripts/)
+raw/real/src/
+raw/real/*.mp4
+audio/stems/
+audio/mix.wav
+audio/music.wav
+__pycache__/
+*.pyc
+audio/stems_trending/
+audio/*.wav
+raw/music/*.mp3

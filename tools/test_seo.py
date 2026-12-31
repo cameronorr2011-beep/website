@@ -112,6 +112,12 @@ class SEOTests(unittest.TestCase):
         before = digest()
         subprocess.run([sys.executable, str(ROOT / 'tools/site/build_seo.py')], check=True, capture_output=True)
         self.assertEqual(before, digest())
+        # build_seo.py rewrites generated pages without the consent gate; the
+        # real build runs apply_consent.py afterwards. Re-apply it here so the
+        # test leaves the tree exactly as `npm run build` does (clean after tests).
+        subprocess.run([sys.executable, str(ROOT / 'tools/site/apply_consent.py')], check=True, capture_output=True)
+        self.assertEqual(before, digest())
+        self.assertIn('/js/consent.js?v=', (ROOT / 'applications/index.html').read_text(encoding='utf-8'))
 
     def test_modular_home_sources_and_build_entrypoints(self):
         from build_home import render
@@ -264,7 +270,14 @@ class SEOTests(unittest.TestCase):
         # of letting the F rule block it with 403.
         docs_lines = [line for line in text.splitlines() if line.startswith('Redirect') and '/docs' in line]
         self.assertEqual(len(docs_lines), 1)
-        self.assertEqual(docs_lines[0].strip(), 'RedirectMatch 301 ^/docs/?$ /#journal')
+        # The old homepage lives at /homepage while the FizzArcade flag exists,
+        # so legacy section anchors target /homepage#... (see tools/test_arcade.py).
+        self.assertEqual(docs_lines[0].strip(), 'RedirectMatch 301 ^/docs/?$ /homepage#journal')
+        # FizzArcade root switch: flag-gated rules plus /homepage fallback.
+        self.assertIn('RewriteCond %{DOCUMENT_ROOT}/.arcade-live -f', text)
+        self.assertIn('RewriteRule ^$ arcade/index.html [L]', text)
+        self.assertIn('RewriteCond %{DOCUMENT_ROOT}/.arcade-live !-f', text)
+        self.assertIn('RewriteRule ^homepage(?:\\.html)?/?$ / [R=301,L]', text)
 
 
 if __name__ == '__main__': unittest.main()

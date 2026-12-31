@@ -1,0 +1,36 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "profile": "High",
+            "width": 1080,
+            "height": 1920,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "30/1",
+            "bit_rate": "3973623"
+        },
+        {
+            "codec_name": "aac",
+            "profile": "LC",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "bit_rate": "263927"
+        }
+    ],
+    "format": {
+        "duration": "167.000000",
+        "size": "88631834",
+        "bit_rate": "4245836",
+        "tags": {
+            "title": "Botryococcus braunii — the alga that makes oil (Orr Biologicals)",
+            "comment": "Hybrid film: real CC-licensed footage + illustrative Blender Cycles 3D. Synthetic narration (Kokoro-82M). Music: 'Simulacra', 'Ignis', 'Starfire' by Scott Buckley (CC BY 4.0)."
+        }
+    }
+}
