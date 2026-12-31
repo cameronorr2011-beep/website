@@ -20,8 +20,8 @@ def A(*parts):
 
 
 def build_steam(s, mode, args):
-    L.setup_render(samples=84, exposure=0.14, gpu=L.RENDER_GPU)
-    L.world_hdri(A("hdris", "belfast_sunset_puresky.hdr"), strength=1.02, rot_z=rad(52))
+    L.setup_render(samples=84, exposure=0.10, gpu=L.RENDER_GPU)
+    L.world_hdri(A("hdris", "belfast_sunset_puresky.hdr"), strength=0.90, rot_z=rad(52))
     pz = -0.011
 
     def raw(x, y):
@@ -103,10 +103,10 @@ def build_steam(s, mode, args):
 
     # ---------------------------------------------------------------- steam plumes + warm haze
     plumes = [
-        ("SteamNear", (0.44, 2.25, 1.18), (1.30, 1.50, 2.50), 1.65, 2.2, 2.4, 0.48, 0.74, 0.95, 0.93, 0.90),
-        ("SteamLeft", (-0.72, 4.05, 1.50), (1.50, 1.60, 3.10), 1.40, 2.0, 2.2, 0.47, 0.73, 0.96, 0.93, 0.90),
-        ("SteamMid", (0.55, 6.90, 1.95), (2.00, 1.80, 4.00), 1.08, 2.4, 2.6, 0.46, 0.72, 0.97, 0.94, 0.90),
-        ("SteamFar", (-0.15, 10.6, 2.45), (3.00, 2.20, 5.00), 0.80, 2.6, 2.8, 0.46, 0.72, 0.97, 0.94, 0.90),
+        ("SteamNear", (0.44, 2.25, 1.18), (1.30, 1.50, 2.50), 2.05, 2.2, 2.4, 0.48, 0.74, 0.95, 0.93, 0.90),
+        ("SteamLeft", (-0.72, 4.05, 1.50), (1.50, 1.60, 3.10), 1.75, 2.0, 2.2, 0.47, 0.73, 0.96, 0.93, 0.90),
+        ("SteamMid", (0.55, 6.90, 1.95), (2.00, 1.80, 4.00), 1.42, 2.4, 2.6, 0.46, 0.72, 0.97, 0.94, 0.90),
+        ("SteamFar", (-0.15, 10.6, 2.45), (3.00, 2.20, 5.00), 1.06, 2.6, 2.8, 0.46, 0.72, 0.97, 0.94, 0.90),
     ]
     for i, (nm, cen, size, dens, sc, rise, lo, hi, cr, cg, cb) in enumerate(plumes):
         m = L.mat_volume_noise(nm + "Mat", density=dens, color=(cr, cg, cb), scale=sc, detail=4.5, rough=0.60,
@@ -114,7 +114,7 @@ def build_steam(s, mode, args):
                                fade_edges=(0.0, 0.20, 0.60, 1.0), anim_frames=L.RENDER_FRAMES, noise_w=i * 0.35,
                                emission_strength=0.015)
         L.add_volume_cube(nm + "Vol", cen, size, m)
-    haze = L.mat_volume_scatter("GoldenHaze", density=0.0060, color=(1.0, 0.80, 0.60), anisotropy=0.60)
+    haze = L.mat_volume_scatter("GoldenHaze", density=0.0042, color=(1.0, 0.80, 0.60), anisotropy=0.60)
     L.add_volume_cube("GoldenHazeVol", (0.0, 16.5, 4.5), (26.0, 29.0, 10.5), haze)
 
     # ---------------------------------------------------------------- lights

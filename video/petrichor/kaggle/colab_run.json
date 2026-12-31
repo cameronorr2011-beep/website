@@ -1,0 +1,10 @@
+{
+  "MODE": "probe",
+  "SCENES": "asphalt,steam",
+  "FRAMES": "78",
+  "SAMPLES": 28,
+  "FAST": true,
+  "ADAPTIVE": 0.05,
+  "USE_DRIVE": false,
+  "CHUNK": 40
+}
