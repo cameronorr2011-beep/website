@@ -25,8 +25,8 @@ def build_porch(s, mode, args):
     L.world_hdri(A("hdris", "qwantani_dusk_2_puresky.hdr"), strength=0.72, rot_z=rad(-130), tint=(1.0, 0.92, 0.88))
 
     # ---------------------------------------------------------------- porch floor
-    floor_wood = L.mat_pbr("PorchFloorWood", "brown_planks_09", scale=0.9, darken=0.48, rough_mult=0.80,
-                           bump=0.55, bump_dist=0.03, wet=0.92, tint=(0.84, 0.72, 0.60),
+    floor_wood = L.mat_pbr("PorchFloorWood", "brown_planks_09", scale=0.9, darken=0.48, rough_mult=0.90,
+                           bump=0.55, bump_dist=0.03, wet=0.82, tint=(0.84, 0.72, 0.60),
                            add_noise_variation=0.10, mapping_scale=(1.05, 0.42, 2.2))
     rng = random.Random(301)
     n_boards = 12
@@ -96,22 +96,24 @@ def build_porch(s, mode, args):
     chair = L.import_gltf("Rockingchair_01/Rockingchair_01.gltf", loc=(-0.58, 0.64, 0.0), rot=(0, 0, chair_rot),
                           height=1.06, name="RockingChair", wet=0.32, rough_mult=0.80, coat_rough=0.08)
     # knitted throw draped over the front half of the seat and hanging off the front
-    throw_mat = L.mat_cloth("RustWoolThrow", "knitted_fleece", color=(0.60, 0.17, 0.075), scale=2.0, rough_mult=0.95,
-                            wet=0.0, sheen=0.55, bump=0.95, mapping_scale=(7.0, 7.0, 7.0))
-    us = np.linspace(-1.0, 1.0, 31)
-    vs = np.linspace(0.0, 1.0, 38)
+    throw_mat = L.mat_cloth("RustWoolThrow", "knitted_fleece", color=(0.62, 0.135, 0.045), scale=2.0, rough_mult=0.98,
+                            wet=0.0, sheen=0.22, bump=1.0, mapping_scale=(8.0, 8.0, 8.0))
+    us = np.linspace(-1.0, 1.0, 45)
+    vs = np.linspace(0.0, 1.0, 56)
 
     def cloth_fn(u, v):
-        xx = u * 0.265 + 0.014 * math.sin(v * 15.0 + u * 3.0)
+        xx = u * 0.265 + 0.016 * math.sin(v * 15.0 + u * 3.0) + 0.004 * math.sin(v * 41.0 + u * 2.0)
         if v < 0.44:
             t = v / 0.44
-            yy = 0.03 - 0.38 * t
-            zz = 0.478 - 0.006 * t + 0.011 * math.sin(u * 22.0) * (0.3 + 0.7 * t) + 0.008 * math.sin(v * 9.0 + u * 13.0)
+            yy = 0.03 - 0.38 * t + 0.008 * math.sin(u * 9.0 + t * 5.0)
+            zz = (0.478 - 0.006 * t + 0.016 * math.sin(u * 26.0) * (0.3 + 0.7 * t)
+                  + 0.007 * math.sin(u * 53.0 + v * 7.0) + 0.010 * math.sin(v * 11.0 + u * 17.0))
         else:
             t = (v - 0.44) / 0.56
             yy = -0.35 - 0.048 * math.sin(t * 2.2) - 0.02 * t
-            zz = 0.472 - 0.405 * (t ** 0.92) + 0.014 * math.sin(u * 20.0 + 0.8) * (0.35 + 0.65 * t) + 0.010 * math.sin(u * 7.0 + t * 4.0)
-            xx += 0.018 * math.sin(t * 3.0) * u
+            zz = (0.472 - 0.405 * (t ** 0.92) + 0.022 * math.sin(u * 23.0 + 0.8) * (0.35 + 0.65 * t)
+                  + 0.008 * math.sin(u * 47.0 + t * 12.0) + 0.012 * math.sin(u * 7.0 + t * 4.0))
+            xx += 0.022 * math.sin(t * 3.0) * u + 0.005 * math.sin(t * 14.0 + u * 6.0)
         return (xx, yy, zz)
 
     verts = []
@@ -197,11 +199,10 @@ def build_porch(s, mode, args):
         hx = -4.0 + i * 0.62 + rng.uniform(-0.18, 0.18)
         L.add_foliage_blob(f"YardHedge_{i}", (hx, rng.uniform(6.9, 8.6), rng.uniform(0.10, 0.52)),
                            (rng.uniform(0.60, 0.95), rng.uniform(0.55, 0.85), rng.uniform(0.55, 0.88)), hedge, seed=330 + i, subdiv=2, bumps=0.34, lobes=20)
-    for i, (hx, hy, hz, hs) in enumerate([(-3.1, 9.6, 3.1, 1.9), (3.2, 10.2, 3.4, 2.0), (0.3, 11.8, 3.8, 1.9)]):
-        L.add_foliage_blob(f"YardCanopy_{i}", (hx, hy, hz), (hs * 1.1, hs * 0.95, hs * 1.15), hedge, seed=340 + i, subdiv=2, bumps=0.34, lobes=24)
-    tr = L.mat_principled("YardTrunk", color=(0.035, 0.030, 0.025), rough=0.6, coat=0.25)
-    for i, (hx, hy) in enumerate([(-2.1, 9.6), (2.3, 10.2), (0.2, 11.6)]):
-        L.add_cylinder(f"YardTrunk_{i}", (hx, hy, -0.3), (hx, hy, 4.2), 0.18, tr, radius2=0.10, segments=12)
+    # low second row of shrubs behind the hedge (depth, no bare trunks or giant crowns in the sky)
+    for i, (hx, hy, hz, hs) in enumerate([(-3.4, 10.4, 0.55, 1.15), (-1.6, 11.0, 0.75, 1.25), (0.9, 11.4, 0.65, 1.10),
+                                          (2.8, 10.6, 0.80, 1.30), (4.3, 9.9, 0.50, 1.05)]):
+        L.add_foliage_blob(f"YardBackShrub_{i}", (hx, hy, hz), (hs * 1.15, hs * 0.95, hs * 0.90), hedge, seed=360 + i, subdiv=2, bumps=0.34, lobes=22)
 
     # warm dusk mist outside, starting at the porch edge
     fog = L.mat_volume_scatter("StormMist", density=0.012, color=(0.72, 0.62, 0.66), anisotropy=0.55)
@@ -223,10 +224,10 @@ def build_porch(s, mode, args):
     # heavy curtain of rain beyond the roof edge
     L.add_rain("PorchRain", (-2.25, 2.35), (3.48, 8.6), 2.38, -0.36, count=420, speed=(6.3, 8.7),
                radius=(0.0030, 0.0062), aspect=(10.0, 16.0), wind=(0.24, 0.02), seed=355,
-               mat=L.mat_water("PorchRainStreak", emission=0.028))
+               mat=L.mat_water("PorchRainStreak", emission=0.015))
     # roof edge drips
     drip_xs = [-1.55 + i * 0.205 + rng.uniform(-0.04, 0.04) for i in range(16)]
-    L.add_drip_streams("RoofDrips", 3.54, 2.36, -0.37, drip_xs, L.mat_water("RoofDripWater", emission=0.02),
+    L.add_drip_streams("RoofDrips", 3.54, 2.36, -0.37, drip_xs, L.mat_water("RoofDripWater", emission=0.03),
                        seed=356, width=(0.0032, 0.0062), drops_per=2)
     # small cold splashes on the wet porch edge
     edge_sites = [(-1.25, 3.16, 0.0), (-0.65, 3.05, 0.0), (0.25, 3.18, 0.0), (0.95, 3.08, 0.0), (1.42, 3.12, 0.0)]
