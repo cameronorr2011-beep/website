@@ -51,6 +51,8 @@ def main():
     ap.add_argument("--start", type=int, default=None)
     ap.add_argument("--end", type=int, default=None)
     ap.add_argument("--cpu", action="store_true")
+    ap.add_argument("--fast", action="store_true")
+    ap.add_argument("--adaptive", type=float, default=0.0)
     ap.add_argument("--out", required=True)
     ap.add_argument("--slug", default="")
     ap.add_argument("--title", default="")
@@ -70,6 +72,10 @@ def main():
         job["start"] = args.start; job["end"] = args.end
     if args.cpu:
         job["cpu"] = True
+    if args.fast:
+        job["fast"] = True
+    if args.adaptive:
+        job["adaptive"] = args.adaptive
     b64 = bundle()
     tpl = TEMPLATE.read_text()
     code = tpl.replace("__JOB_JSON__", json.dumps(job)).replace("__SCRIPTS_B64__", b64)

@@ -140,6 +140,10 @@ def render(blender):
         base += ["--start", str(JOB["start"]), "--end", str(JOB["end"])]
     if JOB.get("cpu"):
         base += ["--cpu"]
+    if JOB.get("fast"):
+        base += ["--no-mblur", "--volume-fast"]
+    if JOB.get("adaptive"):
+        base += ["--adaptive", str(JOB["adaptive"])]
     env = dict(os.environ, PYTHONUNBUFFERED="1")
     logfile = WORKING / f"render_log_{tag}.txt"
     shown = 0
@@ -218,8 +222,18 @@ def main():
         print(chk.stderr[-2000:], flush=True)
         raise RuntimeError("scene build check failed")
     log("scene build check OK")
-    outroot, tag, mode = render(blender)
-    pack(outroot, tag, mode)
+    mode0 = JOB.get("mode", "probe")
+    sc0 = JOB.get("scenes", "all")
+    parts = [x.strip() for x in sc0.split(",") if x.strip()] if (mode0 in ("final", "probe") and sc0 != "all") else [None]
+    base_tag = JOB.get("tag") or mode0
+    for sc in parts:
+        if sc:
+            JOB["scenes"] = sc
+            JOB["tag"] = f"{base_tag}_{sc}"
+        outroot, tag, mode = render(blender)
+        pack(outroot, tag, mode)
+    JOB["scenes"] = sc0
+    JOB["tag"] = base_tag
     status = {"ok": True, "job": JOB, "elapsed_s": round(time.time() - T0, 1), "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     (WORKING / f"kernel_done_{tag}.json").write_text(json.dumps(status, indent=2))
     log("KERNEL_DONE " + json.dumps(status))
