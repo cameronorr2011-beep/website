@@ -5,3 +5,5 @@ renders/raw/
 renders/blend/
 __pycache__/
 *.pyc
+qa/_tmp/
+qa/_colab_*.png

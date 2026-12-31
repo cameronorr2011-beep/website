@@ -1,10 +1,1 @@
-{
-  "MODE": "final",
-  "SCENES": "asphalt,soil,porch,petals",
-  "SAMPLES": 14,
-  "FAST": true,
-  "ADAPTIVE": 0.08,
-  "USE_DRIVE": false,
-  "SKIP_CHECK": true,
-  "CHUNK": 40
-}
+{"MODE":"final","SCENES":"window,forest,steam","SAMPLES":14,"FAST":true,"ADAPTIVE":0.08,"USE_DRIVE":false,"SKIP_CHECK":true,"CHUNK":40}
