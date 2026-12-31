@@ -21,8 +21,8 @@ def A(*parts):
 
 
 def build_porch(s, mode, args):
-    L.setup_render(samples=72, exposure=0.32, gpu=L.RENDER_GPU)
-    L.world_hdri(A("hdris", "qwantani_dusk_2_puresky.hdr"), strength=0.62, rot_z=rad(25), tint=(1.0, 0.90, 0.86))
+    L.setup_render(samples=72, exposure=0.28, gpu=L.RENDER_GPU)
+    L.world_hdri(A("hdris", "qwantani_dusk_2_puresky.hdr"), strength=0.72, rot_z=rad(-130), tint=(1.0, 0.92, 0.88))
 
     # ---------------------------------------------------------------- porch floor
     floor_wood = L.mat_pbr("PorchFloorWood", "brown_planks_09", scale=0.9, darken=0.48, rough_mult=0.80,

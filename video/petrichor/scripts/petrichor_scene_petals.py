@@ -156,8 +156,8 @@ def add_peony(tag, center, radius, mats, seed=1, layers=6, petals_outer=8, bud=F
 
 
 def build_petals(s, mode, args):
-    L.setup_render(samples=88, exposure=0.24, gpu=L.RENDER_GPU)
-    L.world_hdri(A("hdris", "rosendal_park_sunset_puresky.hdr"), strength=0.34, rot_z=rad(55))
+    L.setup_render(samples=88, exposure=0.20, gpu=L.RENDER_GPU)
+    L.world_hdri(A("hdris", "rosendal_park_sunset_puresky.hdr"), strength=0.26, rot_z=rad(-135))
     TF = L.RENDER_FRAMES
     rng = random.Random(606)
 

@@ -82,14 +82,22 @@ def setup_render(samples=64, width=W, height=H, gpu=True, motion_blur=True, shut
     try:
         cy.denoiser = "OPENIMAGEDENOISE"
         cy.denoising_input_passes = "RGB_ALBEDO_NORMAL"
-        cy.denoising_prefilter = "ACCURATE"
+        cy.denoising_prefilter = "FAST" if VOL_FAST else "ACCURATE"
     except Exception:
         pass
-    cy.max_bounces = 8
-    cy.diffuse_bounces = 3
-    cy.glossy_bounces = 4
-    cy.transmission_bounces = 10
-    cy.transparent_max_bounces = 16
+    if VOL_FAST:
+        # FAST pass (--volume-fast): fewer light paths + coarse volume steps; OIDN covers the extra noise
+        cy.max_bounces = 5
+        cy.diffuse_bounces = 2
+        cy.glossy_bounces = 3
+        cy.transmission_bounces = 5
+        cy.transparent_max_bounces = 8
+    else:
+        cy.max_bounces = 8
+        cy.diffuse_bounces = 3
+        cy.glossy_bounces = 4
+        cy.transmission_bounces = 10
+        cy.transparent_max_bounces = 16
     cy.volume_bounces = 1
     cy.caustics_reflective = False
     cy.caustics_refractive = False

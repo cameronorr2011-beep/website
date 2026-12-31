@@ -40,8 +40,8 @@ PROBE_FRAMES = {
 
 # =========================================================================== scene 01  asphalt
 def build_asphalt(s, mode, args):
-    L.setup_render(samples=72, exposure=0.12, gpu=L.RENDER_GPU)
-    L.world_hdri(A("hdris", "belfast_sunset_puresky.hdr"), strength=1.00, rot_z=rad(65))
+    L.setup_render(samples=72, exposure=0.10, gpu=L.RENDER_GPU)
+    L.world_hdri(A("hdris", "belfast_sunset_puresky.hdr"), strength=0.95, rot_z=rad(-138))
     pz = -0.011
 
     def raw(x, y):

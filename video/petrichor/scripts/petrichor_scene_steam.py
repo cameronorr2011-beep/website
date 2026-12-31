@@ -20,8 +20,8 @@ def A(*parts):
 
 
 def build_steam(s, mode, args):
-    L.setup_render(samples=84, exposure=0.10, gpu=L.RENDER_GPU)
-    L.world_hdri(A("hdris", "belfast_sunset_puresky.hdr"), strength=0.90, rot_z=rad(52))
+    L.setup_render(samples=84, exposure=0.08, gpu=L.RENDER_GPU)
+    L.world_hdri(A("hdris", "belfast_sunset_puresky.hdr"), strength=0.86, rot_z=rad(-136))
     pz = -0.011
 
     def raw(x, y):
