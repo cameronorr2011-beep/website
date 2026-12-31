@@ -52,6 +52,15 @@ All ten screenshots in `screenshots/` are real captures of the provider sites, t
 | `09-mistral.png` | `mistral.ai/pricing` (cookie dialog dismissed) |
 | `10-kaggle.png` | `kaggle.com` (cookie notice dismissed) |
 
+## Images, motion and finish (31 December 2026)
+
+- Every provider visual in the film is one of the ten real screenshots listed above. The title mosaic is built from the same ten captures.
+- `images/hook-code.jpg` is an AI-generated, illustrative opening photo (made with Freebuff image generation on 29 December 2026). It does not show a real person, product or event. It is the only generated still used in the film, and it appears only in the first two seconds; from "Free." on, the hook is live city-night B-roll.
+- All other moving backgrounds are real Pexels b-roll clips (see README).
+- The 31 December master adds a photographic finish in `scripts/render.py`: soft bloom on the highlights, animated film grain and a gentle lens vignette, plus slightly brighter B-roll under the ranked cards. The title mosaic is animated so each real screenshot tile drifts on its own phase.
+- The 31 December master keeps the 29 December audio mix. Freebuff sound tools returned "This sound cannot be made right now" on 31 December 2026 for a voiceover test, a music test and a sound-effect test, so the Edge TTS voice, the CC BY 4.0 music bed and the CC0 SFX were kept. The image tool was busy on 31 December 2026, so no further generated stills were added.
+- The facts were not re-checked on 31 December; the on-screen check date is 29 December 2026 and this is dated in the script.
+
 ## Not used: YouTube upload
 
 Nothing was uploaded to YouTube. The film is ready for Cameron to review and upload.

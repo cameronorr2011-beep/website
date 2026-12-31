@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Render "10 Best Free AI Model Providers Right Now" (1080x1920, 30 fps), frame by frame.
 
-Graphics: Anton + Barlow Condensed. Backgrounds: Pexels b-roll frames from the downloaded
-asset library. Screenshots: real captures of each provider's site. Panels: Poly Haven
-metal_plate PBR texture. Voice/timeline: film_data.py (edge-tts word timings).
+Graphics: Anton + Barlow Condensed. Backgrounds: live Pexels b-roll frames from the
+downloaded asset library, plus an AI-generated hyper-real opening photo
+(images/hook-code.jpg, illustrative). Screenshots: real captures of each provider's
+site. Panels: Poly Haven metal_plate PBR texture. Photographic finish on every frame:
+soft bloom on the highlights, animated film grain and a gentle vignette.
+Voice/timeline: film_data.py (edge-tts word timings).
 """
 from __future__ import annotations
 
@@ -17,7 +20,8 @@ import time
 from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 import captions as cap
 import film_data as fd
@@ -25,6 +29,7 @@ import film_data as fd
 ROOT = fd.ROOT
 FONTS = ROOT / "fonts"
 SHOTS = ROOT / "screenshots"
+IMAGES = ROOT / "images"
 BROLL = ROOT / "broll"
 CARDS = ROOT / "cards"
 ASSETS = ROOT.parents[1] / ".assets"
@@ -204,10 +209,10 @@ def make_overlay(kind: str) -> Image.Image:
     arr = bytearray()
     for y in range(H):
         if kind == "tier":
-            a = 1 - (1 - 0.93 * (1 - smooth((y - 380) / 130))) * (1 - 0.60 * smooth((y - 492) / 40) * (1 - smooth((y - 1150) / 70))) \
-                * (1 - 0.94 * smooth((y - 1175) / 230))
+            a = 1 - (1 - 0.90 * (1 - smooth((y - 380) / 130))) * (1 - 0.52 * smooth((y - 492) / 40) * (1 - smooth((y - 1150) / 70))) \
+                * (1 - 0.92 * smooth((y - 1175) / 230))
         elif kind == "hook":
-            a = 1 - (1 - 0.62 * (1 - smooth((y - 120) / 300))) * (1 - 0.42 * smooth((y - 420) / 260)) \
+            a = 1 - (1 - 0.64 * (1 - smooth((y - 120) / 300))) * (1 - 0.38 * smooth((y - 420) / 260)) \
                 * (1 - 0.95 * smooth((y - 1150) / 300))
         elif kind == "title":
             a = 1 - (1 - 0.60 * (1 - smooth((y - 140) / 280))) * (1 - 0.44 * smooth((y - 260) / 280)) \
@@ -254,35 +259,112 @@ def clip_frame(clip: str, offset: float, t: float, shot_start: float, shot_dur: 
     return frame
 
 
-def build_mosaic_base() -> Image.Image:
-    cols, rows = 4, 3
-    gap, margin = 14, 14
-    mw, mh = 660, 1174
-    canvas = Image.new("RGB", (mw, mh), INK)
-    tw = (mw - margin * 2 - gap * (cols - 1)) // cols
-    th = (mh - margin * 2 - gap * (rows - 1)) // rows
+@lru_cache(maxsize=2)
+def hero_photo(name: str) -> Image.Image:
+    """Photoreal AI still, cover-scaled and centre-cropped to the b-roll base canvas."""
+    im = Image.open(IMAGES / name).convert("RGB")
+    sw, sh = im.size
+    scale = max(BASE_W / sw, BASE_H / sh) * 1.012
+    im = im.resize((int(round(sw * scale)), int(round(sh * scale))), Image.Resampling.LANCZOS)
+    left, top = (im.width - BASE_W) // 2, (im.height - BASE_H) // 2
+    return im.crop((left, top, left + BASE_W, top + BASE_H))
+
+
+# ---------------------------------------------------------------------------
+# Hyper-real photographic finish: bloom, animated grain, vignette
+# ---------------------------------------------------------------------------
+_GRAIN: list[np.ndarray] = []
+_VIGNETTE: np.ndarray | None = None
+
+
+def _init_finish() -> None:
+    global _VIGNETTE
+    rng = np.random.default_rng(20261229)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    nx = (xx / (W - 1) - 0.5) * 2.0
+    ny = (yy / (H - 1) - 0.5) * 2.0
+    r = np.sqrt(nx * nx + (ny * 0.92) ** 2) / 1.36
+    v = 1.0 - 0.30 * np.clip((r - 0.42) / 0.58, 0.0, 1.0) ** 1.8
+    _VIGNETTE = v[..., None].astype(np.float32)
+    for _ in range(6):
+        _GRAIN.append(rng.normal(0.0, 1.0, (H, W)).astype(np.float32))
+
+
+_init_finish()
+_HIGHLIGHT_BASE: dict[tuple[int, int], Image.Image] = {}
+
+
+def photo_finish(frame: Image.Image, n: int) -> Image.Image:
+    """Halation on the highlights, animated film grain and a gentle lens vignette."""
+    sw, sh = W // 4, H // 4
+    small = frame.resize((sw, sh), Image.Resampling.BILINEAR)
+    base = _HIGHLIGHT_BASE.get((sw, sh))
+    if base is None:
+        base = Image.new("RGB", (sw, sh), (108, 108, 108))
+        _HIGHLIGHT_BASE[(sw, sh)] = base
+    hi = ImageChops.subtract(small, base, scale=1.0)
+    hi = hi.filter(ImageFilter.GaussianBlur(5.5))
+    hi = ImageEnhance.Brightness(hi).enhance(0.85)
+    glow = hi.resize((W, H), Image.Resampling.BILINEAR)
+    out = ImageChops.screen(frame, glow)
+    arr = np.asarray(out, dtype=np.float32)
+    g = _GRAIN[n % len(_GRAIN)]
+    arr += (g * 5.0)[..., None]
+    arr *= _VIGNETTE
+    np.clip(arr, 0.0, 255.0, out=arr)
+    return Image.fromarray(arr.astype(np.uint8), "RGB")
+
+
+# ---------------------------------------------------------------------------
+# Title mosaic: the ten real screenshots drift on their own phases
+# ---------------------------------------------------------------------------
+MOSAIC_W, MOSAIC_H = 660, 1174
+M_COLS, M_ROWS, M_GAP, M_MARGIN = 4, 3, 14, 14
+M_TW = (MOSAIC_W - M_MARGIN * 2 - M_GAP * (M_COLS - 1)) // M_COLS
+M_TH = (MOSAIC_H - M_MARGIN * 2 - M_GAP * (M_ROWS - 1)) // M_ROWS
+M_OVER = 1.20
+
+
+def _build_mosaic_tiles() -> list[Image.Image]:
     ordered = list(reversed(fd.PROVIDERS))  # #10 first at top-left, #1 last
-    for i in range(cols * rows):
-        col, row = i % cols, i // cols
-        x = margin + col * (tw + gap)
-        y = margin + row * (th + gap)
+    tiles: list[Image.Image] = []
+    for i in range(M_COLS * M_ROWS):
         if i < len(ordered):
             shot = shot_image(ordered[i]["shot"])
             sw, sh = shot.size
-            sc = max(tw / sw, th / sh)
+            sc = max(M_TW / sw, M_TH / sh) * M_OVER
             tile = shot.resize((int(sw * sc) + 1, int(sh * sc) + 1), Image.Resampling.LANCZOS)
-            l, tp = (tile.width - tw) // 2, (tile.height - th) // 2
-            tile = tile.crop((l, tp, l + tw, tp + th))
             tile = ImageEnhance.Brightness(tile).enhance(0.5)
             tile = ImageEnhance.Color(tile).enhance(1.15)
         else:
-            tile = Image.new("RGB", (tw, th), (34, 26, 10) if i == 10 else (18, 18, 26))
-        canvas.paste(tile, (x, y))
+            tile = Image.new("RGB", (int(M_TW * M_OVER) + 2, int(M_TH * M_OVER) + 2),
+                             (34, 26, 10) if i == 10 else (18, 18, 26))
+        tiles.append(tile)
+    return tiles
+
+
+MOSAIC_TILES = _build_mosaic_tiles()
+
+
+def mosaic_frame(t: float) -> Image.Image:
+    """Live mosaic: each screenshot tile drifts and breathes on its own phase."""
+    canvas = Image.new("RGB", (MOSAIC_W, MOSAIC_H), INK)
+    for i, tile in enumerate(MOSAIC_TILES):
+        col, row = i % M_COLS, i // M_COLS
+        x = M_MARGIN + col * (M_TW + M_GAP)
+        y = M_MARGIN + row * (M_TH + M_GAP)
+        tw, th = tile.size
+        base_w, base_h = tw / M_OVER, th / M_OVER
+        ph = i * 1.37
+        z = 1.0 + 0.045 * (0.5 + 0.5 * math.sin(t * 0.95 + ph))
+        cw, ch = base_w / z, base_h / z
+        ax, ay = (tw - cw) / 2.0, (th - ch) / 2.0
+        cx = clamp(ax + ax * 0.72 * math.sin(t * 0.8 + ph * 2.1), 0.0, tw - cw)
+        cy = clamp(ay + ay * 0.72 * math.cos(t * 0.7 + ph * 1.7), 0.0, th - ch)
+        piece = tile.resize((M_TW, M_TH), Image.Resampling.BICUBIC, box=(cx, cy, cx + cw, cy + ch))
+        canvas.paste(piece, (x, y))
     canvas = canvas.filter(ImageFilter.GaussianBlur(1.4))
     return canvas.resize((BASE_W, BASE_H), Image.Resampling.BICUBIC)
-
-
-MOSAIC_BASE = build_mosaic_base()
 
 
 # ---------------------------------------------------------------------------
@@ -702,7 +784,16 @@ def provider_frame(t: float) -> Image.Image:
 def render_hook(t: float) -> Image.Image:
     intro = fd.INTRO
     if t < intro["free"]:
-        bg = clip_frame("6804117_code-on-screen", 0.6, t, 0.0, intro["free"], z0=1.04, z1=1.20, fx0=0.46, fx1=0.54, fy0=0.44, fy1=0.54)
+        # hyper-real opening photo (AI-generated, illustrative): coder at night, slow push-in
+        base = hero_photo("hook-code.jpg")
+        p = ease_in_out(clamp(t / max(intro["free"], 0.1)))
+        zoom = lerp(1.075, 1.155, p)
+        fx = 0.50 + 0.006 * math.sin(t * 1.8)
+        fy = lerp(0.50, 0.53, p)
+        sx = 5.0 * math.sin(t * 2.3)
+        sy = 4.0 * math.cos(t * 1.9)
+        bg = crop_bg(base, zoom, fx, fy, sx, sy)
+        bg = ImageEnhance.Brightness(bg).enhance(1.0 + 0.028 * math.sin(t * 9.0))
     else:
         bg = clip_frame("9847377_city-night-drone", 2.0, t, intro["free"], intro["ten"] - intro["free"], z0=1.20, z1=1.06,
                         fx0=0.56, fx1=0.5, fy0=0.44, fy1=0.5)
@@ -749,7 +840,7 @@ def render_title(t: float) -> Image.Image:
     fy = 0.50 + 0.008 * math.cos(t * 1.4)
     sx = 10 * math.exp(-lt * 20) * math.sin(lt * 90)
     sy = 8 * math.exp(-lt * 20) * math.cos(lt * 72)
-    bg = crop_bg(MOSAIC_BASE, zoom, fx, fy, sx, sy)
+    bg = crop_bg(mosaic_frame(t), zoom, fx, fy, sx, sy)
     bg = flash(bg, 0.30 * math.exp(-lt * 24))
     canvas = bg.convert("RGBA")
     canvas.alpha_composite(OVERLAYS["title"])
@@ -909,12 +1000,14 @@ def render_outro(t: float) -> Image.Image:
 # ---------------------------------------------------------------------------
 def render_frame(t: float) -> Image.Image:
     if t < fd.INTRO["ten"]:
-        return render_hook(t)
-    if t < fd.INTRO["end"]:
-        return render_title(t)
-    if t < fd.OUTRO["start"]:
-        return provider_frame(t)
-    return render_outro(t)
+        frame = render_hook(t)
+    elif t < fd.INTRO["end"]:
+        frame = render_title(t)
+    elif t < fd.OUTRO["start"]:
+        frame = provider_frame(t)
+    else:
+        frame = render_outro(t)
+    return photo_finish(frame, int(round(t * FPS)))
 
 
 def render_stills(times: list[float], target_dir: Path) -> None:

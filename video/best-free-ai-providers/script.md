@@ -1,8 +1,10 @@
 # 10 Best Free AI Model Providers Right Now — script and shot list
 
 **Format:** 1080 × 1920 (9:16), 30 fps, 2:25.9 · **Style:** same one-idea-at-a-time countdown as
-*What Bed Are You Sleeping In?*: bold Anton titles, 10 ranked cards, live counters, a meter,
-"THE CATCH" box, word-by-word karaoke captions, no presenter.
+*What Bed Are You Sleeping In?*: bold Anton titles, 10 ranked cards, real screenshots, live
+counters, a meter, "THE CATCH" box, word-by-word karaoke captions, no presenter. The 31 December
+2026 master adds a hyper-real finish: an AI-generated opening photo, live B-roll in every card,
+a drifting screenshot mosaic and a photographic grade (bloom, film grain, vignette).
 
 **Countdown order (10 → 1):** Kaggle, Mistral, Cloudflare Workers AI, DeepSeek, Qwen Chat, Groq,
 Gwarden, OpenRouter, Freebuff, Google AI Studio. **Freebuff is pick #2.** It is ranked there because
@@ -11,7 +13,7 @@ and the catch box says plainly that it is an ad-funded coding agent, not an open
 
 | Time | Section | On screen | Voiceover |
 | --- | --- | --- | --- |
-| 0:00–0:04 | Hook | Strong AI Models. / **FREE.** / RIGHT NOW. | "Strong AI models. Free. Right now." |
+| 0:00–0:04 | Hook | Strong AI Models. / **FREE.** / RIGHT NOW. Over a hyper-real opening photo of a coder at a night monitor (0–1.9 s), then live city-night B-roll on "Free. Right now." | "Strong AI models. Free. Right now." |
 | 0:04–0:08 | Title card | 10 BEST FREE AI MODEL PROVIDERS RIGHT NOW · pills: TEN PROVIDERS · ZERO DOLLARS · RANKED 10 TO 1 · footer: PRICES, MODELS & LIMITS CHECKED DEC 2026 | "Ten providers. Zero dollars. Let's count them down." |
 | 0:08–0:21 | **No. 10 KAGGLE** | Badge: 30 h FREE GPU · Chips: 30 h GPU / week · 56,000+ models · Not a chat app · Tiles: 30 h · P100 · 60 min · Catch: An older P100 GPU. Not a chat app. | "Number ten: Kaggle. Thirty GPU hours every week, free. Notebooks, datasets, and fifty-six thousand models. Not a chat app. A free GPU to run open models. Catch: it's an older P100, and it idles out after sixty minutes." |
 | 0:21–0:31 | **No. 9 MISTRAL** | Badge: $0 FREE PLAN · Chips: Latest models · 100+ connectors · Limited messages · Tiles: $0 · 100+ · 2 · Catch: No free API. Limits are not published. | "Nine: Mistral. The free Vibe plan. Latest models, one hundred plus connectors. Limited messages, limited searches, limited coding. Catch: no free API." |
@@ -36,8 +38,14 @@ and the catch box says plainly that it is an ad-funded coding agent, not an open
 
 ## Production notes
 
+- Hyper-real finish (31 Dec 2026 master): opening photo `images/hook-code.jpg` (AI-generated,
+  illustrative) with a slow push-in and a slight monitor flicker; the title mosaic now animates ten
+  real screenshot tiles; live Pexels B-roll is more visible under the ranked cards; every frame gets
+  soft bloom on highlights, animated film grain and a gentle vignette (`photo_finish` in
+  `scripts/render.py`). No timeline, caption, fact or audio change.
 - Voice: Edge TTS `en-US-GuyNeural` (+38%, then 1.06× speed). `en-US-AndrewNeural` failed with a
   connection error on 29 Dec 2026, so the script fell back to Guy, the same fallback the earlier film used.
+  The Freebuff sound tools returned "This sound cannot be made right now" on 31 Dec 2026, so this mix stayed.
 - Music: "Carefree" by Kevin MacLeod (incompetech.com), CC BY 4.0, ducked under the voice.
 - SFX: Freesound CC0 items (whoosh-low, digital-data-whoosh, deep-cinematic-impact-3, long-hit-reverb,
   swish-single-4, foley-camera-button, cherry-mx-brown-mechanical-keyboard).
