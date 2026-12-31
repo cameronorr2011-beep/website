@@ -1,7 +1,7 @@
 {
   "MODE": "probe",
-  "SCENES": "all",
-  "FRAMES": "",
+  "SCENES": "petals",
+  "FRAMES": "24,82",
   "SAMPLES": 14,
   "FAST": true,
   "ADAPTIVE": 0.08,

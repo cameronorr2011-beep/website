@@ -1009,7 +1009,7 @@ def mat_leaf(name, base=(0.06, 0.20, 0.035), base2=(0.13, 0.30, 0.06), rough=0.2
 
 
 def mat_petal(name, c_base=(0.92, 0.55, 0.55), c_edge=(0.99, 0.90, 0.86), c_tip=(0.98, 0.78, 0.76),
-              rough=0.34, coat=0.30, sss=0.40, variation=0.12, vein=0.18, sheen=0.42):
+              rough=0.40, coat=0.22, sss=0.45, variation=0.12, vein=0.22, sheen=0.22):
     """Peony petal: cream/rose gradient along V, radial veins, wet coat and subsurface."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
