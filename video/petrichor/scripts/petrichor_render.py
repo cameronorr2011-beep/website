@@ -43,6 +43,9 @@ def parse_args():
     ap.add_argument("--resolution", default="", help="WxH for a fast timing check (optional)")
     ap.add_argument("--cpu", action="store_true")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--no-mblur", action="store_true", help="disable motion blur (faster final pass)")
+    ap.add_argument("--volume-fast", action="store_true", help="coarser volume steps (faster final pass)")
+    ap.add_argument("--adaptive", type=float, default=0.0, help="adaptive sampling threshold override")
     return ap.parse_args(argv)
 
 
@@ -51,6 +54,9 @@ def main():
     L.ASSETS = Path(args.assets)
     L.RENDER_GPU = not args.cpu
     L.SAMPLE_OVERRIDE = args.samples or None
+    L.NO_MBLUR = bool(args.no_mblur)
+    L.VOL_FAST = bool(args.volume_fast)
+    L.ADAPTIVE_OVERRIDE = args.adaptive or None
     outroot = Path(args.out)
     outroot.mkdir(parents=True, exist_ok=True)
     names = list(S.ORDER) if args.scenes == "all" else [x.strip() for x in args.scenes.split(",") if x.strip()]

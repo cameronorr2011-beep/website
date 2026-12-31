@@ -24,6 +24,9 @@ PI = math.pi
 ASSETS: Path | None = None
 RENDER_GPU = True
 SAMPLE_OVERRIDE = None
+NO_MBLUR = False
+VOL_FAST = False
+ADAPTIVE_OVERRIDE = None
 
 
 # =========================================================================== scene
@@ -56,7 +59,7 @@ def setup_render(samples=64, width=W, height=H, gpu=True, motion_blur=True, shut
     s.render.image_settings.color_mode = "RGB"
     s.render.film_transparent = False
     s.render.use_file_extension = True
-    s.render.use_motion_blur = motion_blur
+    s.render.use_motion_blur = bool(motion_blur and not NO_MBLUR)
     s.render.motion_blur_shutter = shutter
     s.render.threads_mode = "AUTO"
     s.view_settings.view_transform = "AgX"
@@ -70,7 +73,7 @@ def setup_render(samples=64, width=W, height=H, gpu=True, motion_blur=True, shut
     cy = s.cycles
     cy.samples = int(samples_override or samples)
     cy.use_adaptive_sampling = True
-    cy.adaptive_threshold = 0.025
+    cy.adaptive_threshold = float(ADAPTIVE_OVERRIDE or 0.025)
     cy.adaptive_min_samples = max(12, int((samples_override or samples) // 4))
     cy.use_denoising = True
     try:
@@ -92,8 +95,8 @@ def setup_render(samples=64, width=W, height=H, gpu=True, motion_blur=True, shut
     cy.blur_glossy = 0.5
     cy.use_persistent_data = True
     try:
-        cy.volume_max_steps = 128
-        cy.volume_step_rate = 1.0
+        cy.volume_max_steps = 48 if VOL_FAST else 128
+        cy.volume_step_rate = 2.5 if VOL_FAST else 1.0
     except Exception:
         pass
 
