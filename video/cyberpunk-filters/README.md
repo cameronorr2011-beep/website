@@ -193,6 +193,34 @@ numpy/scipy/soundfile/pillow/librosa for the audio and QA scripts.
 - Not checked by a person: full-speed audio playback and on-device playback of
   the MP4s. Do one watch-through on a phone before publishing.
 
+### Detail pass (v2) QA
+
+- Recursive still loop: 18 clean full-res stage stills (t = 6, 12, 30, 46 s) and
+  100 % crops (walls, vending side panel, street / manhole / puddles, stall)
+  reviewed; the loop fixed an over-bright first pass, stickers that sat behind
+  the vending side panel, a hidden hanging sign and flat pale stage-1 puddles
+  before the final render. Kept close-ups: `qa/closeups/` (built by
+  `qa/make_closeups.py`).
+- 1620 frames rendered at native 1080×1920 (no upscale): 817 KB median JPEG;
+  frame-diff check clean (the quiet intro frames 16–34 are the static clay hook);
+  mean luma 0.138–0.375 (mean 0.245), no dark frames, peak clipped area 2.9 % on
+  the intro flash; every fix split reads (left/right luma delta 0.015–0.148 in
+  the expected direction); contact sheets refreshed.
+- Encode: master 84,388,041 bytes, H.264 High 1080×1920 30 fps 12.16 Mbps + AAC
+  320k, 54.000 s, 1620 frames, decode ok; review 17,599,427 bytes, 720×1280
+  2.43 Mbps + AAC 166k, decode ok. Master loudness from the unchanged
+  `audio/mix.wav`: −13.9 LUFS, LRA 0.7 LU, true peak −6.3 dBFS after AAC; no
+  silence gap over −50 dB.
+- Decode vs source: 13 master frames extracted and compared with the rendered
+  JPEGs: mean abs diff 1.34–4.86/255 (p99 ≤ 30).
+- Delivered: Drive folder “Cyberpunk filters video” (new master + review, old
+  v1 files trashed) and Quick Share transfer
+  <https://quick-share.net/download/CmoLMszVPa2z> (both MP4s, ready,
+  101,987,468 bytes, expires 2027-01-07; download links checked with ranged
+  requests). Helpers: `publish/quick_share_upload.py`, `publish/tmpfiles_upload.py`.
+- Still not checked by a person: full-speed sound playback, on-phone playback,
+  YouTube upload.
+
 ## Honest limits
 
 - "Ray-traced look" (Fix 03) is a real-time lighting rig (key/rim/spill/fill +
