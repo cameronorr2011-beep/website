@@ -112,6 +112,12 @@ class SEOTests(unittest.TestCase):
         before = digest()
         subprocess.run([sys.executable, str(ROOT / 'tools/site/build_seo.py')], check=True, capture_output=True)
         self.assertEqual(before, digest())
+        # build_seo.py rewrites generated pages without the consent gate; the
+        # real build runs apply_consent.py afterwards. Re-apply it here so the
+        # test leaves the tree exactly as `npm run build` does (clean after tests).
+        subprocess.run([sys.executable, str(ROOT / 'tools/site/apply_consent.py')], check=True, capture_output=True)
+        self.assertEqual(before, digest())
+        self.assertIn('/js/consent.js?v=', (ROOT / 'applications/index.html').read_text(encoding='utf-8'))
 
     def test_modular_home_sources_and_build_entrypoints(self):
         from build_home import render
