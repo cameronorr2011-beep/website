@@ -20,7 +20,7 @@ def A(*parts):
 
 
 def build_steam(s, mode, args):
-    L.setup_render(samples=84, exposure=0.08, gpu=L.RENDER_GPU)
+    L.setup_render(samples=84, exposure=0.04, gpu=L.RENDER_GPU)
     L.world_hdri(A("hdris", "belfast_sunset_puresky.hdr"), strength=0.86, rot_z=rad(-136))
     pz = -0.011
 
@@ -79,9 +79,9 @@ def build_steam(s, mode, args):
     bpart(L.add_box("BenchStretchF", (1.36, 0.04, 0.055), (0, -0.16, 0.13), mat=bench_wood, bevel=0.008))
 
     # ---------------------------------------------------------------- trees + treeline
-    tree_mat = L.mat_foliage("GoldenTrees", c1=(0.014, 0.032, 0.014), c2=(0.055, 0.095, 0.036), rough=0.50, coat=0.10, scale=2.0, bump=0.60)
-    far_mat = L.mat_foliage("FarTreeLine", c1=(0.014, 0.026, 0.020), c2=(0.038, 0.060, 0.040), rough=0.55, coat=0.08, scale=1.6, bump=0.55)
-    trunk_m = L.mat_principled("ParkTrunk", color=(0.032, 0.027, 0.022), rough=0.6, coat=0.22)
+    tree_mat = L.mat_foliage("GoldenTrees", c1=(0.010, 0.024, 0.010), c2=(0.036, 0.075, 0.026), rough=0.56, coat=0.06, scale=2.0, bump=0.65)
+    far_mat = L.mat_foliage("FarTreeLine", c1=(0.012, 0.022, 0.016), c2=(0.030, 0.050, 0.030), rough=0.60, coat=0.04, scale=1.6, bump=0.55)
+    trunk_m = L.mat_principled("ParkTrunk", color=(0.022, 0.018, 0.014), rough=0.62, coat=0.15)
     for i, (tx, ty, th, tr, ts) in enumerate([(-3.15, 7.8, 6.5, 0.24, 1.9), (3.60, 10.8, 7.1, 0.27, 2.0), (-4.70, 11.8, 7.5, 0.29, 2.1)]):
         L.add_cylinder(f"ParkTrunk_{i}", (tx, ty, -0.2), (tx + 0.25, ty, th), tr, trunk_m, radius2=tr * 0.55, segments=14)
         L.add_foliage_blob(f"ParkCanopy_{i}", (tx + 0.3, ty, th - 0.2), (ts * 1.15, ts, ts * 1.20), tree_mat, seed=720 + i, subdiv=2, bumps=0.34, lobes=26)
@@ -94,7 +94,7 @@ def build_steam(s, mode, args):
             L.add_cylinder(f"FarTrunk_{i}", (cx, 28.0, -0.2), (cx, 28.0, 3.4), 0.16, trunk_m, segments=10)
 
     # a few grass tufts at the curb / bench legs
-    grass = L.mat_leaf("SunGrass", base=(0.06, 0.09, 0.025), base2=(0.16, 0.19, 0.05), rough=0.26, coat=0.55, veins=0.15, translucency=0.10, bump=0.2)
+    grass = L.mat_leaf("SunGrass", base=(0.05, 0.075, 0.020), base2=(0.12, 0.15, 0.04), rough=0.30, coat=0.35, veins=0.15, translucency=0.10, bump=0.25)
     for i, (gx, gy) in enumerate([(-2.06, 1.8), (-2.05, 2.9), (-2.07, 4.7), (2.46, 2.2), (2.45, 5.1), (1.42, 4.42), (0.62, 4.02)]):
         tuft = L.make_blade_tuft(f"SunGrass_{i}", grass, seed=740 + i, blades=rng.randint(10, 20),
                                  height=rng.uniform(0.14, 0.30), spread=0.04, width=0.007, curve=0.55)
@@ -103,10 +103,10 @@ def build_steam(s, mode, args):
 
     # ---------------------------------------------------------------- steam plumes + warm haze
     plumes = [
-        ("SteamNear", (0.44, 2.25, 1.18), (1.30, 1.50, 2.50), 2.05, 2.2, 2.4, 0.48, 0.74, 0.95, 0.93, 0.90),
-        ("SteamLeft", (-0.72, 4.05, 1.50), (1.50, 1.60, 3.10), 1.75, 2.0, 2.2, 0.47, 0.73, 0.96, 0.93, 0.90),
-        ("SteamMid", (0.55, 6.90, 1.95), (2.00, 1.80, 4.00), 1.42, 2.4, 2.6, 0.46, 0.72, 0.97, 0.94, 0.90),
-        ("SteamFar", (-0.15, 10.6, 2.45), (3.00, 2.20, 5.00), 1.06, 2.6, 2.8, 0.46, 0.72, 0.97, 0.94, 0.90),
+        ("SteamNear", (0.44, 2.25, 1.18), (1.30, 1.50, 2.50), 1.55, 2.2, 2.4, 0.48, 0.74, 0.95, 0.93, 0.90),
+        ("SteamLeft", (-0.72, 4.05, 1.50), (1.50, 1.60, 3.10), 1.35, 2.0, 2.2, 0.47, 0.73, 0.96, 0.93, 0.90),
+        ("SteamMid", (0.55, 6.90, 1.95), (2.00, 1.80, 4.00), 1.15, 2.4, 2.6, 0.46, 0.72, 0.97, 0.94, 0.90),
+        ("SteamFar", (-0.15, 10.6, 2.45), (3.00, 2.20, 5.00), 0.90, 2.6, 2.8, 0.46, 0.72, 0.97, 0.94, 0.90),
     ]
     for i, (nm, cen, size, dens, sc, rise, lo, hi, cr, cg, cb) in enumerate(plumes):
         m = L.mat_volume_noise(nm + "Mat", density=dens, color=(cr, cg, cb), scale=sc, detail=4.5, rough=0.60,
@@ -114,15 +114,15 @@ def build_steam(s, mode, args):
                                fade_edges=(0.0, 0.20, 0.60, 1.0), anim_frames=L.RENDER_FRAMES, noise_w=i * 0.35,
                                emission_strength=0.015)
         L.add_volume_cube(nm + "Vol", cen, size, m)
-    haze = L.mat_volume_scatter("GoldenHaze", density=0.0042, color=(1.0, 0.80, 0.60), anisotropy=0.60)
+    haze = L.mat_volume_scatter("GoldenHaze", density=0.0026, color=(1.0, 0.78, 0.56), anisotropy=0.60)
     L.add_volume_cube("GoldenHazeVol", (0.0, 16.5, 4.5), (26.0, 29.0, 10.5), haze)
 
     # ---------------------------------------------------------------- lights
-    L.add_sun("LowGoldSun", (0.10, -0.96, -0.255), 4.4, (1.0, 0.56, 0.28), angle=0.04)
-    L.add_spot("SteamBackSpot", (0.30, 9.6, 4.2), (0.20, 2.1, 1.15), 6200.0, (1.0, 0.64, 0.34), angle=rad(34), blend=0.72, radius=0.30)
-    L.add_area("LotFill", (-2.0, -1.5, 2.2), (0.0, 1.5, 0.2), 3.0, 44.0, (1.0, 0.72, 0.50))
-    L.add_area("LotCoolFill", (2.4, -1.0, 2.0), (0.2, 2.0, 0.3), 2.5, 16.0, (0.92, 0.68, 0.55))
-    L.add_spot("BenchKiss", (-1.6, 1.4, 2.6), (1.05, 4.2, 0.55), 140.0, (1.0, 0.68, 0.40), angle=rad(34), blend=0.65, radius=0.15)
+    L.add_sun("LowGoldSun", (0.10, -0.96, -0.255), 3.2, (1.0, 0.56, 0.28), angle=0.04)
+    L.add_spot("SteamBackSpot", (0.30, 9.6, 4.2), (0.20, 2.1, 1.15), 3600.0, (1.0, 0.62, 0.32), angle=rad(34), blend=0.72, radius=0.30)
+    L.add_area("LotFill", (-2.0, -1.5, 2.2), (0.0, 1.5, 0.2), 3.0, 22.0, (1.0, 0.70, 0.46))
+    L.add_area("LotCoolFill", (2.4, -1.0, 2.0), (0.2, 2.0, 0.3), 2.5, 9.0, (0.92, 0.68, 0.55))
+    L.add_spot("BenchKiss", (-1.6, 1.4, 2.6), (1.05, 4.2, 0.55), 110.0, (1.0, 0.68, 0.40), angle=rad(34), blend=0.65, radius=0.15)
 
     # ---------------------------------------------------------------- water FX: last drops + ripples
     water = L.mat_water("LotRainWater", emission=0.012)
