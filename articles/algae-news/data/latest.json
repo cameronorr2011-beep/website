@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-29",
-  "generated_at": "2026-12-30T00:07:34Z",
+  "date": "2026-12-30",
+  "generated_at": "2026-12-31T00:55:31Z",
   "editor": "openai/gpt-oss-120b",
   "scouts": [
     "openai/gpt-oss-20b",
@@ -12,94 +12,94 @@
   "count": 10,
   "items": [
     {
-      "pmid": "43211582",
-      "title": "Artificial intelligence in the discovery, characterization, and application of algal nutrients and bioactive compounds: A systematic review.",
-      "journal": "Food chemistry",
-      "pub_date": "2026-12-17",
-      "url": "https://doi.org/10.1016/j.foodchem.2026.152646",
-      "topic": "Feed",
-      "hook": "Artificial intelligence is used to discover, characterize, and apply algal nutrients and bioactive compounds."
-    },
-    {
-      "pmid": "43243830",
-      "title": "Construction of a novel microalgal-bacterial biofilm system based on a two-dimensional heterostructure and its synergistic mechanism for pollutant removal and carbon fixation.",
+      "pmid": "43254341",
+      "title": "Capturing violaxanthin at scale: from strain discovery to photobioreactor production in Chlorella sp. HS2.",
       "journal": "Bioresource technology",
-      "pub_date": "2026-12-27",
-      "url": "https://doi.org/10.1016/j.biortech.2026.136572",
+      "pub_date": "2026-12-29",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136588",
+      "topic": "Cultivation",
+      "hook": "The study scaled violaxanthin production by isolating a Chlorella sp. HS2 strain and optimizing photobioreactor conditions."
+    },
+    {
+      "pmid": "43253959",
+      "title": "Gamma irradiation-assisted enhancement of biomass productivity and omega-3/omega-6-enriched lipid composition in Chlorella sorokiniana.",
+      "journal": "Food chemistry",
+      "pub_date": "2026-12-28",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.152869",
+      "topic": "Cultivation",
+      "hook": "Gamma irradiation produced a Chlorella sorokiniana mutant with higher biomass yield and enriched omega-3/omega-6 lipids."
+    },
+    {
+      "pmid": "43142350",
+      "title": "Engineering a Photosynthetic Marine Microalga into a Living Biocatalyst for Continuous Polyethylene Terephthalate (PET) Degradation.",
+      "journal": "Environmental science &amp; technology",
+      "pub_date": "2026-12-06",
+      "url": "https://doi.org/10.1021/acs.est.6c11387",
+      "topic": "Cultivation",
+      "hook": "An engineered marine microalga was shown to continuously degrade polyethylene terephthalate while maintaining stable growth."
+    },
+    {
+      "pmid": "43253212",
+      "title": "Chlamydomonas reinhardtii as a Sustainable Expression System for Monellin and Other Food-Relevant Proteins.",
+      "journal": "ACS synthetic biology",
+      "pub_date": "2026-12-29",
+      "url": "https://doi.org/10.1021/acssynbio.5c00549",
+      "topic": "Feed",
+      "hook": "Chlamydomonas reinhardtii was used as a sustainable system to produce monellin and other food-relevant proteins."
+    },
+    {
+      "pmid": "43014257",
+      "title": "Phycocyanin as a structuring agent enhances gel properties of soybean protein isolate hydrogels: Insights into noncovalent interactions involving hydrogen bonding.",
+      "journal": "Food chemistry",
+      "pub_date": "2026-11-10",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.152080",
+      "topic": "Feed",
+      "hook": "Phycocyanin from Arthrospira platensis enhanced the gel properties of soybean protein isolate hydrogels through hydrogen‑bonding interactions."
+    },
+    {
+      "pmid": "43256935",
+      "title": "Dual transcriptomics reveal commensal interactions between microalgae and phycosphere bacteria.",
+      "journal": "Microbiology spectrum",
+      "pub_date": "2026-12-30",
+      "url": "https://doi.org/10.1128/spectrum.00922-26",
       "topic": "Water",
-      "hook": "Developed a two‑dimensional heterostructure microalgal‑bacterial biofilm that improves pollutant removal and carbon fixation."
+      "hook": "Dual transcriptomics reveal commensal interactions between microalgae and phycosphere bacteria."
     },
     {
-      "pmid": "43183135",
-      "title": "Microplastics Regulate Oxic Methane Production in Small Reservoirs via Algal Metabolism and DOM Dynamics.",
-      "journal": "Environmental science &amp; technology",
-      "pub_date": "2026-12-14",
-      "url": "https://doi.org/10.1021/acs.est.6c06483",
+      "pmid": "43149233",
+      "title": "Genomic analysis of Alteromonas sp. HT1 reveals its potential in ulvan degradation.",
+      "journal": "Marine genomics",
+      "pub_date": "2026-09-22",
+      "url": "https://doi.org/10.1016/j.margen.2026.101282",
       "topic": "Water",
-      "hook": "Showed that microplastics alter oxic methane production in reservoirs by affecting algal metabolism and DOM dynamics."
+      "hook": "Genomic analysis of Alteromonas sp. HT1 shows its potential in ulvan degradation."
     },
     {
-      "pmid": "43240136",
-      "title": "Habitat-associated viral auxiliary metabolic gene repertoires in a shallow macrophyte-dominated lake with low water phosphorus.",
-      "journal": "Water research",
-      "pub_date": "2026-12-22",
-      "url": "https://doi.org/10.1016/j.watres.2026.127592",
-      "topic": "Methods",
-      "hook": "The study mapped viral auxiliary metabolic genes in a phosphorus‑low lake, revealing how viral functions adapt to nutrient scarcity."
+      "pmid": "43223112",
+      "title": "A multi-endpoint assessment of the enhanced toxicity of colored microplastic leachates to Microcystis aeruginosa under humic acid-mediated photochemistry.",
+      "journal": "Ecotoxicology and environmental safety",
+      "pub_date": "2026-12-21",
+      "url": "https://doi.org/10.1016/j.ecoenv.2026.121216",
+      "topic": "Materials",
+      "hook": "Colored microplastic leachates showed higher toxicity to Microcystis aeruginosa when humic acid mediated photochemistry was present."
     },
     {
-      "pmid": "43183193",
-      "title": "Differential Homeostatic Responses of Cyanobacteria and Algae to Acetylacetone.",
-      "journal": "Environmental science &amp; technology",
-      "pub_date": "2026-12-14",
-      "url": "https://doi.org/10.1021/acs.est.6c12510",
-      "topic": "Methods",
-      "hook": "Acetylacetone selectively affects cyanobacteria and algae differently, showing distinct homeostatic responses to chemical stress."
+      "pmid": "43194630",
+      "title": "Lipidomics of Microalgae Extracts Targeting Obesity-Related Pathways: A Comparative Study of Limnospira platensis, Chlorella vulgaris, and Microchloropsis gaditana.",
+      "journal": "Journal of agricultural and food chemistry",
+      "pub_date": "2026-12-16",
+      "url": "https://doi.org/10.1021/acs.jafc.6c12278",
+      "topic": "Materials",
+      "hook": "Lipid extracts from Limnospira platensis, Chlorella vulgaris, and Microchloropsis gaditana were compared for obesity‑related pathways."
     },
     {
-      "pmid": "41931268",
-      "title": "Copepodamides: Widespread N&#x2011;Acyl Taurine Alarm Cues in Marine Plankton.",
-      "journal": "Journal of natural products",
-      "pub_date": "2026-04-03",
-      "url": "https://doi.org/10.1021/acs.jnatprod.6c00034",
-      "topic": "Methods",
-      "hook": "Copepodamides, N‑acyl taurines from copepods, act as alarm cues linking phytoplankton production to higher trophic levels."
-    },
-    {
-      "pmid": "43223878",
-      "title": "Draft genome sequence of Loktanella salsilacus strains 01AW25 and 02SW25 cultured from Antarctic seawater enrichments.",
-      "journal": "Microbiology resource announcements",
-      "pub_date": "2026-12-22",
-      "url": "https://doi.org/10.1128/mra.00979-26",
-      "topic": "Research",
-      "hook": "We present draft genomes of two Loktanella isolates, chemoheterotrophic Alphaproteobacteria common in Antarctica."
-    },
-    {
-      "pmid": "43207375",
-      "title": "Deep-Water Oxygen Supersaturation as a Predictor of Deoxygenation Resistance in Lakes.",
-      "journal": "Environmental science &amp; technology",
-      "pub_date": "2026-12-18",
-      "url": "https://doi.org/10.1021/acs.est.6c07460",
-      "topic": "Research",
-      "hook": "Lake dissolved oxygen influences biodiversity, carbon cycling, metal toxicity, drinking water quality, harmful algal blooms, and ultimately, human health."
-    },
-    {
-      "pmid": "43154769",
-      "title": "A comprehensive review of microalgal starch for bioplastics: From biosynthesis to material properties.",
-      "journal": "Carbohydrate polymers",
-      "pub_date": "2026-11-24",
-      "url": "https://doi.org/10.1016/j.carbpol.2026.126077",
-      "topic": "Research",
-      "hook": "Microalgae provide a renewable and metabolically adaptable source of starch that does not compete for agricultural land or freshwater."
-    },
-    {
-      "pmid": "42946192",
-      "title": "Cellular responses of Microcystis aeruginosa to environmentally relevant PFBA concentrations under different nutrient conditions.",
-      "journal": "Environmental research",
-      "pub_date": "2026-10-27",
-      "url": "https://doi.org/10.1016/j.envres.2026.126026",
-      "topic": "Research",
-      "hook": "Perfluorobutanoic acid (PFBA), a short-chain alternative to perfluorooctanoic acid (PFOA), has been increasingly detected in aquatic environments due to its widespread applications"
+      "pmid": "42981944",
+      "title": "Effects of ultrasound-assisted Saccharomyces cerevisiae fermentation on Dunaliella salina flavor: Insights from GC&#x202f;&#xd7;&#x202f;GC-MS and metabolomics.",
+      "journal": "Food chemistry",
+      "pub_date": "2026-11-02",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.151909",
+      "topic": "Materials",
+      "hook": "Ultrasound‑assisted Saccharomyces cerevisiae fermentation reduced fishy and grassy off‑odors in Dunaliella salina."
     }
   ]
 }
