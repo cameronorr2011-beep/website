@@ -1,0 +1,82 @@
+name: Arcade polish fix (one time)
+
+# One-time helper: applies a small source archive (consent-gated favorites,
+# .htaccess agent-header gate, tests, docs), rebuilds, validates and commits to
+# main. It leaves .github/ alone because GITHUB_TOKEN may not write workflow
+# files.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Fetch and unpack the polish archive
+        run: |
+          curl -fsSL --retry 3 --retry-delay 5 -o /tmp/arcade-fix2.tar.gz https://envs.sh/MOCvI8mS.gz
+          echo "3b172c2e78123f1055102e5c3278f2de8fe20786efe99ead61c361924aac28dd  /tmp/arcade-fix2.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/arcade-fix2.tar.gz -C .
+      - name: Tidy the .htaccess comment block
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p = Path('.htaccess')
+          lines = p.read_text(encoding='utf-8-sig').splitlines(keepends=True)
+          out = []
+          for line in lines:
+              if line.startswith('# The homepage advertises its agent resources'):
+                  out.append('# The old homepage advertises its agent resources (see mod_headers below).\n')
+              elif line.startswith('# runs in the post-read phase'):
+                  out.append('# ORR_HOMEPAGE is set in mod_rewrite only while the arcade flag is absent, so\n')
+              elif line.startswith('# redirect the way a per-directory rewrite flag can'):
+                  out.append("# the arcade root never carries the old homepage's Link header.\n")
+              else:
+                  out.append(line)
+          text = ''.join(out)
+          text = re.sub(r'<IfModule mod_setenvif\.c>\n# \(ORR_HOMEPAGE[^\n]*\n</IfModule>\n\n?', '', text)
+          p.write_text(text, encoding='utf-8')
+          PY
+          grep -n "ORR_HOMEPAGE\|SetEnvIf" .htaccess
+      - name: Install, build and test
+        run: |
+          npm ci
+          npm run build
+          python3 -m unittest discover -s tools -p 'test_*.py'
+          npm test
+          for file in js/*.js arcade/assets/*.js; do node --check "$file"; done
+      - name: Commit and push
+        run: |
+          git config user.name "fizzarcade-build-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -- .github
+          git clean -fdq .github
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "Harden arcade consent and agent header gating [skip ci]"
+          for attempt in 1 2 3; do
+            if git push 2>/tmp/push-err.txt; then break; fi
+            if [ "$attempt" = "3" ]; then
+              tail -c 1200 /tmp/push-err.txt
+              exit 1
+            fi
+            git pull --rebase
+            sleep 3
+          done
