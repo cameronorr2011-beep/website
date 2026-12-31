@@ -1,6 +1,6 @@
 {
   "MODE": "probe",
-  "SCENES": "petals",
+  "SCENES": "petals,steam",
   "FRAMES": "24,82",
   "SAMPLES": 14,
   "FAST": true,

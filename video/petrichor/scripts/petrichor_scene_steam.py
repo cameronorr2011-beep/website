@@ -20,8 +20,8 @@ def A(*parts):
 
 
 def build_steam(s, mode, args):
-    L.setup_render(samples=84, exposure=-0.06, gpu=L.RENDER_GPU)
-    L.world_hdri(A("hdris", "belfast_sunset_puresky.hdr"), strength=0.50, rot_z=rad(-136))
+    L.setup_render(samples=84, exposure=-0.16, gpu=L.RENDER_GPU)
+    L.world_hdri(A("hdris", "belfast_sunset_puresky.hdr"), strength=0.45, rot_z=rad(-136))
     pz = -0.011
 
     def raw(x, y):
@@ -82,10 +82,9 @@ def build_steam(s, mode, args):
     tree_mat = L.mat_foliage("GoldenTrees", c1=(0.010, 0.024, 0.010), c2=(0.036, 0.075, 0.026), rough=0.56, coat=0.06, scale=2.0, bump=0.65)
     far_mat = L.mat_foliage("FarTreeLine", c1=(0.012, 0.022, 0.016), c2=(0.030, 0.050, 0.030), rough=0.60, coat=0.04, scale=1.6, bump=0.55)
     trunk_m = L.mat_principled("ParkTrunk", color=(0.022, 0.018, 0.014), rough=0.62, coat=0.15)
-    for i, (tx, ty, th, tr, ts) in enumerate([(-3.35, 8.9, 7.3, 0.24, 1.78), (3.85, 11.6, 7.9, 0.27, 1.86), (-4.80, 12.0, 7.6, 0.29, 2.0)]):
+    for i, (tx, ty, th, tr, ts) in enumerate([(-4.7, 10.6, 7.4, 0.24, 1.55), (5.0, 12.6, 8.0, 0.27, 1.62), (-5.6, 12.8, 7.6, 0.29, 1.8)]):
         L.add_cylinder(f"ParkTrunk_{i}", (tx, ty, -0.2), (tx + 0.25, ty, th), tr, trunk_m, radius2=tr * 0.55, segments=14)
         L.add_foliage_blob(f"ParkCanopy_{i}", (tx + 0.3, ty, th - 0.2), (ts * 1.15, ts, ts * 1.20), tree_mat, seed=720 + i, subdiv=2, bumps=0.30, lobes=30)
-        L.add_foliage_blob(f"ParkCanopyB_{i}", (tx - 1.0, ty + 0.6, th - 3.0), (ts * 0.66, ts * 0.60, ts * 0.70), tree_mat, seed=725 + i, subdiv=2, bumps=0.30, lobes=22)
     for i, cx in enumerate([-12.5, -9.5, -7.0, -4.9, 4.6, 6.8, 9.2, 12.0, -15.0, 15.0]):
         fsc = rng.uniform(1.8, 2.5)
         L.add_foliage_blob(f"FarTree_{i}", (cx, rng.uniform(26.0, 30.0), rng.uniform(3.6, 4.8)),
@@ -103,10 +102,10 @@ def build_steam(s, mode, args):
 
     # ---------------------------------------------------------------- steam plumes + warm haze
     plumes = [
-        ("SteamNear", (0.44, 2.25, 1.18), (1.30, 1.50, 2.50), 1.55, 2.2, 2.4, 0.48, 0.74, 0.95, 0.93, 0.90),
-        ("SteamLeft", (-0.72, 4.05, 1.50), (1.50, 1.60, 3.10), 1.35, 2.0, 2.2, 0.47, 0.73, 0.96, 0.93, 0.90),
-        ("SteamMid", (0.55, 6.90, 1.95), (2.00, 1.80, 4.00), 1.15, 2.4, 2.6, 0.46, 0.72, 0.97, 0.94, 0.90),
-        ("SteamFar", (-0.15, 10.6, 2.45), (3.00, 2.20, 5.00), 0.90, 2.6, 2.8, 0.46, 0.72, 0.97, 0.94, 0.90),
+        ("SteamNear", (0.44, 2.25, 1.18), (1.30, 1.50, 2.50), 1.25, 2.2, 2.4, 0.48, 0.74, 0.95, 0.93, 0.90),
+        ("SteamLeft", (-0.72, 4.05, 1.50), (1.50, 1.60, 3.10), 1.05, 2.0, 2.2, 0.47, 0.73, 0.96, 0.93, 0.90),
+        ("SteamMid", (0.55, 6.90, 1.95), (2.00, 1.80, 4.00), 0.92, 2.4, 2.6, 0.46, 0.72, 0.97, 0.94, 0.90),
+        ("SteamFar", (-0.15, 10.6, 2.45), (3.00, 2.20, 5.00), 0.72, 2.6, 2.8, 0.46, 0.72, 0.97, 0.94, 0.90),
     ]
     for i, (nm, cen, size, dens, sc, rise, lo, hi, cr, cg, cb) in enumerate(plumes):
         m = L.mat_volume_noise(nm + "Mat", density=dens, color=(cr, cg, cb), scale=sc, detail=4.5, rough=0.60,
@@ -114,7 +113,7 @@ def build_steam(s, mode, args):
                                fade_edges=(0.0, 0.20, 0.60, 1.0), anim_frames=L.RENDER_FRAMES, noise_w=i * 0.35,
                                emission_strength=0.015)
         L.add_volume_cube(nm + "Vol", cen, size, m)
-    haze = L.mat_volume_scatter("GoldenHaze", density=0.0026, color=(1.0, 0.78, 0.56), anisotropy=0.60)
+    haze = L.mat_volume_scatter("GoldenHaze", density=0.0017, color=(1.0, 0.78, 0.56), anisotropy=0.60)
     L.add_volume_cube("GoldenHazeVol", (0.0, 16.5, 4.5), (26.0, 29.0, 10.5), haze)
 
     # ---------------------------------------------------------------- lights
