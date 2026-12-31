@@ -4,16 +4,16 @@ Every scene is checked on full-size 1080×1920 GPU probes (3 frames per scene: e
 before any final frames are rendered. All 3D renders run on Google Colab Tesla T4 (Cycles GPU);
 this workspace only views images and runs the CPU finishing pass.
 
-Probe frames: `renders/probes/probe_<scene>_f###.jpg` (flat folder). Overlay previews:
+Probe stills: `renders/probes/probe_<scene>_f###.jpg`. Overlay previews:
 `python3 scripts/petrichor_post.py --mode probe --probe-dir renders/probes`.
-Round notes are written after viewing all 3 probes of every scene at full size.
+Each round below was written after viewing all 3 probes of every scene at full size.
 
 ---
 
 ## Round 1 — first full-default T4 probe pass (21 stills)
 
-Renderer settings: 1080×1920, 30 fps, Cycles GPU (CUDA, Tesla T4), per-scene samples 72–88, adaptive
-threshold 0.025, OIDN denoise, motion blur, f/2.2–3.2 DOF, AgX Medium High Contrast, JPEG q96.
+Renderer: 1080×1920, 30 fps, Cycles GPU (CUDA, Tesla T4), scene samples 72–88, adaptive 0.025,
+OIDN denoise, motion blur, f/2.2–3.2 DOF, AgX Medium High Contrast, JPEG q96.
 Measured time per probe frame: asphalt 60 s, soil 66 s, porch 69 s, forest 66 s, window 65 s,
 petals 67 s, steam 170 s.
 
@@ -27,10 +27,10 @@ petals 67 s, steam 170 s.
 | 06 | petals | Beads on leaf and peonies read well, bokeh mood good. But petals look like folded origami paper (low segments, high ruffle frequency, sharp edges); table "puddles" are hard-edged black polygons; bokeh spheres are large opaque balls; macro rain drops are long white needles; overall washed pale pink. | FAIL |
 | 07 | steam | Warm golden backlight, glowing steam shafts, bench and mirror-wet lot are promising. But huge faceted brown/green canopy blobs fill the top half; ripple hoops sit on the lot like wire rings; whole frame is milky/washed out (haze too thick, exposure high); angular blobs reflect in the wet ground. | FAIL |
 
-### Fixes applied after Round 1 (commit `ba16acf1`)
+### Fixes after Round 1 (commit `ba16acf1`, steam tune `cee3459d`)
 
 Global (`petrichor_lib.py`):
-- `add_foliage_blob` rebuilt as a cluster of ~20 small displaced lobes around an inner mass (no giant
+- `add_foliage_blob` rebuilt as a cluster of many small displaced lobes around an inner mass (no giant
   flat facets); `mat_foliage` coat lowered, roughness raised, bump raised (wet leaves, not plastic).
 - `mat_ripple` is now clear refracting water (transmission 1.0, rough 0.02, no emission) and
   `add_ripples` uses thin rings (minor radius 0.0065, z scale 0.085, 5-key grow/fade).
@@ -38,24 +38,112 @@ Global (`petrichor_lib.py`):
 - `add_drip_streams` rewritten: individual elongated drops detach, fall and repeat (no static rods).
 
 Scenes:
-- **asphalt**: HDRI → `belfast_sunset_puresky` (rot +50°) for a real golden sunset; sun 3.8, warmer fills;
-  narrower puddle basins so wet asphalt shows between mirrors; far trees re-placed (25–30 m, clustered crowns);
-  mist density 0.0075 → 0.0038 and warmed; camera slightly higher/wider, focus on wet road at 1.25 m, f/2.8.
-- **soil**: HDRI `rosendal_park_sunset` rotated so the sun glow sits behind the bed, strength 0.70, warm tint;
-  sun 4.4, exposure 0.32; clods 70 → 46, smaller/flatter, matte soil material (no black gloss); pebbles less glossy;
-  hedge clusters re-spaced; mist warmed/lighter; near-camera rain drops smaller.
-- **porch**: HDRI → `qwantani_dusk_2_puresky` (pink-blue dusk) + warmer fill and stronger lantern; hedge/trees
-  clustered and smaller; roof drips now falling drops; throw colour deep rust; camera tilted down to show
-  less roof underside and more porch/yard.
-- **forest**: bark UVs fixed (3 wraps around, 1.9 m per tile), bark coat 0.95 → 0.55, warmer/darker bark, stronger
-  normal; mist density 0.0185 → 0.015, warm tint; sun 4.6 warmer, shafts stronger, cold fill reduced.
-- **window**: removed the stray custom cushion/throw that floated in front of the camera; night hedge and tree
-  canopies clustered; glass beads 420 → 310, larger, emission 0.045 → 0.012; rug woven texture stronger.
-- **petals**: petals up to 19×23 grid, ruffle amplitude lower and smoother, deeper droop; table polygon puddles
-  removed; bokeh spheres 3× smaller and brighter (soft circles, not balls); macro rain 16 thin drops with
-  emission 0.05; exposure 0.24 for richer colour.
-- **steam**: HDRI → `belfast_sunset_puresky` (rot +52°) for low golden sun; park/far trees clustered (22–26 lobes);
-  warm/cool fill rebalanced; haze density 0.0075 → 0.0042; plume densities raised ×1.3; exposure 0.10, world 0.90
-  to remove the milky wash.
+- **asphalt**: puddle basins narrowed; far trees re-placed; light warm haze; sun 3.8; camera higher/wider, focus 1.25 m.
+- **soil**: sun 4.4, warm tint; clods 70 → 46, smaller/flatter, matte soil material (no black gloss); pebbles less glossy;
+  hedge clusters re-spaced; mist lighter; near-camera rain drops smaller.
+- **porch**: warmer fill, stronger lantern; hedge clustered; roof drips now falling drops; throw deep rust; camera tilted down.
+- **forest**: bark UVs fixed (3 wraps around, 1.9 m per tile), bark coat 0.95 → 0.55, darker bark, stronger normal;
+  mist density 0.0185 → 0.015, warm tint; sun 4.6 warmer, shafts stronger.
+- **window**: removed the stray custom cushion/throw slab; night hedge and canopies clustered; glass beads 420 → 310,
+  larger, emission 0.045 → 0.012; rug woven texture stronger.
+- **petals**: petals up to 19×23 grid, lower ruffle; table polygon puddles removed; bokeh spheres 3× smaller;
+  macro rain 16 thin drops; exposure 0.24.
+- **steam**: plume densities ×1.3, haze 0.0060 → 0.0042, exposure 0.10, world 0.90.
 
-Round 2 probes re-render all 7 scenes with defaults to verify every fix.
+---
+
+## Round 2 — all fixes, 28 samples / adaptive 0.05 / no-mblur / volume-fast (21 stills)
+
+Measured 52.4–53.8 s per frame (steam 70–73 s). Still no HDRI azimuth fix for porch/petals/steam.
+
+| # | Scene | What I saw at full size | Verdict |
+|---|-------|-------------------------|---------|
+| 01 | asphalt | Warm sunset palette now, far trees read as finer clusters; but sky is smooth lavender (sun glow NOT in the gap), puddle is still a huge pale mirror over the bottom 45%, road texture only in thin mid band. | FAIL |
+| 02 | soil | Rich golden backlight on ferns; hedge now reads as leafy shrubs; clods read as wet pebbles; ripple rings are subtle glassy rings. Minor: near-lens white bokeh blobs, bright sky gap behind title. | PASS |
+| 03 | porch | Hedge is now leafy clusters and drops fall from the roof edge; but giant canopy slabs on bare trunks still hang over the yard, throw is taupe (fleece albedo is dark grey), deck sheen blows out, sky flat grey-lavender. | FAIL |
+| 04 | forest | Excellent: real vertical bark grain, golden mist and shafts, glassy ripple rings on puddle with trunk reflections, mossy rocks, ferns, flowers. | PASS |
+| 05 | window | Cozy interior, leather chair, desk, lamp, books, beads read as glass now. Issues: rug is a flat dark slate slab covering the bottom third (knitted_fleece albedo is dark grey), curtains grey-blue and intersecting the window recess (zigzag notches), garden hedge reads as blue-grey boulders. | FAIL |
+| 06 | petals | Beads on leaf and table reflections are lovely; bokeh small. But petals still look like folded paper (pointed leaf tips, flat facets, sharp edges); fallen petals are white bowls; rose floats above the table; big blue out-of-focus back leaves read as pods; HDRI at +55° is blue daytime ambient (pale washed pink). | FAIL |
+| 07 | steam | Sun glow is visible behind the bench but the whole frame is milky pastel (over-lit fills + bright world + dense plumes); trees are pastel bubble clusters; ripple rings are good. | FAIL |
+
+### Measurements from Round 2
+- An HDRI azimuth scan in Blender (render 8×8 horizon patches for rotations −180…+180) showed the real
+  sun/glow azimuths: `belfast_sunset` rot **−140°** (10.6, 7.0, 4.9), `qwantani_dusk_2` rot **−130°**
+  (5.5, 2.7, 2.3 pink), `rosendal_park_sunset` rot **−125°** (17.1, 9.0, 7.9), `kloppenheim_06` rot −120° (warm).
+  Earlier rotations (+50/+65/+25/+55) pointed the camera at the cool lavender side of each HDRI.
+  `kloppenheim_06` stays unused; `misty_pines` (forest) and `qwantani_dusk_2` at −18° (window, blue dusk) kept.
+- A `--samples` bug was found and fixed: `setup_render()` ignored the global override, so the first
+  benchmark ran at 72 samples. Now `SAMPLE_OVERRIDE` applies to every scene.
+- Texture albedo measurements: `knitted_fleece` linear mean (0.091, 0.072, 0.050) — dark grey-brown, so
+  rust tints < 1 produced taupe. `rough_linen` linear mean (0.284, 0.408, 0.613) — blue-grey, so warm tints
+  produced grey-blue curtains.
+
+### Fixes after Round 2
+
+Speed (`petrichor_lib.py`, FAST pass = `--volume-fast`):
+- light paths cut to max 5 / diffuse 2 / glossy 3 / transmission 5 / transparent 8 (from 8/3/4/10/16),
+  coarser volume steps (48 / 2.5), OIDN prefilter FAST, adaptive min samples 12 → 8.
+
+HDRI + exposure (round-3 probe run `d4c63a40` was the first test):
+- asphalt: belfast rot −138°; steam: belfast rot −136°; porch: qwantani rot −130°; petals: rosendal rot −135°;
+  soil: rosendal −98° → −120° (round 3 tune).
+- After seeing round-3 over-exposure: asphalt strength 0.95 → 0.46, exposure −0.12, first puddle basin smaller;
+  soil exposure 0.32 → 0.04, strength 0.70 → 0.54, deeper green hedge, mist 0.0055, sun 3.8, rim 40;
+  porch strength 0.72 → 0.40, exposure 0.12, mist 0.007, sky fill 520 → 300; steam strength 0.86 → 0.50,
+  exposure −0.06, fills and plumes further reduced.
+
+Scene fixes:
+- **porch**: removed the 3 giant canopy slabs and bare trunks; added a low second row of 5 back shrubs;
+  throw albedo fixed with tint > 1 (4.4, 1.45, 0.62), sheen 0.12, deeper folds, finer throw mesh (45×56);
+  deck wet 0.64, rough 1.0; rain streak emission 0.015, drip emission 0.03.
+- **window**: rug shrink to 1.85×1.45 at (0.66, 1.16), terracotta tint (4.6, 1.95, 1.10), sheen 0.25,
+  knit mapping 7; curtains cream tint (1.95, 1.05, 0.48) moved 15 cm into the room (y 2.585, rod 2.58) so
+  they no longer cut into the window recess; greener night hedge, warm garden glow point light.
+- **petals**: petals 27×31 grid, rim-weighted frills (smooth face), broad rounded tip shape with rounded
+  corners (no pointed leaf tip), wider outer petals, cup 0.42–0.70, droop 0.30, flower centres lowered to 0.070–0.074;
+  mat_petal coat 0.55 → 0.30, rough 0.34, sheen 0.42, sss 0.40; leaves coat 0.45/0.42; fallen petals flat
+  (cup 0.12) and rose-toned; back leaves smaller, further and lower (no "pods").
+- **steam**: near park trees moved back and higher (y 8.9/11.6, trunk 7.3/7.9 m), smaller lower canopy lobes;
+  deeper green tree / dark trunk / grass colours; exposure −0.06, world 0.50, haze 0.0026.
+- **foliage (all scenes)**: outer lobes are now subdiv-3 icospheres with 1.55× more, smaller lobes (rounder
+  leafy masses instead of faceted chunks); poly counts: asphalt 236k, soil 627k, porch 312k, forest 2.10M,
+  window 405k, petals 93k, steam 273k.
+
+---
+
+## Round 3 — lean settings test: 14 samples, FAST pass, adaptive 0.08 (21 stills)
+
+Measured per frame: asphalt 11.3–11.8 s, soil 11.8–12.5 s, porch 13.0–13.9 s, forest 13.4–14.2 s,
+window 13.1–13.5 s, petals 12.0–13.8 s, steam 19.7–23.0 s. 4.4× faster than Round 2 at 1080×1920.
+OIDN (RGB + albedo + normal guides) output shows no visible noise or smearing on any scene.
+
+| # | Scene | What I saw at full size | Verdict |
+|---|-------|-------------------------|---------|
+| 01 | asphalt | Sun glow now dead centre in the tree gap, but over-exposed: white-pink washed sky, puddle bottom half is a flat pale mirror again, trees beige cauliflower silhouettes. Denoise clean at 14 samples. | FAIL (exposure) |
+| 02 | soil | Golden backlit ferns, clean denoise; still bright top / white sky gap; hedge olive-brown; foreground puddle has rippled grey reflections. | FAIL (exposure) → tuned |
+| 03 | porch | Warm pink dusk sky, leafy hedge row + back shrubs, falling drops, glassy ripple on yard; but sky is a flat pale-pink blowout, throw still dark taupe (tint math), deck blown pink, roof slab near-black. | FAIL → tuned |
+| 04 | forest | Gorgeous golden mist, bark grain, shafts, mossy rocks, flowers, trunks reflected in the puddle. Clean at 14 spp. | PASS |
+| 05 | window | Interior still cozy; the rug fix did not land as intended (still slate grey — fleece albedo), curtain notches still visible, hedge still blue-grey boulders; denoise clean. | FAIL → fixed in round 4 |
+| 06 | petals | Still paper-like: pointed tips, flat facets, white bowls as fallen petals, floating rose, big blue blurred leaves, blue ambient. | FAIL → fixed in round 4 |
+| 07 | steam | Huge improvement in mood: golden sun behind bench, backlit steam veils, rippled puddle reflections, ripple rings; but centre is blown white and the near corner crowns are chunky faceted clusters. | FAIL (exposure/crowns) → tuned |
+
+### Fixes after Round 3 (commit `b8b8fc2c`)
+
+- asphalt: world 0.46, exposure −0.12, first basin shrunk to (0.26, 0.92, σ 0.34×0.44, 0.040), WarmFill 17,
+  SkyFill 5.5, sun 3.4.
+- soil: world 0.54, exposure 0.04, rot −120, hedge deeper green (0.010/0.030/0.010 → 0.040/0.105/0.026),
+  mist 0.0055, sun 3.8, rim 40.
+- porch: world 0.40, exposure 0.12, StormSkyL 300, mist 0.007; throw tint 4.4/1.45/0.62, sheen 0.12;
+  deck wet 0.64, rough 1.0; linen tint 1.95/1.05/0.48; curtains moved to y 2.585.
+- window: rug tint 4.6/1.95/1.10; curtain + rod moved clear of the recess.
+- petals: broad rounded tip (`sin(π(0.07+0.72v))^0.5`, corner rounding), rim frills, lowered flower centres,
+  flat fallen petals, smaller/further back leaves, bokeh range raised.
+- steam: near trees moved back/higher, smaller lower canopies, world 0.50, exposure −0.06; foliage lobes subdiv 3.
+- notebook: `JOBS` support for exact frame ranges (split sessions).
+
+---
+
+## Round 4 — verification of all Round-3 fixes at the same lean settings
+(see `qa/qc_rounds.md` continuation below; results are appended when the probes are viewed)
+
+PENDING
