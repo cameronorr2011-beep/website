@@ -70,7 +70,8 @@ def build_window(s, mode, args):
     L.add_plane("WindowGlass", fx1 - fx0 - 0.02, fz1 - fz0 - 0.02, (0.20, glass_y, (fz0 + fz1) / 2), rot=(rad(90), 0, 0), mat=glass)
 
     # ---------------------------------------------------------------- curtains + rod
-    linen = L.mat_cloth("LinenCurtain", "rough_linen", color=(0.84, 0.74, 0.60), scale=2.5, rough_mult=1.0,
+    # rough_linen albedo is blue-grey (linear ~0.28,0.41,0.61): tint >1 turns it into warm cream linen
+    linen = L.mat_cloth("LinenCurtain", "rough_linen", color=(1.95, 1.05, 0.48), scale=2.5, rough_mult=1.0,
                         wet=0.0, sheen=0.35, bump=0.55, mapping_scale=(5.0, 5.0, 5.0))
 
     def add_curtain(tag, x0, width, y0, z0, height, seed):
@@ -96,12 +97,12 @@ def build_window(s, mode, args):
         sol = o.modifiers.new("Solidify", "SOLIDIFY"); sol.thickness = 0.0025
         return o
 
-    add_curtain("CurtainL", -1.06, 0.45, 2.735, 0.70, 1.86, 0.6)
-    add_curtain("CurtainR", 1.00, 0.50, 2.735, 0.70, 1.86, 2.1)
+    add_curtain("CurtainL", -1.06, 0.45, 2.585, 0.70, 1.86, 0.6)
+    add_curtain("CurtainR", 1.00, 0.50, 2.585, 0.70, 1.86, 2.1)
     rod = L.mat_principled("CurtainRod", color=(0.05, 0.045, 0.04), rough=0.32, metallic=0.85, coat=0.4)
-    L.add_cylinder("CurtainRod", (-1.25, 2.73, 2.565), (1.70, 2.73, 2.565), 0.018, rod, segments=18)
-    L.add_uv_sphere("CurtainFinialL", (-1.27, 2.73, 2.565), (0.035, 0.035, 0.035), rod, segments=16, rings=10)
-    L.add_uv_sphere("CurtainFinialR", (1.72, 2.73, 2.565), (0.035, 0.035, 0.035), rod, segments=16, rings=10)
+    L.add_cylinder("CurtainRod", (-1.25, 2.58, 2.565), (1.70, 2.58, 2.565), 0.018, rod, segments=18)
+    L.add_uv_sphere("CurtainFinialL", (-1.27, 2.58, 2.565), (0.035, 0.035, 0.035), rod, segments=16, rings=10)
+    L.add_uv_sphere("CurtainFinialR", (1.72, 2.58, 2.565), (0.035, 0.035, 0.035), rod, segments=16, rings=10)
 
     # ---------------------------------------------------------------- water beads + runners on the glass
     water_glass = L.mat_water("WindowDropletWater", rough=0.01, emission=0.012)
@@ -265,7 +266,7 @@ def build_window(s, mode, args):
     chair_rot = rad(-138)
     chair = L.import_gltf("mid_century_lounge_chair/mid_century_lounge_chair.gltf", loc=chair_loc, rot=(0, 0, chair_rot),
                           height=0.96, name="LoungeChair", wet=0.18, rough_mult=0.86, coat_rough=0.10)
-    rug_m = L.mat_cloth("WoolRug", "knitted_fleece", color=(0.62, 0.24, 0.10), scale=2.4, rough_mult=1.0,
+    rug_m = L.mat_cloth("WoolRug", "knitted_fleece", color=(4.6, 1.95, 1.10), scale=2.4, rough_mult=1.0,
                         wet=0.0, sheen=0.25, bump=1.0, mapping_scale=(7.0, 7.0, 7.0))
     L.add_box("FloorRug", (1.85, 1.45, 0.016), (0.66, 1.16, 0.008), rot=(0, 0, rad(4.5)), mat=rug_m, bevel=0.07, segments=4, smooth=True)
 

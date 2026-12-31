@@ -96,7 +96,8 @@ def build_porch(s, mode, args):
     chair = L.import_gltf("Rockingchair_01/Rockingchair_01.gltf", loc=(-0.58, 0.64, 0.0), rot=(0, 0, chair_rot),
                           height=1.06, name="RockingChair", wet=0.32, rough_mult=0.80, coat_rough=0.08)
     # knitted throw draped over the front half of the seat and hanging off the front
-    throw_mat = L.mat_cloth("RustWoolThrow", "knitted_fleece", color=(0.95, 0.21, 0.06), scale=2.0, rough_mult=0.98,
+    # knitted_fleece albedo is dark grey-brown (linear ~0.09,0.07,0.05): tint >1 gives a real rust terracotta
+    throw_mat = L.mat_cloth("RustWoolThrow", "knitted_fleece", color=(4.4, 1.45, 0.62), scale=2.0, rough_mult=0.98,
                             wet=0.0, sheen=0.12, bump=1.0, mapping_scale=(8.0, 8.0, 8.0))
     us = np.linspace(-1.0, 1.0, 45)
     vs = np.linspace(0.0, 1.0, 56)

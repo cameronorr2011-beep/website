@@ -1569,7 +1569,7 @@ def add_foliage_blob(name, loc, scale, mat, seed=0, subdiv=2, bumps=0.3, lobes=2
         cz = u * sz * 0.62 * rad_f
         lr = rng.uniform(0.16, 0.28) * lr_comp * (1.0 - 0.18 * max(0.0, u))
         add_lobe(cx, cy, cz, sx * lr * rng.uniform(0.9, 1.2), sy * lr * rng.uniform(0.9, 1.2),
-                 sz * lr * rng.uniform(0.78, 1.05), 2, bumps * 1.15)
+                 sz * lr * rng.uniform(0.78, 1.05), 3, bumps * 1.10)
     obj = bm_to_obj(name, bm, mat=mat, smooth=True)
     obj.location = loc
     obj.rotation_euler = (0, 0, rng.uniform(0, 6.28))

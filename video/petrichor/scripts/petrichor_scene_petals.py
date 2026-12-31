@@ -33,9 +33,11 @@ def _petal(tag, center, radius, length, width, phi, az, z0, cup, ruffle, droop, 
     cx, cy, cz = center
 
     def fn(u, v, with_normal=False):
-        shape = max(0.0, math.sin(PI * (0.050 + 0.950 * v))) ** 0.50
+        # peony petal: broad, rounded tip (no pointed leaf tip) with softly rounded tip corners
+        shape = max(0.0, math.sin(PI * (0.070 + 0.720 * v))) ** 0.50
+        tip_round = 1.0 - 0.52 * (abs(u) ** 2.4) * (v ** 5.0)
         ew = u * u                       # rim weight: the face stays smooth, only the margin frills
-        lx = u * width * shape * (1.0 + 0.05 * ew * math.sin(v * 21.0 + ph2))
+        lx = u * width * shape * tip_round * (1.0 + 0.05 * ew * math.sin(v * 21.0 + ph2))
         radial = 0.004 + length * math.sin(phi) * (v ** 0.92)
         dz = length * math.cos(phi) * (v ** 1.06)
         dz += cup * width * (u * u) * (v ** 0.75) * 0.90
@@ -96,14 +98,14 @@ def add_peony(tag, center, radius, mats, seed=1, layers=6, petals_outer=8, bud=F
     for l in range(layers):
         frac = l / max(1, layers - 1)
         n = max(3, int(round(petals_outer * (1.0 - 0.40 * frac))))
-        phi0 = _lerp(rad(83.0), rad(25.0), frac ** 0.85)
+        phi0 = _lerp(rad(86.0), rad(26.0), frac ** 0.85)
         if bud:
             phi0 *= 0.62
         length0 = radius * (1.0 - 0.40 * frac) * (0.80 if bud else 1.0)
-        width_f = _lerp(0.74, 0.55, frac)
-        cup = _lerp(0.46, 0.72, frac)
-        ruffle = _lerp(0.15, 0.08, frac)
-        droop = _lerp(0.20, 0.0, frac) if not bud else 0.0
+        width_f = _lerp(0.78, 0.56, frac)
+        cup = _lerp(0.42, 0.70, frac)
+        ruffle = _lerp(0.16, 0.08, frac)
+        droop = _lerp(0.30, 0.0, frac) if not bud else 0.0
         base_az = l * 2.399 + rng.uniform(0, 6.28)
         for k in range(n):
             az = base_az + 2 * PI * k / n + rng.uniform(-0.16, 0.16)
@@ -193,19 +195,19 @@ def build_petals(s, mode, args):
     bead_mesh.materials.append(water_bead)
 
     # ---------------------------------------------------------------- three peonies
-    main_c = (0.005, 0.060, 0.086)
+    main_c = (0.005, 0.060, 0.074)
     surf_main, beads_main = add_peony("RoseMain", main_c, 0.068, mats_rose, seed=611, layers=6, petals_outer=8,
                                       bead_count=64, bead_r=(0.0021, 0.0048), bead_mesh=bead_mesh, bead_mat=water_bead)
-    surf_rose2, beads_rose2 = add_peony("RoseBack", (-0.082, 0.225, 0.080), 0.052, mats_rose, seed=622, layers=5, petals_outer=7,
+    surf_rose2, beads_rose2 = add_peony("RoseBack", (-0.082, 0.225, 0.070), 0.052, mats_rose, seed=622, layers=5, petals_outer=7,
                                         bead_count=34, bead_r=(0.0017, 0.0038), bead_mesh=bead_mesh, bead_mat=water_bead)
-    surf_bud, beads_bud = add_peony("PeachBud", (0.086, 0.275, 0.084), 0.040, mats_peach, seed=633, layers=5, petals_outer=6,
+    surf_bud, beads_bud = add_peony("PeachBud", (0.086, 0.275, 0.072), 0.040, mats_peach, seed=633, layers=5, petals_outer=6,
                                     bud=True, bead_count=18, bead_r=(0.0014, 0.0030), bead_mesh=bead_mesh, bead_mat=water_bead)
     print(f"[petals] beads main={len(beads_main)} back={len(beads_rose2)} bud={len(beads_bud)}", flush=True)
 
     # ---------------------------------------------------------------- stems + sepals
     stem_m = L.mat_leaf("PeonyStem", base=(0.055, 0.105, 0.025), base2=(0.13, 0.20, 0.045), rough=0.28, coat=0.65, veins=0.2, bump=0.25)
     sep_m = L.mat_leaf("PeonySepal", base=(0.045, 0.10, 0.025), base2=(0.10, 0.18, 0.04), rough=0.25, coat=0.68, veins=0.8, bump=0.3)
-    for tag, c, hr in (("Main", main_c, 0.068), ("Back", (-0.082, 0.225, 0.080), 0.052), ("Bud", (0.086, 0.275, 0.084), 0.040)):
+    for tag, c, hr in (("Main", main_c, 0.068), ("Back", (-0.082, 0.225, 0.070), 0.052), ("Bud", (0.086, 0.275, 0.072), 0.040)):
         for k in range(5):
             az = k * 1.256 + (0.4 if tag == "Main" else 0.0)
             L.make_leaf_sheet(f"Sepal{tag}_{k}", hr * 0.80, hr * 0.30, sep_m, yaw=az, pitch=rad(28), loc=(c[0], c[1], c[2] - hr * 0.02),
@@ -273,20 +275,20 @@ def build_petals(s, mode, args):
     # fallen petals on the table
     for i, (px, py, yaw, matidx) in enumerate([(-0.13, 0.03, 0.7, 0), (0.155, 0.04, 2.5, 0), (0.035, -0.045, 1.6, 0),
                                                 (-0.045, 0.18, 4.0, 1), (0.185, 0.235, 5.2, 0)]):
-        obj, fn = _petal(f"FallenPetal_{i}", (px, py, 0.003 + i * 0.0006), 0.020, 0.046, 0.034, rad(84), yaw,
-                         0.0, 0.5, 0.11, 0.05, 700 + i, mats_blush[matidx] if i % 2 else mats_rose[matidx], nu=23, nv=27)
+        obj, fn = _petal(f"FallenPetal_{i}", (px, py, 0.0025 + i * 0.0005), 0.020, 0.044, 0.036, rad(86), yaw,
+                         0.0, 0.12, 0.10, 0.03, 700 + i, mats_blush[matidx + 1] if i % 2 else mats_rose[matidx], nu=23, nv=27)
 
     # ---------------------------------------------------------------- dark garden backdrop + bokeh
     bg_m = L.mat_principled("MacroBackdrop", color=(0.010, 0.022, 0.012), rough=1.0)
     L.add_plane("MacroBackdrop", 3.0, 2.4, (0.0, 1.55, 0.30), rot=(rad(90), 0, 0), mat=bg_m)
-    for i, (bx, by, yaw, ln) in enumerate([(-0.16, 0.82, 0.4, 0.26), (0.15, 0.88, -0.5, 0.28), (0.0, 1.02, 0.1, 0.30),
-                                           (-0.26, 1.05, 0.8, 0.24), (0.27, 1.08, -0.8, 0.25), (0.08, 1.12, 2.6, 0.22)]):
-        L.make_leaf_sheet(f"BackLeaf_{i}", ln, ln * 0.42, leaf_dark, yaw=yaw, pitch=rad(66), roll=0.1, loc=(bx, by, 0.01),
+    for i, (bx, by, yaw, ln) in enumerate([(-0.20, 1.18, 0.4, 0.19), (0.19, 1.24, -0.5, 0.20), (0.0, 1.36, 0.1, 0.21),
+                                           (-0.33, 1.38, 0.8, 0.18), (0.34, 1.42, -0.8, 0.19), (0.10, 1.46, 2.6, 0.17)]):
+        L.make_leaf_sheet(f"BackLeaf_{i}", ln, ln * 0.42, leaf_dark, yaw=yaw, pitch=rad(48), roll=0.1, loc=(bx, by, 0.01),
                           curl=0.25, waves=0.12, serration=0.04, nu=9, nv=11, fold=0.3, seed=800 + i)
     bokeh_mats = [L.mat_emission("BokehWarm", (1.0, 0.58, 0.28), 70.0), L.mat_emission("BokehGold", (1.0, 0.72, 0.40), 52.0),
                   L.mat_emission("BokehPale", (0.95, 0.86, 0.72), 36.0)]
     for i in range(16):
-        bx = rng.uniform(-0.20, 0.20); by = rng.uniform(0.72, 1.10); bz = rng.uniform(0.12, 0.34)
+        bx = rng.uniform(-0.22, 0.22); by = rng.uniform(0.80, 1.30); bz = rng.uniform(0.14, 0.40)
         br = rng.uniform(0.0013, 0.0026)
         L.add_uv_sphere(f"Bokeh_{i}", (bx, by, bz), (br, br, br), bokeh_mats[i % 3], segments=12, rings=8)
 

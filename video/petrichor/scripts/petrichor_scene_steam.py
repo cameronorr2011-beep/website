@@ -20,8 +20,8 @@ def A(*parts):
 
 
 def build_steam(s, mode, args):
-    L.setup_render(samples=84, exposure=0.04, gpu=L.RENDER_GPU)
-    L.world_hdri(A("hdris", "belfast_sunset_puresky.hdr"), strength=0.86, rot_z=rad(-136))
+    L.setup_render(samples=84, exposure=-0.06, gpu=L.RENDER_GPU)
+    L.world_hdri(A("hdris", "belfast_sunset_puresky.hdr"), strength=0.50, rot_z=rad(-136))
     pz = -0.011
 
     def raw(x, y):
@@ -82,10 +82,10 @@ def build_steam(s, mode, args):
     tree_mat = L.mat_foliage("GoldenTrees", c1=(0.010, 0.024, 0.010), c2=(0.036, 0.075, 0.026), rough=0.56, coat=0.06, scale=2.0, bump=0.65)
     far_mat = L.mat_foliage("FarTreeLine", c1=(0.012, 0.022, 0.016), c2=(0.030, 0.050, 0.030), rough=0.60, coat=0.04, scale=1.6, bump=0.55)
     trunk_m = L.mat_principled("ParkTrunk", color=(0.022, 0.018, 0.014), rough=0.62, coat=0.15)
-    for i, (tx, ty, th, tr, ts) in enumerate([(-3.15, 7.8, 6.5, 0.24, 1.9), (3.60, 10.8, 7.1, 0.27, 2.0), (-4.70, 11.8, 7.5, 0.29, 2.1)]):
+    for i, (tx, ty, th, tr, ts) in enumerate([(-3.35, 8.9, 7.3, 0.24, 1.78), (3.85, 11.6, 7.9, 0.27, 1.86), (-4.80, 12.0, 7.6, 0.29, 2.0)]):
         L.add_cylinder(f"ParkTrunk_{i}", (tx, ty, -0.2), (tx + 0.25, ty, th), tr, trunk_m, radius2=tr * 0.55, segments=14)
-        L.add_foliage_blob(f"ParkCanopy_{i}", (tx + 0.3, ty, th - 0.2), (ts * 1.15, ts, ts * 1.20), tree_mat, seed=720 + i, subdiv=2, bumps=0.34, lobes=26)
-        L.add_foliage_blob(f"ParkCanopyB_{i}", (tx - 0.9, ty + 0.5, th - 2.3), (ts * 0.72, ts * 0.66, ts * 0.76), tree_mat, seed=725 + i, subdiv=2, bumps=0.34, lobes=18)
+        L.add_foliage_blob(f"ParkCanopy_{i}", (tx + 0.3, ty, th - 0.2), (ts * 1.15, ts, ts * 1.20), tree_mat, seed=720 + i, subdiv=2, bumps=0.30, lobes=30)
+        L.add_foliage_blob(f"ParkCanopyB_{i}", (tx - 1.0, ty + 0.6, th - 3.0), (ts * 0.66, ts * 0.60, ts * 0.70), tree_mat, seed=725 + i, subdiv=2, bumps=0.30, lobes=22)
     for i, cx in enumerate([-12.5, -9.5, -7.0, -4.9, 4.6, 6.8, 9.2, 12.0, -15.0, 15.0]):
         fsc = rng.uniform(1.8, 2.5)
         L.add_foliage_blob(f"FarTree_{i}", (cx, rng.uniform(26.0, 30.0), rng.uniform(3.6, 4.8)),
