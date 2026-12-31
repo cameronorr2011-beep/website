@@ -77,7 +77,7 @@ def setup_render(samples=64, width=W, height=H, gpu=True, motion_blur=True, shut
     cy.samples = int(samples_override or samples)
     cy.use_adaptive_sampling = True
     cy.adaptive_threshold = float(ADAPTIVE_OVERRIDE or 0.025)
-    cy.adaptive_min_samples = max(12, int((samples_override or samples) // 4))
+    cy.adaptive_min_samples = max(8, int((samples_override or samples) // 4))
     cy.use_denoising = True
     try:
         cy.denoiser = "OPENIMAGEDENOISE"

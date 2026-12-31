@@ -2,9 +2,9 @@
   "MODE": "probe",
   "SCENES": "all",
   "FRAMES": "",
-  "SAMPLES": 28,
+  "SAMPLES": 14,
   "FAST": true,
-  "ADAPTIVE": 0.05,
+  "ADAPTIVE": 0.08,
   "USE_DRIVE": false,
   "SKIP_CHECK": true,
   "CHUNK": 40
