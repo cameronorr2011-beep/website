@@ -21,9 +21,10 @@ export async function loadState(root) {
   const priorContacts = await readJson(paths.priorContacts, { date: null, contacts: [], recontactAllowed: [] });
   if (!Array.isArray(priorContacts.contacts)) priorContacts.contacts = [];
   if (!Array.isArray(priorContacts.recontactAllowed)) priorContacts.recontactAllowed = [];
-  const drafts = await readJson(paths.drafts, { review: {}, prepared: [] });
+  const drafts = await readJson(paths.drafts, { review: {}, prepared: [], approval: null });
   if (!drafts.review || typeof drafts.review !== "object") drafts.review = {};
   if (!Array.isArray(drafts.prepared)) drafts.prepared = [];
+  if (!("approval" in drafts)) drafts.approval = null;
   const log = await readJsonl(paths.log);
   return { root, paths, suppressions, priorContacts, drafts, log };
 }

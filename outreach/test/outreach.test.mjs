@@ -21,6 +21,7 @@ import {
   buildRawMessage, base64url, fromBase64url, GmailClient, GmailError, extractFailureAddresses, parseEnvText,
 } from "../lib/gmail.mjs";
 import { decodePage, pageHasEmail } from "../lib/verify.mjs";
+import { approvalCovers, buildBatchPlan, pendingBatchItems, recordBatchResults } from "../lib/batch.mjs";
 import { normalizeDomain, normalizeCompany, domainMatches } from "../lib/util.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -198,7 +199,13 @@ test("real lists pass static validation and keep the expected counts", async () 
   assert.deepEqual(v.stats.B, { rows: 26, verifiedEmails: 25, manualOnly: 1, priorContactsSkipped: 0 });
   assert.deepEqual(v.stats.C, { rows: 77, verifiedEmails: 71, manualOnly: 6, priorContactsSkipped: 14 });
   assert.equal(state.suppressions.entries.length, 10);
-  assert.equal(state.drafts.prepared.length, 0);
+  // The 2026-12-30/31 batch sent all 117 emails and closed every record.
+  const records = state.drafts.prepared || [];
+  assert.equal(records.length, 117);
+  assert.equal(records.filter((d) => d.status === "sent").length, 117);
+  assert.equal(records.filter((d) => d.status !== "sent").length, 0);
+  assert.equal(state.log.filter((e) => e.type === "sent").length, 117);
+  assert.equal(state.log.filter((e) => e.type === "bounced").length, 0);
 });
 
 test("real queues: first five per segment are ready, prior contacts are skipped, named re-contacts are allowed", async () => {
@@ -688,15 +695,109 @@ test("env parsing, page decoding, and email helpers", () => {
   assert.equal(domainMatches("notbigelow.org", "bigelow.org"), false);
 });
 
+test("approval record covers segments; batch plan renders all 117 exact approved letters", async () => {
+  const live = await loadState(ROOT);
+  const approval = { by: "Cameron Orr", at: "2026-12-31T00:00:00.000Z", says: "approvalled all", segments: ["A", "B", "C"] };
+  const base = { suppressions: live.suppressions, priorContacts: live.priorContacts, log: [] };
+  const approved = { ...base, drafts: { review: live.drafts.review, prepared: [], approval } };
+  const unapproved = { ...base, drafts: { review: live.drafts.review, prepared: [], approval: null } };
+
+  assert.equal(approvalCovers(unapproved, ["A", "B", "C"]).ok, false);
+  assert.equal(approvalCovers(approved, ["A", "B", "C"]).ok, true);
+  assert.deepEqual(approvalCovers({ drafts: { approval: { ...approval, segments: ["A"] } } }, ["A", "B"]).missing, ["B"]);
+
+  const lists = await loadLists(ROOT, config);
+  const templates = {};
+  for (const seg of ["A", "B", "C"]) {
+    templates[seg] = parseTemplate(await fs.readFile(path.join(ROOT, config.segments[seg].template), "utf8"));
+  }
+  const plan = await buildBatchPlan({ lists, templates, state: approved, now: new Date(NOW) });
+  assert.equal(plan.count, 117);
+  const count = (s) => plan.items.filter((it) => it.segment === s).length;
+  assert.deepEqual([count("A"), count("B"), count("C")], [34, 25, 58]);
+  assert.equal(new Set(plan.items.map((it) => it.email)).size, 117);
+  assert.equal(new Set(plan.items.map((it) => it.attemptId)).size, 117);
+  assert.equal(plan.approvedBy, "Cameron Orr");
+  assert.equal(plan.approvalSays, "approvalled all");
+  for (const it of plan.items) {
+    assert.ok(!/\{\{|\}\}/.test(it.subject + it.body), `${it.company} has an unresolved merge field`);
+    assert.ok(it.body.includes(`Hi ${it.company} team,`), `${it.company} greeting`);
+    assert.ok(it.body.includes(it.detail), `${it.company} detail`);
+    assert.ok(it.body.trimEnd().endsWith("Cameron Orr\nVista, California\norrbiologicals.com"));
+  }
+  const first = plan.items[0];
+  assert.equal(first.company, "ASUS");
+  assert.equal(first.email, "b4b@asus.com");
+  assert.equal(first.subject, "Can your hardware help me teach AI for beginners?");
+  assert.equal(first.body, templates.A.body.replace(/\{\{\s*company\s*\}\}/gi, "ASUS").replace(/\{\{\s*detail\s*\}\}/gi, first.detail));
+  assert.equal(plan.items.find((it) => it.company.startsWith("Pentair Aquatic")).email, "paes.general@pentair.com");
+  assert.equal(plan.items.some((it) => it.email === "info@hannainst.com" || it.company === "Continuum Aquatics"), false);
+  await assert.rejects(buildBatchPlan({ lists, templates, state: unapproved, now: new Date(NOW) }), /Approval on record does not cover/);
+});
+
+test("connector batch record: logs sent, suppresses refusals, keeps retryable items pending, never logs twice", async () => {
+  const { root, state } = await freshState();
+  const mk = (i, email, seg = "A") => ({
+    index: i, attemptId: `b-att-${i}`, segment: seg, company: `Co ${i}`, domain: `co${i}.example`,
+    companyKey: `co${i}.example`, email, category: "test", website: `https://co${i}.example`,
+    detail: "You make test parts.", subject: "Subj", body: `Body ${i}`,
+  });
+  const plan = { items: [mk(1, "info@co1.example"), mk(2, "info@co2.example"), mk(3, "info@co3.example", "B"), mk(4, "info@co4.example")] };
+  assert.equal(pendingBatchItems(plan, state).length, 4);
+
+  const summary = await recordBatchResults({ state, plan, now: new Date(NOW), results: [
+    { attemptId: "b-att-1", ok: true, messageId: "msg-1", threadId: "th-1" },
+    { attemptId: "b-att-2", ok: false, retryable: false, error: "Invalid recipient (400)" },
+    { attemptId: "b-att-3", ok: false, retryable: true, error: "429 rate limit" },
+  ] });
+  assert.equal(summary.sent.length, 1);
+  assert.equal(summary.failedPermanent.length, 1);
+  assert.equal(summary.retryable.length, 1);
+  assert.deepEqual(state.suppressions.entries.map((e) => e.email), ["info@co2.example"]);
+  const sentEv = state.log.find((e) => e.type === "sent");
+  assert.equal(sentEv.ts, new Date(NOW).toISOString());
+  assert.equal(sentEv.company, "Co 1");
+  assert.equal(sentEv.email, "info@co1.example");
+  assert.equal(sentEv.segment, "A");
+  assert.equal(sentEv.messageId, "msg-1");
+  assert.equal(sentEv.transport, "gmail-connector");
+  assert.equal(state.log.find((e) => e.type === "bounced").attemptId, "b-att-2");
+  assert.equal(state.drafts.prepared.find((d) => d.attemptId === "b-att-1").status, "sent");
+  assert.equal(state.drafts.prepared.find((d) => d.attemptId === "b-att-2").status, "bounced");
+  assert.equal(state.drafts.prepared.length, 2);
+
+  assert.deepEqual(pendingBatchItems(plan, state).map((it) => it.attemptId), ["b-att-3", "b-att-4"]);
+  const again = await recordBatchResults({ state, plan, now: new Date(NOW + 1000), results: [
+    { attemptId: "b-att-1", ok: true, messageId: "msg-1-again" },
+    { attemptId: "b-att-3", ok: true, messageId: "msg-3", threadId: "th-3" },
+    { attemptId: "b-att-4", ok: true, messageId: "msg-4", sentAt: new Date(NOW + 500).toISOString() },
+  ] });
+  assert.equal(again.sent.length, 2);
+  assert.equal(again.skipped.length, 1);
+  assert.deepEqual(pendingBatchItems(plan, state), []);
+  assert.equal(state.log.filter((e) => e.type === "sent").length, 3);
+  assert.equal(state.log.filter((e) => e.type === "sent" && e.attemptId === "b-att-1").length, 1);
+  assert.equal(state.log.find((e) => e.attemptId === "b-att-4").ts, new Date(NOW + 500).toISOString());
+
+  const reloaded = await loadState(root);
+  assert.equal(reloaded.log.filter((e) => e.type === "sent").length, 3);
+  assert.equal(reloaded.suppressions.entries.length, 1);
+  assert.equal(reloaded.drafts.prepared.filter((d) => d.status === "sent").length, 3);
+});
+
 test("CLI: dry-run reports true list counts; send refuses to send without approval", async () => {
   const repoRoot = path.dirname(ROOT);
   const cli = path.join(ROOT, "outreach.mjs");
   const dry = await execFileAsync(process.execPath, [cli, "dry-run"], { cwd: repoRoot, maxBuffer: 4 * 1024 * 1024 });
-  assert.match(dry.stdout, /\| C: algae components \| 77 \| 71 \| 6 \| 58 \| 5 \| 0 \| 14 \| 0 \|/);
+  // After the 117-email batch, no verified address is ready; every sent row is skipped.
+  assert.match(dry.stdout, /\| C: algae components \| 77 \| 71 \| 6 \| 0 \| 5 \| 0 \| 14 \| 58 \|/);
+  assert.match(dry.stdout, /\| A: computer hardware \| 42 \| 34 \| 8 \| 0 \| 8 \| 0 \| 0 \| 34 \|/);
+  assert.match(dry.stdout, /\| \*\*Total\*\* \| \*\*145\*\* \| \*\*130\*\* \| \*\*15\*\* \| \*\*0\*\* \| \*\*14\*\* \| \*\*0\*\* \| \*\*14\*\* \| \*\*117\*\* \|/);
   const segC = dry.stdout.slice(dry.stdout.indexOf("## Segment C"));
   assert.match(segC, /- Verified email addresses: 71/);
   assert.match(segC, /- Contact form rows on the list: 6/);
   assert.doesNotMatch(segC, /Verified email addresses: 58/);
+  assert.match(segC, /- Ready to email now: 0/);
   assert.match(segC, /Already emailed on 2026-12-27 and skipped: /);
 
   const preview = await execFileAsync(process.execPath, [cli, "send"], { cwd: repoRoot });

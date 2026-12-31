@@ -78,3 +78,19 @@ Write your entry under this line, dated, newest last.
   `outreach/dry-run/report.md`. No site pages changed. Checks pass
   (`node outreach/outreach.mjs audit`, `node outreach/outreach.mjs dry-run`,
   `npm run outreach:test` — 19 tests).
+
+- 2026-12-31: Outreach batch sent. Cameron approved all three letters
+  ("approvalled all", recorded 2026-12-30T23:41:29Z in
+  `outreach/state/drafts.json`). All 117 eligible companies with a verified
+  email got the approved letter from cameronorr2011@gmail.com through the
+  Gmail connector: 34 in segment A, 25 in segment B, 58 in segment C. 0
+  failed or bounced; Mailmeteor was not used. Every send is in
+  `outreach/state/log.jsonl` with company, email, segment, message id and
+  time, and in `outreach/state/drafts.json` as `sent`. Still manual: 14
+  contact-form-only rows. Still skipped: 14 segment C prior contacts from
+  2026-12-27. 10 old bad addresses stay on the bounce list. New CLI:
+  `approve`, `batch plan|next|record|status` (connector sends, retryable
+  errors stay pending, refusals are suppressed and never retried). Report in
+  `outreach/dry-run/report.md` now shows 0 ready / 117 already contacted.
+  No site pages changed. Checks pass (`node outreach/outreach.mjs audit`,
+  `npm run outreach:test` — 25 tests).

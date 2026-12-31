@@ -18,6 +18,9 @@ import {
 } from "./lib/engine.mjs";
 import { GmailClient, runGmailAuth, extractFailureAddresses } from "./lib/gmail.mjs";
 import { liveVerifyLists } from "./lib/verify.mjs";
+import {
+  approvalCovers, buildBatchPlan, pendingBatchItems, recordBatchResults,
+} from "./lib/batch.mjs";
 import { newAttemptId, pacificDateTime, truncate, normalizeEmail } from "./lib/util.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -268,7 +271,10 @@ function buildDryRunMarkdown({ config, state, queue, counts, templates, n, segFi
     lines.push("");
     for (const s of shortfalls) lines.push(`- ${s}`);
     lines.push("");
-    process.exitCode = 1;
+    // A shortfall is only an error while some ready recipients remain (for example,
+    // more examples asked than the list holds). When nothing is ready, the batch is done.
+    const stillReady = queue.all.some((r) => r.status === "eligible" || r.status === "drafted");
+    if (stillReady) process.exitCode = 1;
   }
   return lines.join("\n");
 }
@@ -308,6 +314,12 @@ async function cmdStatus(config) {
     }
   }
   if (!anyReview) console.log("  Run: node outreach/outreach.mjs drafts --review");
+  const ap = state.drafts.approval;
+  console.log(
+    ap
+      ? `  Approval on record: "${ap.says}" by ${ap.by} at ${ap.at} for segment(s) ${(ap.segments || []).join(", ")}`
+      : "  Approval on record: none. Run approve --by \"Cameron Orr\" --says \"approved\" after Cameron replies.",
+  );
   const prepared = state.drafts.prepared || [];
   const open = prepared.filter((d) => d.status === "prepared");
   const queued = prepared.filter((d) => d.status === "queued_mailmeteor");
@@ -534,6 +546,11 @@ async function cmdSend(config) {
   if (missingReview.length) {
     throw new Error(`Refusing to send: no approval draft on record for segment(s) ${missingReview.join(", ")}. Run "node outreach/outreach.mjs drafts --review" first.`);
   }
+  const approval = approvalCovers(state, segsToSend);
+  if (!approval.ok || String(approval.approval?.by || "").toLowerCase() !== config.sender.name.toLowerCase()) {
+    const missing = approval.ok ? segsToSend : approval.missing;
+    throw new Error(`Refusing to send: Cameron's approval is not on record for segment(s) ${missing.join(", ")}. Run: node outreach/outreach.mjs approve --by "${config.sender.name}" --says "approved" --segments ${segsToSend.join(",")}`);
+  }
   if (mm.length && direct.length) {
     console.log("\nNote: Mailmeteor has no public send API. The script writes the Mailmeteor batch CSV and queues those drafts; it does not press send in Mailmeteor.");
   }
@@ -566,6 +583,133 @@ async function cmdSend(config) {
   for (const s of result.skipped) console.log(`  Skipped ${s.company} <${s.email}>: ${s.reason}`);
   for (const b of blocked) console.log(`  Blocked [${b.d.segment}] ${b.d.company} <${b.d.email}>: ${b.reason}`);
   console.log("\nEvery send is logged in outreach/state/log.jsonl. Run status to see limits and remaining drafts.");
+}
+
+// ---------- approval ----------
+
+async function cmdApprove(config) {
+  const state = await loadState(ROOT);
+  const by = typeof args.by === "string" ? args.by.trim() : "";
+  if (by.toLowerCase() !== config.sender.name.toLowerCase()) {
+    throw new Error(`--by must be "${config.sender.name}" to record approval.`);
+  }
+  const says = typeof args.says === "string" ? args.says.trim() : "";
+  if (!says) throw new Error('Add --says with Cameron\'s words, for example --says "approved".');
+  const segs = args.segments
+    ? String(args.segments).toUpperCase().split(",").map((s) => s.trim()).filter(Boolean)
+    : [...SEGMENTS];
+  for (const seg of segs) {
+    if (!SEGMENTS.includes(seg)) throw new Error("--segments must list segments A, B, and/or C.");
+  }
+  const missingDrafts = segs.filter((seg) => !state.drafts.review?.[seg]?.draftId);
+  if (missingDrafts.length) {
+    throw new Error(`No review draft on record for segment(s) ${missingDrafts.join(", ")}. Run "node outreach/outreach.mjs drafts --review" first.`);
+  }
+  const nowIso = new Date().toISOString();
+  state.drafts.approval = {
+    by: config.sender.name,
+    at: nowIso,
+    says,
+    segments: segs,
+    review: Object.fromEntries(segs.map((seg) => [seg, {
+      draftId: state.drafts.review[seg].draftId,
+      subject: state.drafts.review[seg].subject,
+    }])),
+  };
+  for (const seg of segs) state.drafts.review[seg].approvedAt = nowIso;
+  await saveDrafts(state);
+  console.log(`Approval recorded for segment(s) ${segs.join(", ")}.`);
+  console.log(`  Approved by: ${config.sender.name}`);
+  console.log(`  Words: "${says}"`);
+  console.log(`  Time: ${nowIso}`);
+  console.log("Nothing was sent by this command.");
+}
+
+// ---------- connector batch ----------
+
+async function cmdBatch(config) {
+  const sub = args._[1] || "status";
+  const state = await loadState(ROOT);
+  const batchDir = path.join(ROOT, "out", "batch");
+  const planFile = path.join(batchDir, "plan.json");
+
+  if (sub === "plan") {
+    const lists = await loadLists(ROOT, config);
+    const templates = await loadTemplates(config);
+    for (const seg of SEGMENTS) {
+      const res = validateTemplate(templates[seg], { linkHost: "orrbiologicals.com" });
+      if (!res.ok) throw new Error(`Template ${seg} is not valid: ${res.errors.join(" ")}`);
+    }
+    const plan = await buildBatchPlan({ lists, templates, state, now: new Date() });
+    await fs.mkdir(batchDir, { recursive: true });
+    await fs.writeFile(planFile, JSON.stringify(plan, null, 2) + "\n", "utf8");
+    const by = {};
+    for (const it of plan.items) by[it.segment] = (by[it.segment] || 0) + 1;
+    console.log(`Batch plan written: ${planFile}`);
+    console.log(`Recipients: ${plan.items.length} (${SEGMENTS.map((s) => `${s}: ${by[s] || 0}`).join(", ")})`);
+    console.log(`Approved by ${plan.approvedBy} at ${plan.approvalAt}: "${plan.approvalSays}"`);
+    console.log("Plan only. Nothing was sent.");
+    return;
+  }
+
+  let plan;
+  try {
+    plan = JSON.parse(await fs.readFile(planFile, "utf8"));
+  } catch (e) {
+    if (e.code === "ENOENT") throw new Error('No batch plan found. Run "node outreach/outreach.mjs batch plan" first.');
+    throw e;
+  }
+
+  if (sub === "next") {
+    const n = args.n !== undefined ? Number(args.n) : 5;
+    if (!Number.isInteger(n) || n < 1 || n > 50) throw new Error("--n must be a whole number from 1 to 50.");
+    const skip = args.skip !== undefined ? Number(args.skip) : 0;
+    if (!Number.isInteger(skip) || skip < 0) throw new Error("--skip must be a whole number of 0 or more.");
+    const pending = pendingBatchItems(plan, state);
+    const batch = pending.slice(skip, skip + n).map((it) => ({
+      attemptId: it.attemptId, to: it.email, company: it.company, segment: it.segment,
+      subject: it.subject, body: it.body,
+    }));
+    console.log(JSON.stringify({ pending: pending.length, skip, count: batch.length, batch }, null, 2));
+    return;
+  }
+
+  if (sub === "record") {
+    let raw = args.json;
+    if (raw === undefined || raw === true) {
+      if (!args.file) throw new Error('batch record needs --json \'<results array>\' or --file <path>');
+      raw = await fs.readFile(path.resolve(process.cwd(), String(args.file)), "utf8");
+    }
+    let results;
+    try {
+      results = JSON.parse(String(raw));
+    } catch {
+      throw new Error("--json is not valid JSON. Use a JSON array of result objects.");
+    }
+    if (!Array.isArray(results)) throw new Error("Results must be a JSON array.");
+    const summary = await recordBatchResults({ state, plan, results, now: new Date() });
+    const pending = pendingBatchItems(plan, state).length;
+    console.log(`Recorded: sent ${summary.sent.length}, refused and suppressed ${summary.failedPermanent.length}, retryable ${summary.retryable.length}, skipped ${summary.skipped.length}. Pending: ${pending}`);
+    for (const s of summary.sent) console.log(`  SENT [${s.segment}] ${s.company} <${s.email}> ${s.messageId}`);
+    for (const f of summary.failedPermanent) console.log(`  REFUSED (suppressed) ${f.company} <${f.email}>: ${f.error}`);
+    for (const f of summary.retryable) console.log(`  RETRY ${f.company} <${f.email}>: ${f.error}`);
+    for (const s of summary.skipped) console.log(`  SKIPPED ${s.company} <${s.email}>: ${s.reason}`);
+    return;
+  }
+
+  if (sub === "status") {
+    const pending = pendingBatchItems(plan, state);
+    const { attempts } = deriveActivity(state.log);
+    const sent = attempts.filter((a) => a.types.has("sent"));
+    const by = {};
+    for (const a of sent) by[a.segment] = (by[a.segment] || 0) + 1;
+    console.log(`Plan: ${plan.items.length} recipient(s). Sent: ${sent.length} (${SEGMENTS.map((s) => `${s}: ${by[s] || 0}`).join(", ")}). Pending: ${pending.length}.`);
+    const ap = state.drafts.approval;
+    console.log(ap ? `Approval: "${ap.says}" by ${ap.by} at ${ap.at} for ${(ap.segments || []).join(", ")}` : "Approval: none");
+    return;
+  }
+
+  throw new Error('Usage: node outreach/outreach.mjs batch plan | batch next [--n N] | batch record --json \'<json>\' | batch status');
 }
 
 // ---------- mailmeteor ----------
@@ -695,6 +839,12 @@ Commands:
                                  Create recipient Gmail drafts from the lists. Default limit ${config?.draftLimitDefault ?? 10}. Sends nothing.
   drafts --refresh [--segment A|B|C]
                                  Rewrite open recipient drafts from the current letters and details.
+  approve --by "Cameron Orr" --says "approved" [--segments A,B,C]
+                                 Record Cameron's approval of the letter drafts in the state. Sends nothing.
+  batch plan                     Build the exact letters for every eligible company in out/batch/plan.json (for connector sends).
+  batch next [--n N]             Print the next unsent items (JSON) for sending through the Gmail connector.
+  batch record --json '<json>'   Record connector results: sent events, refusals (suppressed), retryable failures.
+  batch status                   Show sent and pending counts for the connector batch.
   send                           Preview the send plan. Sends nothing.
   send --live --approved --by "Cameron Orr" [--transport auto|gmail|mailmeteor] [--limit N] [--segment A|B|C]
                                  Send approved recipient drafts. auto = Mailmeteor share first (50/day, 500/month), then Gmail API.
@@ -709,7 +859,7 @@ Commands:
   gmail-auth                     One-time Gmail OAuth helper. Prints the refresh token for outreach/.env.
   help                           Show this text.
 
-Safety: send does nothing without --live --approved --by "Cameron Orr". Nothing else sends email.`);
+Safety: send does nothing without --live --approved --by "Cameron Orr" and an approval on record for each segment. Nothing else sends email by itself.`);
 }
 
 // ---------- main ----------
@@ -726,6 +876,8 @@ async function main() {
     case "dry-run": return cmdDryRun(config);
     case "status": return cmdStatus(config);
     case "drafts": return cmdDrafts(config);
+    case "approve": return cmdApprove(config);
+    case "batch": return cmdBatch(config);
     case "send": return cmdSend(config);
     case "mailmeteor": return cmdMailmeteor(config);
     case "bounce": return cmdBounce(config);
