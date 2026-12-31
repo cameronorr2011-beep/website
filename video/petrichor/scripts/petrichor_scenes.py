@@ -40,8 +40,8 @@ PROBE_FRAMES = {
 
 # =========================================================================== scene 01  asphalt
 def build_asphalt(s, mode, args):
-    L.setup_render(samples=72, exposure=0.16, gpu=L.RENDER_GPU)
-    L.world_hdri(A("hdris", "belfast_sunset_puresky.hdr"), strength=1.02, rot_z=rad(50))
+    L.setup_render(samples=72, exposure=0.12, gpu=L.RENDER_GPU)
+    L.world_hdri(A("hdris", "belfast_sunset_puresky.hdr"), strength=1.00, rot_z=rad(65))
     pz = -0.011
 
     def raw(x, y):
@@ -124,7 +124,7 @@ def build_asphalt(s, mode, args):
     add_house("HouseB", 8.0, 21.5, 3.6, 4.0, 3.4, rad(-12))
 
     # far tree line, leaving the sunset gap open
-    tree_mat = L.mat_foliage("FarTrees", c1=(0.010, 0.026, 0.012), c2=(0.034, 0.072, 0.028), rough=0.55, coat=0.10, bump=0.55, scale=2.2)
+    tree_mat = L.mat_foliage("FarTrees", c1=(0.007, 0.020, 0.009), c2=(0.026, 0.060, 0.022), rough=0.50, coat=0.08, bump=0.55, scale=2.2)
     rng = random.Random(55)
     for i, cx in enumerate([-10.5, -8.2, -6.1, -4.2, -2.5, 2.6, 4.4, 6.3, 8.4, 10.6, 12.8]):
         cy = rng.uniform(25.0, 30.0)
@@ -134,13 +134,13 @@ def build_asphalt(s, mode, args):
         L.add_cylinder(f"FarTrunk_{i}", (cx, cy, 0.0), (cx + rng.uniform(-0.2, 0.2), cy, rng.uniform(3.2, 4.0)), 0.15, L.mat_principled(f"BarkFar{i}", (0.02, 0.018, 0.015), 0.6), segments=10)
 
     # light warm haze behind the foreground only
-    fog = L.mat_volume_scatter("DuskMist", density=0.0038, color=(0.95, 0.80, 0.66), anisotropy=0.55)
+    fog = L.mat_volume_scatter("DuskMist", density=0.0026, color=(0.98, 0.78, 0.60), anisotropy=0.55)
     L.add_volume_cube("DuskMistVol", (0.0, 17.0, 3.1), (22.0, 22.0, 7.0), fog)
 
     # lights
     L.add_sun("SettingSun", (0.13, -1.0, -0.22), 3.8, (1.0, 0.54, 0.27), angle=0.055)
-    L.add_area("WarmFill", (1.4, -1.2, 1.6), (0.1, 1.2, 0.1), 2.0, 14.0, (1.0, 0.70, 0.46))
-    L.add_area("SkyFill", (-2.6, 1.0, 2.2), (0.0, 1.5, 0.0), 3.0, 9.0, (0.92, 0.66, 0.55))
+    L.add_area("WarmFill", (1.4, -1.2, 1.6), (0.1, 1.2, 0.1), 2.0, 10.0, (1.0, 0.70, 0.46))
+    L.add_area("SkyFill", (-2.6, 1.0, 2.2), (0.0, 1.5, 0.0), 3.0, 6.5, (0.92, 0.66, 0.55))
 
     # water FX
     water = L.mat_water("RainWater", emission=0.012)

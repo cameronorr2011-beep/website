@@ -1525,7 +1525,9 @@ def mat_foliage(name, c1=(0.025, 0.055, 0.02), c2=(0.07, 0.14, 0.035), rough=0.4
 
 
 def add_foliage_blob(name, loc, scale, mat, seed=0, subdiv=2, bumps=0.3, lobes=20):
-    """Leafy bush / tree crown: a cluster of many small displaced lobes (no giant flat facets)."""
+    """Leafy bush / tree crown: a cluster of many small displaced lobes (no giant flat facets).
+    `lobes` is the caller's density hint; the builder adds 50% more, smaller lobes so crowns
+    read as fine leaf masses instead of big rounded bubbles."""
     rng = random.Random(seed * 7919 + 13)
     if isinstance(scale, (int, float)):
         scale = (scale, scale, scale)
@@ -1545,17 +1547,19 @@ def add_foliage_blob(name, loc, scale, mat, seed=0, subdiv=2, bumps=0.3, lobes=2
             v.co.z = cz + n.z * rz * f
 
     # inner mass so the crown is not see-through
-    add_lobe(0.0, 0.0, -0.05 * sz, sx * 0.60, sy * 0.60, sz * 0.56, 2, bumps)
+    add_lobe(0.0, 0.0, -0.05 * sz, sx * 0.58, sy * 0.58, sz * 0.55, 2, bumps)
     # outer lobes on a lumpy ellipsoid shell (denser at the top/outside)
-    for i in range(lobes):
+    n_lobes = int(lobes * 1.55)
+    lr_comp = math.sqrt(20.0 / max(4.0, float(n_lobes)))
+    for i in range(n_lobes):
         u = rng.uniform(-0.60, 1.0)
         th = rng.uniform(0.0, 2 * PI)
         shell = math.sqrt(max(0.05, 1.0 - min(0.96, abs(u)) ** 2))
-        rad_f = rng.uniform(0.50, 0.86)
+        rad_f = rng.uniform(0.46, 0.90)
         cx = math.cos(th) * shell * rad_f * sx
         cy = math.sin(th) * shell * rad_f * sy
         cz = u * sz * 0.62 * rad_f
-        lr = rng.uniform(0.24, 0.40) * (1.0 - 0.18 * max(0.0, u))
+        lr = rng.uniform(0.16, 0.28) * lr_comp * (1.0 - 0.18 * max(0.0, u))
         add_lobe(cx, cy, cz, sx * lr * rng.uniform(0.9, 1.2), sy * lr * rng.uniform(0.9, 1.2),
                  sz * lr * rng.uniform(0.78, 1.05), 2, bumps * 1.15)
     obj = bm_to_obj(name, bm, mat=mat, smooth=True)
