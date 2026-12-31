@@ -25,23 +25,25 @@ def _lerp(a, b, t):
     return a + (b - a) * t
 
 
-def _petal(tag, center, radius, length, width, phi, az, z0, cup, ruffle, droop, seed, mat, nu=19, nv=23):
-    """One cupped, ruffled peony petal. Returns (object, sample_fn)."""
+def _petal(tag, center, radius, length, width, phi, az, z0, cup, ruffle, droop, seed, mat, nu=27, nv=31):
+    """One cupped, softly frilled peony petal (smooth face, ruffle only near the rim). Returns (object, sample_fn)."""
     rng = random.Random(seed)
     ph1, ph2 = rng.uniform(0, 6.28), rng.uniform(0, 6.28)
     ca, sa = math.cos(az), math.sin(az)
     cx, cy, cz = center
 
     def fn(u, v, with_normal=False):
-        shape = max(0.0, math.sin(PI * (0.055 + 0.945 * v))) ** 0.55
-        lx = u * width * shape
+        shape = max(0.0, math.sin(PI * (0.050 + 0.950 * v))) ** 0.50
+        ew = u * u                       # rim weight: the face stays smooth, only the margin frills
+        lx = u * width * shape * (1.0 + 0.05 * ew * math.sin(v * 21.0 + ph2))
         radial = 0.004 + length * math.sin(phi) * (v ** 0.92)
         dz = length * math.cos(phi) * (v ** 1.06)
-        dz += cup * width * (u * u) * (v ** 0.75) * 0.85
-        radial += 0.22 * cup * width * u * u * v
-        dz += ruffle * width * math.sin(u * 4.4 + ph1) * (v ** 1.7)
-        dz += 0.20 * ruffle * width * math.sin(u * 8.6 + ph2) * (v ** 2.0)
-        radial += 0.16 * ruffle * width * math.sin(u * 3.8 + ph1) * (v ** 1.5)
+        dz += cup * width * (u * u) * (v ** 0.75) * 0.90
+        radial += 0.24 * cup * width * u * u * v
+        dz += ruffle * width * ew * math.sin(u * 4.4 + ph1) * (v ** 1.7)
+        dz += 0.22 * ruffle * width * ew * math.sin(u * 9.4 + ph2) * (v ** 2.0)
+        radial += 0.16 * ruffle * width * ew * math.sin(u * 3.8 + ph1) * (v ** 1.5)
+        dz += 0.045 * length * math.sin(v * 3.1 + ph1) * ew * v
         dz -= droop * length * (v ** 2.2)
         x = cx + ca * radial - sa * lx
         y = cy + sa * radial + ca * lx
@@ -98,9 +100,9 @@ def add_peony(tag, center, radius, mats, seed=1, layers=6, petals_outer=8, bud=F
         if bud:
             phi0 *= 0.62
         length0 = radius * (1.0 - 0.40 * frac) * (0.80 if bud else 1.0)
-        width_f = _lerp(0.68, 0.50, frac)
-        cup = _lerp(0.40, 0.62, frac)
-        ruffle = _lerp(0.20, 0.12, frac)
+        width_f = _lerp(0.74, 0.55, frac)
+        cup = _lerp(0.46, 0.72, frac)
+        ruffle = _lerp(0.15, 0.08, frac)
         droop = _lerp(0.20, 0.0, frac) if not bud else 0.0
         base_az = l * 2.399 + rng.uniform(0, 6.28)
         for k in range(n):
@@ -217,9 +219,9 @@ def build_petals(s, mode, args):
 
     # ---------------------------------------------------------------- rose leaves + beads on them
     leaf_m = L.mat_leaf("WetRoseLeaf", base=(0.024, 0.075, 0.020), base2=(0.065, 0.145, 0.038),
-                        rough=0.19, coat=0.74, veins=1.0, translucency=0.08, bump=0.30)
+                        rough=0.30, coat=0.45, veins=1.0, translucency=0.08, bump=0.32)
     leaf_dark = L.mat_leaf("WetRoseLeafDark", base=(0.014, 0.042, 0.014), base2=(0.038, 0.085, 0.026),
-                           rough=0.22, coat=0.70, veins=0.9, translucency=0.05, bump=0.32)
+                           rough=0.32, coat=0.42, veins=0.9, translucency=0.05, bump=0.34)
     leaves = []
     leaf_specs = [
         # (base loc, length, width, yaw, pitch, roll, curl, serr, mat, seed)
@@ -272,7 +274,7 @@ def build_petals(s, mode, args):
     for i, (px, py, yaw, matidx) in enumerate([(-0.13, 0.03, 0.7, 0), (0.155, 0.04, 2.5, 0), (0.035, -0.045, 1.6, 0),
                                                 (-0.045, 0.18, 4.0, 1), (0.185, 0.235, 5.2, 0)]):
         obj, fn = _petal(f"FallenPetal_{i}", (px, py, 0.003 + i * 0.0006), 0.020, 0.046, 0.034, rad(84), yaw,
-                         0.0, 0.5, 0.22, 0.05, 700 + i, mats_blush[matidx] if i % 2 else mats_rose[matidx], nu=15, nv=17)
+                         0.0, 0.5, 0.11, 0.05, 700 + i, mats_blush[matidx] if i % 2 else mats_rose[matidx], nu=23, nv=27)
 
     # ---------------------------------------------------------------- dark garden backdrop + bokeh
     bg_m = L.mat_principled("MacroBackdrop", color=(0.010, 0.022, 0.012), rough=1.0)
