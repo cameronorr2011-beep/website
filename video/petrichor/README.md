@@ -60,9 +60,13 @@ Inside the kernel: downloads Blender 4.5.3 LTS, extracts the embedded scripts, f
 assets with `scripts/fetch_assets.py`, runs a build check, renders with Cycles on the GPU (CUDA/OptiX,
 OpenImageDenoise, AgX Medium High Contrast, 1080×1920), and zips the outputs under `/kaggle/working`.
 
-Google Colab fallback: open `kaggle/petrichor_colab.ipynb` in Colab, set the runtime to T4 GPU, and run the cells.
-It clones this repo (the PR branch, then `main` as fallback), downloads the assets and Blender, renders the
-chosen scenes and saves the zip to Google Drive + browser download.
+Google Colab path: open `kaggle/petrichor_colab.ipynb` in Colab, set the runtime to T4 GPU, edit the config
+cell (`MODE`, `SCENES`, `FRAMES`, `SAMPLES`, `FAST`, `CHUNK`), and run the cells. It mounts Google Drive first,
+clones this repo (the PR branch, then `main` as fallback), downloads Blender and the CC0 assets, and renders the
+chosen scenes. Every probe scene is zipped as `petrichor_probe_<scene>.zip` and every 40-frame final chunk as
+`frames_<scene>_<start>-<end>.zip`; each zip is copied to **My Drive / Petrichor short / colab_out /** as soon
+as it is ready. Final chunks already on Drive are skipped, so a new session resumes where the last one stopped.
+`FAST = True` adds `--no-mblur --volume-fast`; `SAMPLES` overrides the per-scene samples for a faster final pass.
 
 ## Finishing and encode (CPU only)
 
