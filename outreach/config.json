@@ -1,0 +1,33 @@
+{
+  "sender": {
+    "name": "Cameron Orr",
+    "email": "cameronorr2011@gmail.com",
+    "location": "Vista, California"
+  },
+  "approvalContact": "cameronorr2011@gmail.com",
+  "limits": {
+    "mailmeteorPerDay": 50,
+    "mailmeteorPerMonth": 500,
+    "gmailRecipientsPerDay": 500,
+    "windowDayHours": 24,
+    "windowMonthDays": 30
+  },
+  "draftLimitDefault": 10,
+  "segments": {
+    "A": {
+      "name": "computer hardware",
+      "list": "lists/segment-a-computer-hardware.csv",
+      "template": "templates/segment-a.txt"
+    },
+    "B": {
+      "name": "algae hardware",
+      "list": "lists/segment-b-algae-hardware.csv",
+      "template": "templates/segment-b.txt"
+    },
+    "C": {
+      "name": "algae components",
+      "list": "lists/segment-c-algae-components.csv",
+      "template": "templates/segment-c.txt"
+    }
+  }
+}

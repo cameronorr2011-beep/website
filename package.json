@@ -12,6 +12,8 @@
     "test": "node tools/test_all.mjs && npm run test:simulation && npm run test:game",
     "server:static": "node tools/static-server.mjs",
     "logfare": "node tools/logfare_agent.mjs",
+    "outreach": "node outreach/outreach.mjs",
+    "outreach:test": "node --test \"outreach/test/*.test.mjs\"",
     "algae:daily": "python3 tools/algae_news/daily.py",
     "build:cinema": "node tools/build_cinema.mjs",
     "build:simulation": "node tools/build_simulation.mjs",

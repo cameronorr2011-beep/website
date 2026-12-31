@@ -75,3 +75,36 @@ Write your entry under this line, dated, newest last.
   `sources.json`, `build-manifest.mjs`, Windows `download.ps1` (resumable,
   size/MD5 checked, 5/15/25 GB tiers) and `README.md` with Blender steps and
   a license table. Starter tier is 1.10 GB. No site pages changed.
+
+- 2026-12-30: Added `outreach/` — programmatic outreach setup for Cameron
+  Orr: three verified company lists (A computer hardware 42 rows, B algae
+  hardware 26, C algae components 77; 130 verified emails, 15 contact-form
+  only), three editable letters, and `outreach/outreach.mjs` with a dry run,
+  Gmail review drafts, recipient drafts, an approval gate, Mailmeteor-first
+  throttling (50/day, 500/month) then direct Gmail (500/day), a send log,
+  bounce suppression, and duplicate/prior-contact skipping. Three approval
+  drafts are in Gmail; nothing was sent. Report in
+  `outreach/dry-run/report.md`. No site pages changed. Checks pass
+  (`node outreach/outreach.mjs audit`, `node outreach/outreach.mjs dry-run`,
+  `npm run outreach:test` — 19 tests).
+
+- 2026-12-31: Outreach batch sent. Cameron approved all three letters
+  ("approvalled all", recorded 2026-12-30T23:41:29Z in
+  `outreach/state/drafts.json`). All 117 eligible companies with a verified
+  email got the approved letter from cameronorr2011@gmail.com through the
+  Gmail connector: 34 in segment A, 25 in segment B, 58 in segment C. 0
+  were refused at send time. 2 later bounced and are suppressed:
+  dave@tritonai.com (Triton AI, 550 5.1.1) and techsupport@instantocean.com
+  (Instant Ocean, 550 5.4.1). Both list rows now show contact form only, so
+  the lists hold 128 verified emails and 17 contact-form rows. Mailmeteor
+  was not used. Every send is in `outreach/state/log.jsonl` with company,
+  email, segment, message id and time (117 `sent`, 2 `bounced` events), and
+  in `outreach/state/drafts.json` as `sent`. Still manual: 14
+  contact-form-only rows (plus the 2 bounced companies by contact form if
+  wanted). Still skipped: 14 segment C prior contacts from 2026-12-27. The
+  bounce list has 12 addresses. New CLI:
+  `approve`, `batch plan|next|record|status` (connector sends, retryable
+  errors stay pending, refusals are suppressed and never retried). Report in
+  `outreach/dry-run/report.md` now shows 0 ready / 117 already contacted.
+  No site pages changed. Checks pass (`node outreach/outreach.mjs audit`,
+  `npm run outreach:test` — 25 tests).

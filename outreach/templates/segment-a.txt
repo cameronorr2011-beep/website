@@ -1,0 +1,15 @@
+Subject: Can your hardware help me teach AI for beginners?
+
+Hi {{Company}} team,
+
+I'm Cameron Orr, a high school senior in Vista, California. I teach people how to use AI on Instagram (@prompt_theory_official), and I want to do more hands-on demos. {{Detail}}
+
+I'm asking if {{Company}} could donate a GPU, a computer part, or a whole computer. I would use it to show beginners how AI runs on real hardware: building the machine, running a local AI model, and showing what each part does. I will film the build and the people learning on it, and I will credit {{Company}} with a link in the video and on the post.
+
+Why this matters to me: most people I teach have never seen the hardware behind AI. A real machine makes the lesson concrete, and it shows that you do not need a data center to start learning.
+
+I can send photos, lesson plans, or more details. Thank you for your time.
+
+Cameron Orr
+Vista, California
+orrbiologicals.com

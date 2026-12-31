@@ -39,3 +39,5 @@ artifacts/audit/
 # Music build intermediates (generated audio kept in music/phonk/ only as masters)
 music/phonk/candidates/*.wav
 music/phonk/screen/
+outreach/.env
+outreach/out/
