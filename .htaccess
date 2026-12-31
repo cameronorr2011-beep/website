@@ -82,7 +82,11 @@ RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 RewriteCond %{DOCUMENT_ROOT}/.arcade-live !-f
 RewriteRule ^homepage(?:\.html)?/?$ / [R=301,L]
 
-# The physical /arcade directory is never a public URL.
+# The physical /arcade directory is never a public URL. The THE_REQUEST guard
+# keeps this to direct client requests: after an internal rewrite such as
+# "^$ -> arcade/index.html" per-directory rules run again, and an unguarded
+# ^arcade block would turn those served files into 404s.
+RewriteCond %{THE_REQUEST} \s/+arcade(?:/|\s|\?) [NC]
 RewriteRule ^arcade(?:/|$) - [R=404,L]
 
 # Root of the site: the arcade while the flag exists.

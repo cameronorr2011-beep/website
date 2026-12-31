@@ -135,8 +135,9 @@ class ArcadeSwitchTests(unittest.TestCase):
         self.assertIn(f"{live}\nRewriteRule ^$ arcade/index.html [L]", text)
         # /homepage -> / when the flag is gone (RedirectMatch is mod_alias and runs earlier, so no legacy path may match /homepage).
         self.assertIn("RewriteCond %{DOCUMENT_ROOT}/.arcade-live !-f\nRewriteRule ^homepage(?:\\.html)?/?$ / [R=301,L]", text)
-        # Physical /arcade dir is never public.
-        self.assertIn("RewriteRule ^arcade(?:/|$) - [R=404,L]", text)
+        # Physical /arcade dir is never public, but only direct client requests are blocked:
+        # after an internal rewrite per-directory rules run again, so the guard is required.
+        self.assertIn("RewriteCond %{THE_REQUEST} \\s/+arcade(?:/|\\s|\\?) [NC]\nRewriteRule ^arcade(?:/|$) - [R=404,L]", text)
         # Directory routes: 301 to trailing slash, then serve arcade/<route>/index.html.
         self.assertIn("RewriteRule ^((?:games|category|game-guides)/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms)$ /$1/ [R=301,L]", text)
         self.assertIn("RewriteRule ^((?:games|category|game-guides)/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms)/$ arcade/$1/index.html [L]", text)
