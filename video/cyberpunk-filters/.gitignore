@@ -22,3 +22,6 @@ qa/tmp/
 qa/reference/
 .cache/
 *.tmp
+
+# v1 reference encodes (kept locally for comparison)
+renders/v1/

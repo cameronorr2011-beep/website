@@ -2,11 +2,13 @@
 // and the planar-reflection pass. Geometry lives in city.js / shops.js / character.js / effects.js.
 import * as THREE from 'three';
 import * as TX from './textures.js';
+import * as TD from './textures_detail.js';
 import { buildCity } from './city.js';
 import { buildShops } from './shops.js';
 import { buildProps } from './props.js';
 import { buildCharacter } from './character.js';
 import { buildEffects } from './effects.js';
+import { buildDetails } from './details.js';
 
 const LX = -2.05, RX = 2.05;
 export { LX, RX };
@@ -45,7 +47,7 @@ export class World {
     this.scene.background = new THREE.Color(0x262b33);
     this.camera = new THREE.PerspectiveCamera(49.5, W / H, 0.08, 170);
     this.mirrorCam = new THREE.PerspectiveCamera(49.5, W / H, 0.08, 170);
-    this.reg = []; this.rawCache = new Map(); this.neonFlicker = []; this.groups = {};
+    this.reg = []; this.rawCache = new Map(); this.neonFlicker = []; this.winFlicker = []; this.groups = {};
     this.bgFlat = new THREE.Color(0x2b313a); this.bgNight = new THREE.Color(0x050810);
     this.U = {
       uReflection: { value: null }, uReflectMatrix: { value: new THREE.Matrix4() }, uMask: { value: null },
@@ -65,6 +67,7 @@ export class World {
     buildProps(this);
     this.character = buildCharacter(this);
     this.effects = buildEffects(this);
+    buildDetails(this);
     this.scene.updateMatrixWorld(true);
     this.setStage(0);
     this.updateCamera(0);
@@ -109,6 +112,25 @@ export class World {
     T.lanternRed = TX.canvasTex(TX.makeLanternCanvas({ color: '#ff4f1c', text: 'RAMEN' }), { srgb: true, wrap: true });
     T.lanternOrange = TX.canvasTex(TX.makeLanternCanvas({ color: '#ff8a24', text: '24H' }), { srgb: true, wrap: true });
     T.lanternPink = TX.canvasTex(TX.makeLanternCanvas({ color: '#ff2d8a', text: 'OPEN' }), { srgb: true, wrap: true });
+    // lit room interiors for the side-wall windows
+    T.roomWarm = TX.canvasTex(TD.makeInteriorCanvas({ seed: 3, mood: 'warm' }), { srgb: true, wrap: false });
+    T.roomCool = TX.canvasTex(TD.makeInteriorCanvas({ seed: 4, mood: 'cool' }), { srgb: true, wrap: false });
+    T.roomTv = TX.canvasTex(TD.makeInteriorCanvas({ seed: 5, mood: 'tv' }), { srgb: true, wrap: false });
+    T.roomNeon = TX.canvasTex(TD.makeInteriorCanvas({ seed: 6, mood: 'neon' }), { srgb: true, wrap: false });
+    T.roomBlinds = TX.canvasTex(TD.makeInteriorCanvas({ seed: 7, mood: 'blinds' }), { srgb: true, wrap: false });
+    T.roomGreen = TX.canvasTex(TD.makeInteriorCanvas({ seed: 8, mood: 'green' }), { srgb: true, wrap: false });
+    // detail-pass material sets
+    T.paintRed = TD.makePaintMaps({ seed: 61, base: [172, 54, 40], rust: 0.5 });
+    T.paintOrange = TD.makePaintMaps({ seed: 62, base: [214, 96, 40], rust: 0.42 });
+    T.paintTeal = TD.makePaintMaps({ seed: 63, base: [36, 140, 150], rust: 0.45 });
+    T.paintYellow = TD.makePaintMaps({ seed: 64, base: [220, 174, 46], rust: 0.38 });
+    T.paintBlue = TD.makePaintMaps({ seed: 65, base: [46, 86, 170], rust: 0.4 });
+    T.paintCream = TD.makePaintMaps({ seed: 66, base: [206, 198, 178], rust: 0.4 });
+    T.cardboard = TD.makeCardboardMaps({ seed: 3 });
+    T.wood = TD.makeWoodMaps({ seed: 5 });
+    T.tarpBlue = TD.makeTarpMaps({ seed: 6, base: [30, 80, 100] });
+    T.rust = TD.makeRustMaps({ seed: 7 });
+    T.glassSmudge = TD.makeGlassMaps({ seed: 8 });
   }
 
   makeArcadeCanvas() {
@@ -165,12 +187,18 @@ export class World {
     M.metal = this.pbr(T.metal, { roughness: 0.8, metalness: 0.78, normalScale: 0.8, envMapIntensity: 0.9 });
     M.metalDark = this.pbr(T.metalDark, { roughness: 0.7, metalness: 0.7, normalScale: 0.75, envMapIntensity: 0.85 });
     M.steel = this.pbr(T.metal, { roughness: 0.55, metalness: 0.9, color: 0xb8c2d0, envMapIntensity: 1.0 });
-    M.paintOrange = this.pbr(tiled(T.metal, 1, 1), { roughness: 0.95, metalness: 0.2, color: 0xd65a2a, normalScale: 0.7 });
-    M.paintRed = this.pbr(tiled(T.metal, 1, 1), { roughness: 0.92, metalness: 0.25, color: 0xb9372c, normalScale: 0.7 });
-    M.paintTeal = this.pbr(tiled(T.metal, 1, 1), { roughness: 0.92, metalness: 0.25, color: 0x1f8c96, normalScale: 0.7 });
-    M.paintYellow = this.pbr(tiled(T.metal, 1, 1), { roughness: 0.9, metalness: 0.2, color: 0xdcae2e, normalScale: 0.7 });
-    M.paintBlue = this.pbr(tiled(T.metal, 1, 1), { roughness: 0.9, metalness: 0.25, color: 0x2c55a8, normalScale: 0.7 });
-    M.paintCream = this.pbr(tiled(T.metal, 1, 1), { roughness: 0.9, metalness: 0.15, color: 0xcfc7b4, normalScale: 0.7 });
+    M.paintOrange = this.pbr(tiled(T.paintOrange, 1, 1), { roughness: 1.0, metalness: 0.22, normalScale: 0.8, envMapIntensity: 0.45 });
+    M.paintRed = this.pbr(tiled(T.paintRed, 1, 1), { roughness: 1.0, metalness: 0.26, normalScale: 0.8, envMapIntensity: 0.45 });
+    M.paintTeal = this.pbr(tiled(T.paintTeal, 1, 1), { roughness: 1.0, metalness: 0.26, normalScale: 0.8, envMapIntensity: 0.45 });
+    M.paintYellow = this.pbr(tiled(T.paintYellow, 1, 1), { roughness: 1.0, metalness: 0.2, normalScale: 0.8, envMapIntensity: 0.45 });
+    M.paintBlue = this.pbr(tiled(T.paintBlue, 1, 1), { roughness: 1.0, metalness: 0.26, normalScale: 0.8, envMapIntensity: 0.45 });
+    M.paintCream = this.pbr(tiled(T.paintCream, 1, 1), { roughness: 1.0, metalness: 0.15, normalScale: 0.8, envMapIntensity: 0.45 });
+    M.paintWhite = this.pbr(tiled(T.paintCream, 1, 1), { roughness: 1.0, metalness: 0.14, color: 0xf0f0ec, normalScale: 0.8, envMapIntensity: 0.4 });
+    M.cardboard = this.pbr(T.cardboard, { roughness: 1.0, normalScale: 1.0, envMapIntensity: 0.25 });
+    M.woodPlank = this.pbr(T.wood, { roughness: 1.0, normalScale: 1.0, envMapIntensity: 0.25 });
+    M.tarp = this.pbr(T.tarpBlue, { roughness: 1.0, normalScale: 1.25, envMapIntensity: 0.35 });
+    M.rust = this.pbr(T.rust, { roughness: 1.0, metalness: 0.35, normalScale: 1.1, envMapIntensity: 0.35 });
+    M.glassSmudge = new THREE.MeshStandardMaterial({ color: 0x9fb6c8, roughness: 1.0, metalness: 0.55, roughnessMap: T.glassSmudge.roughnessMap, normalMap: T.glassSmudge.normalMap, normalScale: new THREE.Vector2(0.4, 0.4), envMapIntensity: 0.9 });
     M.rubber = new THREE.MeshStandardMaterial({ color: 0x0a0c11, roughness: 0.8, metalness: 0.0 });
     M.rubber2 = new THREE.MeshStandardMaterial({ color: 0x171a22, roughness: 0.72, metalness: 0.05 });
     M.plastic = new THREE.MeshStandardMaterial({ color: 0x1f2430, roughness: 0.62, metalness: 0.08 });
@@ -262,7 +290,7 @@ export class World {
     pm.dispose();
     // Software GL is slow at PMREM sampling, so only the hero materials get an env map.
     // Everything else is lit by the hemisphere, key, spots and points (and the wet ground uses its own reflection pass).
-    for (const k of ['metal', 'metalDark', 'steel', 'glass']) {
+    for (const k of ['metal', 'metalDark', 'steel', 'glass', 'paintRed', 'paintOrange', 'paintTeal', 'paintYellow', 'paintBlue', 'paintCream', 'rust', 'glassSmudge']) {
       // (metal + metalDark keep env specular; their diffuse ambient comes from the raised hemisphere light)
       if (this.M[k]) { this.M[k].envMap = this.envMap; this.M[k].needsUpdate = true; }
     }
@@ -296,6 +324,10 @@ export class World {
     this.ptShop = mkPoint(0xff8838, 34, 10, [-1.55, 1.85, -3.7]);
     this.ptArcade = mkPoint(0xff2f8f, 24, 9, [1.45, 1.8, -4.26]);
     this.ptMid = mkPoint(0x2fa8ff, 18, 13, [0.1, 4.6, -9.5]);
+    // detail-pass practicals: doorway spill, sodium lamp, caged bulb on the right wall
+    this.ptDoor = mkPoint(0xffa050, 5, 3.4, [-1.82, 0.7, -9.33]);
+    this.ptSodium = mkPoint(0xff8a3a, 9, 13, [1.35, 5.4, -6.7]);
+    this.ptBulb = mkPoint(0xffc070, 3.5, 4.6, [1.3, 2.4, -2.1]);
   }
 
   // ------------------------------------------------------------------ ground
@@ -331,7 +363,7 @@ export class World {
             if (uWet > 0.001) {
               vec4 rclip = uReflectMatrix * vec4(vWPos, 1.0);
               vec2 ruv = rclip.xy / max(0.0001, rclip.w);
-              vec2 distort = vec2((gmask.g - 0.5) * 0.011 + rip * 0.0018, (gmask.b - 0.5) * 0.008 + rip * 0.0045);
+              vec2 distort = vec2((gmask.g - 0.5) * 0.011 + rip * 0.0026, (gmask.b - 0.5) * 0.008 + rip * 0.0060);
               float spread = mix(0.012, 0.0034, puddle);
               vec3 refl = vec3(0.0);
               refl += texture2D(uReflection, clamp(ruv + distort, vec2(0.002), vec2(0.998))).rgb * 0.44;
@@ -339,9 +371,9 @@ export class World {
               refl += texture2D(uReflection, clamp(ruv + distort - vec2(0.0, spread), vec2(0.002), vec2(0.998))).rgb * 0.28;
               vec3 V = normalize(cameraPosition - vWPos);
               float fres = pow(1.0 - clamp(V.y, 0.0, 1.0), 1.8);
-              float wetK = uWet * mix(0.16 + 0.2 * gmask.g, 0.76, puddle) * mix(0.5, 1.0, fres);
-              gl_FragColor.rgb = gl_FragColor.rgb * (1.0 - puddle * 0.42 * uWet) + refl * wetK * vec3(0.8, 0.9, 1.0);
-              gl_FragColor.rgb += vec3(0.05, 0.085, 0.12) * smoothstep(0.55, 0.92, rip) * puddle * uRain;
+              float wetK = uWet * mix(0.16 + 0.2 * gmask.g, 0.84, puddle) * mix(0.5, 1.0, fres);
+              gl_FragColor.rgb = gl_FragColor.rgb * (1.0 - puddle * 0.44 * uWet) + refl * wetK * vec3(0.8, 0.9, 1.0);
+              gl_FragColor.rgb += vec3(0.05, 0.085, 0.12) * smoothstep(0.52, 0.9, rip) * puddle * uRain * 1.15;
             }
             #include <dithering_fragment>`);
       };
@@ -412,6 +444,12 @@ export class World {
       }
       const c = base * k;
       f.mesh.userData.neonMat.color.setRGB(c, c, c);
+    }
+    // lit windows breathe and flicker slightly
+    for (const f of this.winFlicker) {
+      let k = 0.93 + 0.06 * Math.sin(t * f.speed + f.phase) + 0.025 * Math.sin(t * f.speed * 3.1 + f.phase * 2.0);
+      if (f.buzz > 0) { const ph = (t * f.buzz + f.phase) % 1.0; if (ph < 0.05) k *= 0.6 + 0.22 * Math.sin(t * 72.0 + f.phase); }
+      f.mat.color.setRGB(f.base * k * f.tint[0], f.base * k * f.tint[1], f.base * k * f.tint[2]);
     }
     for (const fn of this.animators || []) fn(t, stage);
     if (this.poolList) for (const p of this.poolList) p.visible = stage >= 3;

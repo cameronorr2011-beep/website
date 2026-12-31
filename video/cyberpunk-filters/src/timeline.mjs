@@ -40,8 +40,8 @@ export const TRACK = {
 export const FIXES = [
   {
     n: 1, key: 'textures', name: 'PBR TEXTURES', sub: 'Procedural grime, decals and normal maps',
-    chip: 'MATERIAL PASS', spec: '4 procedural map sets · albedo + normal + roughness · zero image files',
-    hook: 'Grey clay gets grime, panels, posters and fabric.',
+    chip: 'MATERIAL PASS', spec: 'Procedural albedo + normal + roughness maps · painted metal, rust, wood, card, glass · zero image files',
+    hook: 'Grey clay gets grime, bricks, cracked paint, posters and stickers.',
   },
   {
     n: 2, key: 'neon', name: 'BLOOM + NEON', sub: 'HDR signs switch on, with soft bloom',
@@ -50,22 +50,22 @@ export const FIXES = [
   },
   {
     n: 3, key: 'lighting', name: 'RAY-TRACED LOOK', sub: 'Coloured bounce light, rim light and soft shadows',
-    chip: 'LIGHTING PASS', spec: 'Key + rim + neon spill lights · shadow map · contact AO',
+    chip: 'LIGHTING PASS', spec: 'Key + rim + neon spill · 7 caged wall lamps · tinted wall washes · shadow map · contact AO',
     hook: 'Warm shop light, pink rim, cold blue moon fill, real contact shadows.',
   },
   {
     n: 4, key: 'wet', name: 'WET REFLECTIONS', sub: 'Mirror-wet puddles and a soaked asphalt sheen',
-    chip: 'SURFACE PASS', spec: 'Planar reflection pass · puddle mask · roughness 0.04 in water',
+    chip: 'SURFACE PASS', spec: 'Planar reflection pass · 11 puddle mirrors · rain ripples bend the mirror · roughness 0.04 in water',
     hook: 'The street turns into a second skyline of mirrored neon.',
   },
   {
     n: 5, key: 'fog', name: 'VOLUMETRIC FOG', sub: 'Depth haze, light shafts and drifting steam',
-    chip: 'ATMOSPHERE PASS', spec: 'Exponential fog 0.0225 · 6 additive light cones · 44 steam sprites',
+    chip: 'ATMOSPHERE PASS', spec: 'Exponential fog 0.0225 · 6 additive light cones · 74 steam sprites · 320 dust motes',
     hook: 'Fog separates the layers and the signs cut through it.',
   },
   {
     n: 6, key: 'rain', name: 'RAIN + RIPPLES', sub: 'Wind-driven rain, splashes and puddle rings',
-    chip: 'WEATHER PASS', spec: '1,500 billboard streaks · 220 expanding ripple rings · GPU animated',
+    chip: 'WEATHER PASS', spec: '1,500 billboard streaks · 220 ripple rings · 18 drip impacts · GPU animated',
     hook: 'Rain gives the frame motion, scale and weather.',
   },
   {

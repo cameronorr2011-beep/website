@@ -1,6 +1,7 @@
 // Street props: hoverbike, crates, bins, cones, litter, a roof cat and a few micro stories.
 import * as THREE from 'three';
 import * as TX from './textures.js';
+import * as TD from './textures_detail.js';
 
 export function buildProps(W) {
   const M = W.M, T = W.T;
@@ -75,27 +76,31 @@ export function buildProps(W) {
     for (const sx of [-0.5, 0.5]) W.box(g, M.rubber2, [0.04, h * 0.9, d + 0.01], [sx * w, 0, 0], { raw: 0x393d44, cast: false });
     return g;
   };
-  crate(-1.7, 0.09, -1.32, 0.52, 0.36, 0.42, M.paintTeal, 0.08);
-  crate(-1.68, 0.09, -1.80, 0.56, 0.38, 0.44, M.paintOrange, -0.05);
-  crate(-1.71, 0.47, -1.56, 0.46, 0.31, 0.36, M.paintYellow, 0.14);
+  crate(1.8, 0.09, -3.02, 0.5, 0.36, 0.42, M.paintTeal, 0.08);
+  crate(1.76, 0.09, -3.50, 0.54, 0.38, 0.44, M.paintOrange, -0.05);
+  crate(1.78, 0.47, -3.25, 0.44, 0.31, 0.36, M.paintYellow, 0.14);
   crate(-1.7, 0.09, -6.72, 0.6, 0.44, 0.5, M.paintBlue, 0.04);
   crate(-1.69, 0.53, -6.74, 0.5, 0.32, 0.42, M.paintCream, -0.08);
   crate(1.78, 0.09, -6.95, 0.58, 0.42, 0.46, M.paintTeal, -0.04);
   crate(1.76, 0.51, -6.92, 0.48, 0.3, 0.4, M.paintOrange, 0.1);
-  // cardboard boxes (paper mat)
-  W.box(root, M.wood, [0.5, 0.34, 0.42], [1.72, 0.26, -1.35], { rot: [0, 0.2, 0], raw: 0x8a8275 });
-  W.box(root, M.wood, [0.38, 0.26, 0.34], [1.7, 0.56, -1.33], { rot: [0, -0.15, 0.03], raw: 0x8d8578 });
+  // cardboard boxes (corrugated maps, tape and print)
+  W.box(root, M.cardboard, [0.5, 0.34, 0.42], [1.86, 0.26, -6.22], { rot: [0, 0.2, 0], raw: 0x8a8275 });
+  W.box(root, M.cardboard, [0.38, 0.26, 0.34], [1.82, 0.55, -6.2], { rot: [0, -0.15, 0.03], raw: 0x8d8578 });
 
   // ============================================================ TRASH BAGS
-  const bagMat = new THREE.MeshStandardMaterial({ color: 0x0e1118, roughness: 0.34, metalness: 0.05, envMap: W.envMap, envMapIntensity: 0.9 });
+  const bagMaps = TD.makeTarpMaps({ seed: 14, base: [20, 24, 34], folds: 1.5 });
+  const bagMat = W.pbr(bagMaps, { roughness: 0.62, metalness: 0.05, normalScale: 1.15, envMapIntensity: 0.5 });
+  bagMat.envMap = W.envMap;
   const bag = (x, y, z, r, sy = 0.85, ry = 0) => {
     const m = W.add(root, new THREE.IcosahedronGeometry(r, 2), bagMat, { pos: [x, y + r * sy * 0.8, z], scale: [1.0, sy, 1.0], rot: [0, ry, 0], raw: 0x3a3e45 });
     W.cyl(root, bagMat, 0.045, 0.08, 0.12, [x, y + r * sy * 1.62, z], { seg: 8, raw: 0x34383f, cast: false });
     return m;
   };
-  bag(1.74, 0.09, -0.62, 0.29, 0.88, 0.2); bag(1.48, 0.09, -0.86, 0.25, 0.8, 1.1); bag(1.78, 0.09, -0.98, 0.24, 0.9, 2.2);
+  bag(1.86, 0.09, -1.34, 0.23, 0.9, 0.2); bag(1.56, 0.09, -1.3, 0.21, 0.82, 1.1); bag(1.72, 0.09, -1.42, 0.19, 0.86, 2.2);
   bag(-1.72, 0.09, -5.12, 0.27, 0.84, 0.7);
   bag(-1.45, 0.05, 0.75, 0.3, 0.85, 0.1);
+  // extra bags around the tipped bin (right, mid distance; added in the detail pass)
+  bag(1.2, 0.09, -7.62, 0.27, 0.86, 0.5); bag(1.52, 0.09, -7.78, 0.24, 0.82, 1.7); bag(1.84, 0.09, -7.95, 0.21, 0.88, 2.6);
 
   // ============================================================ TRAFFIC CONES
   const cone = (x, z, ry = 0) => {

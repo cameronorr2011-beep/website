@@ -92,54 +92,101 @@ export function buildCity(W) {
   addCable([-1.5, 6.2, -3.2], [1.9, 5.4, -3.6], 0.5, 0.012);
   addCable([-1.8, 5.8, -8.3], [1.7, 6.4, -8.0], 0.65, 0.014);
 
-  // ---------------------------------------------------------------- AC units, balconies, ladders
+  // ---------------------------------------------------------------- AC units (shroud, fan blades, guard, brackets), balconies, ladders
   const acUnit = (side, y, z) => {
-    const x = side < 0 ? -1.86 : 1.86;
+    const x = side < 0 ? -1.86 : 1.86, fx = side < 0 ? 1 : -1; // fx: direction the fan face looks (into the alley)
     W.box(root, M.metal, [0.36, 0.48, 0.72], [x, y, z], { raw: 0x666c75 });
-    W.box(root, M.rubber, [0.02, 0.34, 0.56], [x + (side < 0 ? 0.19 : -0.19), y, z], { raw: 0x2c3036, cast: false });
-    W.cyl(root, M.metalDark, 0.19, 0.19, 0.03, [x + (side < 0 ? 0.205 : -0.205), y, z - 0.06], { rot: [0, 0, Math.PI / 2], seg: 18, raw: 0x474c54 });
-    W.cyl(root, M.rubber, 0.04, 0.04, 0.05, [x + (side < 0 ? 0.21 : -0.21), y, z - 0.06], { rot: [0, 0, Math.PI / 2], seg: 10, raw: 0x2b2e34 });
-    for (let k = 0; k < 4; k++) W.box(root, M.metalDark, [0.026, 0.022, 0.64], [x + (side < 0 ? 0.212 : -0.212), y - 0.15 + k * 0.1, z - 0.06], { raw: 0x3d424a, cast: false });
-    for (const dz of [-0.26, 0.26]) W.box(root, M.metalDark, [0.46, 0.045, 0.05], [x + (side < 0 ? 0.06 : -0.06), y - 0.28, z + dz], { raw: 0x4b5058, cast: false });
+    W.box(root, M.rust, [0.385, 0.032, 0.745], [x, y + 0.256, z], { raw: 0x625b54, cast: false });
+    W.box(root, M.rust, [0.385, 0.032, 0.745], [x, y - 0.256, z], { raw: 0x625b54, cast: false });
+    const px = x + fx * 0.185;
+    // dark fan recess, shroud ring and hub
+    W.cyl(root, M.rubber, 0.182, 0.182, 0.02, [px, y, z - 0.02], { rot: [0, 0, Math.PI / 2], seg: 22, raw: 0x2c3036, cast: false });
+    W.cyl(root, M.metalDark, 0.208, 0.208, 0.04, [px + fx * 0.012, y, z - 0.02], { rot: [0, 0, Math.PI / 2], seg: 24, open: true, raw: 0x474c54, cast: false });
+    W.cyl(root, M.metalDark, 0.048, 0.052, 0.06, [px + fx * 0.02, y, z - 0.02], { rot: [0, 0, Math.PI / 2], seg: 12, raw: 0x3a3f47, cast: false });
+    // seven pitched fan blades
+    for (let k = 0; k < 7; k++) {
+      const a = k / 7 * Math.PI * 2 + 0.3;
+      W.box(root, M.metal, [0.014, 0.15, 0.06], [px + fx * 0.022, y + Math.cos(a) * 0.1, z - 0.02 + Math.sin(a) * 0.1], { rot: [a + 0.55, 0.42, 0], raw: 0x565c66, cast: false });
+    }
+    // guard bars over the fan + side vents
+    for (let k = 0; k < 5; k++) W.box(root, M.metalDark, [0.02, 0.018, 0.4], [px + fx * 0.038, y - 0.16 + k * 0.08, z - 0.02], { raw: 0x3d424a, cast: false });
+    for (let k = 0; k < 3; k++) W.box(root, M.rubber2, [0.02, 0.03, 0.2], [px + fx * 0.008, y - 0.14 + k * 0.06, z + 0.28], { raw: 0x30343b, cast: false });
+    // wall brackets, diagonal legs and a copper drain line
+    for (const dz of [-0.26, 0.26]) {
+      W.box(root, M.metalDark, [0.46, 0.045, 0.05], [x + (side < 0 ? 0.06 : -0.06), y - 0.3, z + dz], { raw: 0x4b5058, cast: false });
+      W.box(root, M.metalDark, [0.04, 0.36, 0.045], [x + (side < 0 ? -0.14 : 0.14), y - 0.14, z + dz], { rot: [0, 0, side < 0 ? 0.55 : -0.55], raw: 0x464b53, cast: false });
+    }
+    W.cyl(root, M.metalDark, 0.016, 0.016, 0.52, [x + fx * 0.1, y - 0.33, z + 0.24], { rot: [0, 0, fx * 0.4], seg: 6, raw: 0x3f444c, cast: false });
   };
-  acUnit(-1, 4.85, -4.5); acUnit(-1, 6.3, -7.6); acUnit(1, 4.55, -6.1); acUnit(1, 6.6, -8.9); acUnit(1, 3.9, -9.7);
+  acUnit(-1, 3.62, -3.55); acUnit(-1, 4.85, -4.5); acUnit(-1, 6.3, -7.6); acUnit(1, 4.55, -6.1); acUnit(1, 6.6, -8.9); acUnit(1, 3.86, -9.7);
+  // window AC hanging under a right-wall window
+  W.box(root, M.metal, [0.34, 0.3, 0.62], [1.88, 3.86, -5.4], { raw: 0x666c75 });
+  W.box(root, M.rubber, [0.02, 0.22, 0.5], [1.7, 3.86, -5.4], { raw: 0x2c3036, cast: false });
+  for (let k = 0; k < 4; k++) W.box(root, M.metalDark, [0.024, 0.02, 0.52], [1.69, 3.79 + k * 0.05, -5.4], { raw: 0x3d424a, cast: false });
 
-  // fire-escape balcony + ladder on the right, z -7.0 .. -9.2, y 4.15
-  W.box(root, M.metalDark, [0.62, 0.06, 2.4], [1.76, 4.15, -8.1], { raw: 0x4c5159 });
-  for (let k = 0; k < 7; k++) W.cyl(root, M.metalDark, 0.018, 0.018, 0.82, [1.46, 4.57, -6.96 - k * 0.38], { seg: 6, raw: 0x474c54, cast: false });
-  W.cyl(root, M.metalDark, 0.026, 0.026, 2.4, [1.46, 4.98, -8.1], { rot: [Math.PI / 2, 0, 0], seg: 6, raw: 0x474c54, cast: false });
-  for (const dz of [-7.3, -8.9]) {
-    W.cyl(root, M.metalDark, 0.03, 0.03, 1.25, [1.48, 3.52, dz], { seg: 8, raw: 0x474c54 });
-    W.cyl(root, M.metalDark, 0.022, 0.022, 0.6, [1.72, 4.45, dz], { rot: [0, 0, -0.85], seg: 6, raw: 0x474c54, cast: false });
+  // fire escape: slatted landing + full railing + stair flight + lower landing + drop ladder (right, z -5.6 .. -9.3)
+  const FE = W.group(root, 'fireEscape');
+  W.box(FE, M.rust, [0.62, 0.05, 2.4], [1.76, 4.13, -8.1], { raw: 0x5a544e });
+  for (let k = 0; k < 9; k++) W.box(FE, M.metalDark, [0.66, 0.026, 0.2], [1.76, 4.165, -7.0 - k * 0.275], { raw: 0x474c54, cast: false });
+  for (const dz of [-6.95, -8.05, -9.25]) {
+    W.cyl(FE, M.metalDark, 0.032, 0.032, 0.86, [1.48, 3.72, dz], { seg: 8, raw: 0x474c54 });
+    W.cyl(FE, M.metalDark, 0.022, 0.022, 0.78, [1.5, 3.9, dz], { rot: [0, 0, side0(-0.85)], seg: 6, raw: 0x474c54, cast: false });
   }
-  // ladder rungs on balcony edge
-  for (let k = 0; k < 6; k++) W.box(root, M.metalDark, [0.5, 0.022, 0.035], [1.77, 4.22 + k * 0.13, -6.92], { raw: 0x444950, cast: false });
+  function side0(v) { return v; }
+  // railing: top rail, mid rail, front balusters and end balusters
+  W.cyl(FE, M.metalDark, 0.028, 0.028, 2.44, [1.46, 4.99, -8.1], { rot: [Math.PI / 2, 0, 0], seg: 8, raw: 0x454a52, cast: false });
+  W.cyl(FE, M.metalDark, 0.018, 0.018, 2.44, [1.46, 4.56, -8.1], { rot: [Math.PI / 2, 0, 0], seg: 6, raw: 0x454a52, cast: false });
+  for (let k = 0; k < 9; k++) W.cyl(FE, M.metalDark, 0.013, 0.013, 0.9, [1.46, 4.57, -6.92 - k * 0.295], { seg: 6, raw: 0x474c54, cast: false });
+  for (const ez of [-6.92, -9.3]) {
+    W.cyl(FE, M.metalDark, 0.028, 0.028, 0.62, [1.76, 4.99, ez], { rot: [0, 0, Math.PI / 2], seg: 8, raw: 0x454a52, cast: false });
+    W.cyl(FE, M.metalDark, 0.018, 0.018, 0.62, [1.76, 4.56, ez], { rot: [0, 0, Math.PI / 2], seg: 6, raw: 0x454a52, cast: false });
+    for (let k = 0; k < 4; k++) W.cyl(FE, M.metalDark, 0.013, 0.013, 0.9, [1.62 + k * 0.14, 4.57, ez], { seg: 6, raw: 0x474c54, cast: false });
+  }
+  // stair flight down toward the camera side to a small lower landing
+  for (let k = 0; k < 7; k++) {
+    W.box(FE, M.rust, [0.56, 0.03, 0.17], [1.76, 4.05 - k * 0.185, -6.86 + k * 0.17], { raw: 0x5a544e, cast: false });
+  }
+  for (const sx of [1.5, 2.02]) {
+    W.cyl(FE, M.metalDark, 0.03, 0.03, 1.66, [sx, 3.5, -6.32], { rot: [0.82, 0, 0], seg: 6, raw: 0x474c54 });
+  }
+  W.cyl(FE, M.metalDark, 0.024, 0.024, 1.7, [1.47, 4.35, -6.32], { rot: [0.82, 0, 0], seg: 6, raw: 0x454a52, cast: false });
+  for (let k = 0; k < 4; k++) W.cyl(FE, M.metalDark, 0.014, 0.014, 0.92, [1.47, 3.92 - k * 0.285, -6.74 + k * 0.28], { seg: 6, raw: 0x474c54, cast: false });
+  // lower landing + rails + drop ladder
+  W.box(FE, M.rust, [0.6, 0.045, 0.56], [1.76, 2.86, -5.66], { raw: 0x5a544e, cast: false });
+  W.cyl(FE, M.metalDark, 0.024, 0.024, 0.58, [1.47, 3.35, -5.66], { rot: [Math.PI / 2, 0, 0], seg: 6, raw: 0x454a52, cast: false });
+  for (const ez of [-5.4, -5.92]) { W.cyl(FE, M.metalDark, 0.02, 0.02, 0.95, [1.47, 3.34, ez], { seg: 6, raw: 0x474c54, cast: false }); W.cyl(FE, M.metalDark, 0.02, 0.02, 0.95, [1.76, 3.34, ez], { seg: 6, raw: 0x474c54, cast: false }); W.cyl(FE, M.metalDark, 0.02, 0.02, 0.6, [1.62, 3.8, ez], { rot: [0, 0, Math.PI / 2], seg: 6, raw: 0x474c54, cast: false }); }
+  for (const lx of [1.9, 2.02]) W.cyl(FE, M.metalDark, 0.02, 0.02, 1.1, [lx, 2.35, -5.96], { seg: 6, raw: 0x474c54, cast: false });
+  for (let k = 0; k < 5; k++) W.cyl(FE, M.metalDark, 0.013, 0.013, 0.16, [1.96, 1.9 + k * 0.24, -5.96], { rot: [0, 0, Math.PI / 2], seg: 6, raw: 0x474c54, cast: false });
 
-  // ---------------------------------------------------------------- lit windows on side walls
-  const winStates = (tex) => {
+  // ---------------------------------------------------------------- lit windows with room interiors, frames, sills and mullions
+  const winStates = (tex, { tint = [1.25, 1.25, 1.25], base = 1.25, flick = 0, buzz = 0 } = {}) => {
     const map = tex.clone(); map.needsUpdate = true; map.wrapS = map.wrapT = THREE.ClampToEdgeWrapping;
     const dim = new THREE.MeshBasicMaterial({ map, color: 0x2a2c32, toneMapped: false });
-    const bright = new THREE.MeshBasicMaterial({ map, color: new THREE.Color(1.25, 1.25, 1.25), toneMapped: false, fog: false });
+    const bright = new THREE.MeshBasicMaterial({ map, color: new THREE.Color(base * tint[0], base * tint[1], base * tint[2]), toneMapped: false, fog: false });
+    if (flick > 0 || buzz > 0) W.winFlicker.push({ mat: bright, base, tint, speed: flick || 2.0, buzz, phase: W.winFlicker.length * 1.7 + 0.4 });
     const raw = W.rawMat(0x545a63);
     return [raw, dim, bright];
   };
-  const addWin = (side, z, y, w, h, tex, lit = true) => {
-    const x = side < 0 ? -2.045 : 2.045, ry = side < 0 ? Math.PI / 2 : -Math.PI / 2;
-    W.box(root, M.metalDark, [0.10, h + 0.14, w + 0.14], [x + (side < 0 ? 0.01 : -0.01), y, z], { raw: 0x474c54, cast: false });
-    const states = winStates(tex);
-    const g = new THREE.PlaneGeometry(w, h);
-    W.addStates(root, g, states, { pos: [x + (side < 0 ? 0.065 : -0.065), y, z], rot: [0, ry, 0], visibleFrom: 0, cast: false, receive: false });
-    W.box(root, M.metalDark, [0.05, 0.035, w], [x + (side < 0 ? 0.075 : -0.075), y, z], { raw: 0x3c4047, cast: false });
-    W.box(root, M.metalDark, [0.05, h, 0.035], [x + (side < 0 ? 0.075 : -0.075), y, z], { raw: 0x3c4047, cast: false });
+  const addWin = (side, z, y, w, h, tex, opts = {}) => {
+    const x = side < 0 ? -2.045 : 2.045, ry = side < 0 ? Math.PI / 2 : -Math.PI / 2, o = side < 0 ? 1 : -1;
+    W.box(root, M.metalDark, [0.10, h + 0.16, w + 0.16], [x + o * 0.01, y, z], { raw: 0x474c54, cast: false });
+    W.addStates(root, new THREE.PlaneGeometry(w, h), winStates(tex, opts), { pos: [x + o * 0.066, y, z], rot: [0, ry, 0], visibleFrom: 0, cast: false, receive: false });
+    // mullions, sill and drip ledge
+    W.box(root, M.metalDark, [0.05, 0.032, w], [x + o * 0.078, y + h * 0.12, z], { raw: 0x3c4047, cast: false });
+    W.box(root, M.metalDark, [0.05, h, 0.032], [x + o * 0.078, y, z - w * 0.16], { raw: 0x3c4047, cast: false });
+    W.box(root, M.rust, [0.17, 0.05, w + 0.24], [x + o * 0.07, y - h / 2 - 0.09, z], { raw: 0x625b54, cast: false });
+    W.box(root, M.metalDark, [0.12, 0.04, w + 0.2], [x + o * 0.04, y + h / 2 + 0.1, z], { raw: 0x424850, cast: false });
   };
-  addWin(-1, -6.7, 4.55, 0.95, 1.15, T.windowA);
-  addWin(-1, -8.5, 4.55, 0.95, 1.15, T.windowB);
-  addWin(-1, -7.6, 5.95, 1.05, 1.25, T.windowC);
-  addWin(-1, -9.9, 4.45, 1.0, 1.15, T.windowA);
-  addWin(1, -5.4, 4.65, 1.0, 1.2, T.windowB);
-  addWin(1, -7.6, 5.95, 1.05, 1.25, T.windowA);
-  addWin(1, -9.8, 6.1, 1.05, 1.3, T.windowC);
-  addWin(-1, -3.3, 4.75, 1.0, 1.15, T.windowC);
+  addWin(-1, -6.7, 4.55, 0.95, 1.15, T.roomWarm, { base: 1.22, flick: 1.6 });
+  addWin(-1, -8.5, 4.55, 0.95, 1.15, T.roomTv, { base: 1.25, tint: [0.8, 1.05, 1.3], flick: 6.0, buzz: 0.41 });
+  addWin(-1, -7.6, 5.95, 1.05, 1.25, T.roomBlinds, { base: 1.16, flick: 1.2 });
+  addWin(-1, -9.9, 4.45, 1.0, 1.15, T.roomGreen, { base: 1.14, tint: [0.78, 1.15, 0.95], flick: 1.0 });
+  addWin(1, -5.4, 4.65, 1.0, 1.2, T.roomNeon, { base: 1.25, tint: [1.25, 0.9, 1.18], flick: 2.4 });
+  addWin(1, -7.6, 5.95, 1.05, 1.25, T.roomWarm, { base: 1.16, flick: 1.4 });
+  addWin(1, -9.8, 6.1, 1.05, 1.3, T.roomCool, { base: 1.16, tint: [0.85, 1.05, 1.25], flick: 2.0, buzz: 0.23 });
+  addWin(-1, -3.3, 4.75, 1.0, 1.15, T.roomNeon, { base: 1.12, flick: 2.8 });
+  addWin(-1, -4.65, 4.6, 0.95, 1.15, T.roomCool, { base: 1.12, tint: [0.85, 1.05, 1.25], flick: 1.5 });
+  addWin(1, -3.95, 3.74, 0.9, 1.05, T.roomTv, { base: 1.18, tint: [0.8, 1.05, 1.3], flick: 5.2, buzz: 0.31 });
 
   // ---------------------------------------------------------------- overhead bridge at z = -10.8
   W.box(root, M.wallDark, [4.9, 0.86, 1.25], [0, 4.82, -10.9], { raw: 0x5e636c });

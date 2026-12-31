@@ -23,16 +23,49 @@ fonts. No models, textures, HDRI or sound effects are downloaded or loaded.
 
 The ten fixes, cumulative (each stage keeps the ones before it):
 
-1. **PBR textures** — 4 procedural map sets (albedo + normal + roughness), grime, decals, fabric.
+1. **PBR textures** — procedural albedo + normal + roughness maps for brick, concrete, painted metal (chips, rust, grime), corrugated card, wood, tarp, glass and rust; poster, sticker, flyer, graffiti, crack and oil decals.
 2. **Bloom + neon** — HDR emissive signs and tubes, soft-knee bloom, ACES tone map.
-3. **Ray-traced look** — key, rim, neon spill and fill lights, shadow map, contact shading.
-4. **Wet reflections** — planar reflection pass, puddle mask, glossy asphalt and water.
-5. **Volumetric fog** — exponential fog, additive light cones, drifting steam sprites.
-6. **Rain + ripples** — 1,500 GPU-animated streaks, 220 expanding puddle rings.
+3. **Ray-traced look** — key, rim, neon spill and fill lights, 7 caged wall lamps, tinted wall washes, shadow map, contact shading.
+4. **Wet reflections** — planar reflection pass, wet-asphalt mask and 11 mirror puddle meshes that bend with the rain ripples.
+5. **Volumetric fog** — exponential fog, additive light cones, 74 drifting steam sprites (two big plumes plus low manhole and gutter vents), 320 dust motes.
+6. **Rain + ripples** — 1,500 GPU-animated streaks, 220 expanding puddle rings, 18 falling drips that strike puddles with splash rings.
 7. **Depth of field** — depth-based circle of confusion, focus locked to the runner.
 8. **Colour grade** — filmic split-tone, saturation 1.19, contrast 1.15.
 9. **Chromatic aberration** — radial RGB split at the frame edges.
 10. **Film grain + vignette** — animated 4.4 % luma grain, elliptical vignette 0.31.
+
+## Detail pass (v2)
+
+Cameron's note on v1 was that the film "lacks extreme detail". v2 keeps the same
+length, the same 10 fixes in the same order, the same music edit and the same
+hook. Only the scene and the surfaces got denser:
+
+- **Street** — 11 puddle mirrors with rain ripples, cracks, oily sheen, two
+  manholes with bolts and key slots, curb joints and rust chips, gutter grates
+  and drain inlets, bollards, a bike rack with a parked bicycle, a tipped bin
+  with spill, fish crates, leaning cardboard, a pallet, a hose coil, ground
+  cables, moss and weeds, leaves, paper scraps, flyers, cans, bottle, butts and
+  glass shards.
+- **Walls and fixtures** — 1024 px brick and concrete maps with per-brick tone,
+  chips, broken faces, moss, pour lines, tie holes and cracks; grime streaks,
+  base grime, graffiti tags, torn poster underlays, taped flyers and about 25
+  stickers; louver and round vents, fuse boxes, power meters, a breaker box,
+  conduit runs; drainpipes with hoppers, brackets, shoes and a tap; caged
+  bulkhead lamps; two service doors with handles, hinges, locks and a lit step;
+  a dented roller shutter with padlock; AC units with fan blades and guards;
+  a slatted fire escape with drop ladder; 10 lit windows with room interiors
+  (warm, TV, blinds, green, neon, cool) and slight flicker.
+- **Life** — three strings of bulbs that flicker and buzz, a swinging hanging
+  sign at the arcade entrance, loose hanging cables, fluttering flyers, 18
+  falling drips with splash rings, curling steam from the manhole and gutter
+  grates, dust motes in the light, a far walker with an umbrella and blinking
+  tower beacons.
+- **Render** — the 3D scene is now rasterised at native 1080×1920
+  (`RENDER_SCALE = 1.0`, no upscale), and the reflection target went from 0.36
+  to 0.48 scale.
+
+The v1 master and review copy are kept under `renders/v1/` (not committed);
+four v1 frames for comparison are in `qa/v1_refs/`.
 
 ## Music
 
@@ -70,6 +103,9 @@ video/cyberpunk-filters/
   src/
     timeline.mjs    edit timeline + beat grid + fix copy (single source of truth)
     textures.js     procedural canvas textures (albedo / normal / roughness / decals)
+    textures_detail.js  paint, card, wood, tarp, rust, glass maps + decal canvases
+    details.js      detail pass hub (ground, walls, fixtures, life)
+    details_ground.js / details_walls.js / details_fixtures.js / details_life.js
     post.js         PostPipeline: scene RT, reflection RT, bloom, DOF, grade, CA, grain, vignette
     core.js         renderer, ground (wet look), lighting rig, env, camera, post wiring
     city.js         buildings, windows, cables, pipes, far skyline
@@ -120,10 +156,11 @@ numpy/scipy/soundfile/pillow/librosa for the audio and QA scripts.
    node src/render.mjs frames --from 0 --to 1619 --out renders/frames --quality 95
    ```
 
-   The 3D scene is rendered at 0.8 scale into post-processing targets and
-   upscaled in the final composite; DOM typography is laid out and captured at
-   full 1080×1920 so titles stay sharp. A single Chromium/SwiftShader process is
-   used on purpose: parallel workers were slower on 4 cores.
+   The 3D scene is rasterised at native 1080×1920 (`RENDER_SCALE = 1.0` in
+   `src/main.js`; v1 used 0.8 and upscaled). DOM typography is laid out and
+   captured at 1080×1920 too, so titles stay sharp. A single
+   Chromium/SwiftShader process is used on purpose: parallel workers were slower
+   on 4 cores.
 
 4. **Audio mix** — rebuild `audio/mix.wav` from the official WAV (kept outside
    git, e.g. `.cache/cp-audio/highforever_official.wav`):

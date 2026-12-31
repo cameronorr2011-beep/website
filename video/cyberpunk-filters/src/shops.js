@@ -1,6 +1,7 @@
 // Ramen stall, arcade front, vending machines, neon blade signs, posters and coloured light pools.
 import * as THREE from 'three';
 import * as TX from './textures.js';
+import * as TD from './textures_detail.js';
 import { addNeon } from './neon.js';
 
 export function buildShops(W) {
@@ -168,6 +169,13 @@ export function buildShops(W) {
     W.addStates(g, new THREE.BoxGeometry(w - 0.2, 0.028, 0.035), stripMat(stripCol), { pos: [0, h + 0.03, d / 2 - 0.02], cast: false, receive: false });
     // side vents
     for (let k = 0; k < 5; k++) W.box(g, M.rubber2, [0.02, 0.034, d * 0.5], [w / 2 + 0.004, 0.45 + k * 0.07, 0], { raw: 0x363a41, cast: false });
+    // delivery flap, coin panel, rubber feet (detail pass)
+    W.box(g, M.rubber2, [w - 0.3, 0.19, 0.05], [0, 0.42, d / 2 + 0.02], { raw: 0x2e3238, cast: false });
+    W.box(g, M.metal, [w - 0.24, 0.03, 0.06], [0, 0.525, d / 2 + 0.032], { raw: 0x656b74, cast: false });
+    W.box(g, M.metalDark, [0.15, 0.3, 0.03], [w / 2 - 0.13, 0.86, d / 2 + 0.022], { raw: 0x4a4f57, cast: false });
+    W.cyl(g, M.rubber2, 0.012, 0.012, 0.03, [w / 2 - 0.13, 0.94, d / 2 + 0.04], { rot: [Math.PI / 2, 0, 0], seg: 8, raw: 0x2c3036, cast: false });
+    for (let k = 0; k < 3; k++) W.box(g, M.rubber2, [0.05, 0.03, 0.02], [w / 2 - 0.13, 0.82 - k * 0.05, d / 2 + 0.04], { raw: 0x22262c, cast: false });
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) W.cyl(g, M.rubber, 0.042, 0.048, 0.05, [sx * (w / 2 - 0.08), -0.06, sz * (d / 2 - 0.08)], { seg: 8, raw: 0x30343b, cast: false });
     return g;
   };
   W.vendRight = vending(root, { x: 1.72, z: -1.92, ry: -Math.PI / 2, tex: T.vendA, bodyMat: M.paintRed, stripCol: [1.0, 0.25, 0.6] });
@@ -219,7 +227,7 @@ export function buildShops(W) {
     [-1, -5.86, 2.18, 0.55, 0.74, T.posterB, 0.02], [-1, -6.42, 1.38, 0.50, 0.68, T.posterA, -0.04],
     [-1, -8.35, 1.95, 0.64, 0.86, T.posterC, 0.035], [-1, -9.45, 2.62, 0.46, 0.62, T.posterA, -0.06],
     [1, -6.62, 1.62, 0.55, 0.74, T.posterD, 0.03], [1, -7.35, 2.42, 0.50, 0.68, T.posterB, -0.05],
-    [1, -8.85, 1.92, 0.62, 0.84, T.posterC, 0.04], [1, -10.35, 2.35, 0.50, 0.68, T.posterD, -0.03],
+    [1, -11.25, 1.95, 0.62, 0.84, T.posterC, 0.04], [1, -10.35, 2.35, 0.50, 0.68, T.posterD, -0.03],
     [-1, -10.3, 1.88, 0.56, 0.76, T.posterD, 0.02], [1, -9.4, 3.1, 0.42, 0.56, T.posterA, 0.08],
   ];
   for (const [side, z, y, w, h, tex, rz] of posters) {
@@ -229,6 +237,29 @@ export function buildShops(W) {
     // duct-tape corners (present only with the poster)
     for (const [dy, dz] of [[h / 2 - 0.03, w / 2 - 0.04], [h / 2 - 0.03, -w / 2 + 0.04]]) {
       W.box(root, M.paper, [0.012, 0.035, 0.09], [x + (side < 0 ? 0.016 : -0.016), y + dy, z + dz], { rot: [0, 0, 0.5], raw: 0x9d988d, cast: false, receive: false, visibleFrom: 1 });
+    }
+  }
+
+  // ============================================================ PAINTED SHOP SIGNAGE (Fix 01)
+  const paintPanelTex = (opts) => { const map = TX.canvasTex(TD.makePaintedSignCanvas(opts), { srgb: true, wrap: false }); return map; };
+  const panelMat = (tex, extra = {}) => new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, metalness: 0.05, envMapIntensity: 0.35, ...extra });
+  {
+    // lettering along the ramen awning valance
+    const t = paintPanelTex({ text: 'NIGHT OWL RAMEN  ·  HOT BROTH  ·  OPEN 24H', bg: '#8e1f20', ink: '#f4e8cd', accent: '#f4e8cd', w: 1400, h: 96, border: false, seed: 4 });
+    const m = panelMat(t);
+    W.addStates(root, new THREE.PlaneGeometry(3.3, 0.17), [null, m, m], { pos: [-1.066, 2.615, -3.78], rot: [0, Math.PI / 2, 0], visibleFrom: 1, cast: false, receive: false });
+    // painted board above the arcade opening (lit by the pink spill)
+    const t2 = paintPanelTex({ text: 'VOID ARCADE', sub: 'TOKENS  ·  PRIZES  ·  OPEN ALL NIGHT', bg: '#11131c', ink: '#f2ecdc', accent: '#35e7ff', icon: 'arrow', w: 1024, h: 230, seed: 9 });
+    const m2 = panelMat(t2);
+    W.box(root, M.metalDark, [0.07, 0.5, 2.5], [2.055, 2.74, -4.40], { raw: 0x484d55, cast: false });
+    W.box(root, M.rust, [0.095, 0.035, 2.58], [2.025, 3.0, -4.40], { raw: 0x5c5650, cast: false });
+    W.box(root, M.rust, [0.095, 0.035, 2.58], [2.025, 2.48, -4.40], { raw: 0x5c5650, cast: false });
+    W.addStates(root, new THREE.PlaneGeometry(2.4, 0.44), [null, m2, m2], { pos: [2.012, 2.74, -4.40], rot: [0, -Math.PI / 2, 0], visibleFrom: 1, cast: false, receive: false });
+    // two gooseneck lamps over the board
+    for (const gz of [-3.55, -5.25]) {
+      W.cyl(root, M.metalDark, 0.02, 0.02, 0.34, [1.9, 3.16, gz], { rot: [0, 0, Math.PI / 2 - 0.35], seg: 6, raw: 0x4a4f57, cast: false });
+      W.cyl(root, M.metalDark, 0.075, 0.04, 0.09, [1.74, 3.26, gz], { seg: 12, raw: 0x4a4f57, cast: false });
+      W.addStates(root, new THREE.SphereGeometry(0.032, 10, 8), stripMat([1.0, 0.7, 0.4]), { pos: [1.74, 3.21, gz], cast: false, receive: false });
     }
   }
 

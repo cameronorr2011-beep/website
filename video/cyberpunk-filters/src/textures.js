@@ -13,7 +13,7 @@ export function mulberry32(a) {
   };
 }
 
-function hash2(x, y, s = 0) {
+export function hash2(x, y, s = 0) {
   let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 1442695041)) | 0;
   h = Math.imul(h ^ (h >>> 13), 1274126177);
   h ^= h >>> 16;
@@ -69,7 +69,7 @@ export function canvasTex(canvas, { srgb = true, repeat = null, wrap = true, ani
   return t;
 }
 
-function normalFromHeight(height, w, h, strength = 2.0, wrap = true) {
+export function normalFromHeight(height, w, h, strength = 2.0, wrap = true) {
   const c = makeCanvas(w, h), ctx = c.getContext('2d'), img = ctx.createImageData(w, h), d = img.data;
   const W = (i) => wrap ? ((i % w) + w) % w : Math.max(0, Math.min(w - 1, i));
   const H = (j) => wrap ? ((j % h) + h) % h : Math.max(0, Math.min(h - 1, j));
@@ -86,7 +86,7 @@ function normalFromHeight(height, w, h, strength = 2.0, wrap = true) {
 }
 
 // Generates a grayscale-ish roughness canvas from a callback returning 0..1 (0 smooth, 1 rough).
-function mapCanvas(w, h, fn) {
+export function mapCanvas(w, h, fn) {
   const c = makeCanvas(w, h), ctx = c.getContext('2d'), img = ctx.createImageData(w, h), d = img.data;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const col = fn(x / w, y / h, x, y), i = (y * w + x) * 4;
@@ -191,7 +191,7 @@ export function makeGroundMask(seed = 900) {
 // Brick, concrete, corrugated shutter, metal
 // ---------------------------------------------------------------------------
 export function makeBrickMaps({ seed = 1, base = [76, 62, 58], mortar = [40, 40, 44], repeat = [1, 1] } = {}) {
-  const S = 512, height = new Float32Array(S * S);
+  const S = 1024, height = new Float32Array(S * S);
   const albedo = makeCanvas(S, S), actx = albedo.getContext('2d'), img = actx.createImageData(S, S), d = img.data;
   const rows = 16, cols = 5.333; // bricks per tile
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
@@ -199,44 +199,73 @@ export function makeBrickMaps({ seed = 1, base = [76, 62, 58], mortar = [40, 40,
     const row = Math.floor(v * rows), fy = v * rows - row;
     const offset = (row % 2) * 0.5;
     const colf = u * cols + offset, col = Math.floor(colf), fx = colf - col;
-    const bh = hash2(col, row, seed * 13 + 5), bh2 = hash2(col + 7, row + 3, seed * 7 + 11);
+    const bh = hash2(col, row, seed * 13 + 5), bh2 = hash2(col + 7, row + 3, seed * 7 + 11), bh3 = hash2(col + 3, row + 9, seed * 5 + 29);
     const mx = Math.min(fx, 1 - fx) / cols, my = Math.min(fy, 1 - fy) / rows;
     const edge = Math.min(mx, my);
-    const mortarW = 0.0022 + hash2(col, row, 81) * 0.0012;
+    const mortarW = 0.0020 + hash2(col, row, 81) * 0.0016;
+    const bevel = Math.min(1, Math.max(0, (edge - mortarW) / 0.0055));
+    // chipped / spalled corners on roughly one brick in seven
+    const cdx = Math.min(fx, 1 - fx), cdy = Math.min(fy, 1 - fy);
+    const cnum = Math.hypot(cdx * 5.333, cdy * 16) / 0.030;
+    const chipR = hash2(col * 3 + 1, row * 5 + 2, seed + 101) > 0.86 ? 0.55 + hash2(col, row, seed + 103) * 0.6 : 0;
+    const chipped = chipR > 0 && cnum < chipR && hash2(Math.floor(cdx * 40), Math.floor(cdy * 40), seed + 107) > 0.3;
+    const broken = bh3 < 0.035; // a few missing / broken faces
     const isMortar = edge < mortarW * 1.2;
-    const bevel = Math.min(1, Math.max(0, (edge - mortarW) / 0.006));
-    const n1 = fbmP(u * 9, v * 9, 9, seed + 2, 4), n2 = fbmP(u * 40, v * 40, 40, seed + 9, 2);
+    const n1 = fbmP(u * 9, v * 9, 9, seed + 2, 4), n2 = fbmP(u * 46, v * 46, 46, seed + 9, 2), n3 = fbmP(u * 150, v * 150, 150, seed + 13, 2);
     const grime = fbmP(u * 3.2, v * 2.2, 4, seed + 17, 4);
     const streak = Math.pow(fbmP(u * 14, v * 1.4, 14, seed + 23, 3), 2.2);
+    const efflor = Math.max(0, fbmP(u * 5 + 3, v * 5 + 7, 5, seed + 61, 4) - 0.56) * 2.2;
+    const mossN = Math.max(0, fbmP(u * 6 + 9, v * 6 + 2, 6, seed + 71, 4) - 0.52) * 2.4;
     let r, g, b, h;
-    if (isMortar) { r = mortar[0] + n2 * 22; g = mortar[1] + n2 * 22; b = mortar[2] + n2 * 24; h = 0.18 + n2 * 0.1; }
-    else {
-      const tone = 0.72 + bh * 0.5 + (n1 - 0.5) * 0.35;
-      r = base[0] * tone; g = base[1] * tone; b = base[2] * tone;
-      if (bh2 > 0.82) { r += 16; g += 8; b += 2; } // occasional lighter brick
-      if (bh2 < 0.08) { r *= 0.55; g *= 0.55; b *= 0.58; }
-      if (n2 > 0.72) { r += 18; g += 16; b += 12; }
-      h = 0.72 + bevel * 0.2 + (bh - 0.5) * 0.1 + n2 * 0.08;
+    if (isMortar || chipped || broken) {
+      const m = 0.86 + n3 * 0.3;
+      r = (mortar[0] + n2 * 24) * m; g = (mortar[1] + n2 * 23) * m; b = (mortar[2] + n2 * 26) * m;
+      if (broken) { r *= 0.7; g *= 0.7; b *= 0.74; }
+      h = (broken ? 0.05 : 0.16) + n2 * 0.12;
+    } else {
+      const tone = 0.62 + bh * 0.62 + (n1 - 0.5) * 0.42 + (n2 - 0.5) * 0.16;
+      const warm = (bh2 - 0.5) * 30; // per-brick hue shift: some redder, some cooler
+      r = base[0] * tone + warm * 0.55; g = base[1] * tone + warm * 0.12; b = base[2] * tone - warm * 0.28;
+      if (bh2 > 0.86) { r += 24; g += 13; b += 5; }
+      if (bh2 < 0.10) { r *= 0.52; g *= 0.54; b *= 0.6; }
+      if (bh3 > 0.8) { r -= 14; g -= 6; b -= 2; }
+      if (n2 > 0.70) { r += 20; g += 18; b += 14; }
+      if (n3 > 0.82) { r -= 16; g -= 16; b -= 14; }
+      const drag = Math.sin(v * 900 + n1 * 12) * 0.5 + 0.5;
+      r *= 0.94 + drag * 0.1; g *= 0.94 + drag * 0.1; b *= 0.94 + drag * 0.1;
+      h = 0.68 + bevel * 0.26 + (bh - 0.5) * 0.12 + n2 * 0.1 - (1 - bevel) * 0.1;
     }
-    // soot + vertical water streaks
-    const dirt = 1 - grime * 0.36 - streak * 0.3;
-    r = r * dirt; g = g * dirt * 0.99; b = b * dirt * 1.0 + 2;
-    // green-ish algae hue in the damp lower areas
-    const damp = Math.pow(grime, 3) * 0.5;
-    r -= damp * 8; g += damp * 6;
+    // soot + vertical water streaks + mineral bloom
+    const dirt = 1 - grime * 0.40 - streak * 0.34;
+    r = r * dirt + efflor * 34; g = g * dirt * 0.99 + efflor * 34; b = b * dirt * 1.0 + efflor * 32;
+    // green moss / algae in damp pockets
+    const damp = Math.min(1, mossN * 0.75);
+    r = r * (1 - damp * 0.5) + 34 * damp * 0.5; g = g * (1 - damp * 0.5) + 66 * damp * 0.5; b = b * (1 - damp * 0.5) + 30 * damp * 0.5;
     const i = (y * S + x) * 4;
     d[i] = clamp(r); d[i + 1] = clamp(g); d[i + 2] = clamp(b); d[i + 3] = 255;
     height[y * S + x] = h;
   }
   actx.putImageData(img, 0, 0);
-  // scratches and chipped corners
+  // scratches, lime runs and moss speckle
   const rnd = mulberry32(seed * 107 + 3);
-  for (let k = 0; k < 70; k++) {
-    actx.strokeStyle = `rgba(12,10,10,${0.12 + rnd() * 0.2})`; actx.lineWidth = 0.6 + rnd() * 1.2;
-    const x = rnd() * S, y = rnd() * S, a = rnd() * TAU, l = 4 + rnd() * 22;
+  for (let k = 0; k < 170; k++) {
+    actx.strokeStyle = rnd() < 0.75 ? `rgba(12,10,10,${0.12 + rnd() * 0.22})` : `rgba(196,188,172,${0.08 + rnd() * 0.14})`; actx.lineWidth = 0.6 + rnd() * 1.4;
+    const x = rnd() * S, y = rnd() * S, a = rnd() * TAU, l = 5 + rnd() * 30;
     actx.beginPath(); actx.moveTo(x, y); actx.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); actx.stroke();
   }
-  const rough = mapCanvas(S, S, (u, v) => { const c = 205 + fbmP(u * 8, v * 8, 8, seed + 77, 3) * 38; return [c, c, c]; });
+  for (let k = 0; k < 380; k++) {
+    const x = rnd() * S, y = rnd() * S, r = 0.8 + rnd() * 2.6;
+    actx.fillStyle = rnd() < 0.5 ? `rgba(30,52,24,${0.12 + rnd() * 0.3})` : `rgba(14,12,10,${0.15 + rnd() * 0.25})`;
+    actx.beginPath(); actx.arc(x, y, r, 0, TAU); actx.fill();
+  }
+  const rough = mapCanvas(S, S, (u, v) => {
+    const row = Math.floor(v * rows), fy = v * rows - row, colf = u * cols + (row % 2) * 0.5, col = Math.floor(colf), fx = colf - col;
+    const bh = hash2(col, row, seed * 13 + 5);
+    const edge = Math.min(Math.min(fx, 1 - fx) / cols, Math.min(fy, 1 - fy) / rows);
+    const isM = edge < 0.0026;
+    const c = (isM ? 236 : 148 + bh * 74) + fbmP(u * 10, v * 10, 10, seed + 77, 3) * 32;
+    return [c, c, c];
+  });
   return {
     map: canvasTex(albedo, { srgb: true, repeat }),
     normalMap: canvasTex(normalFromHeight(height, S, S, 2.6, true), { srgb: false, repeat }),
@@ -245,32 +274,53 @@ export function makeBrickMaps({ seed = 1, base = [76, 62, 58], mortar = [40, 40,
 }
 
 export function makeConcreteMaps({ seed = 2, base = [62, 70, 82], repeat = [1, 1], panels = true, rust = 0.35 } = {}) {
-  const S = 512, height = new Float32Array(S * S);
+  const S = 1024, height = new Float32Array(S * S);
   const albedo = makeCanvas(S, S), actx = albedo.getContext('2d'), img = actx.createImageData(S, S), d = img.data;
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
     const u = x / S, v = y / S;
-    const n1 = fbmP(u * 4, v * 4, 4, seed + 3, 5), n2 = fbmP(u * 16, v * 16, 16, seed + 12, 3), n3 = fbmP(u * 70, v * 70, 70, seed + 19, 2);
-    let tone = 0.68 + n1 * 0.48 + (n2 - 0.5) * 0.36 + (n3 - 0.5) * 0.18;
+    const n1 = fbmP(u * 4, v * 4, 4, seed + 3, 5), n2 = fbmP(u * 16, v * 16, 16, seed + 12, 3), n3 = fbmP(u * 70, v * 70, 70, seed + 19, 2), n4 = fbmP(u * 130, v * 130, 130, seed + 23, 2);
+    const pour = fbmP(u * 2 + 1.3, v * 2 + 4.7, 2, seed + 27, 3);
+    const trowel = Math.sin((v * 7 + n1 * 1.4) * Math.PI * 2) * 0.05;
+    let tone = 0.64 + pour * 0.3 + n1 * 0.34 + (n2 - 0.5) * 0.36 + (n3 - 0.5) * 0.22 + (n4 - 0.5) * 0.12 + trowel;
     let r = base[0] * tone, g = base[1] * tone, b = base[2] * tone;
-    // large water stains that run down
-    const drip = Math.pow(fbmP(u * 9, v * 1.5, 9, seed + 31, 3), 2.0);
-    const stain = 1 - drip * 0.46;
+    // exposed aggregate patches
+    const aggr = Math.min(1, Math.max(0, fbmP(u * 11 + 5, v * 11 + 2, 11, seed + 33, 4) - 0.60) * 4.0);
+    const speck = n4 > 0.6 ? 1 : 0;
+    r = r * (1 - aggr) + (base[0] * 1.45 + 30 * speck) * aggr; g = g * (1 - aggr) + (base[1] * 1.45 + 28 * speck) * aggr; b = b * (1 - aggr) + (base[2] * 1.45 + 26 * speck) * aggr;
+    // water stains that run down: three scales
+    const drip1 = Math.pow(fbmP(u * 9, v * 1.5, 9, seed + 31, 3), 2.0);
+    const drip2 = Math.pow(fbmP(u * 26 + 3, v * 2.2 + 5, 26, seed + 37, 3), 2.6);
+    const dripLane = Math.pow(fbmP(u * 5 + 7, v * 0.8 + 1, 5, seed + 43, 2), 3.0);
+    const stain = 1 - drip1 * 0.42 - drip2 * 0.3 - dripLane * 0.34;
     r *= stain; g *= stain; b *= stain;
-    // rust / mineral bloom
+    // mineral bloom / efflorescence
+    const eff = Math.max(0, fbmP(u * 7 + 2, v * 7 + 9, 7, seed + 47, 4) - 0.6) * 2.2;
+    r += eff * 30; g += eff * 30; b += eff * 28;
+    // rust / mineral bloom with narrow runs
     const rustN = fbmP(u * 5 + 3, v * 5 + 1, 5, seed + 41, 4);
     const rm = Math.max(0, rustN - 0.58) * 2.4 * rust;
-    r += rm * 72; g += rm * 28; b += rm * 6;
-    // green-black damp at bottom
+    const rustLane = Math.max(0, fbmP(u * 22 + 9, v * 1.6 + 3, 22, seed + 51, 3) - 0.52) * 2.2 * rust;
+    const rk = Math.min(1, rm + rustLane * 0.7);
+    r = r * (1 - rk) + (118 + n3 * 30) * rk; g = g * (1 - rk) + (48 + n3 * 16) * rk; b = b * (1 - rk) + (14 + n3 * 8) * rk;
+    // green-black damp + moss patches
     const damp = Math.pow(n1, 3) * 0.6;
+    const mossN = Math.max(0, fbmP(u * 8 + 11, v * 8 + 4, 8, seed + 57, 4) - 0.54) * 2.8;
     r -= damp * 18; g += damp * 4; b -= damp * 8;
-    let h = 0.55 + n1 * 0.22 + n2 * 0.18 + n3 * 0.1;
+    const mk = Math.min(1, mossN * 0.8) * 0.65;
+    r = r * (1 - mk) + 36 * mk; g = g * (1 - mk) + 62 * mk; b = b * (1 - mk) + 28 * mk;
+    let h = 0.55 + n1 * 0.2 + n2 * 0.16 + n3 * 0.1 + (n4 - 0.5) * 0.12 - aggr * 0.12;
     if (panels) {
-      // formwork panel seams (2 x 2) and tie holes
+      // formwork board lines (every 1/8), panel seams (2 x 2) and tie holes with rust tears
+      const bl = Math.abs(((v * 8) % 1) - 0.5);
+      if (bl > 0.47) { const k = (bl - 0.47) / 0.03; r *= 1 - 0.2 * k; g *= 1 - 0.2 * k; b *= 1 - 0.2 * k; h -= 0.06 * k; }
       const sx = Math.min(u, 1 - u, Math.abs(u - 0.5)), sy = Math.min(v, 1 - v, Math.abs(v - 0.5));
       const seam = Math.min(sx, sy);
-      if (seam < 0.006) { const k = 1 - seam / 0.006; r *= 1 - 0.58 * k; g *= 1 - 0.58 * k; b *= 1 - 0.58 * k; h -= 0.32 * k; }
+      if (seam < 0.006) { const k = 1 - seam / 0.006; r *= 1 - 0.62 * k; g *= 1 - 0.62 * k; b *= 1 - 0.62 * k; h -= 0.34 * k; }
       const hx = Math.abs(((u * 4) % 1) - 0.5), hy = Math.abs(((v * 4) % 1) - 0.5);
-      if (hx < 0.035 && hy < 0.035) { r *= 0.55; g *= 0.55; b *= 0.58; h -= 0.25; } // tie holes every quarter panel
+      const hd = Math.hypot(hx, hy);
+      if (hd < 0.038) { const k = 1 - hd / 0.038; r *= 1 - 0.6 * k; g *= 1 - 0.6 * k; b *= 1 - 0.62 * k; h -= 0.28 * k; }
+      const dxh = Math.abs(((u * 4) % 1) - 0.5), dyh = ((v * 4) % 1) - 0.5;
+      if (dxh < 0.014 && dyh > 0 && dyh < 0.24) { const k = (1 - dxh / 0.014) * (1 - dyh / 0.24) * rust; r = r * (1 - k * 0.6) + 112 * k * 0.6; g = g * (1 - k * 0.6) + 50 * k * 0.6; b = b * (1 - k * 0.6) + 16 * k * 0.6; }
     }
     const i = (y * S + x) * 4;
     d[i] = clamp(r); d[i + 1] = clamp(g); d[i + 2] = clamp(b); d[i + 3] = 255;
@@ -279,14 +329,19 @@ export function makeConcreteMaps({ seed = 2, base = [62, 70, 82], repeat = [1, 1
   actx.putImageData(img, 0, 0);
   // hairline cracks + paint scuffs
   const rnd = mulberry32(seed * 53 + 19);
-  for (let k = 0; k < 8; k++) {
+  for (let k = 0; k < 16; k++) {
     let x = rnd() * S, y = rnd() * S, a = rnd() * TAU;
-    actx.strokeStyle = 'rgba(8,10,14,0.55)'; actx.lineWidth = 0.9 + rnd();
+    actx.strokeStyle = 'rgba(8,10,14,0.55)'; actx.lineWidth = 1.0 + rnd() * 1.4;
     actx.beginPath(); actx.moveTo(x, y);
-    for (let i = 0; i < 24; i++) { a += (rnd() - 0.5) * 1.1; x += Math.cos(a) * 7; y += Math.sin(a) * 7; actx.lineTo(x, y); }
+    for (let i = 0; i < 34; i++) { a += (rnd() - 0.5) * 1.0; x += Math.cos(a) * 9; y += Math.sin(a) * 9; actx.lineTo(x, y); if (rnd() < 0.12) { actx.moveTo(x, y); actx.lineTo(x + (rnd() - 0.5) * 40, y + (rnd() - 0.5) * 40); actx.moveTo(x, y); } }
     actx.stroke();
   }
-  const rough = mapCanvas(S, S, (u, v) => { const c = 195 + fbmP(u * 6, v * 6, 6, seed + 63, 4) * 48; return [c, c, c]; });
+  for (let k = 0; k < 260; k++) { // moss / lichen speckle
+    const x = rnd() * S, y = rnd() * S, r = 1 + rnd() * 4;
+    actx.fillStyle = rnd() < 0.55 ? `rgba(34,58,28,${0.10 + rnd() * 0.28})` : `rgba(14,13,12,${0.12 + rnd() * 0.22})`;
+    actx.beginPath(); actx.arc(x, y, r, 0, TAU); actx.fill();
+  }
+  const rough = mapCanvas(S, S, (u, v) => { const c = 192 + fbmP(u * 6, v * 6, 6, seed + 63, 4) * 50 + fbmP(u * 30, v * 30, 30, seed + 67, 2) * 14; return [c, c, c]; });
   return {
     map: canvasTex(albedo, { srgb: true, repeat }),
     normalMap: canvasTex(normalFromHeight(height, S, S, 2.8, true), { srgb: false, repeat }),

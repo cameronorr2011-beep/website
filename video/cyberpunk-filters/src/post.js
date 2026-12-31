@@ -232,7 +232,7 @@ export class PostPipeline {
     const SW = this.SW = Math.round(W * renderScale), SH = this.SH = Math.round(H * renderScale);
     this.sceneRT = makeRT(SW, SH, { depth: true, depthTex: true });
     this.sceneRT.texture.colorSpace = THREE.NoColorSpace;
-    this.reflectionRT = makeRT(Math.round(SW * 0.36), Math.round(SH * 0.36), { depth: true });
+    this.reflectionRT = makeRT(Math.round(SW * 0.48), Math.round(SH * 0.48), { depth: true });
     this.reflectionRT.texture.colorSpace = THREE.NoColorSpace;
 
     const hw = Math.round(SW / 2), hh = Math.round(SH / 2), qw = Math.round(SW / 4), qh = Math.round(SH / 4);

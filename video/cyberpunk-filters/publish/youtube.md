@@ -8,15 +8,17 @@
 
 One raw clay street. Ten fixes. Same camera, same geometry, same frame — only the render pipeline changes.
 
+Detail pass: the scene is packed with street clutter (puddles, manholes, cracks, flyers, cans, crates, a bike, a tipped bin), wall detail (bricks, grime, graffiti, stickers, pipes, vents, meters, AC units, fire escape, lit windows) and small motion (flickering bulbs, drips, steam, a swinging sign, dust). All of it is visible in the grey clay too, so you can see the detail is there before any fix.
+
 Everything is built in code with Three.js: no downloaded models, no textures, no HDRI, no sound effects. Watch the left and right halves: the left is the scene with the fixes before this one, the right adds the new fix live.
 
 00:00 Raw clay
-00:01 01 · PBR textures — procedural grime, decals, normal maps
+00:01 01 · PBR textures — bricks, cracked paint, rust, grime, decals, normal maps
 00:06 02 · Bloom + neon — HDR signs switch on, soft bloom
-00:11 03 · Ray-traced look — key, rim, neon spill, soft shadows
-00:15 04 · Wet reflections — planar reflections in puddles and asphalt
-00:20 05 · Volumetric fog — depth haze, light shafts, drifting steam
-00:24 06 · Rain + ripples — wind-driven rain, splashes, puddle rings
+00:11 03 · Ray-traced look — key, rim, neon spill, wall lamps, light pools
+00:15 04 · Wet reflections — planar reflections in puddles and wet asphalt
+00:20 05 · Volumetric fog — depth haze, light shafts, drifting steam, dust
+00:24 06 · Rain + ripples — wind-driven rain, splashes, drip rings
 00:29 07 · Depth of field — focus on the runner, melt the background
 00:34 08 · Colour grade — filmic contrast, teal shadows, warm highlights
 00:38 09 · Chromatic aberration — subtle RGB split at the edges

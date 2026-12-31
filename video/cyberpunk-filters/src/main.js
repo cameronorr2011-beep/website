@@ -15,8 +15,8 @@ const snapCtx = snapCanvas.getContext('2d');
 const uiEl = document.getElementById('ui');
 
 const TUNE = {
-  rawExposure: 0.96, exposure: 0.97, flatExposure: 1.1,
-  bloomAmt: 0.42, bloomThreshold: 1.02,
+  rawExposure: 0.96, exposure: 0.93, flatExposure: 1.1,
+  bloomAmt: 0.4, bloomThreshold: 1.02,
   grainAmt: 0.044, vigAmt: 0.31, caaAmt: 0.013,
 };
 window.CP = { ready: false, frames: NFRAMES, fps: FPS, total: TOTAL, tune: TUNE };
@@ -47,7 +47,7 @@ boot().then(() => {
   renderer.shadowMap.enabled = true;
 
   const world = new World(renderer, CW, CH);
-  const RENDER_SCALE = 0.8; // 864x1536 scene -> 1080x1920 composite; DOM titles stay razor sharp
+  const RENDER_SCALE = 1.0; // 1080x1920 native scene raster -> 1080x1920 composite (detail pass: no upscale)
   const post = new PostPipeline(renderer, CW, CH, RENDER_SCALE);
   window.CP.world = world; window.CP.renderer = renderer; window.CP.post = post;
 
