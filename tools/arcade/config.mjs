@@ -34,10 +34,30 @@ export const config = {
     about: '/arcade-about/',
     privacy: '/arcade-privacy/',
     terms: '/arcade-terms/',
+    backup: '/backup/',
     assets: '/arcade-assets/',
     sitemap: '/arcade-sitemap.xml',
     legacyHome: '/homepage',
   },
+  // --- Backup mirrors -------------------------------------------------------
+  // Every mirror serves the same built arcade from another free host or
+  // hostname. Each mirror page keeps its canonical link on
+  // https://orrbiologicals.com/ so search engines treat the main site as the
+  // canonical copy. Only list live, working mirrors: the build writes them to
+  // the noindex /backup/ page, and tools/arcade/check-mirrors.mjs fails when a
+  // listed mirror is down or serves a different build than the main site.
+  //
+  // `host: 'github-pages'` is the mirror deployed from this repo by
+  // .github/workflows/mirror-pages.yml. The mirror path prefix is read from
+  // the URL pathname (here /website/).
+  mirrors: [
+    {
+      id: 'github-pages',
+      name: 'GitHub Pages',
+      url: 'https://cameronorr2011-beep.github.io/website/',
+      host: 'github-pages',
+    },
+  ],
   // --- GameMonetize publisher settings -------------------------------------
   // The public feed needs no account, API key or site id. Games from the feed
   // load with GameMonetize's own in-game ads.

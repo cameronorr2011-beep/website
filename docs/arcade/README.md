@@ -12,9 +12,13 @@ https://orrbiologicals.com/homepage.
 | `.arcade-live` | Flag file. Present = arcade at `/`, old homepage at `/homepage`. |
 | `.htaccess` | Apache rules that switch the root, map arcade routes and assets. |
 | `arcade/` | Generated arcade output (committed). Never served from `/arcade/`. |
+| `arcade/arcade-build.txt` | Generated SHA-256 marker of the arcade tree, served at `/arcade-build.txt` while live. Mirrors and CI compare it with the main site. |
 | `homepage.html` | Generated mirror of `index.html` served at `/homepage`. |
 | `tools/site/apply_arcade_links.py` | While the flag exists, points old-site root links, breadcrumb Home items and Organization/WebSite JSON-LD at `/homepage` (reverses when the flag is gone). |
-| `tools/arcade/` | Arcade source: config, feed fetch, builder, CSS/JS, guides, data (`data/games-1.json` ... `games-4.json` hold the snapshot in four reviewable parts). |
+| `tools/arcade/` | Arcade source: config, feed fetch, builder, mirror builder, mirror check, CSS/JS, guides, data (`data/games-1.json` ... `games-4.json` hold the snapshot in four reviewable parts). |
+| `tools/arcade/build-mirror.mjs` | Stages the path-prefixed GitHub Pages copy in `.mirror-site/` (ignored). Canonical links stay on `https://orrbiologicals.com/`. |
+| `tools/arcade/check-mirrors.mjs` | Live check: the main site and every mirror in `config.mirrors` must answer and serve the same build hash and assets. |
+| `.github/workflows/mirror-pages.yml` | Rebuilds `.mirror-site/` from `main`, deploys GitHub Pages, then runs the mirror check. |
 | `tools/test_arcade.py` | Tests for the switch, mirror, catalog, metadata and links. |
 
 `index.html` (the old homepage) is not changed. While `.arcade-live` exists,
@@ -46,6 +50,53 @@ gone, the old sitemap lists `/` again and drops `/homepage` (which 301s to
 `https://orrbiologicals.com/arcade-sitemap.xml`, which answers 404 once the
 flag is gone (delete that line if the arcade will not return).
 
+## Mirrors and the backup page
+
+`tools/arcade/config.mjs` has one `mirrors` list. Each entry has `id`, `name`,
+`url` and `host`; only list live, working mirrors.
+
+The build writes two things from that list:
+
+- `/backup/` (`arcade/backup/index.html`): a small `noindex,follow` page that
+  lists the main site and every mirror, with the real URLs and a plain title.
+  It is not in `arcade-sitemap.xml`. Every arcade page has a small footer link
+  `Site blocked?` to it.
+- A GitHub Pages copy of the arcade built by `tools/arcade/build-mirror.mjs`
+  from the same `arcade/` tree. It reads the path prefix from the mirror URL
+  (here `/website/`), prefixes local links, scripts and the font URL, renames
+  `assets/` to `arcade-assets/` (GitHub Pages has no rewrite rules), and leaves
+  every canonical, `og:url`, JSON-LD URL and `/homepage` link on
+  `https://orrbiologicals.com/`.
+
+`.github/workflows/mirror-pages.yml` runs on pushes to `main` that touch the
+arcade, on a daily schedule and on demand. It builds the arcade and
+`.mirror-site/`, deploys that folder to GitHub Pages (enabled for this repo
+with the workflow build type), then runs `check-mirrors.mjs --wait 480`. The
+check waits for the Hostinger deploy and compares:
+
+- main `https://orrbiologicals.com/arcade-build.txt` and
+  `/arcade-assets/app.js` with the local build (Cloudflare can challenge HTML
+  fetches from scripts, but serves these static files);
+- each mirror home page: HTTP 200, canonical `https://orrbiologicals.com/`,
+  same title and H1 as the local home page;
+- each mirror `arcade-build.txt`, `styles.css`, `app.js`, `player.js` and one
+game page: same build marker, asset bytes, title and canonical as the main
+  site/local build.
+
+The workflow fails when a listed mirror is down, stale or points its canonical
+away from the main site. When `.arcade-live` is absent (arcade switched off),
+the workflow skips the deploy and check, and `check-mirrors.mjs` prints SKIP
+and exits 0.
+
+Working mirror today: `https://cameronorr2011-beep.github.io/website/`
+(GitHub Pages, deployed by `mirror-pages.yml`). Cloudflare Pages, Vercel and a
+second hostname on the orrbiologicals.com zone are not deployed here because
+this repo has no Cloudflare/Vercel token and the Hostinger API returned
+Unauthenticated; add them later the same way: deploy the `.mirror-site/` build
+to the new URL (or a root-hosted copy if the URL has no path prefix), add the
+entry to `config.mirrors`, rebuild and push. Do not list a mirror until it is
+live; the CI check enforces it.
+
 ## SEO choices for the arcade
 
 - Game notes are written by FizzArcade in `tools/arcade/lib/copy.mjs` from
@@ -65,9 +116,12 @@ flag is gone (delete that line if the arcade will not return).
 - Every page carries a visible footer button back to the Orr Biologicals
   homepage (`/homepage`), and the home page repeats that link in its editorial
   block. The arcade root carries no algae keywords.
-- `/search/`, `/favorites/` and `/recently-played/` stay `noindex,follow` and
-  are left out of the sitemap. All 215 game pages, 12 category pages, the
-  guides and the info pages are in `arcade-sitemap.xml`.
+- `/search/`, `/favorites/`, `/recently-played/` and `/backup/` stay
+  `noindex,follow` and are left out of the sitemap. All 215 game pages, 12
+  category pages, the guides and the info pages are in `arcade-sitemap.xml`.
+- Mirrors serve the same pages with the same canonical links on
+  `https://orrbiologicals.com/`, so search engines keep the main site as the
+  canonical copy. The mirrors do not hide their host and add no tracking.
 - Game frames load only after Play, use the official
   `https://html5.gamemonetize.co/<id>/` URL, and send the page origin as
   referrer (`strict-origin-when-cross-origin`). No CSP, `X-Frame-Options` or
@@ -76,9 +130,11 @@ flag is gone (delete that line if the arcade will not return).
 ## Rebuild the arcade
 
 ```sh
-npm run arcade:build          # node tools/arcade/build.mjs -> arcade/
+npm run arcade:build          # node tools/arcade/build.mjs -> arcade/ (includes backup page and build marker)
 npm run arcade:mirror         # python3 tools/site/build_homepage_mirror.py -> homepage.html
 npm run arcade:links          # python3 tools/site/apply_arcade_links.py -> old-page links/JSON-LD for /homepage
+npm run arcade:mirrors        # build arcade/ and .mirror-site/ for GitHub Pages from config.mirrors
+npm run arcade:mirrors:check  # check main and listed mirrors live (add -- --wait 480 to poll)
 npm run build                 # full site build, includes the steps above
 npm run arcade:fetch          # refresh data/games-1..4.json from the public feed (network)
 ```
@@ -138,6 +194,9 @@ Optional slots in `tools/arcade/config.mjs`:
 
 - `npm run build` (deterministic), `python3 -m unittest discover -s tools -p 'test_*.py'`,
   `npm test`, `npm run audit:a11y` (axe) and `npm run audit:lh` (Lighthouse).
+- `npm run arcade:mirrors:check` checks the live main site and every mirror in
+  `config.mirrors`; the `FizzArcade mirror (GitHub Pages)` workflow runs it
+  after each deploy and daily.
 - `tools/static-server.mjs` mirrors the `.htaccess` switch for local audits.
 - `lighthouserc.json` audits `/`, `/homepage`, `/category/action/`, `/algae`,
   `/culturekits`; `tools/a11y-audit.mjs` adds a game page and a guide page.

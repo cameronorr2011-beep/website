@@ -429,7 +429,7 @@ function footerHtml() {
 </div>
 <div class="wrap footer-base">
 <p>© 2026 FizzArcade. Games belong to their developers and are served by GameMonetize. The <a href="${R.legacyHome}">Orr Biologicals homepage</a> stays at /homepage while the arcade is live.</p>
-<p>FizzArcade is not directed to children under 13. <a href="${R.privacy}">Privacy</a> · <a href="${R.terms}">Terms</a></p>
+<p>FizzArcade is not directed to children under 13. <a href="${R.privacy}">Privacy</a> · <a href="${R.terms}">Terms</a> · <a href="${R.backup}" title="Backup links if this site is blocked">Site blocked?</a></p>
 </div>
 </footer>`;
 }
@@ -1344,6 +1344,62 @@ function buildTerms() {
   });
 }
 
+// ---------- backup links page ----------
+
+function buildBackup() {
+  const urlPath = R.backup;
+  const mirrors = (Array.isArray(config.mirrors) ? config.mirrors : []).filter((m) => m && m.url);
+  if (!mirrors.length) throw new Error('config.mirrors needs at least one working mirror URL');
+  for (const mirror of mirrors) {
+    if (!/^https:\/\//.test(mirror.url) || mirror.url === `${BASE}/`) {
+      throw new Error(`config.mirrors entry has an invalid URL: ${mirror.url}`);
+    }
+  }
+  const mirrorItems = mirrors.map((m) =>
+    `<li><strong>${e(m.name || m.id || 'Mirror')} mirror:</strong> <a href="${e(m.url)}">${e(m.url)}</a></li>`,
+  ).join('\n');
+  const main = `<main id="main">
+<section class="page-head">
+<div class="wrap">
+${breadcrumbsHtml([{ name: 'Home', url: R.home }, { name: 'Backup links' }])}
+<h1>FizzArcade Backup Links</h1>
+<p>If your school, workplace or home network blocks orrbiologicals.com, open FizzArcade on one of these backup addresses.</p>
+</div>
+</section>
+<div class="wrap">
+<article class="article">
+<div class="prose article-body">
+<h2>Working addresses</h2>
+<ul>
+<li><strong>Main site:</strong> <a href="${BASE}/">${BASE}/</a> (use this first when it is not blocked)</li>
+${mirrorItems}
+</ul>
+<p>${mirrors.length} backup ${mirrors.length === 1 ? 'address is' : 'addresses are'} listed. Each one serves the same FizzArcade build as the main site.</p>
+<h2>What to know</h2>
+<ul>
+<li>Every mirror shows the same free browser games, categories, guides and game pages.</li>
+<li>Each mirror page keeps its canonical link on <a href="${BASE}/">${BASE}/</a>, so search engines keep the main site as the main address.</li>
+<li>Mirrors do not hide their address. The browser address bar shows the host you opened.</li>
+<li>Games load from GameMonetize only after you press Play, on the main site and on every mirror.</li>
+</ul>
+<p>If a backup address stops working, email <a href="mailto:${e(config.contactEmail)}">${e(config.contactEmail)}</a>.</p>
+<p>This is a backup page for blocked networks. It carries noindex so search engines do not list it.</p>
+</div>
+</article>
+</div>
+</main>`;
+  const title = 'FizzArcade Backup Links - Play on a Mirror Site';
+  const description = 'If orrbiologicals.com is blocked on your network, open FizzArcade on a working mirror address. Same free browser games, same pages.';
+  writePage(urlPath, shell({
+    title,
+    description,
+    canonicalPath: urlPath,
+    robots: 'noindex,follow',
+    schemas: [webPageLd(title, description, urlPath), breadcrumbsLd([{ name: 'Home', url: R.home }, { name: 'Backup links' }])],
+    main,
+  }));
+}
+
 // ---------- sitemap ----------
 
 function buildSitemap() {
@@ -1424,6 +1480,44 @@ function writeAdsTxt() {
   }
   writeFileSync(file, content);
   console.log(`arcade: wrote ads.txt with ${want.length} data line(s)`);
+}
+
+// ---------- build marker ----------
+
+// A deterministic SHA-256 of the generated tree (everything except this file).
+// /arcade-build.txt is served at the site root while the arcade is live, so
+// mirrors and CI can prove they serve the exact same build as the main site.
+function writeBuildInfo() {
+  const files = [];
+  const walk = (dir) => {
+    const entries = readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    for (const entry of entries) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name !== 'arcade-build.txt') files.push(full);
+    }
+  };
+  walk(OUT);
+  const hash = createHash('sha256');
+  for (const file of files) {
+    hash.update(path.relative(OUT, file).split(path.sep).join('/'));
+    hash.update('\0');
+    hash.update(readFileSync(file));
+    hash.update('\0');
+  }
+  const build = hash.digest('hex');
+  const content = [
+    `fizzarcade-build=${build}`,
+    `games=${games.length}`,
+    `pages=${written.length}`,
+    `snapshot=${BUILD_DATE}`,
+    `css=${cssV}`,
+    `app=${appV}`,
+    `player=${playerV}`,
+    '',
+  ].join('\n');
+  writeFileSync(path.join(OUT, 'arcade-build.txt'), content);
+  return build;
 }
 
 // ---------- validation ----------
@@ -1521,6 +1615,7 @@ function main() {
   buildAbout();
   buildPrivacy();
   buildTerms();
+  buildBackup();
   buildSitemap();
 
   const links = new Set();
@@ -1536,8 +1631,10 @@ function main() {
   const sitemap = readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
   const locCount = (sitemap.match(/<loc>/g) || []).length;
   const noindexRoutes = written.filter((w) => readFileSync(w.file, 'utf8').includes('content="noindex,follow"')).map((w) => w.urlPath);
+  const buildId = writeBuildInfo();
   console.log(`arcade: ${written.length} pages, ${games.length} games, ${collections.length} categories, ${guides.length} guides, ${locCount} sitemap URLs, ${noindexRoutes.length} noindex`);
   console.log(`arcade: assets version css=${cssV} app=${appV} player=${playerV}`);
+  console.log(`arcade: build ${buildId.slice(0, 12)}`);
 
   writeAdsTxt();
 }

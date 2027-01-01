@@ -72,8 +72,9 @@ RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 # The arcade files stay in /arcade/ on disk but are served from root paths:
 #   /games/{slug}/ /category/{slug}/ /categories/ /game-guides/{slug}/
 #   /search/ /favorites/ /recently-played/ /arcade-about/ /arcade-privacy/
-#   /arcade-terms/   -> arcade/<route>/index.html
+#   /arcade-terms/ /backup/ -> arcade/<route>/index.html
 #   /arcade-assets/* -> arcade/assets/*      /arcade-sitemap.xml -> arcade/sitemap.xml
+#   /arcade-build.txt -> arcade/arcade-build.txt (build marker for mirror checks)
 
 # With the flag removed, /homepage (and homepage.html) goes back to "/".
 RewriteCond %{DOCUMENT_ROOT}/.arcade-live !-f
@@ -92,17 +93,20 @@ RewriteRule ^$ arcade/index.html [L]
 
 # Canonical trailing slash for arcade directory routes (only while live).
 RewriteCond %{DOCUMENT_ROOT}/.arcade-live -f
-RewriteRule ^((?:games|category|game-guides)/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms)$ /$1/ [R=301,L]
+RewriteRule ^((?:games|category|game-guides)/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms|backup)$ /$1/ [R=301,L]
 
 # Serve arcade routes from their files in /arcade/ while the flag exists.
 RewriteCond %{DOCUMENT_ROOT}/.arcade-live -f
-RewriteRule ^((?:games|category|game-guides)/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms)/$ arcade/$1/index.html [L]
+RewriteRule ^((?:games|category|game-guides)/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms|backup)/$ arcade/$1/index.html [L]
 
 RewriteCond %{DOCUMENT_ROOT}/.arcade-live -f
 RewriteRule ^arcade-assets/(.+)$ arcade/assets/$1 [L]
 
 RewriteCond %{DOCUMENT_ROOT}/.arcade-live -f
 RewriteRule ^arcade-sitemap\.xml$ arcade/sitemap.xml [L]
+
+RewriteCond %{DOCUMENT_ROOT}/.arcade-live -f
+RewriteRule ^arcade-build\.txt$ arcade/arcade-build.txt [L]
 
 # --- agent content negotiation ---------------------------------------------
 # Runs after the canonical-host and trailing-slash redirects, so http:// and

@@ -75,6 +75,21 @@ Write your entry under this line, dated, newest last.
   title/description to "live phytoplankton". Store, checkout and product names
   unchanged. All checks pass (`npm run build`, `npm test`, `npm run qa`).
 
+- 2027-01-01: FizzArcade mirrors and backup page. `tools/arcade/config.mjs` has
+  one `mirrors` list. The build now writes a noindex `/backup/` page with a
+  small "Site blocked?" footer link on every arcade page, plus
+  `arcade/arcade-build.txt` served at `/arcade-build.txt` while `.arcade-live`
+  exists. `tools/arcade/build-mirror.mjs` stages a path-prefixed GitHub Pages
+  copy in `.mirror-site/` (ignored) with canonical links still on
+  `https://orrbiologicals.com/`. `.github/workflows/mirror-pages.yml` builds
+  and deploys that mirror from `main` and runs
+  `tools/arcade/check-mirrors.mjs` to confirm the main site and every listed
+  mirror serve the same build. Working mirror:
+  `https://cameronorr2011-beep.github.io/website/` (GitHub Pages). Cloudflare
+  Pages, Vercel and another hostname on the orrbiologicals.com zone were not
+  added: this repo has no Cloudflare/Vercel token, orrbiologicals.com uses
+  Cloudflare nameservers, and the Hostinger API returned Unauthenticated here.
+
 - 2026-12-28: Added `tools/asset-library/` — a curated free asset library
   for CameronPC: `manifest.json` (237 files per tier, 609 verified URLs),
   `sources.json`, `build-manifest.mjs`, Windows `download.ps1` (resumable,

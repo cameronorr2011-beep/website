@@ -12,6 +12,8 @@ Covers:
 """
 import json
 import re
+import subprocess
+import tempfile
 import unittest
 from collections import Counter
 from html import unescape as html_unescape
@@ -24,6 +26,16 @@ ARCADE = ROOT / "arcade"
 SITE = "https://orrbiologicals.com"
 GAMEMONETIZE_URL = re.compile(r"^https://html5\.gamemonetize\.co/[a-z0-9]+/$")
 GAMEMONETIZE_IMG = re.compile(r"^https://img\.gamemonetize\.com/[a-z0-9]+/512x384\.jpg$")
+
+
+def configured_mirrors():
+    """Mirror URLs from tools/arcade/config.mjs via Node (the single list)."""
+    result = subprocess.run(
+        ["node", "--input-type=module", "-e",
+         "import('./tools/arcade/config.mjs').then((m) => console.log(JSON.stringify((m.config.mirrors || []).map((x) => x.url))))"],
+        cwd=ROOT, check=True, capture_output=True, text=True,
+    )
+    return [url for url in json.loads(result.stdout) if url]
 
 
 class Doc(HTMLParser):
@@ -144,8 +156,9 @@ class ArcadeSwitchTests(unittest.TestCase):
         self.assertNotIn("SetEnvIf Request_URI", text)
         self.assertIn("RewriteCond %{DOCUMENT_ROOT}/.arcade-live !-f\nRewriteRule ^$ - [E=ORR_HOMEPAGE:1]", text)
         # Directory routes: 301 to trailing slash, then serve arcade/<route>/index.html.
-        self.assertIn("RewriteRule ^((?:games|category|game-guides)/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms)$ /$1/ [R=301,L]", text)
-        self.assertIn("RewriteRule ^((?:games|category|game-guides)/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms)/$ arcade/$1/index.html [L]", text)
+        self.assertIn("RewriteRule ^((?:games|category|game-guides)/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms|backup)$ /$1/ [R=301,L]", text)
+        self.assertIn("RewriteRule ^((?:games|category|game-guides)/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms|backup)/$ arcade/$1/index.html [L]", text)
+        self.assertIn("RewriteCond %{DOCUMENT_ROOT}/.arcade-live -f\nRewriteRule ^arcade-build\\.txt$ arcade/arcade-build.txt [L]", text)
         self.assertIn("RewriteRule ^arcade-assets/(.+)$ arcade/assets/$1 [L]", text)
         self.assertIn("RewriteRule ^arcade-sitemap\\.xml$ arcade/sitemap.xml [L]", text)
         # Old homepage is never overwritten or removed.
@@ -163,13 +176,13 @@ class ArcadeSwitchTests(unittest.TestCase):
 
     def test_arcade_routes_match_htaccess(self):
         # Every route the builder writes is served by one of the .htaccess rules.
-        fixed = {"categories", "search", "favorites", "recently-played", "arcade-about", "arcade-privacy", "arcade-terms"}
+        fixed = {"categories", "search", "favorites", "recently-played", "arcade-about", "arcade-privacy", "arcade-terms", "backup"}
         for route in ("/games/x/", "/category/action/", "/game-guides/are-browser-games-safe/"):
             self.assertRegex(route, r"^/(games|category|game-guides)/[a-z0-9-]+/$")
         self.assertEqual(route_of(ARCADE / "index.html"), "/")
         for name in fixed:
             self.assertTrue((ARCADE / name / "index.html").is_file(), name)
-        for name in ("arcade-about", "arcade-privacy", "arcade-terms"):
+        for name in ("arcade-about", "arcade-privacy", "arcade-terms", "backup"):
             self.assertTrue((ARCADE / name / "index.html").is_file(), name)
         self.assertFalse((ARCADE / "arcade").exists(), "no nested arcade/arcade path")
         self.assertTrue((ARCADE / "game-guides" / "index.html").is_file())
@@ -311,6 +324,36 @@ class ArcadeCatalogTests(unittest.TestCase):
             self.assertIn("noindex", doc.robots, route)
             self.assertEqual(doc.canonical, f"{SITE}{route}")
 
+    def test_backup_page_lists_mirrors_and_is_noindex(self):
+        mirrors = configured_mirrors()
+        self.assertGreaterEqual(len(mirrors), 1)
+        for url in mirrors:
+            self.assertRegex(url, r"^https://[^/]+/.*/$")
+        html = (ARCADE / "backup" / "index.html").read_text(encoding="utf-8")
+        doc = Doc(html)
+        self.assertIn("noindex", doc.robots)
+        self.assertEqual(doc.canonical, f"{SITE}/backup/")
+        self.assertEqual(len(doc.h1), 1)
+        self.assertIn("Backup", doc.title)
+        self.assertNotEqual(doc.title, Doc((ARCADE / "index.html").read_text(encoding="utf-8")).title)
+        self.assertIn(f'href="{SITE}/"', html)
+        for url in mirrors:
+            self.assertIn(url, html)
+            self.assertIn(url, doc.links)
+        sitemap = (ARCADE / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertNotIn(f"{SITE}/backup/", sitemap)
+        # Every arcade page carries the small footer link to the backup page.
+        for route, page_html, page_doc in self.pages:
+            self.assertIn("/backup/", page_doc.links, route)
+            self.assertEqual(page_html.count('href="/backup/"'), 1, route)
+            self.assertRegex(page_html, r'<a href="/backup/" title="Backup links if this site is blocked">Site blocked\?</a>', route)
+
+    def test_build_marker_exists(self):
+        marker = (ARCADE / "arcade-build.txt").read_text(encoding="utf-8")
+        self.assertRegex(marker, r"^fizzarcade-build=[0-9a-f]{64}\n")
+        self.assertIn(f"games={len(self.games)}\n", marker)
+        self.assertIn(f"pages={len(self.pages)}\n", marker)
+
     def test_json_ld_is_valid_and_typed(self):
         kinds = Counter()
         for route, html, doc in self.pages:
@@ -332,11 +375,14 @@ class ArcadeCatalogTests(unittest.TestCase):
 
     def test_internal_links_resolve(self):
         routes = {route for route, _, _ in self.pages}
+        mirror_links = set(configured_mirrors())
         for route, html, doc in self.pages:
             for href in doc.links:
                 if href.startswith("#") or href.startswith("mailto:"):
                     continue
                 if href.startswith("http"):
+                    if href in mirror_links:
+                        continue
                     self.assertTrue(
                         href.startswith(SITE + "/") or href.startswith("https://store.orrbiologicals.com")
                         or href.startswith("https://gamemonetize.com") or href.startswith("https://html5.gamemonetize.co/"),
@@ -607,6 +653,102 @@ class ArcadeCatalogTests(unittest.TestCase):
         data = json.loads(payload.group(1))
         self.assertEqual(data["slug"], "car-eats-car-alien-adventure")
         self.assertRegex(data["url"], GAMEMONETIZE_URL)
+
+
+class MirrorSiteTests(unittest.TestCase):
+    """The GitHub Pages mirror copy built from the same arcade/ tree."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.mirrors = configured_mirrors()
+        if not cls.mirrors:
+            raise AssertionError("config.mirrors has no mirror URLs")
+        cls.mirror_url = next((u for u in cls.mirrors if u.startswith("https://")), cls.mirrors[0])
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out = Path(cls.tmp.name) / "site"
+        cls.result = subprocess.run(
+            ["node", str(ROOT / "tools/arcade/build-mirror.mjs"), "--out", str(cls.out)],
+            cwd=ROOT, check=True, capture_output=True, text=True,
+        )
+        cls.base_path = urlsplit(cls.mirror_url).path
+        if not cls.base_path.endswith("/"):
+            cls.base_path += "/"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_root_assets_and_scripts_use_mirror_prefix(self):
+        html = (self.out / "index.html").read_text(encoding="utf-8")
+        doc = Doc(html)
+        self.assertEqual(doc.canonical, f"{SITE}/")
+        self.assertIn(f'href="{self.base_path}"', html)
+        self.assertTrue((self.out / "arcade-assets" / "styles.css").is_file())
+        self.assertTrue((self.out / "arcade-assets" / "app.js").is_file())
+        self.assertTrue((self.out / "arcade-assets" / "player.js").is_file())
+        self.assertIn(f'href="{self.base_path}arcade-assets/styles.css?v=', html)
+        if self.base_path != "/":
+            self.assertNotIn('href="/arcade-assets/', html)
+            self.assertNotIn('href="/games/', html)
+        css = (self.out / "arcade-assets" / "styles.css").read_text(encoding="utf-8")
+        self.assertIn(f'url("{self.base_path}arcade-assets/fonts/', css)
+        app = (self.out / "arcade-assets" / "app.js").read_text(encoding="utf-8")
+        self.assertIn(f"fetch('{self.base_path}arcade-assets/games-index.json'", app)
+        self.assertIn(f'href="{self.base_path}games/', app)
+        self.assertEqual((self.out / "arcade-build.txt").read_bytes(), (ARCADE / "arcade-build.txt").read_bytes())
+        self.assertTrue((self.out / "arcade-sitemap.xml").is_file())
+
+    def test_every_page_keeps_main_canonical_and_links_resolve(self):
+        html_files = sorted(self.out.rglob("*.html"))
+        self.assertGreaterEqual(len(html_files), 200)
+        for path in html_files:
+            rel = path.relative_to(self.out).as_posix()
+            html = path.read_text(encoding="utf-8")
+            doc = Doc(html)
+            route = "/" if rel == "index.html" else ("/" + rel[: -len("index.html")] if rel.endswith("/index.html") else "/" + rel)
+            self.assertEqual(html.count('<link rel="canonical"'), 1, rel)
+            self.assertEqual(doc.canonical, f"{SITE}{route}", rel)
+            self.assertNotIn("github.io", doc.canonical, rel)
+            self.assertIn(f'property="og:url" content="{SITE}{route}"', html, rel)
+            for href in doc.links:
+                if href.startswith("#") or href.startswith("mailto:"):
+                    continue
+                if href.startswith("http"):
+                    self.assertTrue(
+                        href.startswith(SITE + "/") or href.startswith("https://store.orrbiologicals.com")
+                        or href.startswith("https://gamemonetize.com") or href.startswith("https://html5.gamemonetize.co/")
+                        or href in self.mirrors,
+                        f"{rel}: unexpected external link {href}",
+                    )
+                    continue
+                self.assertTrue(href.startswith("/"), f"{rel}: relative link {href}")
+                if self.base_path != "/":
+                    self.assertTrue(href.startswith(self.base_path), f"{rel}: unprefixed link {href}")
+                clean = urlsplit(href).path
+                if self.base_path != "/" and clean.startswith(self.base_path):
+                    target_rel = clean[len(self.base_path):]
+                else:
+                    target_rel = clean.lstrip("/")
+                if target_rel == "":
+                    target = self.out / "index.html"
+                elif target_rel.endswith("/"):
+                    target = self.out / target_rel / "index.html"
+                else:
+                    target = self.out / target_rel
+                self.assertTrue(target.is_file(), f"{rel}: broken mirror link {href}")
+            for href in doc.links:
+                self.assertNotIn(href, ("/homepage", f"{self.base_path.rstrip('/')}/homepage"), rel)
+            self.assertRegex(html, r'data-orr-home[^>]*href="https://orrbiologicals\.com/homepage"', rel)
+
+    def test_mirror_writes_backup_page_and_no_arcade_source_paths(self):
+        backup = Doc((self.out / "backup" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("noindex", backup.robots)
+        self.assertIn(f"{SITE}/backup/", backup.canonical)
+        for path in self.out.rglob("*"):
+            if path.is_file() and path.suffix in (".html", ".css", ".js"):
+                text = path.read_text(encoding="utf-8")
+                self.assertNotIn('href="/arcade-assets/', text, path.name)
+                self.assertNotIn('src="/arcade-assets/', text, path.name)
 
 
 if __name__ == "__main__":

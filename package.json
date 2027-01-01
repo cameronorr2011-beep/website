@@ -6,6 +6,8 @@
     "arcade:fetch": "node tools/arcade/fetch-games.mjs",
     "arcade:build": "node tools/arcade/build.mjs",
     "arcade:mirror": "python3 tools/site/build_homepage_mirror.py",
+    "arcade:mirrors": "node tools/arcade/build.mjs && node tools/arcade/build-mirror.mjs",
+    "arcade:mirrors:check": "node tools/arcade/check-mirrors.mjs",
     "arcade:links": "python3 tools/site/apply_arcade_links.py",
     "build:site": "npm --prefix site run build",
     "start": "node server.js",

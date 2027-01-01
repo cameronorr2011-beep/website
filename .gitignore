@@ -3,6 +3,9 @@ build-run.log
 *.tmp
 .DS_Store
 
+# Mirror site staged for GitHub Pages (built by tools/arcade/build-mirror.mjs)
+.mirror-site/
+
 # Separate store repository (cameronorr2011-beep/website-store), cloned here
 .store/
 

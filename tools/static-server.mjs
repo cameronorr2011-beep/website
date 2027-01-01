@@ -24,7 +24,7 @@ const TYPES = new Map([
 ]);
 
 // Directory routes that the arcade serves from root paths while live.
-const ARCADE_ROUTE = /^\/((?:games|category|game-guides)\/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms)(\/?)$/;
+const ARCADE_ROUTE = /^\/((?:games|category|game-guides)\/[a-z0-9-]+|game-guides|categories|search|favorites|recently-played|arcade-about|arcade-privacy|arcade-terms|backup)(\/?)$/;
 
 function safePath(pathname) {
   const blocked = /^(?:\/(?:server|tools|docs|sections|apps|node_modules|\.git|culturetrace)(?:\/|$)|(?:\/\.(?!well-known\/))|\/(?:\.env|\.gitignore|\.gitattributes)(?:$|\/))/i;
@@ -69,6 +69,7 @@ function mapRequest(requestUrl) {
       return { file: asset };
     }
     if (pathname === "/arcade-sitemap.xml") return { file: path.join(ROOT, "arcade", "sitemap.xml") };
+    if (pathname === "/arcade-build.txt") return { file: path.join(ROOT, "arcade", "arcade-build.txt") };
     if (/^\/arcade(?:\/|$)/.test(pathname)) return { notFound: true };
     return { file: safePath(pathname) };
   }
