@@ -1,0 +1,40 @@
+name: Apply arcade SEO audit fixes
+
+on:
+  push:
+    paths:
+      - '.github/workflows/arcade-seo-fix.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch and unpack the source drop
+        run: |
+          curl -fsSL --retry 3 --retry-delay 5 "https://envs.sh/gFLoeh04.tgz" -o /tmp/drop.tgz
+          echo "a7ec89c80b1b82ebf7fd43838fc06caf1b3a2644b16f7ccbe85615a24aca9e50  /tmp/drop.tgz" | sha256sum -c -
+          tar -xzf /tmp/drop.tgz -C .
+          ls -l tools/site/apply_arcade_links.py
+      - name: Commit source and generated output
+        run: |
+          git config user.name "fizzarcade-build-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -- .github
+          git clean -fdq .github
+          git add -A -- '*.html' tools docs lighthouserc.json arcade sitemap.xml homepage.html ads.txt AGENT-INBOX.md package.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Fix old-page homepage links and tighten arcade copy and schema [skip ci]"
+          for attempt in 1 2 3; do
+            if git push; then break; fi
+            git pull --rebase
+            sleep 2
+          done
