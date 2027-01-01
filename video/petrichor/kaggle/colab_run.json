@@ -1,1 +1,1 @@
-{"MODE":"final","SCENES":"window,forest,steam","SAMPLES":14,"FAST":true,"ADAPTIVE":0.08,"USE_DRIVE":false,"SKIP_CHECK":true,"CHUNK":40}
+{"MODE":"final","SCENES":"steam","JOBS":"steam:81-158","SAMPLES":14,"FAST":true,"ADAPTIVE":0.08,"USE_DRIVE":false,"SKIP_CHECK":true,"CHUNK":40}
