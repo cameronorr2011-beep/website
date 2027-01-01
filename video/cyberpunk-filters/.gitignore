@@ -1,0 +1,27 @@
+# Dependencies (installed from the repo-root package-lock.json)
+node_modules/
+
+# Build output (rebuild with esbuild; see README)
+dist/
+
+# Render intermediates and encoded videos (large, generated)
+renders/frames/
+renders/*.mp4
+renders/*.log
+renders/*.pid
+
+# Licensed music: source rip and mixed cut stay local, never in git
+audio/*.wav
+audio/*.mp3
+audio/*.m4a
+audio/candidates/
+
+# Scratch and third-party reference thumbnails
+qa/stills/
+qa/tmp/
+qa/reference/
+.cache/
+*.tmp
+
+# v1 reference encodes (kept locally for comparison)
+renders/v1/
