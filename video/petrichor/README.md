@@ -143,15 +143,21 @@ Settings: 14 samples, FAST pass (`--no-mblur --volume-fast`), adaptive sampling 
 | 01 asphalt | 10.4–12.4 s | 158 / 158 | done |
 | 02 soil | 11.4–13.1 s | 158 / 158 | done |
 | 03 porch | 12.2–14.2 s | 158 / 158 | done |
-| 04 forest | 13–14 s (probe) | 0 / 158 | blocked: Colab GPU usage limit reached 2026-12-31 11:08 UTC; Kaggle kernels queued |
-| 05 window | 13.7–13.9 s (probe) | 0 / 158 | blocked: same |
-| 06 petals | 11.4–13.5 s | 158 / 158 | done |
-| 07 steam | 18–22 s (probe) | 0 / 158 | blocked: same |
+| 04 forest | 12.6–14.7 s | 158 / 158 | done (2027-01-01, Colab T4) |
+| 05 window | 13.0–14.8 s | 158 / 158 | done (2027-01-01, Colab T4) |
+| 06 petals | 11.4–13.5 s | 158 / 158 | done (2026-12-31, Colab T4) |
+| 07 steam | 18.7–22.7 s | 80 / 158 | frames 1–80 done (2027-01-01, Colab T4); 81–158 pending: the T4 session disconnected at 17:17 UTC on quota and Colab refused a new GPU ("usage limits"); Kaggle batch jobs still queued. Resume config `JOBS=steam:81-158` is committed in `kaggle/colab_run.json`. |
 
 Transport: each 40-frame chunk is zipped on the Colab VM and the zip is split into parts under 1.9 MB
 (`envs.sh` rejects files over 2 MiB). Part URLs come back as `XPARTS <zip> <count> <url> …`; the parts are
 downloaded, concatenated, checked with `zipfile.testzip()` and unzipped into `renders/frames/<scene>/`.
 The CPU finishing pass, video QA and QuickShare upload run after all seven scenes are collected.
+
+2027-01-01 Colab T4 run (config B, `window,forest,steam`): setup ~2.5 min; window 13.0–14.8 s/frame, forest
+12.6–14.7 s/frame, steam 18.7–22.7 s/frame. Steam chunks 1–40 and 41–80 were collected; the VM disconnected
+at steam frame 102/120 and the next connect was refused with Colab's GPU usage limit, so steam 81–158 are
+re-rendered by the `JOBS` resume config on the next GPU session (Colab after the quota resets, or Kaggle
+when the queued kernels start).
 
 ## Repo and PR
 
