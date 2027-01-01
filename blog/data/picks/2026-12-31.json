@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-31",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2027-01-01T01:03:50Z",
+  "picks": [
+    {
+      "pmid": "42838484",
+      "title": "Microalgae pathway to premium vegetable oil: Fermentation strategy to produce Auxenochlorella protothecoides single cell oil analogue to olive oil.",
+      "journal": "New biotechnology",
+      "year": "2026",
+      "pub_date": "2026-10-06",
+      "url": "https://doi.org/10.1016/j.nbt.2026.10.003",
+      "topic": "Biofuels Engineering",
+      "hook": "Fermentation turns Auxenochlorella into olive‑oil‑like single‑cell oil for sustainable fuels.",
+      "article": "A recent study set out to create a scalable fermentation process that would let the microalga Auxenochlorella protothecoides produce single‑cell oil similar in composition to olive oil.\n\nThe researchers grew Auxenochlorella protothecoides in a high‑cell‑density, heterotrophic (using organic carbon instead of light) batch fermenter and measured the biomass and oil produced.\n\nThe batch fermentation achieved a dry cell weight concentration of 20 g L⁻¹ and the cells contained 18.7 % (w/w) oil, an amount comparable to premium vegetable oils.\n\nThese results suggest that microalgal fermentation could become a viable way to generate high‑quality plant‑based oils without relying on traditional agriculture.",
+      "why": "It shows a path to produce olive‑oil‑like fats from algae, offering a sustainable alternative for food and bio‑fuel markets."
+    },
+    {
+      "pmid": "43253959",
+      "title": "Gamma irradiation-assisted enhancement of biomass productivity and omega-3/omega-6-enriched lipid composition in Chlorella sorokiniana.",
+      "journal": "Food chemistry",
+      "year": "2026",
+      "pub_date": "2026-12-28",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.152869",
+      "topic": "Health Nutrition",
+      "hook": "Gamma irradiation boosts Chlorella sorokiniana growth and enriches omega‑3/6 lipids.",
+      "article": "A recent study set out to see whether exposing the microalga Chlorella sorokiniana to gamma radiation could boost its growth and make its oil richer in health‑beneficial fatty acids. The researchers used a strain called mutant 15 (M15), which they treated with gamma rays and then selected stepwise for improved performance, comparing it to the wild type. Compared with the wild type, M15 showed marked improvements in biomass concentration, total lipid content, and lipid productivity. The work suggests that radiation‑driven strain improvement can enhance algae for food‑grade oil production.\n\nThis finding is interesting because it points to a way to increase both the amount and nutritional quality of algae‑derived oils, which are valuable for functional foods and sustainable nutrition.",
+      "why": "Radiation‑enhanced algae could provide more, healthier oil for food and supplement markets."
+    },
+    {
+      "pmid": "43228215",
+      "title": "Cellular remodeling associated with thermotolerance of Chlorella and its potential for outdoor application.",
+      "journal": "Bioresource technology",
+      "year": "2026",
+      "pub_date": "2026-12-22",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136535",
+      "topic": "Cultivation Thermotolerance",
+      "hook": "Cellular remodeling lets Chlorella survive high temps, opening outdoor mass‑culture possibilities.",
+      "article": "A recent study set out to create a heat‑tolerant strain of the microalga Chlorella sp. strain CPP‑TR43 and see whether it could keep growing under temperatures that cripple the original strain.\n\nThe researchers used adaptive laboratory evolution, repeatedly exposing the algae to high temperature (43 °C) and selecting the survivors, then tested growth at that temperature.\n\nThe evolved strain CPP‑TR43 maintained growth at 43 °C, while the original strain CPP‑OS quickly lost viability under the same conditions.\n\nThis work shows that laboratory‑evolved algae can acquire thermotolerance, a trait that could help make outdoor algal production more reliable under hot, sunny conditions.",
+      "why": "Thermotolerant algae could keep producing biomass even on hot, sunny days, improving the stability of outdoor algal farms."
+    },
+    {
+      "pmid": "43258272",
+      "title": "Evaluating cyanobacterial bloom management in Lake Taihu: Contrasting satellite and biological indicators during engineering deployment.",
+      "journal": "Water research",
+      "year": "2026",
+      "pub_date": "2026-12-28",
+      "url": "https://doi.org/10.1016/j.watres.2026.127622",
+      "topic": "Blooms Management",
+      "hook": "Satellite vs. biological data reveal gaps in engineering controls of Lake Taihu cyanobacterial blooms.",
+      "article": "A recent study set out to see how well satellite images and on‑the‑ground biological measurements track cyanobacterial (blue‑green algae) blooms when engineering actions are used to control them in a large shallow lake. The researchers combined five years of satellite colour data (Geostationary Ocean Colour Imager‑II) with records of engineering deployments, field monitoring, and hydrometeorological (water‑related weather) data to follow bloom trajectories.\n\nBy matching the satellite observations to the timing of engineering interventions and local environmental conditions, they examined whether the remote‑sensing signals reflected actual changes in bloom extent and intensity.\n\nThe analysis showed that attributing local changes in cyanobacterial surface blooms to engineering interventions remains difficult in large shallow lakes, because environmental variability and hydraulic transport can produce similar patterns.\n\nUnderstanding these limitations is important for improving bloom management strategies and for interpreting satellite data in real‑world water‑quality projects.",
+      "why": "It highlights the need for better tools to monitor and control harmful algae, aiding lake restoration and public health."
+    }
+  ]
+}
