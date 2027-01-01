@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-31",
+  "generated_at": "2027-01-01T00:00:21Z",
+  "editor": "openai/gpt-oss-120b",
+  "scouts": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b"
+  ],
+  "count": 10,
+  "items": [
+    {
+      "pmid": "43258728",
+      "title": "Rapamycin exposure reveals divergent carbon partitioning and metabolic reprogramming in Chlamydomonas reinhardtii CC503, Chlamydomonas sp. BR020, and Chlorella vulgaris BR017.",
+      "journal": "Plant science : an international journal of experimental plant biology",
+      "pub_date": "2026-12-30",
+      "url": "https://doi.org/10.1016/j.plantsci.2026.113681",
+      "topic": "Cultivation",
+      "hook": "Rapamycin exposure reveals divergent carbon partitioning and metabolic reprogramming in Chlamydomonas reinhardtii, Chlamydomonas sp. BR020, and Chlorella vulgaris BR017."
+    },
+    {
+      "pmid": "41593489",
+      "title": "Microalgae as novel drug-delivery system for biomedical field.",
+      "journal": "Drug delivery",
+      "pub_date": "2026-01-27",
+      "url": "https://doi.org/10.1080/10717544.2026.2616930",
+      "topic": "Cultivation",
+      "hook": "Microalgae are investigated as novel drug‑delivery systems for biomedical applications."
+    },
+    {
+      "pmid": "43051853",
+      "title": "Thermal processing of Nannochloropsis oculata biomass: how does the impact on proteins, lipids and volatile compounds influence its use for food applications?",
+      "journal": "Food research international (Ottawa, Ont.)",
+      "pub_date": "2026-11-01",
+      "url": "https://doi.org/10.1016/j.foodres.2026.121162",
+      "topic": "Feed",
+      "hook": "Thermal processing of Nannochloropsis oculata biomass alters proteins, lipids, and volatile compounds, affecting its suitability for food applications."
+    },
+    {
+      "pmid": "42981955",
+      "title": "Structural insights into Chlorella hydrolysate-lecithin stabilized emulsions containing Antarctic krill oil: Effects on oxidative stability and in vitro digestion of lycopene.",
+      "journal": "Food chemistry",
+      "pub_date": "2026-11-02",
+      "url": "https://doi.org/10.1016/j.foodchem.2026.151907",
+      "topic": "Feed",
+      "hook": "The article examines Chlorella hydrolysate–lecithin stabilized emulsions with Antarctic krill oil, assessing oxidative stability and lycopene digestion."
+    },
+    {
+      "pmid": "43258378",
+      "title": "Synergistic interactions during hydrothermal liquefaction of cyanobacteria and ocean-bound polyethylene waste.",
+      "journal": "Journal of environmental management",
+      "pub_date": "2026-12-30",
+      "url": "https://doi.org/10.1016/j.jenvman.2026.131733",
+      "topic": "Materials",
+      "hook": "Co-hydrothermal liquefaction of cyanobacteria with ocean-bound polyethylene waste demonstrates synergistic interactions for biofuel production."
+    },
+    {
+      "pmid": "43258272",
+      "title": "Evaluating cyanobacterial bloom management in Lake Taihu: Contrasting satellite and biological indicators during engineering deployment.",
+      "journal": "Water research",
+      "pub_date": "2026-12-28",
+      "url": "https://doi.org/10.1016/j.watres.2026.127622",
+      "topic": "Methods",
+      "hook": "Evaluating cyanobacterial bloom management in Lake Taihu: contrasting satellite and biological indicators during engineering deployment."
+    },
+    {
+      "pmid": "42969792",
+      "title": "Differential transcriptomic responses of pmgA and ssr1600 single-knockout mutants to short-term and prolonged high-light exposure in the cyanobacterium Synechocystis sp. PCC 6803.",
+      "journal": "Plant &amp; cell physiology",
+      "pub_date": "2026-11-02",
+      "url": "https://doi.org/10.1093/pcp/pcag152",
+      "topic": "Methods",
+      "hook": "Differential transcriptomic responses of pmgA and ssr1600 single-knockout mutants to short-term and prolonged high-light exposure in Synechocystis sp. PCC 6803."
+    },
+    {
+      "pmid": "43051808",
+      "title": "Microalgal bioactive components and their derivatives in perishable food preservation: Mechanisms, applications, and future perspectives.",
+      "journal": "Food research international (Ottawa, Ont.)",
+      "pub_date": "2026-11-01",
+      "url": "https://doi.org/10.1016/j.foodres.2026.121125",
+      "topic": "Feed",
+      "hook": "Microalgal bioactive components and their derivatives are explored for mechanisms and applications in perishable food preservation."
+    },
+    {
+      "pmid": "43262607",
+      "title": "Foodborne 6PPDQ in the Edible Mussel Mytilus coruscus: Route- and Concentration-Dependent Toxicity with Seafood-Safety Implications.",
+      "journal": "Journal of agricultural and food chemistry",
+      "pub_date": "2026-12-31",
+      "url": "https://doi.org/10.1021/acs.jafc.6c15861",
+      "topic": "Research",
+      "hook": "6PPDQ, a tire-rubber-derived contaminant detected in seafood, reaches humans mainly via foodborne intake of contaminated aquaculture products, yet its foodborne toxicity is poorly"
+    },
+    {
+      "pmid": "43253362",
+      "title": "Particle size sets carbon penetration depth in the subantarctic ocean.",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "pub_date": "2026-12-29",
+      "url": "https://doi.org/10.1073/pnas.2608458124",
+      "topic": "Research",
+      "hook": "Sinking biogenic particles are central to transporting carbon to depth in the ocean."
+    }
+  ]
+}
