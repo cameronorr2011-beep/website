@@ -36,6 +36,10 @@ jobs:
           node --check Simulation/js/persistence.js
           node --check Simulation/js/simulation-app.js
           node --check tools/site/qa_seo.mjs
+          node --check tools/arcade/build.mjs
+          node --check tools/arcade/build-mirror.mjs
+          node --check tools/arcade/check-mirrors.mjs
+          node --check tools/arcade/lib/args.mjs
 
   publish:
     needs: validate
