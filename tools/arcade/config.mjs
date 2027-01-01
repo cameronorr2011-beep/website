@@ -43,20 +43,28 @@ export const config = {
   // load with GameMonetize's own in-game ads.
   //
   // To collect the publisher share for orrbiologicals.com:
-  //   1. Sign in at https://gamemonetize.com and open Publisher > Websites.
-  //   2. Add "orrbiologicals.com" and wait for review (the root domain must be
-  //      accepted; GameMonetize does not pay on free subdomains).
-  //   3. Copy the ads.txt lines from the dashboard into `adsTxtLines` below.
-  //   4. If the dashboard shows a website/site id or verification meta tag,
+  //   1. Sign in at https://gamemonetize.com and open Account > ads.txt
+  //      (the page is called "Websites and Ads.txt Management"). Add
+  //      "orrbiologicals.com" there and wait for review. The root domain is
+  //      required; GameMonetize does not pay on free subdomains.
+  //   2. Copy the ads.txt snippet shown on that page exactly as it appears
+  //      (all lines the dashboard lists for GameMonetize, comment lines
+  //      included) into `adsTxtLines` below. Do not retype or invent lines.
+  //      Keep lines from other networks that already earn on the domain.
+  //   3. If the dashboard shows a website/site id or verification meta tag,
   //      paste it into `publisherSiteId` / `verificationMeta`.
-  //   5. Run `npm run arcade:build`, commit, and push. The build writes
-  //      /ads.txt at the site root when `adsTxtLines` is not empty.
+  //   4. Run `npm run arcade:build`, commit, and push. The build writes
+  //      /ads.txt at the site root from `adsTxtLines`. The "Ads.txt
+  //      authorized" column on the same dashboard page shows "Verified" when
+  //      the live file matches.
   gamemonetize: {
     feedUrl: 'https://rss.gamemonetize.com/rssfeed.php',
     publisherSiteId: '',
-    // ads.txt lines for orrbiologicals.com from the GameMonetize dashboard
-    // (already live at /ads.txt). The build keeps the root ads.txt in sync
-    // with this list. Add or replace lines here if the dashboard shows more.
+    // ads.txt lines for orrbiologicals.com. Cameron committed the
+    // "#GameMonetize.com" comment and two Google lines on 2026-12-30; the
+    // build keeps the root /ads.txt in sync with this list. Paste the exact
+    // lines from GameMonetize Account > ads.txt here if the dashboard shows
+    // more or different lines, then rebuild: one step updates /ads.txt.
     adsTxtLines: [
       '#GameMonetize.com',
       'google.com, pub-5519830896693885, DIRECT, f08c47fec0942fa0',

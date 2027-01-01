@@ -165,12 +165,16 @@ def main():
     args.add_argument('--out', default='docs/seo/current'); args.add_argument('--live', action='store_true')
     config = args.parse_args(); out = ROOT / config.out
     rows = inventory(); save_rows(out, rows)
+    arcade_live = (ROOT / '.arcade-live').is_file()
     ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
     sitemap = [n.text for n in ET.parse(ROOT / 'sitemap.xml').findall('.//s:loc', ns)]
     summary = {'pages': len(rows), 'indexable': sum(x['indexability'] == 'indexable' for x in rows),
+        'arcade_live': arcade_live,
         'sitemap_urls': len(sitemap), 'noindex_in_sitemap': [x['url'] for x in rows if x['url'] in sitemap and x['indexability'] == 'noindex'],
-        'missing_from_sitemap': [x['url'] for x in rows if x['indexability'] == 'indexable' and urlsplit(x['url']).path not in SITEMAP_EXCLUDED and x['url'] not in sitemap],
-        'intentional_sitemap_exclusions': sorted(SITE + path for path in SITEMAP_EXCLUDED),
+        # While .arcade-live exists "/" is the arcade (listed in
+        # arcade-sitemap.xml) and the old homepage is listed as /homepage.
+        'missing_from_sitemap': [x['url'] for x in rows if x['indexability'] == 'indexable' and urlsplit(x['url']).path not in SITEMAP_EXCLUDED and not (arcade_live and x['url'] == SITE + '/') and x['url'] not in sitemap],
+        'intentional_sitemap_exclusions': sorted(SITE + path for path in SITEMAP_EXCLUDED) + ([SITE + '/ (arcade root; see /arcade-sitemap.xml; old homepage is ' + SITE + '/homepage)'] if arcade_live else []),
         'missing_descriptions': [x['url'] for x in rows if x['indexability'] == 'indexable' and not x['current_description']],
         'orphans_in_html': [x['url'] for x in rows if x['indexability'] == 'indexable' and not x['internal_links_in']],
         'duplicate_titles': [k for k, v in Counter(x['current_title'] for x in rows if x['indexability'] == 'indexable').items() if v > 1]}

@@ -14,6 +14,7 @@ import json
 import re
 import unittest
 from collections import Counter
+from html import unescape as html_unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -435,6 +436,144 @@ class ArcadeCatalogTests(unittest.TestCase):
         home = (ARCADE / "index.html").read_text(encoding="utf-8")
         self.assertIn("Free browser games", home)
         self.assertIn('class="hero"', home)
+
+    def test_game_copy_is_rewritten_unique_and_not_feed_text(self):
+        # GameMonetize feed descriptions are shared by every embedding site.
+        # Game pages must carry FizzArcade's own notes, meta descriptions,
+        # facts and footer copy, and must not publish the feed text.
+        abouts, foots = Counter(), Counter()
+        for g in self.games:
+            html = (ARCADE / "games" / g["slug"] / "index.html").read_text(encoding="utf-8")
+            doc = Doc(html)
+            feed = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html_unescape(g["description"]))).strip()
+            visible = re.sub(r"\s+", " ", html_unescape(re.sub(r"<[^>]+>", " ", html))).strip().lower()
+            if len(feed) >= 60:
+                self.assertNotIn(feed[:60].lower(), visible, g["slug"])
+                self.assertNotIn(feed[:60].lower(), html_unescape(doc.description).lower(), g["slug"])
+            m = re.search(r"<h2>About .*?</h2>\s*<p>(.*?)</p>", html, re.S)
+            self.assertIsNotNone(m, g["slug"])
+            abouts[html_unescape(m.group(1))] += 1
+            f = re.search(r'<p class="page-foot">(.*?)</p>', html, re.S)
+            self.assertIsNotNone(f, g["slug"])
+            foot_text = re.sub(r"<[^>]+>", "", html_unescape(f.group(1))).strip()
+            foots[foot_text] += 1
+            self.assertIn(g["title"], foot_text, g["slug"])
+            self.assertIn("What to expect", html, g["slug"])
+            self.assertNotIn("<iframe", html, g["slug"])
+            # Rewritten meta description: descriptive, unique, not feed text.
+            self.assertIn(g["title"], doc.description, g["slug"])
+            self.assertGreaterEqual(len(doc.description), 100, g["slug"])
+            self.assertLessEqual(len(doc.description), 160, g["slug"])
+            # VideoGame schema matches the rewritten page copy, not the feed.
+            vg = [s for s in doc.schemas if s.get("@type") == "VideoGame"][0]
+            self.assertEqual(vg["description"], doc.description)
+            self.assertIn(vg.get("playMode"), ("SinglePlayer", "MultiPlayer"))
+            self.assertIn("numberOfPlayers", vg)
+            # FAQ schema includes the rewritten category question and stays visible.
+            faq = [s for s in doc.schemas if s.get("@type") == "FAQPage"][0]
+            self.assertGreaterEqual(len(faq["mainEntity"]), 4)
+            for q in faq["mainEntity"]:
+                self.assertIn(q["name"], html_unescape(html))
+        self.assertEqual([k for k, v in abouts.items() if v > 1], [], "game About copy repeats")
+        self.assertEqual([k for k, v in foots.items() if v > 1], [], "game footer copy repeats")
+        cat_foots = []
+        for directory in sorted((ARCADE / "category").iterdir()):
+            if not directory.is_dir():
+                continue
+            html = (directory / "index.html").read_text(encoding="utf-8")
+            f = re.search(r'<p class="page-foot">(.*?)</p>', html, re.S)
+            self.assertIsNotNone(f, directory.name)
+            cat_foots.append(f.group(1))
+        self.assertEqual(len(cat_foots), 12)
+        self.assertEqual(len(cat_foots), len(set(cat_foots)), "category footer copy repeats")
+        home = (ARCADE / "index.html").read_text(encoding="utf-8")
+        self.assertIn('class="page-foot"', home)
+        self.assertIn('id="how-title"', home)
+        self.assertIn("How FizzArcade works", home)
+
+    def test_titles_and_descriptions_are_search_friendly(self):
+        for route, html, doc in self.indexable:
+            self.assertLessEqual(len(doc.title), 90, route)
+            self.assertGreaterEqual(len(doc.description), 100, route)
+            self.assertLessEqual(len(doc.description), 160, route)
+        for directory in sorted((ARCADE / "category").iterdir()):
+            if not directory.is_dir():
+                continue
+            doc = Doc((directory / "index.html").read_text(encoding="utf-8"))
+            self.assertLessEqual(len(doc.title), 60, directory.name)
+            self.assertIn("FizzArcade", doc.title)
+            self.assertIn("Free", doc.title)
+
+    def test_breadcrumbs_and_homepage_link_on_every_page(self):
+        for route, html, doc in self.pages:
+            # A clear link back to the Orr Biologicals homepage (footer button).
+            self.assertRegex(html, r'data-orr-home[^>]*href="/homepage"', route)
+            if route == "/":
+                continue
+            self.assertIn('class="breadcrumbs"', html, route)
+            kinds = [node.get("@type") for block in doc.schemas for node in block.get("@graph", [block])]
+            self.assertIn("BreadcrumbList", kinds, route)
+        home = (ARCADE / "index.html").read_text(encoding="utf-8")
+        # The arcade root must not compete with the Orr Biologicals homepage
+        # for algae keywords; it links back through the Orr Biologicals link.
+        for term in ("algae", "phytoplankton", "microalgae"):
+            self.assertNotIn(term, home.lower(), f"arcade root must not carry {term}")
+
+    def test_player_iframe_and_no_blocking_headers(self):
+        player = (ROOT / "tools/arcade/assets/player.js").read_text(encoding="utf-8")
+        self.assertIn("playBtn.addEventListener('click', start)", player)
+        self.assertIn("frame.src = game.url;", player)
+        self.assertEqual(player.count("createElement('iframe')"), 1)
+        self.assertIn("frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin')", player)
+        for g in self.games:
+            self.assertRegex(g["url"], GAMEMONETIZE_URL, g["slug"])
+            html = (ARCADE / "games" / g["slug"] / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn("<iframe", html, g["slug"])
+            payload = re.search(r'<script type="application/json" id="game-data">(.*?)</script>', html, re.S)
+            self.assertEqual(json.loads(payload.group(1))["url"], g["url"], g["slug"])
+            self.assertNotIn("http-equiv=\"Content-Security-Policy\"", html, g["slug"])
+            self.assertNotIn("name=\"referrer\"", html, g["slug"])
+        htaccess = (ROOT / ".htaccess").read_text(encoding="utf-8-sig")
+        for header in ("Content-Security-Policy", "X-Frame-Options", "Referrer-Policy"):
+            self.assertNotIn(header, htaccess)
+        server = (ROOT / "tools/static-server.mjs").read_text(encoding="utf-8")
+        for header in ("Content-Security-Policy", "X-Frame-Options", "Referrer-Policy"):
+            self.assertNotIn(header, server)
+
+    def test_images_have_alt_and_dimensions(self):
+        for route, html, doc in self.pages:
+            for img in doc.imgs:
+                self.assertIn("alt", img, route)
+                self.assertTrue(img.get("width") and img.get("height"), f"{route}: {img.get('src')}")
+
+    def test_pages_are_not_thin(self):
+        def words(html):
+            body = html.split("<main", 1)[1].split("</main>", 1)[0]
+            body = re.sub(r"<script[\s\S]*?</script>", " ", body)
+            body = html_unescape(re.sub(r"<[^>]+>", " ", body))
+            return len(body.split())
+        for g in self.games:
+            html = (ARCADE / "games" / g["slug"] / "index.html").read_text(encoding="utf-8")
+            self.assertGreaterEqual(words(html), 250, g["slug"])
+        cats = [d for d in sorted((ARCADE / "category").iterdir()) if d.is_dir()]
+        self.assertEqual(len(cats), 12)
+        for directory in cats:
+            html = (directory / "index.html").read_text(encoding="utf-8")
+            self.assertGreaterEqual(words(html), 200, directory.name)
+        self.assertGreaterEqual(words((ARCADE / "index.html").read_text(encoding="utf-8")), 400)
+
+    def test_ads_txt_matches_config_slot(self):
+        cfg = (ROOT / "tools/arcade/config.mjs").read_text(encoding="utf-8")
+        self.assertIn("Account > ads.txt", cfg)
+        block = re.search(r"adsTxtLines:\s*\[(.*?)\]", cfg, re.S)
+        self.assertIsNotNone(block)
+        configured = re.findall(r"'([^']*)'", block.group(1))
+        self.assertIn("#GameMonetize.com", configured)
+        data_lines = [l.strip() for l in (ROOT / "ads.txt").read_text(encoding="utf-8").splitlines()
+                      if l.strip() and not l.strip().startswith("#")]
+        expected = [l.strip() for l in configured if l.strip() and not l.strip().startswith("#")]
+        self.assertEqual(data_lines, expected)
+        self.assertTrue((ROOT / "ads.txt").read_text(encoding="utf-8").startswith("# FizzArcade / GameMonetize ads.txt for orrbiologicals.com"))
 
     def test_cards_match_client_renderer_contract(self):
         home = Doc((ARCADE / "index.html").read_text(encoding="utf-8"))

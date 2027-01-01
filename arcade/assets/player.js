@@ -49,6 +49,9 @@
       var frame = document.createElement('iframe');
       frame.src = game.url;
       frame.title = game.title + ' game';
+      // Send the page origin to GameMonetize on https so the play is attributed
+      // to orrbiologicals.com. Nothing on this site blocks the referrer.
+      frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       frame.setAttribute('allow', 'autoplay; fullscreen; gamepad; accelerometer; gyroscope');
       frame.setAttribute('allowfullscreen', '');
       frame.setAttribute('scrolling', 'no');

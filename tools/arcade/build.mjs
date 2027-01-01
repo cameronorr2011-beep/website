@@ -16,8 +16,12 @@ import { fileURLToPath } from 'node:url';
 import { config } from './config.mjs';
 import { collections, collectionBySlug } from './collections.mjs';
 import {
-  cleanInstructions, escapeHtml as e, firstSentence, instructionRows, jsonLd, titleCaseTag, truncate,
+  cleanInstructions, escapeHtml as e, instructionRows, jsonLd, titleCaseTag,
 } from './lib/text.mjs';
+import {
+  categoryFooter, gameAbout, gameFacts, gameFaqExtra, gameFooter, gameMetaDescription, gameMetaTitle,
+  homeEditorial, homeFooter, isTwoPlayer,
+} from './lib/copy.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
@@ -131,6 +135,7 @@ function formatDate(iso) {
   if (!y || !m || !d) return String(iso);
   return `${MONTHS[m - 1]} ${d}, ${y}`;
 }
+const DATE_LABEL = formatDate(BUILD_DATE);
 
 function abs(urlPath) {
   return `${BASE}${urlPath}`;
@@ -394,6 +399,7 @@ function footerHtml() {
 <div class="footer-brand">
 <a class="brand" href="/">${BRAND_MARK}<span class="brand__name">Fizz<span>Arcade</span></span></a>
 <p>Free browser games from the GameMonetize catalog. No downloads, no sign-up. FizzArcade is visiting the root of orrbiologicals.com for a short time.</p>
+<a class="btn orr-home-link" data-orr-home href="${R.legacyHome}">Orr Biologicals homepage ${ICON.arrow}</a>
 </div>
 <div class="footer-col">
 <h2>Play</h2>
@@ -422,7 +428,7 @@ function footerHtml() {
 </div>
 </div>
 <div class="wrap footer-base">
-<p>© 2026 FizzArcade. Games belong to their developers and are served by GameMonetize. <a href="${R.legacyHome}">Orr Biologicals</a> keeps its normal homepage at /homepage while the arcade is live.</p>
+<p>© 2026 FizzArcade. Games belong to their developers and are served by GameMonetize. The <a href="${R.legacyHome}">Orr Biologicals homepage</a> stays at /homepage while the arcade is live.</p>
 <p>FizzArcade is not directed to children under 13. <a href="${R.privacy}">Privacy</a> · <a href="${R.terms}">Terms</a></p>
 </div>
 </footer>`;
@@ -443,6 +449,7 @@ function consentHtml() {
 function shell(opts) {
   const scripts = [`<script src="${appSrc}" defer></script>`];
   if (opts.playerScript) scripts.push(`<script src="${playerSrc}" defer></script>`);
+  const pageFoot = opts.pageFoot ? `\n<div class="wrap"><p class="page-foot">${opts.pageFoot}</p></div>` : '';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -451,7 +458,7 @@ ${headHtml(opts)}
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 ${headerHtml(opts.canonicalPath)}
-${opts.main}
+${opts.main}${pageFoot}
 ${footerHtml()}
 ${consentHtml()}
 ${opts.extraHtml || ''}
@@ -482,6 +489,7 @@ function buildHome() {
   const twoPlayerPicks = byCollection['two-player'].slice(0, 6);
   const ioPicks = byCollection.io.slice(0, 6);
   const homeGuides = ['best-2-player-games-one-device', 'play-browser-games-on-iphone-android', 'are-browser-games-safe'].map((s) => guideBySlug.get(s));
+  const how = homeEditorial(games, collections, guides);
 
   const heroCards = heroTop.map((g, i) => `<a class="hero-card hero-card--${i + 1}" href="${gameHref(g)}"><img src="${e(g.thumb)}" alt="${e(g.title)} game cover" width="512" height="384" loading="eager" fetchpriority="high" decoding="async"><span class="hero-card__label"><span>${e(g.title)}</span><span>Play</span></span></a>`).join('\n');
 
@@ -542,6 +550,13 @@ ${cardGrid(ioPicks, { cls: 'card-grid--compact' })}
 ${homeGuides.map(guideCardHtml).join('\n')}
 </div>
 </section>
+<section class="section" aria-labelledby="how-title">
+<div class="note-panel">
+<h2 id="how-title">${e(how.heading)}</h2>
+${how.paragraphs.map((p) => `<p>${p}</p>`).join('\n')}
+<p><a class="btn orr-home-link" data-orr-home href="${R.legacyHome}">Orr Biologicals homepage ${ICON.arrow}</a></p>
+</div>
+</section>
 <section class="section" aria-label="Why play here">
 <div class="trust">
 <div class="trust__item"><span class="trust__num" aria-hidden="true">${ICON.bolt}</span><div><strong>No download needed</strong><span>Games start inside your browser tab. Press Play and the game loads in the page.</span></div></div>
@@ -558,6 +573,7 @@ ${homeGuides.map(guideCardHtml).join('\n')}
     canonicalPath: R.home,
     schemas: [ORG_LD, WEBSITE_LD],
     main,
+    pageFoot: homeFooter(games, collections, guides, { date: DATE_LABEL, homeHref: R.legacyHome }),
   });
   writePage(R.home, html);
 }
@@ -667,17 +683,17 @@ ${catGuides.map(guideCardHtml).join('\n')}
     listLd(c.h1, c.meta, urlPath, list.map((g) => ({ name: g.title, url: gameHref(g) }))),
     breadcrumbsLd([{ name: 'Home', url: R.home }, { name: 'Categories', url: R.categories }, { name: c.name }]),
   ];
-  writePage(urlPath, shell({ title: c.title, description: c.meta, canonicalPath: urlPath, schemas, main }));
+  writePage(urlPath, shell({
+    title: c.title,
+    description: c.meta,
+    canonicalPath: urlPath,
+    schemas,
+    main,
+    pageFoot: categoryFooter(c, list.length, { date: DATE_LABEL, homeHref: R.legacyHome, categoriesHref: R.categories }),
+  }));
 }
 
 // ---------- game pages ----------
-
-function gameMetaDescription(game) {
-  const lead = firstSentence(game.description, 108);
-  let meta = `Play ${game.title} free online. ${lead}`;
-  if (meta.length > 158) meta = truncate(meta, 158);
-  return meta;
-}
 
 function relatedFor(game, limit = 12) {
   const out = [];
@@ -745,6 +761,10 @@ function buildGame(game) {
     .slice(0, 6);
   const stage = stageClassAndStyle(game);
   const guide = guideBySlug.get(c.guides[0]);
+  const metaTitle = gameMetaTitle(game, c);
+  const metaDescription = gameMetaDescription(game, c, collectionBySlug);
+  const about = gameAbout(game, c, collectionBySlug);
+  const facts = gameFacts(game, c, collectionBySlug, { date: DATE_LABEL });
 
   const faqs = [
     {
@@ -759,6 +779,7 @@ function buildGame(game) {
       q: `Do I need to download ${game.title}?`,
       a: `No. Press Play above and the game loads from GameMonetize inside this page. Nothing is installed and no account is needed.`,
     },
+    gameFaqExtra(game, c, collectionBySlug),
   ];
 
   const controlsHtml = controls.length
@@ -798,7 +819,12 @@ ${tags.map((t) => `<span class="chip">${e(t)}</span>`).join('\n')}
 </header>
 <div class="prose">
 <h2>About ${e(game.title)}</h2>
-<p>${e(game.description)}</p>
+<p>${e(about[0])}</p>
+<p>${e(about[1])}</p>
+<h2>What to expect</h2>
+<ul class="facts">
+${facts.map((row) => `<li>${row}</li>`).join('\n')}
+</ul>
 <h2>How to play ${e(game.title)}</h2>
 ${controlsHtml}
 <p class="play-note">Press <strong>Play</strong> to load the game from GameMonetize. If it takes too long, press <strong>Restart</strong> or open it in a new tab. Playing on a phone? Read <a href="${guideHref('play-browser-games-on-iphone-android')}">how to play browser games on iPhone and Android</a>.</p>
@@ -840,17 +866,21 @@ ${playNext.map((g, i) => miniCardHtml(g, i, true)).join('\n')}
 </div>
 </main>`;
 
+  const twoPlayer = isTwoPlayer(game);
   const videoGameLd = {
     '@context': 'https://schema.org',
     '@type': 'VideoGame',
     name: game.title,
     url: abs(urlPath),
-    description: game.description,
+    description: metaDescription,
     image: game.thumb,
     genre: [...new Set([game.primaryName, ...game.collections.map((s) => collectionBySlug[s].name)])],
     gamePlatform: ['Web browser'],
     applicationCategory: 'GameApplication',
     operatingSystem: 'Any (web browser)',
+    playMode: twoPlayer ? 'MultiPlayer' : 'SinglePlayer',
+    numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: twoPlayer ? 2 : 1 },
+    inLanguage: 'en',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
     publisher: { '@id': `${BASE}/#fizzarcade` },
   };
@@ -868,8 +898,8 @@ ${playNext.map((g, i) => miniCardHtml(g, i, true)).join('\n')}
   const gameData = jsonLd({ slug: game.slug, title: game.title, url: game.url });
 
   writePage(urlPath, shell({
-    title: `${game.title} - Play Free Online | FizzArcade`,
-    description: gameMetaDescription(game),
+    title: metaTitle,
+    description: metaDescription,
     canonicalPath: urlPath,
     ogImage: game.thumb,
     ogImageAlt: `${game.title} game cover`,
@@ -879,6 +909,7 @@ ${playNext.map((g, i) => miniCardHtml(g, i, true)).join('\n')}
     main,
     playerScript: true,
     extraHtml: `<script type="application/json" id="game-data">${gameData}</script>`,
+    pageFoot: gameFooter(game, c, { date: DATE_LABEL, homeHref: R.legacyHome, categoryCount: byCollection[c.slug].length }),
   }));
 }
 
@@ -1454,9 +1485,13 @@ function validate(links) {
     const canonical = (html.match(/<link rel="canonical" href="([^"]*)"/) || [])[1] || '';
     for (const [kind, value] of [['title', title], ['description', description], ['canonical', canonical]]) {
       if (!value) { errors.push(`${rel}: missing ${kind}`); continue; }
+      if (kind === 'description' && (value.length < 90 || value.length > 160)) errors.push(`${rel}: description length ${value.length}`);
+      if (kind === 'title' && value.length > 90) errors.push(`${rel}: title length ${value.length}`);
       if (seen[kind].has(value)) errors.push(`${rel}: duplicate ${kind} with ${seen[kind].get(value)}: ${value}`);
       else seen[kind].set(value, rel);
     }
+    const h1Count = (html.match(/<h1[\s>]/g) || []).length;
+    if (h1Count !== 1) errors.push(`${rel}: ${h1Count} h1 headings`);
   }
 
   // Every route must be reachable from the home page or the sitemap is checked separately.

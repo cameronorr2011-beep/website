@@ -46,14 +46,46 @@ class SEOTests(unittest.TestCase):
         ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
         xml = ET.parse(ROOT / 'sitemap.xml')
         urls = [n.text for n in xml.findall('.//s:loc', ns)]
-        expected = [r['url'] for r in inventory() if r['indexability'] == 'indexable' and urlsplit(r['url']).path not in SITEMAP_EXCLUDED]
+        live = (ROOT / '.arcade-live').is_file()
+        expected = []
+        for r in inventory():
+            if r['indexability'] != 'indexable' or urlsplit(r['url']).path in SITEMAP_EXCLUDED: continue
+            expected.append(SITE + '/homepage' if live and r['url'] == SITE + '/' else r['url'])
         self.assertCountEqual(urls, expected); self.assertEqual(len(urls), len(set(urls)))
         self.assertNotIn(SITE + '/game/', urls)
         self.assertIn(SITE + '/Simulation/', urls)
         for path in SITEMAP_EXCLUDED: self.assertNotIn(SITE + path, urls)
+        # The store, algae and guide pages stay in the old-site sitemap.
+        for must in ('/algae', '/culturekits', '/store', '/articles/', '/research/'):
+            self.assertIn(SITE + must, urls)
+        self.assertTrue(any('/blog/' in u for u in urls))
+        if live:
+            # Root "/" is the arcade (in arcade-sitemap.xml). The old homepage
+            # is listed at /homepage and must stay indexable with its own canonical.
+            self.assertIn(SITE + '/homepage', urls)
+            self.assertNotIn(SITE + '/', urls)
+            mirror = Page((ROOT / 'homepage.html').read_text(encoding='utf-8-sig'))
+            self.assertEqual(mirror.canonical, SITE + '/homepage')
+            self.assertEqual(mirror.meta.get('og:url'), SITE + '/homepage')
+            self.assertNotIn('noindex', mirror.robots)
+            self.assertEqual(mirror.title, Page((ROOT / 'index.html').read_text(encoding='utf-8-sig')).title)
+        else:
+            self.assertIn(SITE + '/', urls)
+            self.assertNotIn(SITE + '/homepage', urls)
         for n in xml.findall('.//s:lastmod', ns):
             self.assertRegex(n.text, r'^\d{4}-\d{2}-\d{2}$')
-        self.assertIn('Sitemap: ' + SITE + '/sitemap.xml', (ROOT / 'robots.txt').read_text())
+        robots = (ROOT / 'robots.txt').read_text(encoding='utf-8')
+        self.assertIn('Sitemap: ' + SITE + '/sitemap.xml', robots)
+        self.assertIn('Sitemap: ' + SITE + '/arcade-sitemap.xml', robots)
+        # No blanket disallow: only the private /internal/ folder is closed.
+        self.assertNotIn('Disallow: /', [line.strip() for line in robots.splitlines()])
+        self.assertIn('Allow: /', [line.strip() for line in robots.splitlines()])
+
+    def test_homepage_mirror_links_store_algae_and_guides(self):
+        mirror = (ROOT / 'homepage.html').read_text(encoding='utf-8')
+        for href in ('href="/algae"', 'href="/culturekits"', 'href="/store"', 'href="/articles/"', 'href="/company"'):
+            self.assertIn(href, mirror)
+        self.assertNotIn('href="/"', mirror)
 
     def test_all_source_links_and_assets(self):
         parsed = {p: Page(p.read_text(encoding='utf-8-sig')) for p in pages()}
