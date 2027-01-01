@@ -80,8 +80,8 @@ check waits for the Hostinger deploy and compares:
 - each mirror home page: HTTP 200, canonical `https://orrbiologicals.com/`,
   same title and H1 as the local home page;
 - each mirror `arcade-build.txt`, `styles.css`, `app.js`, `player.js` and one
-game page: same build marker, asset bytes, title and canonical as the main
-  site/local build.
+game page: same build marker, same asset bytes after removing the mirror path
+prefix, same title and canonical as the main site/local build.
 
 The workflow fails when a listed mirror is down, stale or points its canonical
 away from the main site. When `.arcade-live` is absent (arcade switched off),

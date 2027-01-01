@@ -119,6 +119,7 @@ async function checkOnce() {
   for (const mirror of mirrors) {
     const base = mirror.url.endsWith('/') ? mirror.url : `${mirror.url}/`;
     const label = mirror.name || mirror.id || base;
+    const basePath = new URL(base).pathname.endsWith('/') ? new URL(base).pathname : `${new URL(base).pathname}/`;
     const before = errors.length;
     try {
       const home = await get(`${base}?${stamp}`);
@@ -142,7 +143,15 @@ async function checkOnce() {
       for (const name of assetNames) {
         const r = await get(`${base}arcade-assets/${name}?${stamp}`);
         if (r.status !== 200) errors.push(`${label}: arcade-assets/${name} -> HTTP ${r.status}`);
-        else if (sha(r.buf) !== assetHashes[name]) errors.push(`${label}: arcade-assets/${name} differs from the local build`);
+        else {
+          // The mirror rewrites root URLs with its path prefix (for example
+          // /website/arcade-assets/ and /website/games/). Remove that prefix
+          // and the asset must match the local file byte for byte.
+          const normalized = basePath === '/' ? r.text : r.text.split(basePath).join('/');
+          if (sha(Buffer.from(normalized, 'utf8')) !== assetHashes[name]) {
+            errors.push(`${label}: arcade-assets/${name} differs from the local build`);
+          }
+        }
       }
       const game = await get(`${base}games/${gameSlug}/?${stamp}`);
       if (game.status !== 200) errors.push(`${label}: games/${gameSlug}/ -> HTTP ${game.status}`);
