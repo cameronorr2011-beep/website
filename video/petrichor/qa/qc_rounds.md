@@ -189,4 +189,14 @@ Final frames viewed at full size (straight from the final render, before grading
 | 06 petals | `petals_0025.jpg` | Pink rose-like bloom of layered petals resting on its leaf, glass beads on the veined leaf, smaller blooms behind, soft bokeh lights on the dark background, wet wood table with mirror reflections, fallen petals. | PASS (petal edges still read as satin on close look) |
 | 05 window | `window_0025.jpg`, `window_0140.jpg` | Warm lamp-lit room at dusk: cream linen curtains, leather lounge chair on a terracotta rug, books and a potted plant on the wooden desk, clean glass with glassy beads and run streaks, blue-grey garden and hedges outside with a garden lamp, wood floor with soft reflections. Slow push-in toward the window. | PASS |
 | 04 forest | `forest_0025.jpg`, `forest_0140.jpg` | Misty pine trunks receding into golden fog, mossy rocks, glossy ferns and tiny yellow flowers along a wet trail, mirror puddle with trunk reflections and ripple rings, light rain streaks. Slow push-in toward the puddle. | PASS |
-| 07 steam | `steam_0025.jpg` (frames 1–80 collected) | Rose-gold dawn sun low behind a slatted bench, mirror-wet path with sun discs and ripple rings, steam veils over the path, tree silhouettes framing the top corners. | PASS for frames 1–80; frames 81–158 pending GPU (see README render log) |
+| 07 steam | `steam_0025.jpg` (+ graded frames at 30.40 s, 31.13 s, 31.73 s from the partial post clip) | Rose-gold dawn sun low behind a slatted bench, mirror-wet path with sun discs and ripple rings, steam veils over the path, tree silhouettes framing the top corners; the graded clip keeps the warm tones and the end card is legible. | PASS (steam frames 1–80 collected; 81–158 pending GPU — see README render log) |
+
+### Partial CPU post checks (2027-01-01, while the GPU quota blocked steam 81–158)
+
+| Clip | Range | Encode | Size / bitrate | What I saw |
+|------|-------|--------|----------------|------------|
+| forest + window | t 15.0–25.0 s (300 frames) | 1080×1920, 30 fps, CRF 15 | 10.000 s, 49.8 MB, ~39.8 Mbps | Graded frames at 15.40 s (forest) and 20.40 s (window): warm misty forest with puddle reflections and titled text; lamp-lit window room with glass beads, curtains and leather chair. Title stays crisp, grade matches the four earlier scenes. PASS |
+| steam start + end card | t 30.0–32.67 s (steam frames 1–80) | 1080×1920, 30 fps, CRF 15 | 2.667 s, 9.5 MB, ~28.4 Mbps | Graded frames at 30.40 s (steam with title), 31.13 s and 31.73 s (end card fading in): rose-gold dawn, bench reflections, steam veil; end-card panel, 01–07 list and music credit legible. PASS for frames 1–80 |
+| CRF size check | t 15.0–20.0 s (150 frames) | 1080×1920, 30 fps, CRF 19 | 5.000 s, 12.6 MB, 20.2 Mbps | Encoded frame viewed: no visible blocking or banding on the forest mist, bark or text outline. Extrapolates to ~88 MB for 35 s, under the 100 MB QA limit; CRF 15 would give ~160 MB. Default CRF changed to 19. |
+
+Full-film post, video QA and QuickShare upload still wait for steam 81–150.

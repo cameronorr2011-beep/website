@@ -66,10 +66,12 @@ and checks out the latest commit when `/content/petrichor_repo` already exists),
 the CC0 assets. Cell 4 reads `kaggle/colab_run.json` from the repo when present, so a run is configured from git
 (`MODE`, `SCENES`, `FRAMES`, `SAMPLES`, `FAST`, `ADAPTIVE`, `CHUNK`, `SKIP_CHECK`, optional `JOBS` frame ranges)
 and started with **Run all**; it then zips every probe scene (`petrichor_probe_<scene>…zip`) or every 40-frame
-final chunk (`frames_<scene>_<start>-<end>.zip`) and uploads the zip to `envs.sh`, printing
-`XFER <zip> <url> <MB>`. The zips are downloaded here and unzipped into `renders/probes/` or
-`renders/frames/<scene>/`. Google Drive OAuth could not be completed from this cloud browser (Google asked
-for phone verification), so `USE_DRIVE` is `False` and `envs.sh` is the transport.
+final chunk (`frames_<scene>_<start>-<end>.zip`) and uploads the zip to `envs.sh` (catbox and litterbox are
+tried first but refuse uploads from Colab). Zips up to 1.9 MB go up as one file and print `XFER <zip> <url> <MB>`;
+larger zips are split into parts under 1.9 MB (`envs.sh` rejects files over 2 MiB) and print
+`XPARTS <zip> <count> <url> …`. The parts are downloaded here, concatenated, zip-tested and unzipped into
+`renders/probes/` or `renders/frames/<scene>/`. Google Drive OAuth could not be completed from this cloud
+browser (Google asked for phone verification), so `USE_DRIVE` is `False` and `envs.sh` is the transport.
 
 Fast final settings (verified by the probe rounds, see `qa/qc_rounds.md`): `SAMPLES = 14` (global `--samples`),
 `FAST = True` → `--no-mblur --volume-fast` = no motion blur (drop meshes are already elongated streaks), coarse
@@ -93,7 +95,10 @@ python3 scripts/petrichor_post.py --mode full \
   handle frames 151–158; final fade to black over the last 14 frames.
 - Finishing: gentle highlight bloom, mild S-curve, warm highlights / cool shadows, soft vignette, fine animated grain,
   light unsharp mask. Typography and end card are drawn after grading so text stays crisp.
-- Master: H.264 High, yuv420p, 1080×1920, 30 fps, CRF 15, AAC 256 kbps 48 kHz, `+faststart`.
+- Master: H.264 High, yuv420p, 1080×1920, 30 fps, CRF 19, preset slow, AAC 256 kbps 48 kHz, `+faststart`.
+  CRF 19 measures about 20 Mbps on the busiest forest/window frames and keeps the 35 s master around 80–90 MB,
+  inside the <100 MB check in `scripts/qa_video.py` and GitHub's 100 MB file limit (CRF 15 gave ~40 Mbps,
+  about 160 MB).
 - Review: 720×1280 H.264 CRF 22 + AAC 128 kbps.
 
 ## Audio
@@ -146,7 +151,7 @@ Settings: 14 samples, FAST pass (`--no-mblur --volume-fast`), adaptive sampling 
 | 04 forest | 12.6–14.7 s | 158 / 158 | done (2027-01-01, Colab T4) |
 | 05 window | 13.0–14.8 s | 158 / 158 | done (2027-01-01, Colab T4) |
 | 06 petals | 11.4–13.5 s | 158 / 158 | done (2026-12-31, Colab T4) |
-| 07 steam | 18.7–22.7 s | 80 / 158 | frames 1–80 done (2027-01-01, Colab T4); 81–158 pending: the T4 session disconnected at 17:17 UTC on quota and Colab refused a new GPU ("usage limits"); Kaggle batch jobs still queued. Resume config `JOBS=steam:81-158` is committed in `kaggle/colab_run.json`. |
+| 07 steam | 18.7–22.7 s | 80 / 158 | frames 1–80 done (2027-01-01, Colab T4); 81–158 pending: the T4 session disconnected at 17:17 UTC on quota and Colab refused a new GPU ("usage limits"); Kaggle batch jobs still queued. The timeline reads steam frames 1–150 only (151–158 are crossfade handles for a next scene, and steam is last), so the resume config `JOBS=steam:81-150` in `kaggle/colab_run.json` renders the 70 frames still needed. |
 
 Transport: each 40-frame chunk is zipped on the Colab VM and the zip is split into parts under 1.9 MB
 (`envs.sh` rejects files over 2 MiB). Part URLs come back as `XPARTS <zip> <count> <url> …`; the parts are
@@ -155,9 +160,15 @@ The CPU finishing pass, video QA and QuickShare upload run after all seven scene
 
 2027-01-01 Colab T4 run (config B, `window,forest,steam`): setup ~2.5 min; window 13.0–14.8 s/frame, forest
 12.6–14.7 s/frame, steam 18.7–22.7 s/frame. Steam chunks 1–40 and 41–80 were collected; the VM disconnected
-at steam frame 102/120 and the next connect was refused with Colab's GPU usage limit, so steam 81–158 are
-re-rendered by the `JOBS` resume config on the next GPU session (Colab after the quota resets, or Kaggle
-when the queued kernels start).
+at steam frame 102/120 and the next connect was refused with Colab's GPU usage limit, so steam 81–150 (the 70
+frames the timeline still needs) are re-rendered by the `JOBS` resume config on the next GPU session (Colab
+after the quota resets, or Kaggle when the queued kernels start).
+
+CPU post checks made while waiting (2027-01-01): partial clips encoded with `--mode full --partial` over
+forest + window (t 15.0–25.0 s) and over steam frames 1–80 with the end card (t 30.0–32.67 s). Graded frames
+at 15.40 s, 20.40 s, 30.40 s, 31.13 s and 31.73 s were viewed; the new scenes match the warm cozy grade and the
+end card is legible. CRF check: 5 s of forest at CRF 19 = 20.2 Mbps (~88 MB for 35 s); CRF 15 gave 39.8 Mbps
+(~160 MB), so the post default is now CRF 19.
 
 ## Repo and PR
 

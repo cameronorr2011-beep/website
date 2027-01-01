@@ -291,7 +291,7 @@ def main():
     ap.add_argument("--cover-scene", default="porch")
     ap.add_argument("--cover-frame", type=int, default=92)
     ap.add_argument("--preset", default="slow")
-    ap.add_argument("--crf", type=int, default=15)
+    ap.add_argument("--crf", type=int, default=19)  # 19 keeps the 35 s master under 100 MB (QA check)
     ap.add_argument("--partial", action="store_true")
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--end", type=int, default=N_FINAL)
