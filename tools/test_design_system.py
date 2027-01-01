@@ -6,15 +6,10 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools/site'))
 from design_system import apply
 from seo_audit import pages
-from apply_arcade_links import rewrite as arcade_links
 
 class DesignSystemTests(unittest.TestCase):
     def test_shared_shell_is_static_and_idempotent(self):
-        live = (ROOT / '.arcade-live').is_file()
         header=(ROOT/'sections/header.html').read_text(encoding='utf-8').strip()
-        # While the arcade is live, the build points the header's home link at
-        # /homepage after design_system.apply() runs.
-        header = arcade_links(header, live)
         for path in pages():
             text=path.read_text(encoding='utf-8')
             relative = path.relative_to(ROOT).as_posix()
@@ -37,7 +32,7 @@ class DesignSystemTests(unittest.TestCase):
                 self.assertEqual(text.count('id="nav"'),1)
                 self.assertEqual(text.count('id="mobileMenu"'),1)
                 self.assertEqual(text.count('<footer'),1)
-                self.assertEqual(text,arcade_links(apply(text), live))
+                self.assertEqual(text,apply(text))
                 for css in ('global','header','orr-home','animations','site-redesign'):
                     self.assertEqual(len(re.findall(r'href="/css/'+css+r'\.css',text)),1)
                 self.assertNotIn('fonts.googleapis.com/css',text)

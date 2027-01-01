@@ -1,8 +1,6 @@
 /* Accessibility audit with axe-core.
-   Serves the static site (same routes as .htaccess, flag-aware), then checks
-   the main store pages, the old homepage at /homepage and key FizzArcade
-   pages at phone, tablet and desktop widths. Serious and critical violations
-   exit non-zero. */
+   Serves the static site, then checks the three main pages at phone, tablet
+   and desktop widths. Serious and critical violations exit non-zero. */
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import net from "node:net";
@@ -10,15 +8,7 @@ import process from "node:process";
 import puppeteer from "puppeteer-core";
 import { AxePuppeteer } from "@axe-core/puppeteer";
 
-const PAGES = [
-  "/",
-  "/homepage",
-  "/category/action/",
-  "/games/car-eats-car-alien-adventure/",
-  "/game-guides/are-browser-games-safe/",
-  "/algae",
-  "/culturekits",
-];
+const PAGES = ["/", "/algae", "/culturekits"];
 const VIEWPORTS = [
   { name: "phone", width: 390, height: 844 },
   { name: "tablet", width: 768, height: 1024 },

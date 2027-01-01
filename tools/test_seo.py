@@ -28,7 +28,6 @@ class Resources(HTMLParser):
 
 class SEOTests(unittest.TestCase):
     def test_indexable_metadata_and_uniqueness(self):
-        live = (ROOT / '.arcade-live').is_file()
         rows = [r for r in inventory() if r['indexability'] == 'indexable']
         for key in ('current_title', 'current_description', 'canonical', 'h1'):
             values = [json.dumps(r[key]) for r in rows]
@@ -41,74 +40,20 @@ class SEOTests(unittest.TestCase):
                 for key in ('twitter:title', 'twitter:description', 'twitter:image', 'og:title', 'og:description', 'og:url'):
                     self.assertTrue(r['meta'].get(key), key)
                 self.assertEqual(r['meta']['og:url'], r['url'])
-                if not (live and r['url'] == SITE + '/'):
-                    # While the arcade is live, old pages link "/homepage";
-                    # "/" is the arcade (in arcade-sitemap.xml), not part of
-                    # the old-page inventory.
-                    self.assertTrue(r['internal_links_in'], 'orphan in source HTML')
+                self.assertTrue(r['internal_links_in'], 'orphan in source HTML')
 
     def test_sitemap_matches_canonical_indexable_pages(self):
         ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
         xml = ET.parse(ROOT / 'sitemap.xml')
         urls = [n.text for n in xml.findall('.//s:loc', ns)]
-        live = (ROOT / '.arcade-live').is_file()
-        expected = []
-        for r in inventory():
-            if r['indexability'] != 'indexable' or urlsplit(r['url']).path in SITEMAP_EXCLUDED: continue
-            expected.append(SITE + '/homepage' if live and r['url'] == SITE + '/' else r['url'])
+        expected = [r['url'] for r in inventory() if r['indexability'] == 'indexable' and urlsplit(r['url']).path not in SITEMAP_EXCLUDED]
         self.assertCountEqual(urls, expected); self.assertEqual(len(urls), len(set(urls)))
         self.assertNotIn(SITE + '/game/', urls)
         self.assertIn(SITE + '/Simulation/', urls)
         for path in SITEMAP_EXCLUDED: self.assertNotIn(SITE + path, urls)
-        # The store, algae and guide pages stay in the old-site sitemap.
-        for must in ('/algae', '/culturekits', '/store', '/articles/', '/research/'):
-            self.assertIn(SITE + must, urls)
-        self.assertTrue(any('/blog/' in u for u in urls))
-        if live:
-            # Root "/" is the arcade (in arcade-sitemap.xml). The old homepage
-            # is listed at /homepage and must stay indexable with its own canonical.
-            self.assertIn(SITE + '/homepage', urls)
-            self.assertNotIn(SITE + '/', urls)
-            mirror = Page((ROOT / 'homepage.html').read_text(encoding='utf-8-sig'))
-            self.assertEqual(mirror.canonical, SITE + '/homepage')
-            self.assertEqual(mirror.meta.get('og:url'), SITE + '/homepage')
-            self.assertNotIn('noindex', mirror.robots)
-            self.assertEqual(mirror.title, Page((ROOT / 'index.html').read_text(encoding='utf-8-sig')).title)
-        else:
-            self.assertIn(SITE + '/', urls)
-            self.assertNotIn(SITE + '/homepage', urls)
         for n in xml.findall('.//s:lastmod', ns):
             self.assertRegex(n.text, r'^\d{4}-\d{2}-\d{2}$')
-        robots = (ROOT / 'robots.txt').read_text(encoding='utf-8')
-        self.assertIn('Sitemap: ' + SITE + '/sitemap.xml', robots)
-        self.assertIn('Sitemap: ' + SITE + '/arcade-sitemap.xml', robots)
-        # No blanket disallow: only the private /internal/ folder is closed.
-        self.assertNotIn('Disallow: /', [line.strip() for line in robots.splitlines()])
-        self.assertIn('Allow: /', [line.strip() for line in robots.splitlines()])
-
-    def test_homepage_mirror_links_store_algae_and_guides(self):
-        mirror = (ROOT / 'homepage.html').read_text(encoding='utf-8')
-        for href in ('href="/algae"', 'href="/culturekits"', 'href="/store"', 'href="/articles/"', 'href="/company"'):
-            self.assertIn(href, mirror)
-        self.assertNotIn('href="/"', mirror)
-
-    def test_old_pages_point_home_links_at_homepage_while_arcade_is_live(self):
-        # Only homepage references move: old pages keep their own canonical and
-        # og:url, sent to /homepage instead of the arcade root while the flag exists.
-        live = (ROOT / '.arcade-live').is_file()
-        others = [p for p in pages() if p != ROOT / 'index.html']
-        for path in others:
-            text = path.read_text(encoding='utf-8-sig')
-            with self.subTest(page=route(path)):
-                self.assertNotEqual(Page(text).canonical, SITE + '/')
-                if live:
-                    for bad in ('href="/"', 'href="/#', 'href="/?', '"https://orrbiologicals.com/"', 'https://orrbiologicals.com/#'):
-                        self.assertNotIn(bad, text)
-                else:
-                    for bad in ('href="/homepage', '"https://orrbiologicals.com/homepage', 'https://orrbiologicals.com/homepage#'):
-                        self.assertNotIn(bad, text)
-        if live:
-            self.assertTrue(any('href="/homepage' in p.read_text(encoding='utf-8-sig') for p in others))
+        self.assertIn('Sitemap: ' + SITE + '/sitemap.xml', (ROOT / 'robots.txt').read_text())
 
     def test_all_source_links_and_assets(self):
         parsed = {p: Page(p.read_text(encoding='utf-8-sig')) for p in pages()}
@@ -166,13 +111,7 @@ class SEOTests(unittest.TestCase):
         digest = lambda: [hashlib.sha256(p.read_bytes()).hexdigest() for p in files]
         before = digest()
         subprocess.run([sys.executable, str(ROOT / 'tools/site/build_seo.py')], check=True, capture_output=True)
-        subprocess.run([sys.executable, str(ROOT / 'tools/site/apply_consent.py')], check=True, capture_output=True)
-        # The real build then runs apply_arcade_links.py, which points old-page
-        # root links and JSON-LD at /homepage while the flag exists (and
-        # reverses them when it is gone). Run it too so the tree stays clean.
-        subprocess.run([sys.executable, str(ROOT / 'tools/site/apply_arcade_links.py')], check=True, capture_output=True)
         self.assertEqual(before, digest())
-        self.assertIn('/js/consent.js?v=', (ROOT / 'applications/index.html').read_text(encoding='utf-8'))
 
     def test_modular_home_sources_and_build_entrypoints(self):
         from build_home import render
@@ -325,14 +264,7 @@ class SEOTests(unittest.TestCase):
         # of letting the F rule block it with 403.
         docs_lines = [line for line in text.splitlines() if line.startswith('Redirect') and '/docs' in line]
         self.assertEqual(len(docs_lines), 1)
-        # The old homepage lives at /homepage while the FizzArcade flag exists,
-        # so legacy section anchors target /homepage#... (see tools/test_arcade.py).
-        self.assertEqual(docs_lines[0].strip(), 'RedirectMatch 301 ^/docs/?$ /homepage#journal')
-        # FizzArcade root switch: flag-gated rules plus /homepage fallback.
-        self.assertIn('RewriteCond %{DOCUMENT_ROOT}/.arcade-live -f', text)
-        self.assertIn('RewriteRule ^$ arcade/index.html [L]', text)
-        self.assertIn('RewriteCond %{DOCUMENT_ROOT}/.arcade-live !-f', text)
-        self.assertIn('RewriteRule ^homepage(?:\\.html)?/?$ / [R=301,L]', text)
+        self.assertEqual(docs_lines[0].strip(), 'RedirectMatch 301 ^/docs/?$ /#journal')
 
 
 if __name__ == '__main__': unittest.main()

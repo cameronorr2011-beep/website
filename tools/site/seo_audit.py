@@ -70,15 +70,10 @@ class Page(HTMLParser):
 def pages():
     # `orrtechnologies`, `videostack` and `studio-out` are sibling projects or
     # generated exports that live in this workspace; they are not site pages.
-    # `arcade` is the generated FizzArcade tree (mapped to root URLs by
-    # .htaccess while .arcade-live exists) and `homepage.html` is the generated
-    # mirror of the old homepage served at /homepage. Both have their own
-    # checks in tools/test_arcade.py, so the old-site inventory skips them.
     ignored = {'node_modules', 'sections', 'apps', 'dist', 'tools', 'admin', 'backend',
-               'video', 'orrtechnologies', 'videostack', 'studio-out', 'arcade'}
+               'video', 'orrtechnologies', 'videostack', 'studio-out'}
     candidates = (p for p in ROOT.rglob('*.html') if not any(
-        part.startswith('.') or part in ignored for part in p.relative_to(ROOT).parts)
-        and p.relative_to(ROOT).as_posix() != 'homepage.html')
+        part.startswith('.') or part in ignored for part in p.relative_to(ROOT).parts))
     # Sort by the repository-relative POSIX path so generated output is identical
     # on Windows and Linux (Path ordering is case-insensitive on Windows).
     return sorted(candidates, key=lambda p: p.relative_to(ROOT).as_posix())
@@ -165,20 +160,14 @@ def main():
     args.add_argument('--out', default='docs/seo/current'); args.add_argument('--live', action='store_true')
     config = args.parse_args(); out = ROOT / config.out
     rows = inventory(); save_rows(out, rows)
-    arcade_live = (ROOT / '.arcade-live').is_file()
     ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
     sitemap = [n.text for n in ET.parse(ROOT / 'sitemap.xml').findall('.//s:loc', ns)]
     summary = {'pages': len(rows), 'indexable': sum(x['indexability'] == 'indexable' for x in rows),
-        'arcade_live': arcade_live,
         'sitemap_urls': len(sitemap), 'noindex_in_sitemap': [x['url'] for x in rows if x['url'] in sitemap and x['indexability'] == 'noindex'],
-        # While .arcade-live exists "/" is the arcade (listed in
-        # arcade-sitemap.xml) and the old homepage is listed as /homepage.
-        'missing_from_sitemap': [x['url'] for x in rows if x['indexability'] == 'indexable' and urlsplit(x['url']).path not in SITEMAP_EXCLUDED and not (arcade_live and x['url'] == SITE + '/') and x['url'] not in sitemap],
+        'missing_from_sitemap': [x['url'] for x in rows if x['indexability'] == 'indexable' and urlsplit(x['url']).path not in SITEMAP_EXCLUDED and x['url'] not in sitemap],
         'intentional_sitemap_exclusions': sorted(SITE + path for path in SITEMAP_EXCLUDED),
-        'arcade_root_in_arcade_sitemap': arcade_live,
-        'old_homepage_sitemap_url': (SITE + '/homepage') if arcade_live else (SITE + '/'),
         'missing_descriptions': [x['url'] for x in rows if x['indexability'] == 'indexable' and not x['current_description']],
-        'orphans_in_html': [x['url'] for x in rows if x['indexability'] == 'indexable' and not x['internal_links_in'] and not (arcade_live and x['url'] == SITE + '/')],
+        'orphans_in_html': [x['url'] for x in rows if x['indexability'] == 'indexable' and not x['internal_links_in']],
         'duplicate_titles': [k for k, v in Counter(x['current_title'] for x in rows if x['indexability'] == 'indexable').items() if v > 1]}
     if config.live:
         urls = set(sitemap + [x['url'] for x in rows])

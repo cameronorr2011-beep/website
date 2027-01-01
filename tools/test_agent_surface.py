@@ -61,8 +61,7 @@ class AgentSurfaceTests(unittest.TestCase):
 
     def test_about_page_reuses_the_organization_identity(self):
         text = (ROOT / 'company.html').read_text(encoding='utf-8')
-        home = '/homepage' if (ROOT / '.arcade-live').is_file() else '/'
-        self.assertIn(f'https://orrbiologicals.com{home}#organization', text)
+        self.assertIn('https://orrbiologicals.com/#organization', text)
         self.assertNotIn('#business', text)
 
 

@@ -7,5 +7,3 @@ Allow: /
 Disallow: /internal/
 
 Sitemap: https://orrbiologicals.com/sitemap.xml
-# FizzArcade is live at the root while .arcade-live exists (see .htaccess).
-Sitemap: https://orrbiologicals.com/arcade-sitemap.xml

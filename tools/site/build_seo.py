@@ -55,8 +55,6 @@ def build():
     cyano.write_text(text, encoding='utf-8')
     build_design()
     ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
-    arcade_live = (ROOT / '.arcade-live').is_file()
-    home_mirror = ROOT / 'homepage.html'
     ET.register_namespace('', ns); tree = ET.Element('{' + ns + '}urlset')
     count = 0; seen = set()
     for path in pages():
@@ -64,16 +62,6 @@ def build():
         if 'noindex' in page.robots or route(path) in SITEMAP_EXCLUDED: continue
         canonical = SITE + route(path)
         if page.canonical != canonical: raise ValueError(f'Canonical mismatch: {path.name}: {page.canonical}')
-        if arcade_live and path == ROOT / 'index.html':
-            # The arcade is served at "/" while the flag exists. The old
-            # homepage lives at /homepage (mirror homepage.html), so the old
-            # sitemap lists that URL in place of "/" and checks the mirror
-            # stays indexable with its own canonical.
-            if not home_mirror.is_file(): raise ValueError('homepage.html is missing; run tools/site/build_homepage_mirror.py')
-            mirror = Page(home_mirror.read_text(encoding='utf-8-sig'))
-            if mirror.canonical != SITE + '/homepage': raise ValueError(f'Canonical mismatch: homepage.html: {mirror.canonical}')
-            if 'noindex' in mirror.robots: raise ValueError('homepage.html must stay indexable while the arcade is live')
-            canonical = SITE + '/homepage'
         if canonical in seen: raise ValueError('Duplicate canonical: ' + canonical)
         seen.add(canonical); count += 1
         item = ET.SubElement(tree, '{' + ns + '}url')

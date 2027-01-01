@@ -95,3 +95,12 @@ Write your entry under this line, dated, newest last.
   `sources.json`, `build-manifest.mjs`, Windows `download.ps1` (resumable,
   size/MD5 checked, 5/15/25 GB tiers) and `README.md` with Blender steps and
   a license table. Starter tier is 1.10 GB. No site pages changed.
+
+- 2027-01-01: FizzArcade reverted from `main`. Deleted `.arcade-live`,
+  `arcade/`, `ads.txt`, `homepage.html`, `tools/arcade/`, `docs/arcade/`,
+  the homepage mirror and link helpers, the arcade mirror workflow and the
+  arcade build/test hooks. Old pages point back to `/`, `robots.txt` lists
+  only `sitemap.xml`, and `sitemap.xml` lists `/` instead of `/homepage`.
+  The full arcade work, backup page and mirror workflow are kept on branch
+  `arcade-archive` with `ARCADE-ARCHIVE.md` (how to bring it back). GitHub
+  Pages mirror is unpublished.
