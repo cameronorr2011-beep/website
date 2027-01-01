@@ -26,15 +26,20 @@ Work on the shop pages, the product copy, the guides or the `/phycolens` page be
 
 ## Now
 
-- 2026-12-31: FizzArcade, a free browser arcade fed by the public GameMonetize
-  catalog, is live at the root of orrbiologicals.com while `.arcade-live`
-  exists in the repo root. The old homepage is mirrored at `/homepage`
-  (`homepage.html`); `index.html` and every other page are unchanged. Delete
-  `.arcade-live` and push to restore the old homepage to `/` (no rebuild
-  needed). Source lives in `tools/arcade/`, generated output in `arcade/`,
-  tests in `tools/test_arcade.py`, notes in `docs/arcade/README.md`. The
-  validate workflow rebuilds and commits regenerated `arcade/`, `homepage.html`,
-  `ads.txt` and `*.html` back to main so Hostinger deploys the build.
+- 2026-12-31 (updated 2027-01-01): FizzArcade, a free browser arcade fed by the
+  public GameMonetize catalog, is live at the root of orrbiologicals.com while
+  `.arcade-live` exists in the repo root. The old homepage is mirrored at
+  `/homepage` (`homepage.html`); `index.html` itself is unchanged. While the
+  flag exists, `tools/site/apply_arcade_links.py` points old-site root links,
+  breadcrumb Home items and Organization/WebSite JSON-LD ids/urls at
+  `/homepage`, and `tools/site/build_seo.py` lists `/homepage` in `sitemap.xml`
+  instead of `/`. Both reverse when the flag is gone: delete `.arcade-live` and
+  push to restore the old homepage to `/`; the CI build on that push restores
+  old-page links and the sitemap. Source lives in `tools/arcade/`, generated
+  output in `arcade/`, tests in `tools/test_arcade.py` and `tools/test_seo.py`,
+  notes in `docs/arcade/README.md`. The validate workflow rebuilds and commits
+  regenerated `arcade/`, `homepage.html`, `ads.txt` and `*.html` back to main
+  so Hostinger deploys the build.
 - 2026-12-11: every shop link now points at the store (`#shelf`, `#media`,
   `#kit`), the Algaephyte page uses the home header and footer, and the store
   shelf carries the 1 L f/2 concentrate at `$24`. Both repos are on `main`.

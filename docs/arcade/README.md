@@ -13,11 +13,15 @@ https://orrbiologicals.com/homepage.
 | `.htaccess` | Apache rules that switch the root, map arcade routes and assets. |
 | `arcade/` | Generated arcade output (committed). Never served from `/arcade/`. |
 | `homepage.html` | Generated mirror of `index.html` served at `/homepage`. |
+| `tools/site/apply_arcade_links.py` | While the flag exists, points old-site root links, breadcrumb Home items and Organization/WebSite JSON-LD at `/homepage` (reverses when the flag is gone). |
 | `tools/arcade/` | Arcade source: config, feed fetch, builder, CSS/JS, guides, data (`data/games-1.json` ... `games-4.json` hold the snapshot in four reviewable parts). |
 | `tools/test_arcade.py` | Tests for the switch, mirror, catalog, metadata and links. |
 
-`index.html` (the old homepage) and every existing page, including the store
-links and store.orrbiologicals.com, are not changed.
+`index.html` (the old homepage) is not changed. While `.arcade-live` exists,
+`tools/site/apply_arcade_links.py` points old-site root links, breadcrumb Home
+items and Organization/WebSite JSON-LD ids and urls at `/homepage`, and back
+to `/` when the flag is gone. Page content, store links and
+store.orrbiologicals.com are untouched.
 
 ## Switch back to the normal homepage
 
@@ -37,7 +41,8 @@ While the flag exists, `tools/site/build_seo.py` lists `/homepage` in the old
 `homepage.html` keeps canonical `/homepage` and stays indexable.
 `arcade-sitemap.xml` lists `/` plus every indexable arcade page. With the flag
 gone, the old sitemap lists `/` again and drops `/homepage` (which 301s to
-`/`). Small leftover while the arcade stays off: `robots.txt` still lists
+`/`). On the next build (the CI run on the push that deletes the flag),
+`apply_arcade_links.py` puts old-page root links and JSON-LD back on `/`. Small leftover while the arcade stays off: `robots.txt` still lists
 `https://orrbiologicals.com/arcade-sitemap.xml`, which answers 404 once the
 flag is gone (delete that line if the arcade will not return).
 
@@ -52,8 +57,9 @@ flag is gone (delete that line if the arcade will not return).
   pages add their own `page-foot` paragraph and the home page adds a "How
   FizzArcade works" block.
 - Every non-home page has a visible breadcrumb trail with `BreadcrumbList`
-  JSON-LD. Game pages carry `VideoGame` (with `playMode` and
-  `numberOfPlayers`, using the rewritten description) and `FAQPage` schema
+  JSON-LD. Game pages carry `VideoGame` (with the rewritten description,
+  `playMode` set from two-player and Multiplayer tags, and `numberOfPlayers`
+  when the player count is known) and `FAQPage` schema
   that matches the visible questions; category, guides and index pages use
   `CollectionPage`/`ItemList`; guides use `Article`.
 - Every page carries a visible footer button back to the Orr Biologicals
@@ -72,7 +78,8 @@ flag is gone (delete that line if the arcade will not return).
 ```sh
 npm run arcade:build          # node tools/arcade/build.mjs -> arcade/
 npm run arcade:mirror         # python3 tools/site/build_homepage_mirror.py -> homepage.html
-npm run build                 # full site build, includes both steps above
+npm run arcade:links          # python3 tools/site/apply_arcade_links.py -> old-page links/JSON-LD for /homepage
+npm run build                 # full site build, includes the steps above
 npm run arcade:fetch          # refresh data/games-1..4.json from the public feed (network)
 ```
 
@@ -80,7 +87,8 @@ npm run arcade:fetch          # refresh data/games-1..4.json from the public fee
 so Hostinger can serve them. Every push and pull request runs
 `.github/workflows/seo-checks.yml`: install locked dependencies, build, on
 pushes to `main` commit any regenerated output (`arcade/`, `sitemap.xml`,
-`homepage.html`, `ads.txt`, rebuilt pages) back to `main` as a build bot, prove
+`homepage.html`, `ads.txt`, rebuilt pages, old pages with `/homepage` links
+and JSON-LD) back to `main` as a build bot, prove
 the tree is deterministic, run the Python test suite, `npm test` and the script
 syntax checks. Edit `tools/arcade/`, `tools/site/` or `index.html` and push; do
 not edit `arcade/` or `homepage.html` by hand.

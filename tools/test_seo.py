@@ -28,6 +28,7 @@ class Resources(HTMLParser):
 
 class SEOTests(unittest.TestCase):
     def test_indexable_metadata_and_uniqueness(self):
+        live = (ROOT / '.arcade-live').is_file()
         rows = [r for r in inventory() if r['indexability'] == 'indexable']
         for key in ('current_title', 'current_description', 'canonical', 'h1'):
             values = [json.dumps(r[key]) for r in rows]
@@ -40,7 +41,11 @@ class SEOTests(unittest.TestCase):
                 for key in ('twitter:title', 'twitter:description', 'twitter:image', 'og:title', 'og:description', 'og:url'):
                     self.assertTrue(r['meta'].get(key), key)
                 self.assertEqual(r['meta']['og:url'], r['url'])
-                self.assertTrue(r['internal_links_in'], 'orphan in source HTML')
+                if not (live and r['url'] == SITE + '/'):
+                    # While the arcade is live, old pages link "/homepage";
+                    # "/" is the arcade (in arcade-sitemap.xml), not part of
+                    # the old-page inventory.
+                    self.assertTrue(r['internal_links_in'], 'orphan in source HTML')
 
     def test_sitemap_matches_canonical_indexable_pages(self):
         ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
@@ -86,6 +91,24 @@ class SEOTests(unittest.TestCase):
         for href in ('href="/algae"', 'href="/culturekits"', 'href="/store"', 'href="/articles/"', 'href="/company"'):
             self.assertIn(href, mirror)
         self.assertNotIn('href="/"', mirror)
+
+    def test_old_pages_point_home_links_at_homepage_while_arcade_is_live(self):
+        # Only homepage references move: old pages keep their own canonical and
+        # og:url, sent to /homepage instead of the arcade root while the flag exists.
+        live = (ROOT / '.arcade-live').is_file()
+        others = [p for p in pages() if p != ROOT / 'index.html']
+        for path in others:
+            text = path.read_text(encoding='utf-8-sig')
+            with self.subTest(page=route(path)):
+                self.assertNotEqual(Page(text).canonical, SITE + '/')
+                if live:
+                    for bad in ('href="/"', 'href="/#', 'href="/?', '"https://orrbiologicals.com/"', 'https://orrbiologicals.com/#'):
+                        self.assertNotIn(bad, text)
+                else:
+                    for bad in ('href="/homepage', '"https://orrbiologicals.com/homepage', 'https://orrbiologicals.com/homepage#'):
+                        self.assertNotIn(bad, text)
+        if live:
+            self.assertTrue(any('href="/homepage' in p.read_text(encoding='utf-8-sig') for p in others))
 
     def test_all_source_links_and_assets(self):
         parsed = {p: Page(p.read_text(encoding='utf-8-sig')) for p in pages()}
@@ -143,11 +166,11 @@ class SEOTests(unittest.TestCase):
         digest = lambda: [hashlib.sha256(p.read_bytes()).hexdigest() for p in files]
         before = digest()
         subprocess.run([sys.executable, str(ROOT / 'tools/site/build_seo.py')], check=True, capture_output=True)
-        self.assertEqual(before, digest())
-        # build_seo.py rewrites generated pages without the consent gate; the
-        # real build runs apply_consent.py afterwards. Re-apply it here so the
-        # test leaves the tree exactly as `npm run build` does (clean after tests).
         subprocess.run([sys.executable, str(ROOT / 'tools/site/apply_consent.py')], check=True, capture_output=True)
+        # The real build then runs apply_arcade_links.py, which points old-page
+        # root links and JSON-LD at /homepage while the flag exists (and
+        # reverses them when it is gone). Run it too so the tree stays clean.
+        subprocess.run([sys.executable, str(ROOT / 'tools/site/apply_arcade_links.py')], check=True, capture_output=True)
         self.assertEqual(before, digest())
         self.assertIn('/js/consent.js?v=', (ROOT / 'applications/index.html').read_text(encoding='utf-8'))
 

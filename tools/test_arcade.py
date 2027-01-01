@@ -416,14 +416,14 @@ class ArcadeCatalogTests(unittest.TestCase):
         self.assertNotIn("cloudflareinsights", home)
         self.assertNotIn("ad-slot", home)
         self.assertNotIn("google-site-verification", home)
-        # ads.txt is in place for the GameMonetize publisher account and is
-        # kept in sync with config.gamemonetize.adsTxtLines by the build.
+        # ads.txt is kept in sync with config.gamemonetize.adsTxtLines by the
+        # build. Do not pin specific publisher IDs here: Cameron must be able
+        # to paste the exact GameMonetize Account > ads.txt snippet and rebuild.
         ads = (ROOT / "ads.txt").read_text(encoding="utf-8")
-        self.assertIn("google.com, pub-5519830896693885, DIRECT, f08c47fec0942fa0", ads)
-        self.assertIn("google.com, pub-4764333688337558, DIRECT, f08c47fec0942fa0", ads)
+        self.assertTrue(ads.startswith("# FizzArcade / GameMonetize ads.txt for orrbiologicals.com"))
+        self.assertTrue(any(l.strip() and not l.strip().startswith("#") for l in ads.splitlines()),
+                        "ads.txt has no data lines")
         config_text = (ROOT / "tools/arcade/config.mjs").read_text(encoding="utf-8")
-        self.assertIn("pub-5519830896693885", config_text)
-        self.assertIn("pub-4764333688337558", config_text)
         self.assertIn("adsTxtLines:", config_text)
 
     def test_no_leftover_feed_artifacts_or_placeholders(self):
@@ -441,7 +441,7 @@ class ArcadeCatalogTests(unittest.TestCase):
         # GameMonetize feed descriptions are shared by every embedding site.
         # Game pages must carry FizzArcade's own notes, meta descriptions,
         # facts and footer copy, and must not publish the feed text.
-        abouts, foots = Counter(), Counter()
+        abouts, second_paras, foots = Counter(), Counter(), Counter()
         for g in self.games:
             html = (ARCADE / "games" / g["slug"] / "index.html").read_text(encoding="utf-8")
             doc = Doc(html)
@@ -450,9 +450,10 @@ class ArcadeCatalogTests(unittest.TestCase):
             if len(feed) >= 60:
                 self.assertNotIn(feed[:60].lower(), visible, g["slug"])
                 self.assertNotIn(feed[:60].lower(), html_unescape(doc.description).lower(), g["slug"])
-            m = re.search(r"<h2>About .*?</h2>\s*<p>(.*?)</p>", html, re.S)
+            m = re.search(r"<h2>About .*?</h2>\s*<p>(.*?)</p>\s*<p>(.*?)</p>", html, re.S)
             self.assertIsNotNone(m, g["slug"])
             abouts[html_unescape(m.group(1))] += 1
+            second_paras[html_unescape(m.group(2))] += 1
             f = re.search(r'<p class="page-foot">(.*?)</p>', html, re.S)
             self.assertIsNotNone(f, g["slug"])
             foot_text = re.sub(r"<[^>]+>", "", html_unescape(f.group(1))).strip()
@@ -464,18 +465,26 @@ class ArcadeCatalogTests(unittest.TestCase):
             self.assertIn(g["title"], doc.description, g["slug"])
             self.assertGreaterEqual(len(doc.description), 100, g["slug"])
             self.assertLessEqual(len(doc.description), 160, g["slug"])
+            self.assertNotIn("...", doc.description, g["slug"])
+            self.assertNotIn("…", doc.description, g["slug"])
             # VideoGame schema matches the rewritten page copy, not the feed.
             vg = [s for s in doc.schemas if s.get("@type") == "VideoGame"][0]
             self.assertEqual(vg["description"], doc.description)
             self.assertIn(vg.get("playMode"), ("SinglePlayer", "MultiPlayer"))
-            self.assertIn("numberOfPlayers", vg)
+            if "numberOfPlayers" in vg:
+                self.assertEqual(vg["numberOfPlayers"].get("@type"), "QuantitativeValue")
             # FAQ schema includes the rewritten category question and stays visible.
             faq = [s for s in doc.schemas if s.get("@type") == "FAQPage"][0]
             self.assertGreaterEqual(len(faq["mainEntity"]), 4)
             for q in faq["mainEntity"]:
                 self.assertIn(q["name"], html_unescape(html))
-        self.assertEqual([k for k, v in abouts.items() if v > 1], [], "game About copy repeats")
+        self.assertEqual([k for k, v in abouts.items() if v > 1], [], "game About paragraph 1 repeats")
+        self.assertEqual([k for k, v in second_paras.items() if v > 1], [], "game About paragraph 2 repeats")
         self.assertEqual([k for k, v in foots.items() if v > 1], [], "game footer copy repeats")
+        # The builder and copy module must never read the feed description.
+        for src in ("tools/arcade/build.mjs", "tools/arcade/lib/copy.mjs"):
+            code = (ROOT / src).read_text(encoding="utf-8")
+            self.assertNotRegex(code, r"\bgame\.description\b", src)
         cat_foots = []
         for directory in sorted((ARCADE / "category").iterdir()):
             if not directory.is_dir():
@@ -490,6 +499,16 @@ class ArcadeCatalogTests(unittest.TestCase):
         self.assertIn('class="page-foot"', home)
         self.assertIn('id="how-title"', home)
         self.assertIn("How FizzArcade works", home)
+
+    def test_multiplayer_games_are_not_marked_single_player(self):
+        tagged = [g for g in self.games if any(str(t).strip().lower() == "multiplayer" for t in g["tags"])]
+        self.assertGreaterEqual(len(tagged), 8)
+        for g in tagged:
+            html = (ARCADE / "games" / g["slug"] / "index.html").read_text(encoding="utf-8")
+            doc = Doc(html)
+            vg = [s for s in doc.schemas if s.get("@type") == "VideoGame"][0]
+            self.assertEqual(vg["playMode"], "MultiPlayer", g["slug"])
+            self.assertRegex(html_unescape(html), r"<strong>Players:</strong> (2 players|Multiplayer)", g["slug"])
 
     def test_titles_and_descriptions_are_search_friendly(self):
         for route, html, doc in self.indexable:
@@ -568,11 +587,12 @@ class ArcadeCatalogTests(unittest.TestCase):
         block = re.search(r"adsTxtLines:\s*\[(.*?)\]", cfg, re.S)
         self.assertIsNotNone(block)
         configured = re.findall(r"'([^']*)'", block.group(1))
-        self.assertIn("#GameMonetize.com", configured)
+        self.assertTrue(configured)
         data_lines = [l.strip() for l in (ROOT / "ads.txt").read_text(encoding="utf-8").splitlines()
                       if l.strip() and not l.strip().startswith("#")]
         expected = [l.strip() for l in configured if l.strip() and not l.strip().startswith("#")]
         self.assertEqual(data_lines, expected)
+        self.assertTrue(data_lines)
         self.assertTrue((ROOT / "ads.txt").read_text(encoding="utf-8").startswith("# FizzArcade / GameMonetize ads.txt for orrbiologicals.com"))
 
     def test_cards_match_client_renderer_contract(self):

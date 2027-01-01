@@ -174,9 +174,11 @@ def main():
         # While .arcade-live exists "/" is the arcade (listed in
         # arcade-sitemap.xml) and the old homepage is listed as /homepage.
         'missing_from_sitemap': [x['url'] for x in rows if x['indexability'] == 'indexable' and urlsplit(x['url']).path not in SITEMAP_EXCLUDED and not (arcade_live and x['url'] == SITE + '/') and x['url'] not in sitemap],
-        'intentional_sitemap_exclusions': sorted(SITE + path for path in SITEMAP_EXCLUDED) + ([SITE + '/ (arcade root; see /arcade-sitemap.xml; old homepage is ' + SITE + '/homepage)'] if arcade_live else []),
+        'intentional_sitemap_exclusions': sorted(SITE + path for path in SITEMAP_EXCLUDED),
+        'arcade_root_in_arcade_sitemap': arcade_live,
+        'old_homepage_sitemap_url': (SITE + '/homepage') if arcade_live else (SITE + '/'),
         'missing_descriptions': [x['url'] for x in rows if x['indexability'] == 'indexable' and not x['current_description']],
-        'orphans_in_html': [x['url'] for x in rows if x['indexability'] == 'indexable' and not x['internal_links_in']],
+        'orphans_in_html': [x['url'] for x in rows if x['indexability'] == 'indexable' and not x['internal_links_in'] and not (arcade_live and x['url'] == SITE + '/')],
         'duplicate_titles': [k for k, v in Counter(x['current_title'] for x in rows if x['indexability'] == 'indexable').items() if v > 1]}
     if config.live:
         urls = set(sitemap + [x['url'] for x in rows])

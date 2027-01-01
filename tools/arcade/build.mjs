@@ -20,7 +20,7 @@ import {
 } from './lib/text.mjs';
 import {
   categoryFooter, gameAbout, gameFacts, gameFaqExtra, gameFooter, gameMetaDescription, gameMetaTitle,
-  homeEditorial, homeFooter, isTwoPlayer,
+  homeEditorial, homeFooter, playerInfo,
 } from './lib/copy.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -777,7 +777,7 @@ function buildGame(game) {
     },
     {
       q: `Do I need to download ${game.title}?`,
-      a: `No. Press Play above and the game loads from GameMonetize inside this page. Nothing is installed and no account is needed.`,
+      a: `No. Press Play above to load ${game.title} from GameMonetize inside this page. Nothing is installed and no account is needed.`,
     },
     gameFaqExtra(game, c, collectionBySlug),
   ];
@@ -866,7 +866,7 @@ ${playNext.map((g, i) => miniCardHtml(g, i, true)).join('\n')}
 </div>
 </main>`;
 
-  const twoPlayer = isTwoPlayer(game);
+  const players = playerInfo(game);
   const videoGameLd = {
     '@context': 'https://schema.org',
     '@type': 'VideoGame',
@@ -878,8 +878,8 @@ ${playNext.map((g, i) => miniCardHtml(g, i, true)).join('\n')}
     gamePlatform: ['Web browser'],
     applicationCategory: 'GameApplication',
     operatingSystem: 'Any (web browser)',
-    playMode: twoPlayer ? 'MultiPlayer' : 'SinglePlayer',
-    numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: twoPlayer ? 2 : 1 },
+    playMode: players.playMode,
+    ...(players.maxPlayers ? { numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: players.maxPlayers } } : {}),
     inLanguage: 'en',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
     publisher: { '@id': `${BASE}/#fizzarcade` },
