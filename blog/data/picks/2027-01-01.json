@@ -1,0 +1,55 @@
+{
+  "date": "2027-01-01",
+  "model": "openai/gpt-oss-120b",
+  "generated_at": "2027-01-02T01:01:48Z",
+  "picks": [
+    {
+      "pmid": "43258728",
+      "title": "Rapamycin exposure reveals divergent carbon partitioning and metabolic reprogramming in Chlamydomonas reinhardtii CC503, Chlamydomonas sp. BR020, and Chlorella vulgaris BR017.",
+      "journal": "Plant science : an international journal of experimental plant biology",
+      "year": "2026",
+      "pub_date": "2026-12-30",
+      "url": "https://doi.org/10.1016/j.plantsci.2026.113681",
+      "topic": "Metabolism",
+      "hook": "Rapamycin triggers distinct carbon flows in three algae, revealing new biofuel‑friendly pathways.",
+      "article": "A recent study set out to see how the drug rapamycin, which blocks a key cellular signaling hub, changes growth and metabolism in three different microalgae species. The researchers grew the model alga Chlamydomonas reinhardtii CC503 together with two Brazilian isolates, Chlamydomonas sp. BR020 and Chlorella vulgaris BR017, and treated them with rapamycin to inhibit TOR (Target of Rapamycin) kinase activity.\n\nThey measured growth rates, overall metabolism, and lipid (fat) accumulation under the drug treatment. The results showed that rapamycin caused distinct patterns of carbon partitioning – the way the cells directed carbon into sugars, proteins, or fats – and triggered broad metabolic reprogramming that differed among the three algae.\n\nThese findings highlight that TOR‑dependent metabolic flexibility varies widely even among closely related microalgae, suggesting that each species may respond uniquely to nutrient or stress signals.\n\nUnderstanding these species‑specific responses can help tailor strategies for using microalgae in biotechnology, such as optimizing lipid production for biofuels.",
+      "why": "Species‑specific TOR responses could be leveraged to boost algae‑based biofuel yields."
+    },
+    {
+      "pmid": "43242969",
+      "title": "Biodegradation of low density and high density polyethylene by indigenous microalga Scenedesmus sp. PVV1 using metabolomics approach.",
+      "journal": "Journal of environmental management",
+      "year": "2026",
+      "pub_date": "2026-12-26",
+      "url": "https://doi.org/10.1016/j.jenvman.2026.131645",
+      "topic": "Plastic Degradation",
+      "hook": "Scenedesmus sp. PVV1 breaks down LDPE and HDPE, shown by metabolomics fingerprints.",
+      "article": "A recent study set out to see whether a locally sourced microalga, Scenedesmus sp. PVV1, could break down two common types of plastic: low‑density and high‑density polyethylene. The researchers grew the algae in laboratory cultures and applied a metabolomics approach, which tracks small molecules to reveal how the organism’s metabolism changes during the process.\n\nUsing this technique, they examined the metabolic pathways that might be involved in polymer degradation, aiming to identify biochemical signatures of plastic breakdown. The abstract notes that the metabolic pathways directing microalga‑mediated polymer degradation remain insufficiently characterized, and the study investigated the ability of the indigenous microalga to degrade the plastics.\n\nThe work highlights the potential of microalgae to contribute to plastic bioremediation, offering a biological route that could complement existing waste‑management strategies.",
+      "why": "Understanding how algae can digest plastics may help develop greener ways to clean up plastic pollution."
+    },
+    {
+      "pmid": "42838245",
+      "title": "Programmable microalgae: Engineering sense-decide-adapt systems for dynamic environmental performance.",
+      "journal": "Biotechnology advances",
+      "year": "2027",
+      "pub_date": "2026-10-06",
+      "url": "https://doi.org/10.1016/j.biotechadv.2026.109068",
+      "topic": "Engineering",
+      "hook": "Programmable microalgae sense‑decide‑adapt circuits boost performance under fluctuating conditions.",
+      "article": "A recent study set out to give microalgae the ability to sense changing conditions, decide how to respond, and then adjust their metabolism accordingly. \n\nThe researchers engineered microalgal strains with built‑in sense‑decide‑adapt (SDA) circuits that can detect variations in light, temperature, CO₂, salinity and nutrient levels, and then trigger appropriate physiological changes. \n\nThe engineered cells were shown to perform native nutrient‑sensing, photoprotective, carbon‑concentrating and osmotic programs in response to environmental shifts that normally occur over seconds to seasons. \n\nThese findings suggest that programmable algae could maintain high productivity in the fluctuating conditions typical of large‑scale outdoor cultivation.",
+      "why": "Programmable algae could keep yields stable despite weather changes, helping sustainable biofuel and bioproduct production."
+    },
+    {
+      "pmid": "42913809",
+      "title": "High light alters biomacromolecule composition and enhances exopolysaccharide production in Porphyridium aerugineum.",
+      "journal": "Bioresource technology",
+      "year": "2027",
+      "pub_date": "2026-10-22",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136112",
+      "topic": "Exopolysaccharide",
+      "hook": "High light reshapes Porphyridium cells, tripling valuable sulfated EPS yields.",
+      "article": "A recent study examined how exposing the red microalga Porphyridium aerugineum to high light levels changes its internal makeup and boosts production of valuable sulfated exopolysaccharides (EPS). Researchers grew the algae under high‑light conditions and tracked changes over time using physiological measurements, ultrastructural imaging (microscopy of cell structures), and multi‑omics profiling (combined analysis of genes, proteins, and metabolites). They found that high light markedly altered the composition of biomacromolecules within the cells and led to a significant increase in EPS output. This work shows that light intensity can be used as a simple tool to enhance the yield of commercially important biopolymers from microalgae.",
+      "why": "Adjusting light levels could make algae‑based EPS production more efficient for industrial applications."
+    }
+  ]
+}
