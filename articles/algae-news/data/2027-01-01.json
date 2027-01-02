@@ -1,0 +1,105 @@
+{
+  "date": "2027-01-01",
+  "generated_at": "2027-01-02T00:30:08Z",
+  "editor": "openai/gpt-oss-120b",
+  "scouts": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-20b"
+  ],
+  "count": 10,
+  "items": [
+    {
+      "pmid": "42860227",
+      "title": "A seasonally validated coupled thermal-biological model for predicting and optimizing microalgae productivity in outdoor raceway ponds.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-10-11",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136048",
+      "topic": "cultivation",
+      "hook": "A seasonally validated coupled thermal‑biological model predicts and optimizes microalgae productivity in outdoor raceway ponds."
+    },
+    {
+      "pmid": "42838347",
+      "title": "Pilot-scale validation of floating permeable nutrient uptake system with mixotrophic Chaetoceros for in-situ nutrient recovery in marine shrimp aquaculture.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-10-06",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136018",
+      "topic": "cultivation",
+      "hook": "Pilot‑scale validation of a floating permeable nutrient uptake system with mixotrophic Chaetoceros for in‑situ nutrient recovery in marine shrimp aquaculture."
+    },
+    {
+      "pmid": "42826801",
+      "title": "Species- and reactor-aware machine learning for prediction and optimization of microalgal biomass productivity in photobioreactor-based bioresource systems.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-10-02",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136000",
+      "topic": "cultivation",
+      "hook": "Species‑ and reactor‑aware machine learning predicts and optimizes microalgal biomass productivity in photobioreactor‑based bioresource systems."
+    },
+    {
+      "pmid": "43143382",
+      "title": "Cell structural integrity modulates physicochemical properties and starch digestibility of starch-rich Chlorella sorokiniana biomass.",
+      "journal": "Food research international (Ottawa, Ont.)",
+      "pub_date": "2026-11-17",
+      "url": "https://doi.org/10.1016/j.foodres.2026.121221",
+      "topic": "feed",
+      "hook": "Investigated how cell structural integrity modulates the physicochemical and digestive characteristics of starch-rich Chlorella sorokiniana biomass."
+    },
+    {
+      "pmid": "43143399",
+      "title": "Chlorella-derived exosome-like nanovesicles attenuate DSS-induced colitis by modulating oxidative stress, intestinal barrier integrity, and gut microbiota.",
+      "journal": "Food research international (Ottawa, Ont.)",
+      "pub_date": "2026-11-15",
+      "url": "https://doi.org/10.1016/j.foodres.2026.121242",
+      "topic": "feed",
+      "hook": "Showed that Chlorella-derived exosome-like nanovesicles attenuate DSS-induced colitis by modulating oxidative stress, intestinal barrier integrity, and gut microbiota."
+    },
+    {
+      "pmid": "42933702",
+      "title": "Fast-tracking the start-up of microalgal-bacterial granular sludge with magnetite nanoparticles: structural maturation ahead of phototrophic stabilization.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-10-26",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136130",
+      "topic": "feed",
+      "hook": "Demonstrated that magnetite nanoparticles accelerate structural maturation of microalgal-bacterial granular sludge, enabling faster phototrophic stabilization."
+    },
+    {
+      "pmid": "43085162",
+      "title": "Co-metabolic removal of perfluorooctanoic acid and perfluorooctanesulfonic acid by marine diatom Chaetoceros calcitrans MZB-1 using positively-charged organic compounds and common carbon sources.",
+      "journal": "Marine pollution bulletin",
+      "pub_date": "2026-11-25",
+      "url": "https://doi.org/10.1016/j.marpolbul.2026.120659",
+      "topic": "water",
+      "hook": "Demonstrated that co‑metabolism with positively‑charged organic compounds and common carbon sources enhances removal of PFASs by the marine diatom Chaetoceros calcitrans MZB‑1."
+    },
+    {
+      "pmid": "42933698",
+      "title": "Start&#x2011;up and functional performance assessment of electron-shuttling-driven microalgal-anammox process.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-10-26",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136132",
+      "topic": "water",
+      "hook": "Assessed startup and functional performance of an electron‑shuttling‑driven microalgal‑anammox process for low‑energy nitrogen removal."
+    },
+    {
+      "pmid": "42829157",
+      "title": "Opal glass method, an extraction-free way to access microalgae pigment content.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-10-03",
+      "url": "https://doi.org/10.1016/j.biortech.2026.135966",
+      "topic": "materials",
+      "hook": "Introduced an extraction‑free, non‑destructive opal glass method to quantify chlorophyll a, chlorophyll b, and total carotenoids in microalgae cells."
+    },
+    {
+      "pmid": "42892548",
+      "title": "From oleaginous microalga to marine chassis: synthetic biology and process-aware biomanufacturing in Nannochloropsis.",
+      "journal": "Biotechnology advances",
+      "pub_date": "2026-10-17",
+      "url": "https://doi.org/10.1016/j.biotechadv.2026.109079",
+      "topic": "materials",
+      "hook": "Showed that Nannochloropsis can be engineered as a marine chassis for biomanufacturing, expanding its genetic toolkit for process‑aware production."
+    }
+  ]
+}

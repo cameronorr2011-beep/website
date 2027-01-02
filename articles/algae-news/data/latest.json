@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-31",
-  "generated_at": "2027-01-01T00:00:21Z",
+  "date": "2027-01-01",
+  "generated_at": "2027-01-02T00:30:08Z",
   "editor": "openai/gpt-oss-120b",
   "scouts": [
     "openai/gpt-oss-20b",
@@ -12,94 +12,94 @@
   "count": 10,
   "items": [
     {
-      "pmid": "43258728",
-      "title": "Rapamycin exposure reveals divergent carbon partitioning and metabolic reprogramming in Chlamydomonas reinhardtii CC503, Chlamydomonas sp. BR020, and Chlorella vulgaris BR017.",
-      "journal": "Plant science : an international journal of experimental plant biology",
-      "pub_date": "2026-12-30",
-      "url": "https://doi.org/10.1016/j.plantsci.2026.113681",
-      "topic": "Cultivation",
-      "hook": "Rapamycin exposure reveals divergent carbon partitioning and metabolic reprogramming in Chlamydomonas reinhardtii, Chlamydomonas sp. BR020, and Chlorella vulgaris BR017."
+      "pmid": "42860227",
+      "title": "A seasonally validated coupled thermal-biological model for predicting and optimizing microalgae productivity in outdoor raceway ponds.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-10-11",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136048",
+      "topic": "cultivation",
+      "hook": "A seasonally validated coupled thermal‑biological model predicts and optimizes microalgae productivity in outdoor raceway ponds."
     },
     {
-      "pmid": "41593489",
-      "title": "Microalgae as novel drug-delivery system for biomedical field.",
-      "journal": "Drug delivery",
-      "pub_date": "2026-01-27",
-      "url": "https://doi.org/10.1080/10717544.2026.2616930",
-      "topic": "Cultivation",
-      "hook": "Microalgae are investigated as novel drug‑delivery systems for biomedical applications."
+      "pmid": "42838347",
+      "title": "Pilot-scale validation of floating permeable nutrient uptake system with mixotrophic Chaetoceros for in-situ nutrient recovery in marine shrimp aquaculture.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-10-06",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136018",
+      "topic": "cultivation",
+      "hook": "Pilot‑scale validation of a floating permeable nutrient uptake system with mixotrophic Chaetoceros for in‑situ nutrient recovery in marine shrimp aquaculture."
     },
     {
-      "pmid": "43051853",
-      "title": "Thermal processing of Nannochloropsis oculata biomass: how does the impact on proteins, lipids and volatile compounds influence its use for food applications?",
+      "pmid": "42826801",
+      "title": "Species- and reactor-aware machine learning for prediction and optimization of microalgal biomass productivity in photobioreactor-based bioresource systems.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-10-02",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136000",
+      "topic": "cultivation",
+      "hook": "Species‑ and reactor‑aware machine learning predicts and optimizes microalgal biomass productivity in photobioreactor‑based bioresource systems."
+    },
+    {
+      "pmid": "43143382",
+      "title": "Cell structural integrity modulates physicochemical properties and starch digestibility of starch-rich Chlorella sorokiniana biomass.",
       "journal": "Food research international (Ottawa, Ont.)",
-      "pub_date": "2026-11-01",
-      "url": "https://doi.org/10.1016/j.foodres.2026.121162",
-      "topic": "Feed",
-      "hook": "Thermal processing of Nannochloropsis oculata biomass alters proteins, lipids, and volatile compounds, affecting its suitability for food applications."
+      "pub_date": "2026-11-17",
+      "url": "https://doi.org/10.1016/j.foodres.2026.121221",
+      "topic": "feed",
+      "hook": "Investigated how cell structural integrity modulates the physicochemical and digestive characteristics of starch-rich Chlorella sorokiniana biomass."
     },
     {
-      "pmid": "42981955",
-      "title": "Structural insights into Chlorella hydrolysate-lecithin stabilized emulsions containing Antarctic krill oil: Effects on oxidative stability and in vitro digestion of lycopene.",
-      "journal": "Food chemistry",
-      "pub_date": "2026-11-02",
-      "url": "https://doi.org/10.1016/j.foodchem.2026.151907",
-      "topic": "Feed",
-      "hook": "The article examines Chlorella hydrolysate–lecithin stabilized emulsions with Antarctic krill oil, assessing oxidative stability and lycopene digestion."
-    },
-    {
-      "pmid": "43258378",
-      "title": "Synergistic interactions during hydrothermal liquefaction of cyanobacteria and ocean-bound polyethylene waste.",
-      "journal": "Journal of environmental management",
-      "pub_date": "2026-12-30",
-      "url": "https://doi.org/10.1016/j.jenvman.2026.131733",
-      "topic": "Materials",
-      "hook": "Co-hydrothermal liquefaction of cyanobacteria with ocean-bound polyethylene waste demonstrates synergistic interactions for biofuel production."
-    },
-    {
-      "pmid": "43258272",
-      "title": "Evaluating cyanobacterial bloom management in Lake Taihu: Contrasting satellite and biological indicators during engineering deployment.",
-      "journal": "Water research",
-      "pub_date": "2026-12-28",
-      "url": "https://doi.org/10.1016/j.watres.2026.127622",
-      "topic": "Methods",
-      "hook": "Evaluating cyanobacterial bloom management in Lake Taihu: contrasting satellite and biological indicators during engineering deployment."
-    },
-    {
-      "pmid": "42969792",
-      "title": "Differential transcriptomic responses of pmgA and ssr1600 single-knockout mutants to short-term and prolonged high-light exposure in the cyanobacterium Synechocystis sp. PCC 6803.",
-      "journal": "Plant &amp; cell physiology",
-      "pub_date": "2026-11-02",
-      "url": "https://doi.org/10.1093/pcp/pcag152",
-      "topic": "Methods",
-      "hook": "Differential transcriptomic responses of pmgA and ssr1600 single-knockout mutants to short-term and prolonged high-light exposure in Synechocystis sp. PCC 6803."
-    },
-    {
-      "pmid": "43051808",
-      "title": "Microalgal bioactive components and their derivatives in perishable food preservation: Mechanisms, applications, and future perspectives.",
+      "pmid": "43143399",
+      "title": "Chlorella-derived exosome-like nanovesicles attenuate DSS-induced colitis by modulating oxidative stress, intestinal barrier integrity, and gut microbiota.",
       "journal": "Food research international (Ottawa, Ont.)",
-      "pub_date": "2026-11-01",
-      "url": "https://doi.org/10.1016/j.foodres.2026.121125",
-      "topic": "Feed",
-      "hook": "Microalgal bioactive components and their derivatives are explored for mechanisms and applications in perishable food preservation."
+      "pub_date": "2026-11-15",
+      "url": "https://doi.org/10.1016/j.foodres.2026.121242",
+      "topic": "feed",
+      "hook": "Showed that Chlorella-derived exosome-like nanovesicles attenuate DSS-induced colitis by modulating oxidative stress, intestinal barrier integrity, and gut microbiota."
     },
     {
-      "pmid": "43262607",
-      "title": "Foodborne 6PPDQ in the Edible Mussel Mytilus coruscus: Route- and Concentration-Dependent Toxicity with Seafood-Safety Implications.",
-      "journal": "Journal of agricultural and food chemistry",
-      "pub_date": "2026-12-31",
-      "url": "https://doi.org/10.1021/acs.jafc.6c15861",
-      "topic": "Research",
-      "hook": "6PPDQ, a tire-rubber-derived contaminant detected in seafood, reaches humans mainly via foodborne intake of contaminated aquaculture products, yet its foodborne toxicity is poorly"
+      "pmid": "42933702",
+      "title": "Fast-tracking the start-up of microalgal-bacterial granular sludge with magnetite nanoparticles: structural maturation ahead of phototrophic stabilization.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-10-26",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136130",
+      "topic": "feed",
+      "hook": "Demonstrated that magnetite nanoparticles accelerate structural maturation of microalgal-bacterial granular sludge, enabling faster phototrophic stabilization."
     },
     {
-      "pmid": "43253362",
-      "title": "Particle size sets carbon penetration depth in the subantarctic ocean.",
-      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
-      "pub_date": "2026-12-29",
-      "url": "https://doi.org/10.1073/pnas.2608458124",
-      "topic": "Research",
-      "hook": "Sinking biogenic particles are central to transporting carbon to depth in the ocean."
+      "pmid": "43085162",
+      "title": "Co-metabolic removal of perfluorooctanoic acid and perfluorooctanesulfonic acid by marine diatom Chaetoceros calcitrans MZB-1 using positively-charged organic compounds and common carbon sources.",
+      "journal": "Marine pollution bulletin",
+      "pub_date": "2026-11-25",
+      "url": "https://doi.org/10.1016/j.marpolbul.2026.120659",
+      "topic": "water",
+      "hook": "Demonstrated that co‑metabolism with positively‑charged organic compounds and common carbon sources enhances removal of PFASs by the marine diatom Chaetoceros calcitrans MZB‑1."
+    },
+    {
+      "pmid": "42933698",
+      "title": "Start&#x2011;up and functional performance assessment of electron-shuttling-driven microalgal-anammox process.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-10-26",
+      "url": "https://doi.org/10.1016/j.biortech.2026.136132",
+      "topic": "water",
+      "hook": "Assessed startup and functional performance of an electron‑shuttling‑driven microalgal‑anammox process for low‑energy nitrogen removal."
+    },
+    {
+      "pmid": "42829157",
+      "title": "Opal glass method, an extraction-free way to access microalgae pigment content.",
+      "journal": "Bioresource technology",
+      "pub_date": "2026-10-03",
+      "url": "https://doi.org/10.1016/j.biortech.2026.135966",
+      "topic": "materials",
+      "hook": "Introduced an extraction‑free, non‑destructive opal glass method to quantify chlorophyll a, chlorophyll b, and total carotenoids in microalgae cells."
+    },
+    {
+      "pmid": "42892548",
+      "title": "From oleaginous microalga to marine chassis: synthetic biology and process-aware biomanufacturing in Nannochloropsis.",
+      "journal": "Biotechnology advances",
+      "pub_date": "2026-10-17",
+      "url": "https://doi.org/10.1016/j.biotechadv.2026.109079",
+      "topic": "materials",
+      "hook": "Showed that Nannochloropsis can be engineered as a marine chassis for biomanufacturing, expanding its genetic toolkit for process‑aware production."
     }
   ]
 }
